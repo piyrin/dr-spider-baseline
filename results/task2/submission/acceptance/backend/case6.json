@@ -1,111 +1,179 @@
 {
-  "id": "TASK2_COURSE_CASE6",
+  "id": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_CASE6",
+  "name": "TASK2_CASE6",
+  "title": "姓名分列",
   "type": "flow",
-  "name": "Task 2 canvas experiment",
   "params": [
     {
-      "name": "canvasRunId",
+      "name": "task2RunId",
       "type": "String",
       "scope": "defaultScope"
     }
   ],
-  "results": [],
+  "results": [
+    {
+      "name": "task2Result",
+      "type": "String",
+      "scope": "defaultScope"
+    }
+  ],
   "nodes": [
     {
-      "id": "canvas_draft",
-      "type": "event",
-      "title": "draft",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "id": "draft",
+      "title": "sql_review_draft",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_SQL_REVIEW_DRAFT",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     },
     {
-      "id": "canvas_audit",
-      "type": "event",
-      "title": "audit",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "id": "audit",
+      "title": "sql_review_audit",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_SQL_REVIEW_AUDIT",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     },
     {
-      "id": "canvas_gate",
-      "type": "event",
-      "title": "gate",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "id": "gate",
+      "title": "sql_review_gate",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_SQL_REVIEW_GATE",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     },
     {
-      "id": "canvas_confirm",
-      "type": "event",
-      "title": "confirm",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "id": "confirm",
+      "title": "sql_review_confirm",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_SQL_REVIEW_CONFIRM",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     },
     {
-      "id": "canvas_execute",
-      "type": "event",
-      "title": "execute",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "id": "execute",
+      "title": "sql_review_execute",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_SQL_REVIEW_EXECUTE",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
+    },
+    {
+      "id": "publishResult",
+      "title": "返回评分与执行结果",
+      "type": "event",
+      "reference": "TASK2_FINISH",
+      "params": [
+        {
+          "name": "task2RunId",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ],
+      "results": [
+        {
+          "name": "task2Result",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     }
   ],
   "routes": [
     {
       "source": "start",
-      "target": "canvas_draft"
+      "target": "draft",
+      "condition": "true"
     },
     {
-      "source": "canvas_draft",
-      "target": "canvas_audit"
+      "source": "draft",
+      "target": "audit",
+      "condition": "true"
     },
     {
-      "source": "canvas_audit",
-      "target": "canvas_gate"
+      "source": "audit",
+      "target": "gate",
+      "condition": "true"
     },
     {
-      "source": "canvas_gate",
-      "target": "canvas_confirm"
+      "source": "gate",
+      "target": "confirm",
+      "condition": "true"
     },
     {
-      "source": "canvas_confirm",
-      "target": "canvas_execute"
+      "source": "confirm",
+      "target": "execute",
+      "condition": "true"
     },
     {
-      "source": "canvas_execute",
-      "target": "end"
+      "source": "execute",
+      "target": "publishResult",
+      "condition": "true"
+    },
+    {
+      "source": "publishResult",
+      "target": "end",
+      "condition": "true"
     }
   ]
 }

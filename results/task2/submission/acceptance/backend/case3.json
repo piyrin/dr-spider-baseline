@@ -1,129 +1,204 @@
 {
-  "id": "TASK2_COURSE_CASE3",
+  "id": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_CASE3",
+  "name": "TASK2_CASE3",
+  "title": "同义值",
   "type": "flow",
-  "name": "Task 2 canvas experiment",
   "params": [
     {
-      "name": "canvasRunId",
+      "name": "task2RunId",
       "type": "String",
       "scope": "defaultScope"
     }
   ],
-  "results": [],
+  "results": [
+    {
+      "name": "task2Result",
+      "type": "String",
+      "scope": "defaultScope"
+    }
+  ],
   "nodes": [
     {
-      "id": "canvas_extract",
-      "type": "event",
-      "title": "extract",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "id": "extract",
+      "title": "synonym_extract",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_SYNONYM_EXTRACT",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     },
     {
-      "id": "canvas_exact",
-      "type": "event",
-      "title": "exact",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "id": "exact",
+      "title": "synonym_exact",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_SYNONYM_EXACT",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     },
     {
-      "id": "canvas_match",
-      "type": "event",
-      "title": "match",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "id": "match",
+      "title": "synonym_match",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_SYNONYM_MATCH",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     },
     {
-      "id": "canvas_verify",
-      "type": "event",
-      "title": "verify",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "id": "verify",
+      "title": "synonym_verify",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_SYNONYM_VERIFY",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     },
     {
-      "id": "canvas_generate",
-      "type": "event",
-      "title": "generate",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "id": "generate",
+      "title": "synonym_generate",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_SYNONYM_GENERATE",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     },
     {
-      "id": "canvas_execute",
-      "type": "event",
+      "id": "execute",
       "title": "execute",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_EXECUTE",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
+    },
+    {
+      "id": "publishResult",
+      "title": "返回评分与执行结果",
+      "type": "event",
+      "reference": "TASK2_FINISH",
+      "params": [
+        {
+          "name": "task2RunId",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ],
+      "results": [
+        {
+          "name": "task2Result",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     }
   ],
   "routes": [
     {
       "source": "start",
-      "target": "canvas_extract"
+      "target": "extract",
+      "condition": "true"
     },
     {
-      "source": "canvas_extract",
-      "target": "canvas_exact"
+      "source": "extract",
+      "target": "exact",
+      "condition": "true"
     },
     {
-      "source": "canvas_exact",
-      "target": "canvas_match"
+      "source": "exact",
+      "target": "match",
+      "condition": "true"
     },
     {
-      "source": "canvas_match",
-      "target": "canvas_verify"
+      "source": "match",
+      "target": "verify",
+      "condition": "true"
     },
     {
-      "source": "canvas_verify",
-      "target": "canvas_generate"
+      "source": "verify",
+      "target": "generate",
+      "condition": "true"
     },
     {
-      "source": "canvas_generate",
-      "target": "canvas_execute"
+      "source": "generate",
+      "target": "execute",
+      "condition": "true"
     },
     {
-      "source": "canvas_execute",
-      "target": "end"
+      "source": "execute",
+      "target": "publishResult",
+      "condition": "true"
+    },
+    {
+      "source": "publishResult",
+      "target": "end",
+      "condition": "true"
     }
   ]
 }

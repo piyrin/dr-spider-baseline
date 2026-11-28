@@ -1,129 +1,204 @@
 {
-  "id": "TASK2_COURSE_CASE1",
+  "id": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_CASE1",
+  "name": "TASK2_CASE1",
+  "title": "输出字段",
   "type": "flow",
-  "name": "Task 2 canvas experiment",
   "params": [
     {
-      "name": "canvasRunId",
+      "name": "task2RunId",
       "type": "String",
       "scope": "defaultScope"
     }
   ],
-  "results": [],
+  "results": [
+    {
+      "name": "task2Result",
+      "type": "String",
+      "scope": "defaultScope"
+    }
+  ],
   "nodes": [
     {
-      "id": "canvas_match",
-      "type": "event",
-      "title": "match",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "id": "match",
+      "title": "projection_match_v2",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_PROJECTION_MATCH_V2",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     },
     {
-      "id": "canvas_normalize",
-      "type": "event",
-      "title": "normalize",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "id": "normalize",
+      "title": "projection_normalize",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_PROJECTION_NORMALIZE",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     },
     {
-      "id": "canvas_recheck",
-      "type": "event",
-      "title": "recheck",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "id": "recheck",
+      "title": "projection_recheck",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_PROJECTION_RECHECK",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     },
     {
-      "id": "canvas_constraint",
-      "type": "event",
-      "title": "constraint",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "id": "constraint",
+      "title": "projection_constraint",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_PROJECTION_CONSTRAINT",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     },
     {
-      "id": "canvas_generate",
-      "type": "event",
-      "title": "generate",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "id": "generate",
+      "title": "projection_generate",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_PROJECTION_GENERATE",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     },
     {
-      "id": "canvas_execute",
-      "type": "event",
+      "id": "execute",
       "title": "execute",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_EXECUTE",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
+    },
+    {
+      "id": "publishResult",
+      "title": "返回评分与执行结果",
+      "type": "event",
+      "reference": "TASK2_FINISH",
+      "params": [
+        {
+          "name": "task2RunId",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ],
+      "results": [
+        {
+          "name": "task2Result",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     }
   ],
   "routes": [
     {
       "source": "start",
-      "target": "canvas_match"
+      "target": "match",
+      "condition": "true"
     },
     {
-      "source": "canvas_match",
-      "target": "canvas_normalize"
+      "source": "match",
+      "target": "normalize",
+      "condition": "true"
     },
     {
-      "source": "canvas_normalize",
-      "target": "canvas_recheck"
+      "source": "normalize",
+      "target": "recheck",
+      "condition": "true"
     },
     {
-      "source": "canvas_recheck",
-      "target": "canvas_constraint"
+      "source": "recheck",
+      "target": "constraint",
+      "condition": "true"
     },
     {
-      "source": "canvas_constraint",
-      "target": "canvas_generate"
+      "source": "constraint",
+      "target": "generate",
+      "condition": "true"
     },
     {
-      "source": "canvas_generate",
-      "target": "canvas_execute"
+      "source": "generate",
+      "target": "execute",
+      "condition": "true"
     },
     {
-      "source": "canvas_execute",
-      "target": "end"
+      "source": "execute",
+      "target": "publishResult",
+      "condition": "true"
+    },
+    {
+      "source": "publishResult",
+      "target": "end",
+      "condition": "true"
     }
   ]
 }

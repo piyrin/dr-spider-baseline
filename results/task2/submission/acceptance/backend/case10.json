@@ -1,93 +1,154 @@
 {
-  "id": "TASK2_COURSE_CASE10",
+  "id": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_CASE10",
+  "name": "TASK2_CASE10",
+  "title": "赛事筛选和去重计数",
   "type": "flow",
-  "name": "Task 2 canvas experiment",
   "params": [
     {
-      "name": "canvasRunId",
+      "name": "task2RunId",
       "type": "String",
       "scope": "defaultScope"
     }
   ],
-  "results": [],
+  "results": [
+    {
+      "name": "task2Result",
+      "type": "String",
+      "scope": "defaultScope"
+    }
+  ],
   "nodes": [
     {
-      "id": "canvas_intent",
-      "type": "event",
-      "title": "intent",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "id": "intent",
+      "title": "filter_count_intent",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_FILTER_COUNT_INTENT",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     },
     {
-      "id": "canvas_verify",
-      "type": "event",
-      "title": "verify",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "id": "verify",
+      "title": "filter_count_verify",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_FILTER_COUNT_VERIFY",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     },
     {
-      "id": "canvas_generate",
-      "type": "event",
-      "title": "generate",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "id": "generate",
+      "title": "filter_count_generate",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_FILTER_COUNT_GENERATE",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     },
     {
-      "id": "canvas_execute",
-      "type": "event",
-      "title": "execute",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "id": "execute",
+      "title": "filter_count_execute",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_FILTER_COUNT_EXECUTE",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
+    },
+    {
+      "id": "publishResult",
+      "title": "返回评分与执行结果",
+      "type": "event",
+      "reference": "TASK2_FINISH",
+      "params": [
+        {
+          "name": "task2RunId",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ],
+      "results": [
+        {
+          "name": "task2Result",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     }
   ],
   "routes": [
     {
       "source": "start",
-      "target": "canvas_intent"
+      "target": "intent",
+      "condition": "true"
     },
     {
-      "source": "canvas_intent",
-      "target": "canvas_verify"
+      "source": "intent",
+      "target": "verify",
+      "condition": "true"
     },
     {
-      "source": "canvas_verify",
-      "target": "canvas_generate"
+      "source": "verify",
+      "target": "generate",
+      "condition": "true"
     },
     {
-      "source": "canvas_generate",
-      "target": "canvas_execute"
+      "source": "generate",
+      "target": "execute",
+      "condition": "true"
     },
     {
-      "source": "canvas_execute",
-      "target": "end"
+      "source": "execute",
+      "target": "publishResult",
+      "condition": "true"
+    },
+    {
+      "source": "publishResult",
+      "target": "end",
+      "condition": "true"
     }
   ]
 }

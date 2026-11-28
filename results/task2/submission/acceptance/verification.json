@@ -1,7 +1,7 @@
 {
-  "git_base": "4c45af44ce4d0751a91e34bc24a4e6d98df2d0fb",
+  "git_base": "b831378640931c71e59bff49ef09061cb3319886",
   "source_file_sha256": {
-    "task2-rsi-data/experiment/serve_canvas.py": "658af002a2ed76cadbd8c0c994689385ed1d74e336a69afd6a2dcd012affcaac",
+    "task2-rsi-data/experiment/serve_canvas.py": "be0eedeb9eef091a1be6f05e71af4cdcb3fb8ef08b2acf9c96615fd3ae1609b6",
     "task2-rsi-data/experiment/run.py": "1db102957d7492659a81195758f3129b9aca1d3292b503c8ac32b925857e1c1f",
     "task2-rsi-data/experiment/experiment.py": "850025dddc0248bf98e5c16acdb3db1aead814645fed0975719fd69e279a44a4",
     "task2-rsi-data/experiment/prior_round1.py": "859dba5a7dca08bbb2c93e4199e5065f1396ad6de6d286df3ad2dff9d0d48e45",
@@ -15,13 +15,8 @@
     "task2-rsi-data/experiment/sort_direction_v3.py": "19fe270d1e4ee8b841b554b4ab2f6a8ebe2b2a25537de0ee96c776aa95c24406",
     "task2-rsi-data/experiment/filter_column_v2.py": "e487390e8e3ee3184dcb912dc92d8e010751b0ed3e743592ed88561ad64994f9",
     "task2-rsi-data/experiment/filter_count_canvas.py": "7802435763d52d7d3b00677cb1db1ee10dcfba67250fa493130c0e9808ddf1b2",
-    "task2-rsi-data/experiment/spring/FlowCodeRun.java": "750114cbf1ae121990f52b734aac172b44436c328603770f01c5e86a7b9bf6a0",
-    "task2-rsi-data/experiment/spring/CanvasExperimentController.java": "6beec602e90e8ad3a07364595d239597b08ae5736cbac3b631ed41fc1c913ea3",
-    "task2-rsi-data/experiment/spring/CanvasExperimentNode.java": "1225b67133a3ab3b94d654aebb3b9d1f0a9e7b15b68ee5b34a0b1757654e1eea",
-    "task2-rsi-data/experiment/web/CourseCases.tsx": "8d5ac811932ea313a5007668613b727995c1e7446fbf97ec78d1ae0d13cc2570",
-    "task2-rsi-data/experiment/web/check-course-cases.cjs": "926c42d12287c94509ec9d0e02637888d7c2b716fec0c37532db0e38512c5697",
-    "task2-rsi-data/experiment/build-course.ps1": "8015118b3c9e9413a30e0a0c25764405a54579fba7a6ee3c01770fdd90ef7161",
-    "task2-rsi-data/experiment/install-preview.ps1": "19dd283f63642ba106621596974e8e64b2e576733550c6e92ed6f3d85212dcf8"
+    "task2-rsi-data/experiment/stdio_canvas.py": "b9f254b96ff557997f0c0feb4a9c94dbd2c408e0e9cccf15da4d6f1e20dd70cf",
+    "task2-rsi-data/experiment/web/check-course-cases.cjs": "8a17c1df4817317a5ce76f29a4e029eae74f9bbafc00c34f33a0caae5dfd9ba5"
   },
   "dataset_commit": "c64694a4a278ab0faff08ce7a3501d46f458b431",
   "evaluator_commit": "e97acc546ecbee8fa27fa8dbf025ef61493a876c",
@@ -36,7 +31,7 @@
     "reasoning_effort": "high",
     "stream": false
   },
-  "entry_point": "Course Visual /?case=caseN → /dataTesting-core/api/engine/flow → FLOW_CODE_RUN → numbered rsi-flow → Python nodes",
+  "entry_point": "Course Visual /?case=caseN → /dataTesting-core/api/engine/flow → FlowCodeRun → registered case flow ID → registered atomic flows and their @Flow functions → Python subprocess",
   "scope": {
     "dataset_pairs": 10,
     "pre_post_executions": 20,
@@ -45,14 +40,14 @@
     "both_pass": 10
   },
   "model_calls": 37,
-  "recorded_total_tokens": 271706,
+  "recorded_total_tokens": 273492,
   "cases": [
     {
       "case": "case1",
       "sample_pair_id": "NLQ_column_carrier-00499",
       "pre": {
-        "run_id": "96223441948f48a28ab50a15dea91a8e",
-        "checked_at": "2026-11-28T09:11:40.549Z",
+        "run_id": "122db4f154bf4166bce2014831752bb7",
+        "checked_at": "2026-11-28T13:21:12.794Z",
         "score": {
           "correct": true,
           "status": "match",
@@ -61,8 +56,8 @@
         }
       },
       "post": {
-        "run_id": "9909e1b6da734de2a76dc8ed061101ee",
-        "checked_at": "2026-11-28T09:11:17.139Z",
+        "run_id": "099dcc0f82d242a68fb394cb852d50f6",
+        "checked_at": "2026-11-28T13:20:34.485Z",
         "score": {
           "correct": true,
           "status": "match",
@@ -75,8 +70,8 @@
       "case": "case2",
       "sample_pair_id": "NLQ_column_value-00205",
       "pre": {
-        "run_id": "9d10bc1bde774b95a62c3f50d69a60ce",
-        "checked_at": "2026-11-28T09:11:51.837Z",
+        "run_id": "f836496f2cd84b1281a9c6d7339edf8e",
+        "checked_at": "2026-11-28T13:21:22.552Z",
         "score": {
           "correct": true,
           "status": "match",
@@ -85,8 +80,8 @@
         }
       },
       "post": {
-        "run_id": "daf274d60d5e4226b8da3a820dfe39ba",
-        "checked_at": "2026-11-28T09:11:38.355Z",
+        "run_id": "e8bb823c8a9044e8a4633af7694206a0",
+        "checked_at": "2026-11-28T13:21:07.116Z",
         "score": {
           "correct": true,
           "status": "match",
@@ -99,8 +94,8 @@
       "case": "case3",
       "sample_pair_id": "NLQ_value_synonym-00162",
       "pre": {
-        "run_id": "397999fcd3fd4963bfd136e912114edf",
-        "checked_at": "2026-11-28T09:11:54.535Z",
+        "run_id": "7bbf5bc7cefa4f97a5d76da11f3d414e",
+        "checked_at": "2026-11-28T13:21:31.212Z",
         "score": {
           "correct": true,
           "status": "match",
@@ -109,8 +104,8 @@
         }
       },
       "post": {
-        "run_id": "2c72a06e5154454e8fbecf46c2c0d111",
-        "checked_at": "2026-11-28T09:11:22.787Z",
+        "run_id": "70b9f68c0fa64574adea317057562c20",
+        "checked_at": "2026-11-28T13:21:02.858Z",
         "score": {
           "correct": true,
           "status": "match",
@@ -123,8 +118,8 @@
       "case": "case4",
       "sample_pair_id": "DB_DBcontent_equivalence-00143",
       "pre": {
-        "run_id": "c6435f2d02b847ccb32665cfaea27e4b",
-        "checked_at": "2026-11-28T09:12:09.425Z",
+        "run_id": "d11a2d99fdec4bc49d3bb3e62ecc3d3b",
+        "checked_at": "2026-11-28T13:21:36.712Z",
         "score": {
           "correct": true,
           "status": "match",
@@ -133,8 +128,8 @@
         }
       },
       "post": {
-        "run_id": "76edff8ed54b4b2c897f5d4858a88a89",
-        "checked_at": "2026-11-28T09:12:27.042Z",
+        "run_id": "47849d864a5248f1981ff6496bc7181e",
+        "checked_at": "2026-11-28T13:20:58.452Z",
         "score": {
           "correct": true,
           "status": "match",
@@ -147,8 +142,8 @@
       "case": "case5",
       "sample_pair_id": "SQL_comparison-00133",
       "pre": {
-        "run_id": "86ae378951e348809043eb4072f76b14",
-        "checked_at": "2026-11-28T09:12:17.792Z",
+        "run_id": "a9aa369d48404ad59aa96361254fac97",
+        "checked_at": "2026-11-28T13:21:42.077Z",
         "score": {
           "correct": true,
           "status": "match",
@@ -157,8 +152,8 @@
         }
       },
       "post": {
-        "run_id": "be705c695e154ea6b675c872cf9737a4",
-        "checked_at": "2026-11-28T09:11:13.474Z",
+        "run_id": "28616de5765b47b081cfdfaef96480ba",
+        "checked_at": "2026-11-28T13:20:47.608Z",
         "score": {
           "correct": true,
           "status": "match",
@@ -171,8 +166,8 @@
       "case": "case6",
       "sample_pair_id": "DB_DBcontent_equivalence-00125",
       "pre": {
-        "run_id": "d80c6f15b9014732996099adca62d975",
-        "checked_at": "2026-11-28T09:12:12.083Z",
+        "run_id": "9139163282dc40d9ae298d8b8136cee5",
+        "checked_at": "2026-11-28T13:21:41.151Z",
         "score": {
           "correct": true,
           "status": "match",
@@ -181,8 +176,8 @@
         }
       },
       "post": {
-        "run_id": "030e7766e7244d82933e96db6795fd9f",
-        "checked_at": "2026-11-28T09:11:34.312Z",
+        "run_id": "8c5bf265b480427bb0d8e96419ea3d57",
+        "checked_at": "2026-11-28T13:21:05.121Z",
         "score": {
           "correct": true,
           "status": "match",
@@ -195,8 +190,8 @@
       "case": "case7",
       "sample_pair_id": "SQL_NonDB_number-00054",
       "pre": {
-        "run_id": "cba2f7f138f24c2985a1d7fc31db3846",
-        "checked_at": "2026-11-28T09:12:23.834Z",
+        "run_id": "123c0a20aa0f4cfcbab5187f94321a6b",
+        "checked_at": "2026-11-28T13:21:42.701Z",
         "score": {
           "correct": true,
           "status": "match",
@@ -205,8 +200,8 @@
         }
       },
       "post": {
-        "run_id": "df4662c8ff964b4cafa72f22936ef917",
-        "checked_at": "2026-11-28T09:11:31.018Z",
+        "run_id": "538abec92e294daaa07014517b6232bf",
+        "checked_at": "2026-11-28T13:21:06.416Z",
         "score": {
           "correct": true,
           "status": "match",
@@ -219,8 +214,8 @@
       "case": "case8",
       "sample_pair_id": "DB_DBcontent_equivalence-00304",
       "pre": {
-        "run_id": "46ad79f0ecf34c10bd69ff84c71f6485",
-        "checked_at": "2026-11-28T09:12:22.465Z",
+        "run_id": "a5d08e5bb0554361aa37c45e2a1900d7",
+        "checked_at": "2026-11-28T13:21:52.282Z",
         "score": {
           "correct": true,
           "status": "match",
@@ -229,8 +224,8 @@
         }
       },
       "post": {
-        "run_id": "2e748e4adb8149d0b70db78a3f0c9b33",
-        "checked_at": "2026-11-28T09:11:57.475Z",
+        "run_id": "caa41bcae12d46edaebb060ced04ed98",
+        "checked_at": "2026-11-28T13:21:26.876Z",
         "score": {
           "correct": true,
           "status": "match",
@@ -243,8 +238,8 @@
       "case": "case9",
       "sample_pair_id": "SQL_DB_text-00048",
       "pre": {
-        "run_id": "c06f89f3499b48699414fe55ae8a11a5",
-        "checked_at": "2026-11-28T09:12:22.670Z",
+        "run_id": "54d79bfd8e7b4ddd91c93f5cfe0f8007",
+        "checked_at": "2026-11-28T13:21:46.141Z",
         "score": {
           "correct": true,
           "status": "match",
@@ -253,8 +248,8 @@
         }
       },
       "post": {
-        "run_id": "1c36c04359d049f5a924c6534206c5ef",
-        "checked_at": "2026-11-28T09:11:36.081Z",
+        "run_id": "dc2aff31d01b49d6a5a9efae24925b7e",
+        "checked_at": "2026-11-28T13:21:20.581Z",
         "score": {
           "correct": true,
           "status": "match",
@@ -267,8 +262,8 @@
       "case": "case10",
       "sample_pair_id": "NLQ_keyword_carrier-00248",
       "pre": {
-        "run_id": "5a432903b4e84b2fa28d5b0769edae99",
-        "checked_at": "2026-11-28T09:12:38.960Z",
+        "run_id": "e725139731b94dd180fc53416ec5448d",
+        "checked_at": "2026-11-28T13:22:12.537Z",
         "score": {
           "correct": true,
           "status": "match",
@@ -277,8 +272,8 @@
         }
       },
       "post": {
-        "run_id": "5e72945ed9e04b28ac8771efbcc87a84",
-        "checked_at": "2026-11-28T09:12:25.175Z",
+        "run_id": "620ed08040954e3f816ead09e61dfcb6",
+        "checked_at": "2026-11-28T13:21:20.449Z",
         "score": {
           "correct": true,
           "status": "match",
@@ -292,5 +287,29 @@
     "framework": "rsi-flow-core 0.4.14",
     "spring_boot": "2.1.9.RELEASE",
     "executable_sha256": "68fdf1392023be6bb5fd7187ead9b565a04500841f123302c3d4785453d7f113"
+  },
+  "course_project_commits": {
+    "rsi-data-platform": "1758a466169a546fe483d2e0305684df1b8a1a98",
+    "rsi-data-spring-boot": "580c661b1c2ab0e935e849662a89986ba7cc07d5"
+  },
+  "registered_flows": {
+    "cases": 10,
+    "atoms": 45
+  },
+  "initial_registered_flow_batch": {
+    "pre_pass": 10,
+    "post_pass": 9,
+    "both_pass": 9,
+    "unmatched_case": "case9",
+    "side": "post",
+    "run_id": "0e065682bf90487ca42e0b5ca2f37a95",
+    "score": {
+      "correct": false,
+      "status": "mismatch",
+      "reference_rows": 14,
+      "prediction_rows": 15
+    },
+    "executed_sql": "SELECT DISTINCT ml.Model\nFROM model_list AS ml\nLEFT JOIN car_makers AS cm ON ml.Maker = cm.Id\nLEFT JOIN car_names AS cn ON ml.Model = cn.Model\nLEFT JOIN cars_data AS cd ON cn.MakeId = cd.Id\nWHERE cm.FullName = 'Honda' OR cd.Weight > 3500;",
+    "adjustment": "Require a matching vehicle record in both sides of case9 by using inner joins."
   }
 }

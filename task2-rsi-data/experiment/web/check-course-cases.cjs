@@ -5,14 +5,15 @@ const path = require('node:path');
 const { chromium } = require(path.resolve(process.argv[2]));
 const base = process.env.TASK2_COURSE_URL || 'http://127.0.0.1:3000';
 const deliverables = path.resolve('results/task2/submission/acceptance');
-const output = path.resolve('.local/task2-experiment/course-acceptance');
+const backendDir = path.resolve(process.env.TASK2_CASE_FLOWS || path.join(deliverables, 'backend'));
+const output = path.resolve(process.env.TASK2_EVIDENCE_DIR || '.local/task2-experiment/course-acceptance');
 const caseIds = process.argv.slice(3);
 const selected = caseIds.length ? caseIds : Array.from({ length: 10 }, (_, index) => `case${index + 1}`);
 const load = async file => JSON.parse(await readFile(file, 'utf8'));
 
 async function runSide(browser, caseId, side) {
   const frontend = await load(path.join(deliverables, 'frontend', `${caseId}.json`));
-  const backend = await load(path.join(deliverables, 'backend', `${caseId}.json`));
+  const backend = await load(path.join(backendDir, `${caseId}.json`));
   const page = await browser.newPage({ viewport: { width: 1350, height: 1020 } });
   try {
     await page.goto(`${base}/?case=${caseId}`);
@@ -29,8 +30,12 @@ async function runSide(browser, caseId, side) {
     assert.equal(request.flowId, '@com.horsecoder.common.whuTalent.dataTesting.core/FLOW_RUN');
     const result = JSON.parse(payload.data.value.result);
     assert.equal(result.sample_id, frontend.samples[side].id);
+    assert.equal(result.course_flow_id, backend.id);
     assert.deepEqual(result.course_flow, backend);
-    assert.deepEqual(result.steps.map(step => step.id), backend.nodes.map(node => node.title));
+    const steps = backend.nodes.some(node => node.type === 'flow')
+      ? backend.nodes.filter(node => node.type === 'flow').map(node => node.id)
+      : backend.nodes.map(node => node.title);
+    assert.deepEqual(result.steps.map(step => step.id), steps);
     await page.getByRole('heading', { name: '运行结果' }).waitFor();
     const evidence = { case_id: caseId, side, checked_at: new Date().toISOString(),
       url: page.url(), endpoint: new URL(response.url()).pathname, http_status: response.status(), request, ...result };

@@ -2,7 +2,9 @@
 
 ## 课程十题验收
 
-课程验收使用 Dr.Spider 的十道原题。历史基线 `pre` 通过 10/10、`post` 通过 0/10。课程默认「运行」入口统一使用 Thinking `high` 实测，`pre` 和 `post` 各通过 **10/10**。从 GitHub 独立检出并重新构建后复跑 20 次，所有查询的返回行与归档一致。[十题验收明细](results/task2/submission/acceptance/README.md) · [独立复跑记录](results/task2/submission/clean-checkout-verification.json) · [十题提交包](results/task2/submission/课程十题验收.zip)
+课程验收使用 Dr.Spider 的十道原题。历史基线 `pre` 通过 10/10、`post` 通过 0/10。课程后端注册了 45 份原子流程和 10 份案例流程，`FlowCodeRun` 按案例 ID 调度。「运行」固定使用 Thinking `high`，实测 **pre 10/10、post 10/10、双侧通过 10/10**。[十题验收明细](results/task2/submission/acceptance/README.md) · [运行索引](results/task2/submission/acceptance/verification.json) · [十题提交包](results/task2/submission/课程十题验收.zip)
+
+课程项目独立提交。本仓库提供分析报告、Python 节点实现和验收材料。[课程前端](https://github.com/piyrin/rsi-data-platform) · [课程 Spring Boot 后端](https://github.com/piyrin/rsi-data-spring-boot)
 
 ## 项目与扩展实验
 
@@ -15,7 +17,7 @@
 | 2 · Dr.Spider 课程十题验收 | 通过课程默认「运行」入口，用 Thinking `high` 实测 **pre 10/10、post 10/10、双侧通过 10/10**。 | [正式十题结果](results/task2/submission/acceptance/README.md) · [编排源码](task2-rsi-data/experiment/README.md) |
 | 2 · RSI Data 启动验收 | 课程 Spring Boot 经流程引擎运行单表 Agent 和多 Agent 协作，在 Dr.Spider SQLite 上核对结果。 | [课程执行验收记录](results/task2/course-acceptance-20261120.json) |
 
-## 启动 Visual 并查看编排结果
+## 复现十题结果
 
 ### 准备数据和 Python 环境
 
@@ -37,53 +39,24 @@ if (!(Test-Path .env)) { Copy-Item .env.example .env }
 
 如需从课程页面重新生成 SQL，在本地 `.env` 填入课程 API 地址和密钥，模型账户需可调用 `gpt-6-sol`。当前验收请求固定使用 Thinking `high`。新生成的 SQL 和评分取决于模型服务当次返回。
 
-### 启动前后端
+### 从课程页面复跑
 
-以下步骤使用已配置的课程前后端环境。本项目的接入改动和构建入口见源码目录。[前端接入](task2-rsi-data/experiment/install-preview.ps1) · [后端构建](task2-rsi-data/experiment/build-course.ps1) · [编排及节点源码](task2-rsi-data/experiment/README.md)
+将课程前端和后端放在本仓库同级目录，按两份 README 启动。后端在每次案例运行期间启动和回收 Python 子进程。打开验收页面，选择案例和 `pre` 或 `post` 并点击「运行」，即可查看最终 SQL、SQLite 返回行和评分。[课程前端](https://github.com/piyrin/rsi-data-platform) · [课程后端](https://github.com/piyrin/rsi-data-spring-boot) · [十题验收页面](http://127.0.0.1:3000/?case=case1)
 
-在仓库根目录打开三个 PowerShell 终端，每个终端执行对应的命令并保持运行。
-
-**终端 1 · Python 编排服务（3213）**
-
-```powershell
-& ./.venv/Scripts/python.exe ./task2-rsi-data/experiment/serve_canvas.py
-```
-
-**终端 2 · Spring Boot 后端（30845）**
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\task2-rsi-data\spring-boot\start-course.ps1
-```
-
-该命令为仓库启动脚本新开一个 PowerShell 进程，`-ExecutionPolicy` 仅作用于该次启动。[PowerShell 执行策略](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_powershell_exe?view=powershell-5.1)
-
-**终端 3 · RSI Data Visual 前端（3000）**
-
-```powershell
-Set-Location ./.local/platform-preview/rsi-data-platform
-pnpm.cmd dev --hostname 127.0.0.1 --port 3000
-```
-
-Spring Boot 显示 `Started AppStarter`、前端显示 `Ready` 后，就可以打开下方的编排示例。
-
-### 在页面运行并查看结果
-
-十题验收页面直接选择编号和 `pre` / `post`，使用固定编排和 Thinking `high`。页面运行后会显示是否通过、最终 SQL 和查询结果。编排实验工作台可以改节点、切换历版预设和运行对照样本。在工作台选择某题的预设会自动匹配该题样本，跨题实验可以手动切换题面。「本机草稿」保存在当前浏览器。[十题验收页面](http://127.0.0.1:3000/?case=case1) · [编排实验工作台](http://127.0.0.1:3000/task2-experiment)
-
-打开下面任一示例，选择「开发样本」中的扰动后（`post`）题面，点击「运行当前流程」。「运行记录」会显示节点输出、生成的 SQL、SQLite 查询结果和执行评分。
+### 十题数据库核验要点
 
 | 十题编排入口 | SQLite 数据库 | 库内关键数据与参考结果 |
 | --- | --- | --- |
-| [第 1 题 · 输出字段匹配 v2](http://127.0.0.1:3000/task2-experiment?case=projection_v2) | `network_1` | `Highschooler.grade = 10` 匹配 4 人，参考结果只输出 `name` 列。 |
-| [第 2 题 · 筛选值归一化](http://127.0.0.1:3000/task2-experiment?case=filter_format) | `tvshow` | `TV_Channel.series_name` 实际存为 `Sky Radio`，对应套餐 `Sky Famiglia`。 |
-| [第 3 题 · 筛选值同义配对](http://127.0.0.1:3000/task2-experiment?case=filter_synonym) | `flight_2` | `AIRLINES.Country` 存为 `USA`，匹配 12 家航司。 |
-| [第 4 题 · 布尔字段取样](http://127.0.0.1:3000/task2-experiment?case=filter_boolean_evidence) | `battle_death` → `battle_death_0` | 原库用 `ship.disposition_of_ship = 'Captured'`。扰动库的 `ship.is_captured` 存文本 `F`、`T`，其中 `T` 有 4 条。 |
-| [第 5 题 · 缺失明细与零值 v3](http://127.0.0.1:3000/task2-experiment?case=count_scope_v3) | `world_1` | `country` 中有 6 个地区在 `countrylanguage` 中没有明细。扰动后的参考查询按已有语言明细计数，返回 21 行。 |
-| [第 6 题 · 姓名分列 v3](http://127.0.0.1:3000/task2-experiment?case=split_output_v3) | `museum_visit` → `museum_visit_0` | `visitor` 中同一访客从 `name = 'Fernando Gago'` 改为 `first_name = 'Fernando'`、`last_name = 'Gago'`。 |
-| [第 7 题 · Top N v4](http://127.0.0.1:3000/task2-experiment?case=top_n_v4) | `wta_1` | `matches` 中 Madison Keys 的排名 12 组合重复。按姓名和排名去重后，前 5 项的排名为 17、24、16、12、9。 |
-| [第 8 题 · 替代字段排序 v3](http://127.0.0.1:3000/task2-experiment?case=sort_direction_v3) | `orchestra` → `orchestra_1` | `orchestra.Year_of_Founded` 降序对应扰动库 `year_of_existence` 升序。两侧参考结果各 12 行。 |
-| [第 9 题 · 筛选列核验 v2](http://127.0.0.1:3000/task2-experiment?case=filter_column_v2) | `car_1` | `car_makers.FullName` 存有 `Honda`，同一行的 `Maker` 是 `honda`。扰动后参考结果为 14 个车型。 |
-| [第 10 题 · 筛选条件核验](http://127.0.0.1:3000/task2-experiment?case=filter_count) | `wta_1` | `matches` 中 WTA Championships 的 `winner_hand = 'L'` 匹配 3 条比赛明细，按获胜者姓名去重后为 2 人。 |
+| [第 1 题 · 输出字段匹配 v2](http://127.0.0.1:3000/?case=case1) | `network_1` | `Highschooler.grade = 10` 匹配 4 人，参考结果只输出 `name` 列。 |
+| [第 2 题 · 筛选值归一化](http://127.0.0.1:3000/?case=case2) | `tvshow` | `TV_Channel.series_name` 实际存为 `Sky Radio`，对应套餐 `Sky Famiglia`。 |
+| [第 3 题 · 筛选值同义配对](http://127.0.0.1:3000/?case=case3) | `flight_2` | `AIRLINES.Country` 存为 `USA`，匹配 12 家航司。 |
+| [第 4 题 · 布尔字段取样](http://127.0.0.1:3000/?case=case4) | `battle_death` → `battle_death_0` | 原库用 `ship.disposition_of_ship = 'Captured'`。扰动库的 `ship.is_captured` 存文本 `F`、`T`，其中 `T` 有 4 条。 |
+| [第 5 题 · 缺失明细与零值 v3](http://127.0.0.1:3000/?case=case5) | `world_1` | `country` 中有 6 个地区在 `countrylanguage` 中没有明细。扰动后的参考查询按已有语言明细计数，返回 21 行。 |
+| [第 6 题 · 姓名分列 v3](http://127.0.0.1:3000/?case=case6) | `museum_visit` → `museum_visit_0` | `visitor` 中同一访客从 `name = 'Fernando Gago'` 改为 `first_name = 'Fernando'`、`last_name = 'Gago'`。 |
+| [第 7 题 · Top N v4](http://127.0.0.1:3000/?case=case7) | `wta_1` | `matches` 中 Madison Keys 的排名 12 组合重复。按姓名和排名去重后，前 5 项的排名为 17、24、16、12、9。 |
+| [第 8 题 · 替代字段排序 v3](http://127.0.0.1:3000/?case=case8) | `orchestra` → `orchestra_1` | `orchestra.Year_of_Founded` 降序对应扰动库 `year_of_existence` 升序。两侧参考结果各 12 行。 |
+| [第 9 题 · 筛选列核验 v2](http://127.0.0.1:3000/?case=case9) | `car_1` | `car_makers.FullName` 存有 `Honda`，同一行的 `Maker` 是 `honda`。扰动后参考结果为 14 个车型。 |
+| [第 10 题 · 筛选条件核验](http://127.0.0.1:3000/?case=case10) | `wta_1` | `matches` 中 WTA Championships 的 `winner_hand = 'L'` 匹配 3 条比赛明细，按获胜者姓名去重后为 2 人。 |
 
 每题的 `pre` 和 `post` 均附 SQLite 路径、建表语句、核对查询与实际返回行，以及参考 SQL 和完整结果。[十题数据库证据](results/task2/submission/十题数据库证据.json) · [全部编排预设](task2-rsi-data/experiment/README.md) · [实验结果与画布证据](results/task2/submission/README.md)
 

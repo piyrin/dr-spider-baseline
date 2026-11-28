@@ -1,93 +1,154 @@
 {
-  "id": "TASK2_COURSE_CASE9",
+  "id": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_CASE9",
+  "name": "TASK2_CASE9",
+  "title": "匹配正确筛选列",
   "type": "flow",
-  "name": "Task 2 canvas experiment",
   "params": [
     {
-      "name": "canvasRunId",
+      "name": "task2RunId",
       "type": "String",
       "scope": "defaultScope"
     }
   ],
-  "results": [],
+  "results": [
+    {
+      "name": "task2Result",
+      "type": "String",
+      "scope": "defaultScope"
+    }
+  ],
   "nodes": [
     {
-      "id": "canvas_draft",
-      "type": "event",
-      "title": "draft",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "id": "draft",
+      "title": "column_draft_v2",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_COLUMN_DRAFT_V2",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     },
     {
-      "id": "canvas_inspect",
-      "type": "event",
-      "title": "inspect",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "id": "inspect",
+      "title": "column_inspect_v2",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_COLUMN_INSPECT_V2",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     },
     {
-      "id": "canvas_revise",
-      "type": "event",
-      "title": "revise",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "id": "revise",
+      "title": "column_revise_v2",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_COLUMN_REVISE_V2",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     },
     {
-      "id": "canvas_execute",
-      "type": "event",
-      "title": "execute",
-      "reference": "TASK2_CANVAS_EXPERIMENT_STEP",
+      "id": "execute",
+      "title": "column_execute_v2",
+      "type": "flow",
+      "reference": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_ATOM_COLUMN_EXECUTE_V2",
       "params": [
         {
-          "name": "canvasRunId",
+          "name": "task2RunId",
           "type": "String",
           "scope": "defaultScope"
         }
       ],
-      "results": []
+      "results": [
+        {
+          "name": "task2AtomResult",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
+    },
+    {
+      "id": "publishResult",
+      "title": "返回评分与执行结果",
+      "type": "event",
+      "reference": "TASK2_FINISH",
+      "params": [
+        {
+          "name": "task2RunId",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ],
+      "results": [
+        {
+          "name": "task2Result",
+          "type": "String",
+          "scope": "defaultScope"
+        }
+      ]
     }
   ],
   "routes": [
     {
       "source": "start",
-      "target": "canvas_draft"
+      "target": "draft",
+      "condition": "true"
     },
     {
-      "source": "canvas_draft",
-      "target": "canvas_inspect"
+      "source": "draft",
+      "target": "inspect",
+      "condition": "true"
     },
     {
-      "source": "canvas_inspect",
-      "target": "canvas_revise"
+      "source": "inspect",
+      "target": "revise",
+      "condition": "true"
     },
     {
-      "source": "canvas_revise",
-      "target": "canvas_execute"
+      "source": "revise",
+      "target": "execute",
+      "condition": "true"
     },
     {
-      "source": "canvas_execute",
-      "target": "end"
+      "source": "execute",
+      "target": "publishResult",
+      "condition": "true"
+    },
+    {
+      "source": "publishResult",
+      "target": "end",
+      "condition": "true"
     }
   ]
 }

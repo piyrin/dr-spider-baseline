@@ -8,8 +8,8 @@
   },
   "backend": {
     "file": "../backend/case5.json",
-    "sha256": "54b98042a3d48be89aaf27d333905e119a06d589a25829a484231f78e95150fa",
-    "flow_id": "TASK2_COURSE_CASE5"
+    "sha256": "3f66f39da0105b5dedbafd470efdf376e8c03f6974f092fa8bcb03a8e7686c6a",
+    "flow_id": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_CASE5"
   },
   "historical_post_prediction": {
     "sql": "SELECT c.Name, COUNT(cl.Language) AS LanguageCount\nFROM country AS c\nLEFT JOIN countrylanguage AS cl ON cl.CountryCode = c.Code\nGROUP BY c.Code, c.Name\nHAVING COUNT(cl.Language) < 2;",
@@ -21,13 +21,13 @@
       "question": "What are the names of countries that speak more than 2 languages, as well as how many languages they speak?",
       "database": "data/Spider-dev/databases/world_1/world_1.sqlite",
       "database_sha256": "f21ac0e799f04194de10460bed3309c123239090b3ab25c39ebb13629d7ace79",
-      "checked_at": "2026-11-28T09:12:17.792Z",
-      "browser_url": "http://127.0.0.1:3000/?case=case5",
+      "checked_at": "2026-11-28T13:21:42.077Z",
+      "browser_url": "http://127.0.0.1:3018/?case=case5",
       "endpoint": "/dataTesting-core/api/engine/flow",
       "http_status": 200,
       "entry_flow_id": "@com.horsecoder.common.whuTalent.dataTesting.core/FLOW_RUN",
-      "course_flow_id": "TASK2_COURSE_CASE5",
-      "run_id": "86ae378951e348809043eb4072f76b14",
+      "course_flow_id": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_CASE5",
+      "run_id": "a9aa369d48404ad59aa96361254fac97",
       "graph_sha256": "153f0a51d10d598afae1ed231ea4bdd8d92f258fd4a484d4535e69a9fbb9067e",
       "reference": {
         "sql": "SELECT COUNT(T2.Language) , T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode GROUP BY T1.Name HAVING COUNT(*) > 2",
@@ -636,7 +636,7 @@
       },
       "executed": {
         "status": "executed",
-        "sql": "SELECT country.Name, COUNT(countrylanguage.Language) AS LanguageCount\nFROM country\nJOIN countrylanguage ON country.Code = countrylanguage.CountryCode\nGROUP BY country.Code, country.Name\nHAVING COUNT(countrylanguage.Language) > 2;",
+        "sql": "SELECT c.Name, COUNT(*) AS language_count\nFROM country AS c\nJOIN countrylanguage AS cl ON cl.CountryCode = c.Code\nGROUP BY c.Code, c.Name\nHAVING COUNT(*) > 2;",
         "rows": [
           [
             "Aruba",
@@ -1237,7 +1237,7 @@
         ],
         "columns": [
           "Name",
-          "LanguageCount"
+          "language_count"
         ]
       },
       "score": {
@@ -1248,14 +1248,15 @@
       },
       "cost": {
         "model_calls": 2,
-        "total_tokens": 16051
+        "total_tokens": 10081
       },
       "steps": [
         {
           "id": "intent",
           "kind": "count_intent",
+          "hint": "",
+          "probe": false,
           "from": [],
-          "elapsed_s": 14.97006810000039,
           "output": {
             "targets": [
               {
@@ -1267,198 +1268,39 @@
                 "operator": ">",
                 "threshold": 2,
                 "policy": "observed",
-                "cue": "countries that speak more than 2 languages"
+                "cue": "countries that speak more than 2 languages, as well as how many languages they speak"
               }
             ]
           },
-          "model_call": {
-            "model": "gpt-6-sol",
-            "system_fingerprint": null,
-            "usage": {
-              "attribution": {
-                "items": {
-                  "msg_0266ef9ceaf84fb9016b0a9af0837887d18f042e60166f0f08": {
-                    "input_tokens": 361,
-                    "cached_tokens": 0,
-                    "cache_write_tokens": 0,
-                    "output_tokens": 0,
-                    "content": [
-                      {
-                        "input_tokens": 361,
-                        "cached_tokens": 0,
-                        "cache_write_tokens": 0,
-                        "output_tokens": 0
-                      }
-                    ]
-                  },
-                  "msg_0266ef9ceaf84fb9016b0a9af0837887d1a786dfe0a9b16c74": {
-                    "input_tokens": 295,
-                    "cached_tokens": 0,
-                    "cache_write_tokens": 0,
-                    "output_tokens": 0,
-                    "content": [
-                      {
-                        "input_tokens": 295,
-                        "cached_tokens": 0,
-                        "cache_write_tokens": 0,
-                        "output_tokens": 0
-                      }
-                    ]
-                  },
-                  "msg_0266ef9ceaf84fb9016b0a9afc0aac87d193fbc2fd679bdbf8": {
-                    "input_tokens": 0,
-                    "cached_tokens": 0,
-                    "cache_write_tokens": 0,
-                    "output_tokens": 61,
-                    "content": [
-                      {
-                        "input_tokens": 0,
-                        "cached_tokens": 0,
-                        "cache_write_tokens": 0,
-                        "output_tokens": 61
-                      }
-                    ]
-                  },
-                  "rs_0266ef9ceaf84fb9016b0a9af6092887d19e5b90e1d4196c97": {
-                    "input_tokens": 2,
-                    "cached_tokens": 0,
-                    "cache_write_tokens": 0,
-                    "output_tokens": 157
-                  }
-                },
-                "request_fields": {
-                  "instructions": {
-                    "input_tokens": 4380,
-                    "cached_tokens": 3787,
-                    "cache_write_tokens": 0,
-                    "output_tokens": 0
-                  }
-                }
-              },
-              "prompt_tokens": 10952,
-              "completion_tokens": 218,
-              "total_tokens": 11170,
-              "prompt_tokens_details": {
-                "cache_write_tokens_details": {
-                  "ttl_30m_tokens": 0,
-                  "ttl_12h_tokens": 0
-                },
-                "cached_tokens": 9088
-              },
-              "completion_tokens_details": {
-                "reasoning_tokens": 157
-              }
-            },
-            "reasoning_effort": "high",
-            "stream": false,
-            "request_sha256": "a0f5bab37fa30eddc6826b92a41095471f427a218858ec9c6524d31bc68285d3"
-          }
+          "elapsed_s": 11.89312350000182
         },
         {
           "id": "policy",
           "kind": "count_policy_v2",
+          "hint": "",
+          "probe": false,
           "from": [
             "intent"
           ],
-          "elapsed_s": 3.990000004705507e-05,
           "output": {
             "route": "fallback",
             "reason": "zero_cannot_change_supported_filter"
-          }
+          },
+          "elapsed_s": 0.0017703000012261327
         },
         {
           "id": "generate",
           "kind": "count_generate",
+          "hint": "",
+          "probe": false,
           "from": [
             "policy"
           ],
-          "elapsed_s": 7.677020799999809,
           "output": {
-            "sql": "SELECT country.Name, COUNT(countrylanguage.Language) AS LanguageCount\nFROM country\nJOIN countrylanguage ON country.Code = countrylanguage.CountryCode\nGROUP BY country.Code, country.Name\nHAVING COUNT(countrylanguage.Language) > 2;",
+            "sql": "SELECT c.Name, COUNT(*) AS language_count\nFROM country AS c\nJOIN countrylanguage AS cl ON cl.CountryCode = c.Code\nGROUP BY c.Code, c.Name\nHAVING COUNT(*) > 2;",
             "route": "fallback"
           },
-          "model_call": {
-            "model": "gpt-6-sol",
-            "system_fingerprint": null,
-            "usage": {
-              "attribution": {
-                "items": {
-                  "msg_04c221fb0b1f5240016b0a9aff7da087d0ab034a168fde7fdd": {
-                    "input_tokens": 391,
-                    "cached_tokens": 0,
-                    "cache_write_tokens": 0,
-                    "output_tokens": 0,
-                    "content": [
-                      {
-                        "input_tokens": 391,
-                        "cached_tokens": 0,
-                        "cache_write_tokens": 0,
-                        "output_tokens": 0
-                      }
-                    ]
-                  },
-                  "msg_04c221fb0b1f5240016b0a9aff7da087d0b4bc22bda529831d": {
-                    "input_tokens": 25,
-                    "cached_tokens": 0,
-                    "cache_write_tokens": 0,
-                    "output_tokens": 0,
-                    "content": [
-                      {
-                        "input_tokens": 25,
-                        "cached_tokens": 0,
-                        "cache_write_tokens": 0,
-                        "output_tokens": 0
-                      }
-                    ]
-                  },
-                  "msg_04c221fb0b1f5240016b0a9b04752487d0bef078af1a43011d": {
-                    "input_tokens": 0,
-                    "cached_tokens": 0,
-                    "cache_write_tokens": 0,
-                    "output_tokens": 53,
-                    "content": [
-                      {
-                        "input_tokens": 0,
-                        "cached_tokens": 0,
-                        "cache_write_tokens": 0,
-                        "output_tokens": 53
-                      }
-                    ]
-                  },
-                  "rs_04c221fb0b1f5240016b0a9affff4487d0be317e600e02b438": {
-                    "input_tokens": 2,
-                    "cached_tokens": 0,
-                    "cache_write_tokens": 0,
-                    "output_tokens": 30
-                  }
-                },
-                "request_fields": {
-                  "instructions": {
-                    "input_tokens": 4380,
-                    "cached_tokens": 3712,
-                    "cache_write_tokens": 0,
-                    "output_tokens": 0
-                  }
-                }
-              },
-              "prompt_tokens": 4798,
-              "completion_tokens": 83,
-              "total_tokens": 4881,
-              "prompt_tokens_details": {
-                "cache_write_tokens_details": {
-                  "ttl_30m_tokens": 0,
-                  "ttl_12h_tokens": 0
-                },
-                "cached_tokens": 3712
-              },
-              "completion_tokens_details": {
-                "reasoning_tokens": 30
-              }
-            },
-            "reasoning_effort": "high",
-            "stream": false,
-            "request_sha256": "143326f291c39244eb5cc160e8448ebe706f156c23b3feafbdf1a3bc8ae54940"
-          }
+          "elapsed_s": 6.665339399998629
         },
         {
           "id": "check",
@@ -1467,23 +1309,24 @@
             "policy",
             "generate"
           ],
-          "elapsed_s": 1.0000000656873453e-05,
           "output": {
-            "sql": "SELECT country.Name, COUNT(countrylanguage.Language) AS LanguageCount\nFROM country\nJOIN countrylanguage ON country.Code = countrylanguage.CountryCode\nGROUP BY country.Code, country.Name\nHAVING COUNT(countrylanguage.Language) > 2;",
+            "sql": "SELECT c.Name, COUNT(*) AS language_count\nFROM country AS c\nJOIN countrylanguage AS cl ON cl.CountryCode = c.Code\nGROUP BY c.Code, c.Name\nHAVING COUNT(*) > 2;",
             "route": "fallback",
             "check": "unchanged"
-          }
+          },
+          "elapsed_s": 1.4199998986441642e-05
         },
         {
           "id": "execute",
           "kind": "execute",
+          "hint": "",
+          "probe": false,
           "from": [
             "check"
           ],
-          "elapsed_s": 0.0012524999992820085,
           "output": {
             "status": "executed",
-            "sql": "SELECT country.Name, COUNT(countrylanguage.Language) AS LanguageCount\nFROM country\nJOIN countrylanguage ON country.Code = countrylanguage.CountryCode\nGROUP BY country.Code, country.Name\nHAVING COUNT(countrylanguage.Language) > 2;",
+            "sql": "SELECT c.Name, COUNT(*) AS language_count\nFROM country AS c\nJOIN countrylanguage AS cl ON cl.CountryCode = c.Code\nGROUP BY c.Code, c.Name\nHAVING COUNT(*) > 2;",
             "rows": [
               [
                 "Aruba",
@@ -1604,489 +1447,15 @@
               [
                 "Côte d’Ivoire",
                 5
-              ],
-              [
-                "Cameroon",
-                8
-              ],
-              [
-                "Congo, The Democratic Republic of the",
-                10
-              ],
-              [
-                "Congo",
-                6
-              ],
-              [
-                "Colombia",
-                5
-              ],
-              [
-                "Comoros",
-                5
-              ],
-              [
-                "Costa Rica",
-                4
-              ],
-              [
-                "Czech Republic",
-                8
-              ],
-              [
-                "Germany",
-                6
-              ],
-              [
-                "Djibouti",
-                3
-              ],
-              [
-                "Denmark",
-                7
-              ],
-              [
-                "Eritrea",
-                6
-              ],
-              [
-                "Spain",
-                4
-              ],
-              [
-                "Estonia",
-                5
-              ],
-              [
-                "Ethiopia",
-                7
-              ],
-              [
-                "Finland",
-                5
-              ],
-              [
-                "France",
-                6
-              ],
-              [
-                "Micronesia, Federated States of",
-                6
-              ],
-              [
-                "Gabon",
-                4
-              ],
-              [
-                "United Kingdom",
-                3
-              ],
-              [
-                "Georgia",
-                6
-              ],
-              [
-                "Ghana",
-                6
-              ],
-              [
-                "Guinea",
-                7
-              ],
-              [
-                "Gambia",
-                5
-              ],
-              [
-                "Guinea-Bissau",
-                6
-              ],
-              [
-                "Guatemala",
-                5
-              ],
-              [
-                "Guam",
-                5
-              ],
-              [
-                "Guyana",
-                3
-              ],
-              [
-                "Hong Kong",
-                5
-              ],
-              [
-                "Honduras",
-                4
-              ],
-              [
-                "Hungary",
-                6
-              ],
-              [
-                "Indonesia",
-                9
-              ],
-              [
-                "India",
-                12
-              ],
-              [
-                "Iran",
-                10
-              ],
-              [
-                "Iraq",
-                5
-              ],
-              [
-                "Israel",
-                3
-              ],
-              [
-                "Italy",
-                8
-              ],
-              [
-                "Jordan",
-                3
-              ],
-              [
-                "Japan",
-                6
-              ],
-              [
-                "Kazakstan",
-                6
-              ],
-              [
-                "Kenya",
-                10
-              ],
-              [
-                "Kyrgyzstan",
-                7
-              ],
-              [
-                "Cambodia",
-                4
-              ],
-              [
-                "Laos",
-                4
-              ],
-              [
-                "Lebanon",
-                3
-              ],
-              [
-                "Liberia",
-                8
-              ],
-              [
-                "Liechtenstein",
-                3
-              ],
-              [
-                "Sri Lanka",
-                3
-              ],
-              [
-                "Lesotho",
-                3
-              ],
-              [
-                "Lithuania",
-                5
-              ],
-              [
-                "Luxembourg",
-                5
-              ],
-              [
-                "Latvia",
-                6
-              ],
-              [
-                "Macao",
-                4
-              ],
-              [
-                "Monaco",
-                4
-              ],
-              [
-                "Moldova",
-                5
-              ],
-              [
-                "Mexico",
-                6
-              ],
-              [
-                "Macedonia",
-                5
-              ],
-              [
-                "Mali",
-                6
-              ],
-              [
-                "Myanmar",
-                8
-              ],
-              [
-                "Mongolia",
-                6
-              ],
-              [
-                "Northern Mariana Islands",
-                6
-              ],
-              [
-                "Mozambique",
-                10
-              ],
-              [
-                "Mauritania",
-                6
-              ],
-              [
-                "Mauritius",
-                6
-              ],
-              [
-                "Malawi",
-                4
-              ],
-              [
-                "Malaysia",
-                6
-              ],
-              [
-                "Mayotte",
-                3
-              ],
-              [
-                "Namibia",
-                8
-              ],
-              [
-                "New Caledonia",
-                3
-              ],
-              [
-                "Niger",
-                5
-              ],
-              [
-                "Nigeria",
-                10
-              ],
-              [
-                "Nicaragua",
-                4
-              ],
-              [
-                "Netherlands",
-                4
-              ],
-              [
-                "Norway",
-                5
-              ],
-              [
-                "Nepal",
-                7
-              ],
-              [
-                "Nauru",
-                5
-              ],
-              [
-                "Pakistan",
-                8
-              ],
-              [
-                "Panama",
-                6
-              ],
-              [
-                "Peru",
-                3
-              ],
-              [
-                "Philippines",
-                10
-              ],
-              [
-                "Palau",
-                4
-              ],
-              [
-                "Poland",
-                4
-              ],
-              [
-                "Paraguay",
-                4
-              ],
-              [
-                "French Polynesia",
-                3
-              ],
-              [
-                "Réunion",
-                5
-              ],
-              [
-                "Romania",
-                6
-              ],
-              [
-                "Russian Federation",
-                12
-              ],
-              [
-                "Sudan",
-                10
-              ],
-              [
-                "Senegal",
-                6
-              ],
-              [
-                "Singapore",
-                3
-              ],
-              [
-                "Solomon Islands",
-                3
-              ],
-              [
-                "Sierra Leone",
-                8
-              ],
-              [
-                "Slovakia",
-                5
-              ],
-              [
-                "Slovenia",
-                3
-              ],
-              [
-                "Sweden",
-                6
-              ],
-              [
-                "Seychelles",
-                3
-              ],
-              [
-                "Chad",
-                8
-              ],
-              [
-                "Togo",
-                8
-              ],
-              [
-                "Thailand",
-                6
-              ],
-              [
-                "Tajikistan",
-                3
-              ],
-              [
-                "Turkmenistan",
-                4
-              ],
-              [
-                "Trinidad and Tobago",
-                3
-              ],
-              [
-                "Tunisia",
-                3
-              ],
-              [
-                "Turkey",
-                3
-              ],
-              [
-                "Tuvalu",
-                3
-              ],
-              [
-                "Taiwan",
-                6
-              ],
-              [
-                "Tanzania",
-                11
-              ],
-              [
-                "Uganda",
-                10
-              ],
-              [
-                "Ukraine",
-                7
-              ],
-              [
-                "United States",
-                12
-              ],
-              [
-                "Uzbekistan",
-                6
-              ],
-              [
-                "Venezuela",
-                3
-              ],
-              [
-                "Virgin Islands, U.S.",
-                3
-              ],
-              [
-                "Vietnam",
-                9
-              ],
-              [
-                "Vanuatu",
-                3
-              ],
-              [
-                "Samoa",
-                3
-              ],
-              [
-                "Yugoslavia",
-                6
-              ],
-              [
-                "South Africa",
-                11
-              ],
-              [
-                "Zambia",
-                6
-              ],
-              [
-                "Zimbabwe",
-                4
               ]
             ],
             "columns": [
               "Name",
-              "LanguageCount"
-            ]
-          }
+              "language_count"
+            ],
+            "row_count": 149
+          },
+          "elapsed_s": 0.0015110000022104941
         }
       ]
     },
@@ -2095,13 +1464,13 @@
       "question": "What are the names of countries that speak less than 2 languages, as well as how many languages they speak?",
       "database": "data/Spider-dev/databases/world_1/world_1.sqlite",
       "database_sha256": "f21ac0e799f04194de10460bed3309c123239090b3ab25c39ebb13629d7ace79",
-      "checked_at": "2026-11-28T09:11:13.474Z",
-      "browser_url": "http://127.0.0.1:3000/?case=case5",
+      "checked_at": "2026-11-28T13:20:47.608Z",
+      "browser_url": "http://127.0.0.1:3018/?case=case5",
       "endpoint": "/dataTesting-core/api/engine/flow",
       "http_status": 200,
       "entry_flow_id": "@com.horsecoder.common.whuTalent.dataTesting.core/FLOW_RUN",
-      "course_flow_id": "TASK2_COURSE_CASE5",
-      "run_id": "be705c695e154ea6b675c872cf9737a4",
+      "course_flow_id": "@com.horsecoder.common.whuTalent.dataTesting.core/TASK2_CASE5",
+      "run_id": "28616de5765b47b081cfdfaef96480ba",
       "graph_sha256": "153f0a51d10d598afae1ed231ea4bdd8d92f258fd4a484d4535e69a9fbb9067e",
       "reference": {
         "sql": "SELECT COUNT(T2.Language) , T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode GROUP BY T1.Name HAVING COUNT(*) < 2",
@@ -2198,7 +1567,7 @@
       },
       "executed": {
         "status": "executed",
-        "sql": "SELECT c.Name, COUNT(cl.Language) AS language_count\nFROM country AS c\nJOIN countrylanguage AS cl ON cl.CountryCode = c.Code\nGROUP BY c.Code, c.Name\nHAVING COUNT(cl.Language) < 2;",
+        "sql": "SELECT c.Name, COUNT(cl.Language) AS language_count\nFROM country AS c\nJOIN countrylanguage AS cl ON cl.CountryCode = c.Code\nGROUP BY c.Code, c.Name\nHAVING COUNT(cl.Language) < 2;\n--",
         "rows": [
           [
             "Anguilla",
@@ -2298,14 +1667,15 @@
       },
       "cost": {
         "model_calls": 2,
-        "total_tokens": 10240
+        "total_tokens": 15889
       },
       "steps": [
         {
           "id": "intent",
           "kind": "count_intent",
+          "hint": "",
+          "probe": false,
           "from": [],
-          "elapsed_s": 10.356630299999779,
           "output": {
             "targets": [
               {
@@ -2317,205 +1687,46 @@
                 "operator": "<",
                 "threshold": 2,
                 "policy": "observed",
-                "cue": "speak less than 2 languages"
+                "cue": "countries that speak less than 2 languages, as well as how many languages they speak"
               }
             ]
           },
-          "model_call": {
-            "model": "gpt-6-sol",
-            "system_fingerprint": null,
-            "usage": {
-              "attribution": {
-                "items": {
-                  "msg_02799e5d87ff053b016b0a9ab68e1087d1b6045d419d71a450": {
-                    "input_tokens": 295,
-                    "cached_tokens": 0,
-                    "cache_write_tokens": 0,
-                    "output_tokens": 0,
-                    "content": [
-                      {
-                        "input_tokens": 295,
-                        "cached_tokens": 0,
-                        "cache_write_tokens": 0,
-                        "output_tokens": 0
-                      }
-                    ]
-                  },
-                  "msg_02799e5d87ff053b016b0a9ab68e1087d1bde78f5fe4733a23": {
-                    "input_tokens": 361,
-                    "cached_tokens": 0,
-                    "cache_write_tokens": 0,
-                    "output_tokens": 0,
-                    "content": [
-                      {
-                        "input_tokens": 361,
-                        "cached_tokens": 0,
-                        "cache_write_tokens": 0,
-                        "output_tokens": 0
-                      }
-                    ]
-                  },
-                  "msg_02799e5d87ff053b016b0a9abea22087d1bb1a602a9e170814": {
-                    "input_tokens": 0,
-                    "cached_tokens": 0,
-                    "cache_write_tokens": 0,
-                    "output_tokens": 60,
-                    "content": [
-                      {
-                        "input_tokens": 0,
-                        "cached_tokens": 0,
-                        "cache_write_tokens": 0,
-                        "output_tokens": 60
-                      }
-                    ]
-                  },
-                  "rs_02799e5d87ff053b016b0a9ab7093487d1ae02403d09e94594": {
-                    "input_tokens": 2,
-                    "cached_tokens": 0,
-                    "cache_write_tokens": 0,
-                    "output_tokens": 137
-                  }
-                },
-                "request_fields": {
-                  "instructions": {
-                    "input_tokens": 4380,
-                    "cached_tokens": 3712,
-                    "cache_write_tokens": 0,
-                    "output_tokens": 0
-                  }
-                }
-              },
-              "prompt_tokens": 5038,
-              "completion_tokens": 197,
-              "total_tokens": 5235,
-              "prompt_tokens_details": {
-                "cache_write_tokens_details": {
-                  "ttl_30m_tokens": 0,
-                  "ttl_12h_tokens": 0
-                },
-                "cached_tokens": 3712
-              },
-              "completion_tokens_details": {
-                "reasoning_tokens": 137
-              }
-            },
-            "reasoning_effort": "high",
-            "stream": false,
-            "request_sha256": "72dd386fa1c591322530497eff3ae74dcb893999650066dbf02ab071e13ba3e5"
-          }
+          "elapsed_s": 8.272649899998214
         },
         {
           "id": "policy",
           "kind": "count_policy_v2",
+          "hint": "",
+          "probe": false,
           "from": [
             "intent"
           ],
-          "elapsed_s": 0.00164889999996376,
           "output": {
             "route": "observed",
             "role": "both",
             "operator": "<",
             "threshold": 2,
-            "cue": "speak less than 2 languages",
+            "cue": "countries that speak less than 2 languages, as well as how many languages they speak",
             "parent_table": "country",
             "parent_key": "Code",
             "detail_table": "countrylanguage",
             "detail_key": "CountryCode"
-          }
+          },
+          "elapsed_s": 0.0017117000024882145
         },
         {
           "id": "generate",
           "kind": "count_generate",
+          "hint": "",
+          "probe": false,
           "from": [
             "policy"
           ],
-          "elapsed_s": 5.925361399999929,
           "output": {
-            "sql": "SELECT c.Name, COUNT(cl.Language) AS language_count\nFROM country AS c\nJOIN countrylanguage AS cl ON cl.CountryCode = c.Code\nGROUP BY c.Code, c.Name\nHAVING COUNT(cl.Language) < 2;",
+            "sql": "SELECT c.Name, COUNT(cl.Language) AS language_count\nFROM country AS c\nJOIN countrylanguage AS cl ON cl.CountryCode = c.Code\nGROUP BY c.Code, c.Name\nHAVING COUNT(cl.Language) < 2;\n--",
             "route": "observed"
           },
-          "model_call": {
-            "model": "gpt-6-sol",
-            "system_fingerprint": null,
-            "usage": {
-              "attribution": {
-                "items": {
-                  "msg_0d729af5fa59d678016b0a9ac0816887d281a864002d698c58": {
-                    "input_tokens": 25,
-                    "cached_tokens": 0,
-                    "cache_write_tokens": 0,
-                    "output_tokens": 0,
-                    "content": [
-                      {
-                        "input_tokens": 25,
-                        "cached_tokens": 0,
-                        "cache_write_tokens": 0,
-                        "output_tokens": 0
-                      }
-                    ]
-                  },
-                  "msg_0d729af5fa59d678016b0a9ac0816887d2be6e3e2f737e1bd8": {
-                    "input_tokens": 456,
-                    "cached_tokens": 0,
-                    "cache_write_tokens": 0,
-                    "output_tokens": 0,
-                    "content": [
-                      {
-                        "input_tokens": 456,
-                        "cached_tokens": 0,
-                        "cache_write_tokens": 0,
-                        "output_tokens": 0
-                      }
-                    ]
-                  },
-                  "msg_0d729af5fa59d678016b0a9ac4669c87d2a39712b8112cb5e1": {
-                    "input_tokens": 0,
-                    "cached_tokens": 0,
-                    "cache_write_tokens": 0,
-                    "output_tokens": 54,
-                    "content": [
-                      {
-                        "input_tokens": 0,
-                        "cached_tokens": 0,
-                        "cache_write_tokens": 0,
-                        "output_tokens": 54
-                      }
-                    ]
-                  },
-                  "rs_0d729af5fa59d678016b0a9ac0d16887d29b46b8d2b72bad10": {
-                    "input_tokens": 2,
-                    "cached_tokens": 0,
-                    "cache_write_tokens": 0,
-                    "output_tokens": 88
-                  }
-                },
-                "request_fields": {
-                  "instructions": {
-                    "input_tokens": 4380,
-                    "cached_tokens": 3712,
-                    "cache_write_tokens": 0,
-                    "output_tokens": 0
-                  }
-                }
-              },
-              "prompt_tokens": 4863,
-              "completion_tokens": 142,
-              "total_tokens": 5005,
-              "prompt_tokens_details": {
-                "cache_write_tokens_details": {
-                  "ttl_30m_tokens": 0,
-                  "ttl_12h_tokens": 0
-                },
-                "cached_tokens": 3712
-              },
-              "completion_tokens_details": {
-                "reasoning_tokens": 88
-              }
-            },
-            "reasoning_effort": "high",
-            "stream": false,
-            "request_sha256": "74d2bb2d37bcb3343d507cfac9a5612662bea2f1b776462a46e82c73e9c02331"
-          }
+          "elapsed_s": 9.499624500000209
         },
         {
           "id": "check",
@@ -2524,23 +1735,24 @@
             "policy",
             "generate"
           ],
-          "elapsed_s": 1.6200000573007856e-05,
           "output": {
-            "sql": "SELECT c.Name, COUNT(cl.Language) AS language_count\nFROM country AS c\nJOIN countrylanguage AS cl ON cl.CountryCode = c.Code\nGROUP BY c.Code, c.Name\nHAVING COUNT(cl.Language) < 2;",
+            "sql": "SELECT c.Name, COUNT(cl.Language) AS language_count\nFROM country AS c\nJOIN countrylanguage AS cl ON cl.CountryCode = c.Code\nGROUP BY c.Code, c.Name\nHAVING COUNT(cl.Language) < 2;\n--",
             "route": "observed",
             "check": "unchanged"
-          }
+          },
+          "elapsed_s": 1.4299999747890979e-05
         },
         {
           "id": "execute",
           "kind": "execute",
+          "hint": "",
+          "probe": false,
           "from": [
             "check"
           ],
-          "elapsed_s": 0.0014807999996264698,
           "output": {
             "status": "executed",
-            "sql": "SELECT c.Name, COUNT(cl.Language) AS language_count\nFROM country AS c\nJOIN countrylanguage AS cl ON cl.CountryCode = c.Code\nGROUP BY c.Code, c.Name\nHAVING COUNT(cl.Language) < 2;",
+            "sql": "SELECT c.Name, COUNT(cl.Language) AS language_count\nFROM country AS c\nJOIN countrylanguage AS cl ON cl.CountryCode = c.Code\nGROUP BY c.Code, c.Name\nHAVING COUNT(cl.Language) < 2;\n--",
             "rows": [
               [
                 "Anguilla",
@@ -2630,8 +1842,10 @@
             "columns": [
               "Name",
               "language_count"
-            ]
-          }
+            ],
+            "row_count": 21
+          },
+          "elapsed_s": 0.0014942999987397343
         }
       ]
     }

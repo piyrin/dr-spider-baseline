@@ -2,7 +2,9 @@
 
 [人工编排报告](../../reports/任务2先验知识与人工编排实验.md) · [版本迭代汇总](../../reports/任务2先验知识与人工编排实验.md#版本迭代汇总) · [画布截图与实测证据](../../results/task2/submission/README.md)
 
-本目录保存课程十题验收和历版复测的编排源码。验收入口由课程首页组件和 `FLOW_CODE_RUN` 接入。实验工作台用于编辑画布和运行历版预设。Python 服务执行编排节点，Spring Boot 注册和调度流程。[十题验收页](web/CourseCases.tsx) · [实验工作台](web/page.tsx) · [课程后端接入](spring/) · [Python 节点入口](serve_canvas.py) · [先验实验程序](prior_round1.py)
+本目录保存课程十题验收的 Python 实现和历版复测的编排源码。正式验收由课程首页和 `FlowCodeRun` 接入，Spring Boot 调用各原子流程，并在单次案例运行期间通过标准输入输出调用 Python。[课程前端](https://github.com/piyrin/rsi-data-platform) · [课程后端](https://github.com/piyrin/rsi-data-spring-boot) · [Python 节点入口](stdio_canvas.py) · [先验实验程序](prior_round1.py)
+
+历史实验工作台支持编辑画布、运行历版预设。[工作台源码](web/page.tsx) · [历史 Spring Boot 接入](spring/) · [历史 HTTP 节点服务](serve_canvas.py)
 
 | 题号 | 节点源码 | 课程页面预设 |
 |---:|---|---|
@@ -19,6 +21,6 @@
 
 ## 课程画布
 
-课程 Visual 提交节点、连线和样本 ID。课程默认入口读取当前案例的后端 JSON，由 Spring Boot 使用 `rsi-flow` 调度同机 Python 节点。查询与参考 SQL 在相同的当侧 SQLite 上评测。[十题前后端 JSON 与运行结果](../../results/task2/submission/acceptance/README.md)
+课程 Visual 提交节点、连线和样本 ID。课程默认入口按案例 ID 执行注册的后端 JSON，再由 `rsi-flow` 调度各个原子流程。生成 SQL 与参考 SQL 在对应题面的同一个 SQLite 库上执行。[十题前后端 JSON 与运行结果](../../results/task2/submission/acceptance/README.md)
 
 各题的画布图、结构、浏览器响应、课程流程 ID、逐节点调用及执行评分见[验收证据目录](../../results/task2/submission/README.md)。Thinking 以请求中的 `reasoning_effort=none/high` 表示，各批结果以其冻结题单和原始运行配置为准。

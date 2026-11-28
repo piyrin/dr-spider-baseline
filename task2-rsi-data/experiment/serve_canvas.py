@@ -60,15 +60,18 @@ ACCEPTANCE_CASE_IDS = {f'case{i}': case for i, case in enumerate(ACCEPTANCE_CASE
 def acceptance_prior(case_id, sample_id):
     pair_id, _, _, pre, post = ACCEPTANCE_CASE_IDS[case_id]
     if sample_id == pair_id + '-pre':
-        if case_id == 'case9':
-            return pre + (' Eligible names come from car_names joined to cars_data by MakeId = Id, '
-                          'then model_list by Model and car_makers by Maker = Id. Apply the full-name '
-                          'OR weight predicate to those joined rows. Preserve the manufacturer join '
-                          'on the weight branch and return distinct model names.')
-        return pre
-    if sample_id == pair_id + '-post':
-        return post
-    raise ValueError('样本必须属于当前验收案例。')
+        prior = pre
+    elif sample_id == pair_id + '-post':
+        prior = post
+    else:
+        raise ValueError('样本必须属于当前验收案例。')
+    if case_id == 'case9':
+        prior += (' The question asks about models of recorded cars. Require a matching row in '
+                  'car_names joined to cars_data by MakeId = Id, model_list by Model, and '
+                  'car_makers by Maker = Id. Use INNER JOIN for each link so models with no '
+                  'matching car record are excluded even when the manufacturer matches. '
+                  'Apply the full-name OR weight predicate to the joined rows and return distinct model names.')
+    return prior
 
 
 def small(step):
@@ -124,7 +127,8 @@ class Handler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(size))
             if not isinstance(body, dict):
                 raise ValueError('Expected an object')
-            result = {'/begin': self.begin, '/step': self.step, '/finish': self.finish_run}.get(self.path)
+            runs = self.server.canvas_runs
+            result = {'/begin': runs.begin, '/step': runs.step, '/finish': runs.finish_run}.get(self.path)
             if result is None:
                 return self.reply({'error': 'Unknown route'}, 404)
             self.reply(result(body))
@@ -132,6 +136,11 @@ class Handler(BaseHTTPRequestHandler):
             self.reply({'error': str(error)}, 400)
         except Exception as error:
             self.reply({'error': f'{type(error).__name__}: {str(error)[:500]}'}, 502)
+
+
+class CanvasRuns:
+    def __init__(self, client):
+        self.client = client
 
     def begin(self, body):
         graph = body['graph']
@@ -198,7 +207,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError('Too many active canvas runs')
             LIVE[run_id] = state
         return {'run_id': run_id, 'graph_sha256': state['graph_sha256'],
-                'sequence': [n['id'] for n in ordered]}
+                'sequence': [n['id'] for n in ordered], 'kinds': [n['kind'] for n in ordered]}
 
     def step(self, body):
         run_id = body['run_id']
@@ -209,8 +218,10 @@ class Handler(BaseHTTPRequestHandler):
             if index >= len(state['ordered']):
                 raise ValueError('Canvas flow has no remaining steps')
             node = state['ordered'][index]
+            if 'kind' in body and body['kind'] != node['kind']:
+                raise ValueError(f"Expected atom {node['kind']}, received {body['kind']}")
             started = time.monotonic()
-            model, endpoint, key = self.server.client
+            model, endpoint, key = self.client
             case = state['case']
             inputs = ReviewInput(case.question, case.database) if state['runner'] is review_step else case
 
@@ -227,7 +238,7 @@ class Handler(BaseHTTPRequestHandler):
                                            complete)
             state['steps'][node['id']] = {**node, 'output': output, 'call': call,
                                          'elapsed_s': time.monotonic() - started}
-            return {'node': node['id'], 'position': index}
+            return {'node': node['id'], 'position': index, 'output': small(state['steps'][node['id']])['output']}
 
     def finish_run(self, body):
         run_id = body['run_id']
@@ -254,6 +265,6 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == '__main__':
     server = ThreadingHTTPServer(('127.0.0.1', 3213), Handler)
-    server.client = model_client()
+    server.canvas_runs = CanvasRuns(model_client())
     print('Canvas model worker listening on 127.0.0.1:3213', flush=True)
     server.serve_forever()

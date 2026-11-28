@@ -3,7 +3,7 @@
 每个编号对应一条 Dr.Spider 数据集案例。每条保留扰动前后的题面、SQL 和 SQLite 评分，课程页面默认加载扰动后题面。
 
 - `frontend/caseN.json` 保存课程 Visual 画布，`elements` 和 `links` 描述节点与连线，`samples` 标识同一案例的两种题面。
-- `backend/caseN.json` 保存本项目在课程 `rsi-flow` 中执行的编排，包含流程 ID、`params`、`results`、节点 `reference` 和 `routes`。
+- `backend/caseN.json` 保存按 ID 注册的案例编排，包含 `params`、`results`、原子流程 `reference` 和 `routes`。被引用的 45 份原子流程与各自的 `@Flow` 实现由课程后端提供。[原子流程目录](https://github.com/piyrin/rsi-data-spring-boot/tree/main/core-flow/src/main/resources/flow/Task2/Atoms)
 - `results/resultN.json` 保存两侧实测的 SQL、返回行、参考结果、运行标识和评分。
 
 2026 年 11 月 28 日从课程页面运行十题的扰动前后两侧，**扰动前 10/10，扰动后 10/10，双侧通过 10/10**。表中行数是各侧实际查询返回行数，20 次均与参考结果等价。[运行索引与版本指纹](verification.json)
@@ -25,11 +25,11 @@
 
 在代码仓库根目录按 `README.md` 准备固定版本的数据和评测器后，运行 `./.venv/Scripts/python.exe ./scripts/verify_course_acceptance.py`，可离线重执行并复核本次归档的 20 条 SQL。
 
-现场生成使用课程前后端环境，按根目录 `README.md` 的「启动前后端」接入本项目。选择 `case1` 至 `case10` 和对应题面后点击「运行」。[课程首页十题验收](http://127.0.0.1:3000/?case=case1)
+现场生成按两份课程项目的 README 启动。选择 `case1` 至 `case10` 和对应题面后点击「运行」。[课程前端](https://github.com/piyrin/rsi-data-platform) · [课程后端](https://github.com/piyrin/rsi-data-spring-boot) · [课程首页十题验收](http://127.0.0.1:3000/?case=case1)
 
-浏览器将当前画布序列化为 `structure`，提交给课程的 `/dataTesting-core/api/engine/flow`。`FLOW_CODE_RUN` 进入已编号的 Spring Boot 编排。`rsi-flow` 按后端 JSON 调度 `@Flow` 节点，节点通过本机 Python 服务完成 Agent 调用、数据库核验与 SQL 执行。Python 使用 `gpt-6-sol`，验收请求使用 `reasoning_effort=high`。评分在各侧对应的 SQLite 上按结果等价计算。
+浏览器将当前画布序列化为 `structure`，提交给课程的 `/dataTesting-core/api/engine/flow`。`FlowCodeRun` 按案例流程 ID 调用 `rsi-flow`，由案例 JSON 引用各原子流程并执行其 `@Flow` 节点。后端为每次运行启动和回收 Python 子进程，完成 Agent 调用、数据库核验与 SQL 执行。模型为 `gpt-6-sol`，请求使用 `reasoning_effort=high`。评分在各侧对应的 SQLite 上按结果等价计算。
 
-逐题结果包含实际 SQL、完整返回行、参考 SQL、课程流程 ID 和运行 ID。本轮记录到 37 次模型调用，服务响应未提供 `system_fingerprint`。数据、评测和源码版本见运行索引。第 3 题扰动后返回 12 行美国航司，第 9 题扰动前返回 13 个符合条件的车型。
+逐题结果包含实际 SQL、完整返回行、参考 SQL、课程流程 ID 和运行 ID。模型调用量、数据、评测和源码版本见运行索引。第 3 题扰动后返回 12 行美国航司，第 9 题扰动前返回 13 个符合条件的车型。
 
 ## 逐题错误与修复依据
 
