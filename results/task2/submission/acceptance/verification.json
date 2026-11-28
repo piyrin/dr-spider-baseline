@@ -310,6 +310,6 @@
       "prediction_rows": 15
     },
     "executed_sql": "SELECT DISTINCT ml.Model\nFROM model_list AS ml\nLEFT JOIN car_makers AS cm ON ml.Maker = cm.Id\nLEFT JOIN car_names AS cn ON ml.Model = cn.Model\nLEFT JOIN cars_data AS cd ON cn.MakeId = cd.Id\nWHERE cm.FullName = 'Honda' OR cd.Weight > 3500;",
-    "adjustment": "Require a matching vehicle record in both sides of case9 by using inner joins."
+    "adjustment": "Require matching records across vehicles, models and manufacturers on both sides of case9. The initial post draft kept model hi because its weight was 4732 even though maker ID 10 did not match car_makers."
   }
 }
