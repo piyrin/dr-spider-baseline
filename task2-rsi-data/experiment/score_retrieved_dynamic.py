@@ -25,6 +25,9 @@ def score_run(output, samples):
             if envelope['sample_id'] != sample_id or envelope['arm'] != arm:
                 raise ValueError(f'Invalid checkpoint identity for {sample_id}/{arm}')
             response = envelope['response']
+            failure = failure_type(envelope)
+            if failure == 'quota':
+                raise ValueError(f'Quota-blocked arm {sample_id}/{arm}; restore access and resume before full scoring')
             directory = output / 'shards' / envelope['shard']
             try:
                 result, record = result_for(directory, response, sample)
@@ -37,7 +40,7 @@ def score_run(output, samples):
             raw_path = Path(result['record'].replace('\\', '/')) if result['record'] else None
             attempts = [call['response'] for call in record.get('calls', []) if 'response' in call]
             summaries[arm] = {**result, 'record': (directory / raw_path).relative_to(output).as_posix() if raw_path else None,
-                              'shard': envelope['shard'], 'failure': failure_type(envelope),
+                              'shard': envelope['shard'], 'failure': failure,
                               'sqlite_returned': response.get('result', {}).get('result', {}).get('status') == 'executed',
                               'model_responses': dict(Counter(r.get('model') for r in attempts)),
                               'fingerprints': dict(Counter(r.get('system_fingerprint') or 'unavailable' for r in attempts))}
@@ -167,11 +170,19 @@ def publish_batch(archive, output, rows, payload):
             {'sample_id': sample, 'arm': arm, **row['arms'][arm]} for sample, row in rows.items()
             for arm in ARMS if row['arms'][arm]['shard'] == shard.name]})
     save(archive / 'offline-ex.json', payload)
+    if (output / 'quota-attempts').is_dir():
+        attempts = [load(path) for path in sorted((output / 'quota-attempts').glob('*/*.json'))]
+        save(archive / 'quota-history.json', {'attempts': [
+            {key: attempt[key] for key in ('sample_id', 'arm', 'shard', 'observed_utc')}
+            for attempt in attempts], 'continuations': [
+                load(path) for path in sorted((output / 'continuations').glob('*.json'))]})
 
 
 def publish_examples(archive, rows, cases):
     cohorts = {'fix': [], 'none-both-correct': [], 'regression': []}
     for sample, row in rows.items():
+        if not all(row['arms'][arm]['sqlite_returned'] for arm in ARMS):
+            continue
         a, b = (correctness(row, arm) for arm in ARMS)
         if row['selected_id'] and a is False and b is True:
             cohorts['fix'].append(sample)

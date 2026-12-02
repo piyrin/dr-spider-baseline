@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 import re
 import subprocess
+from threading import Event
 from uuid import uuid4
 
 from course_dynamic.retriever import LIBRARY, retrieve
@@ -41,14 +42,32 @@ def arm_path(output, sample, arm):
 def failure_type(envelope):
     response = envelope['response']
     status = response.get('http')
-    if status in (429, 502, 503, 504) or TRANSIENT.search(str(response.get('error', ''))):
+    error = str(response.get('error', ''))
+    if re.search(r'HTTP (?:402|403|429).*?(?:额度不足|insufficient quota|insufficient_quota)', error, re.I):
+        return 'quota'
+    if status in (429, 502, 503, 504) or TRANSIENT.search(error):
         return 'transient'
     if response.get('result', {}).get('status') != 'finished':
         return 'failed'
     return None
 
 
-def run_sample(sample, output, shard, url, public_index):
+def preserve_quota_attempts(output, samples):
+    count = 0
+    for sample in samples:
+        for arm in ARMS:
+            path = arm_path(output, sample, arm)
+            if path.is_file() and failure_type(load(path)) == 'quota':
+                history = output / 'quota-attempts' / sample
+                history.mkdir(parents=True, exist_ok=True)
+                path.replace(history / f'{arm}-{uuid4().hex}.json')
+                count += 1
+    return count
+
+
+def run_sample(sample, output, shard, url, public_index, stop=None):
+    if stop is not None and stop.is_set():
+        return
     directory = output / 'trials' / sample
     directory.mkdir(parents=True, exist_ok=True)
     decision_path = directory / 'retrieval.json'
@@ -61,18 +80,23 @@ def run_sample(sample, output, shard, url, public_index):
     index = int(sample.rsplit('-', 2)[1])
     order = ARMS if (index + int(sample.endswith('-post'))) % 2 else ARMS[::-1]
     for arm in order:
+        if stop is not None and stop.is_set():
+            return
         path = arm_path(output, sample, arm)
         if path.exists():
             continue
         body = {'action': 'run', 'sample_id': sample,
                 'structure': decision['structure'] if arm == 'retrieved' else None}
         response = request(url, body)
-        save(path, {'sample_id': sample, 'arm': arm, 'shard': shard.name, 'observed_utc': stamp(),
-                    'response': response})
+        envelope = {'sample_id': sample, 'arm': arm, 'shard': shard.name, 'observed_utc': stamp(),
+                    'response': response}
+        save(path, envelope)
         print(f"{sample}/{arm}: {response.get('result', {}).get('status', 'request_error')}", flush=True)
+        if stop is not None and failure_type(envelope) == 'quota':
+            stop.set()
 
 
-def run(suite_dir, output, build, java, workers, shard_size, resume, recover_from):
+def run(suite_dir, output, build, java, workers, shard_size, resume, recover_from, retry_quota):
     metadata = load(build / 'build.json')
     public_index = build / 'dataset/public-samples.json'
     if digest(backend_jar(build)) != metadata['backend_sha256']:
@@ -102,8 +126,25 @@ def run(suite_dir, output, build, java, workers, shard_size, resume, recover_fro
     receipt = output / 'manifest.json'
     if resume:
         previous = load(receipt)
-        if {k: previous[k] for k in manifest} != manifest:
+        receipt_keys = manifest.keys() - ({'source_commit', 'source_sha256'} if retry_quota else set())
+        if any(previous[key] != manifest[key] for key in receipt_keys):
             raise ValueError('Resume inputs, code, or backend differ from the checkpoint')
+        if retry_quota:
+            # Recovery orchestration may change, while model inputs and engine runtime stay pinned.
+            recovery_tools = {'run_retrieved_dynamic.py', 'score_retrieved_dynamic.py'}
+            runtime_before = {p: sha for p, sha in previous['source_sha256'].items() if Path(p).name not in recovery_tools}
+            runtime_now = {p: sha for p, sha in manifest['source_sha256'].items() if Path(p).name not in recovery_tools}
+            if runtime_before != runtime_now:
+                raise ValueError('Quota retry requires the original model runtime and library')
+            carried = preserve_quota_attempts(output, samples)
+            continuations = output / 'continuations'
+            continuations.mkdir(exist_ok=True)
+            save(continuations / (uuid4().hex + '.json'), {'resumed_utc': stamp(),
+                 'prior_quota_attempts_preserved': carried, 'build': metadata, 'workers': workers,
+                 'source_commit': manifest['source_commit'], 'source_sha256': manifest['source_sha256']})
+        elif any(arm_path(output, sample, arm).is_file() and
+                 failure_type(load(arm_path(output, sample, arm))) == 'quota' for sample in samples for arm in ARMS):
+            raise ValueError('Use --resume --retry-quota after restoring the model quota')
     else:
         save(receipt, {**manifest, 'started_utc': stamp(), 'initial_workers': workers,
                        'initial_shard_size': shard_size})
@@ -112,6 +153,7 @@ def run(suite_dir, output, build, java, workers, shard_size, resume, recover_fro
     print(f'{len(pending)}/{len(samples)} pending sample sides', flush=True)
     shards = output / 'shards'
     shards.mkdir(exist_ok=True)
+    stop = Event()
     for offset in range(0, len(pending), shard_size):
         selected = pending[offset:offset + shard_size]
         shard = shards / ('batch-' + uuid4().hex[:12])
@@ -120,9 +162,13 @@ def run(suite_dir, output, build, java, workers, shard_size, resume, recover_fro
                                       'model_settings': {'name': 'gpt-6-sol', 'reasoning_effort': 'high'},
                                       'workers': workers, 'maximum_registrations': 2 * len(selected)})
         with serve(build, shard, java) as url, ThreadPoolExecutor(max_workers=workers) as pool:
-            jobs = [pool.submit(run_sample, sample, output, shard, url, public_index) for sample in selected]
+            jobs = [pool.submit(run_sample, sample, output, shard, url, public_index, stop) for sample in selected]
             for job in as_completed(jobs):
                 job.result()
+        if stop.is_set():
+            print('Paused due to model quota. Resume with --resume --retry-quota after restoring access.', flush=True)
+            return False
+    return True
 
 
 if __name__ == '__main__':
@@ -135,6 +181,10 @@ if __name__ == '__main__':
     parser.add_argument('--shard-size', type=int, default=96, choices=range(1, 121), metavar='1..120')
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--recover-from', type=Path)
+    parser.add_argument('--retry-quota', action='store_true')
     args = parser.parse_args()
-    run(args.suites.resolve(), args.output.resolve(), args.build.resolve(), args.java,
-        args.workers, args.shard_size, args.resume, args.recover_from)
+    if args.retry_quota and not args.resume:
+        parser.error('--retry-quota requires --resume')
+    completed = run(args.suites.resolve(), args.output.resolve(), args.build.resolve(), args.java,
+                    args.workers, args.shard_size, args.resume, args.recover_from, args.retry_quota)
+    raise SystemExit(0 if completed else 2)
