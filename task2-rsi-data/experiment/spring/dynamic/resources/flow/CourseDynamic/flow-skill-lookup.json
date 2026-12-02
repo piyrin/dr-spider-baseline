@@ -1,0 +1,83 @@
+{
+  "id": "@course/SKILL_LOOKUP",
+  "name": "SKILL_LOOKUP",
+  "type": "flow",
+  "description": "Look up a verbatim question term in a schema column.",
+  "params": [
+    {
+      "name": "evidence",
+      "type": "String",
+      "notnull": true
+    },
+    {
+      "name": "table",
+      "type": "String",
+      "notnull": false
+    },
+    {
+      "name": "column",
+      "type": "String",
+      "notnull": false
+    },
+    {
+      "name": "term",
+      "type": "String",
+      "notnull": false
+    }
+  ],
+  "results": [
+    {
+      "name": "evidence",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "type": "event",
+      "reference": "CD_LOOKUP",
+      "params": [
+        {
+          "name": "evidence",
+          "type": "String",
+          "notnull": true
+        },
+        {
+          "name": "table",
+          "type": "String",
+          "notnull": false
+        },
+        {
+          "name": "column",
+          "type": "String",
+          "notnull": false
+        },
+        {
+          "name": "term",
+          "type": "String",
+          "notnull": false
+        }
+      ],
+      "results": [
+        {
+          "name": "evidence",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "invoke",
+      "condition": "true"
+    },
+    {
+      "source": "invoke",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

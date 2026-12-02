@@ -1,0 +1,53 @@
+{
+  "id": "@course/SKILL_GENERATE_EVIDENCE",
+  "name": "SKILL_GENERATE_EVIDENCE",
+  "type": "flow",
+  "description": "Generate read-only SQLite SQL from evidence.",
+  "params": [
+    {
+      "name": "evidence",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "results": [
+    {
+      "name": "sql",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "type": "event",
+      "reference": "CD_GENERATE_EVIDENCE",
+      "params": [
+        {
+          "name": "evidence",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "name": "sql",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "invoke",
+      "condition": "true"
+    },
+    {
+      "source": "invoke",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

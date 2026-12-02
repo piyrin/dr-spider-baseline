@@ -1,0 +1,41 @@
+{
+  "id": "@course/SKILL_EVIDENCE",
+  "name": "SKILL_EVIDENCE",
+  "type": "flow",
+  "description": "Start an empty evidence list.",
+  "params": [],
+  "results": [
+    {
+      "name": "evidence",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "type": "event",
+      "reference": "CD_EVIDENCE",
+      "params": [],
+      "results": [
+        {
+          "name": "evidence",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "invoke",
+      "condition": "true"
+    },
+    {
+      "source": "invoke",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "@course/SKILL_FINALIZE",
+  "name": "SKILL_FINALIZE",
+  "type": "flow",
+  "description": "Keep the original or execute one reviewed correction.",
+  "params": [
+    {
+      "name": "decision",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "results": [
+    {
+      "name": "result",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "type": "event",
+      "reference": "CD_FINALIZE",
+      "params": [
+        {
+          "name": "decision",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "invoke",
+      "condition": "true"
+    },
+    {
+      "source": "invoke",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

@@ -13,7 +13,7 @@ EXPERIMENT = Path(__file__).resolve().parents[1]
 ROOT = EXPERIMENT.parents[1]
 sys.path[:0] = [str(EXPERIMENT), str(ROOT / 'scripts')]
 from course_dynamic.nodes import content_of, run_skill
-from course_dynamic.plan import SKILLS, strict_json, validate_and_bind
+from course_dynamic.plan import SKILLS, strict_json, validate_and_bind, validate_recursive
 from course_dynamic.sqlite_access import columns_for, read_connection
 from course_dynamic.structure import parse_structure, planning_prompt
 from run_api_sample import api_json, read_settings, resolve_model
@@ -33,6 +33,19 @@ CD_GENERATE_EVIDENCE and CD_EXECUTE. Repeated probes append independent observat
 Use CD_SEMANTICS for uncertain output shape, aggregation, duplicates, joins or sort direction. If useful, append
 CD_REVIEW then CD_FINALIZE after execution. Interpret the human workflow as guidance about dependencies and evidence.
 Every route has source, target and condition "true". An optional strategies or models array must be empty.'''
+EVO_PLANNER = '''Generate one recursive course FlowEngine JSON object. Copy context id/name exactly.
+Use type flow, params [], and a single result port matching context terminal (String, notnull true).
+Connect start, all nodes and end as one unconditional serial chain using condition "true".
+Each node has id, type "flow", reference equal to a listed Skill id, params and results.
+Use the registered example for JSON shape only. Copy every selected Skill's ports in order, without scope.
+Match each predecessor's output to the next input by name, type and nullability. Table, column and term
+ports use notnull false with a String defaultValue. Use real schema identifiers and copy term verbatim
+from the question. Never include raw SQL or expected database values in the plan.
+For terminal sql: begin with SKILL_EVIDENCE, append at least one of SKILL_SAMPLE, SKILL_LOOKUP,
+SKILL_SEMANTICS, then end with SKILL_GENERATE_EVIDENCE. Do not execute the SQL in this stage.
+For terminal result: start by calling seed_id with no params and a sql result, then call SKILL_EXECUTE.
+If useful for the question or human structure, append both SKILL_REVIEW and SKILL_FINALIZE.
+Human structure may guide the choice of evidence or optional review. Output only the JSON object.'''
 
 
 def encode(value):
@@ -51,7 +64,15 @@ def stamp():
 def save(path, record):
     temp = path.with_suffix('.tmp')
     temp.write_text(json.dumps(record, ensure_ascii=False, indent=2, default=repr) + '\n', encoding='utf-8')
-    temp.replace(path)
+    for attempt in range(6):
+        try:
+            temp.replace(path)
+            break
+        except PermissionError as error:
+            # A Windows file scanner can hold the destination briefly during replacement.
+            if getattr(error, 'winerror', None) not in (5, 32) or attempt == 5:
+                raise
+            time.sleep(0.02 * (2 ** attempt))
 
 
 def public_sample(index, sample):
@@ -124,7 +145,9 @@ class Session:
         public, self.database = public_sample(self.index, request['sample_id'])
         if request['action'] == 'dataset':
             return public
-        if request['action'] != 'run' or set(request) - {'action', 'sample_id', 'structure'}:
+        action = request['action']
+        if action not in {'run', 'evo_seed', 'evo_extend'} or set(request) - (
+                {'action', 'sample_id', 'structure'} | ({'seed_id'} if action == 'evo_extend' else set())):
             raise ValueError('Unknown run request fields')
         self.path = self.records / f'{run_id}.json'
         hint = parse_structure(request.get('structure'))
@@ -135,21 +158,45 @@ class Session:
         self.record.update(run_id=run_id, data=public, structure=asdict(hint) if hint else None,
                            validation=[], stage='model')
         self.flush()
+        terminal = 'sql' if action == 'evo_seed' else 'result'
+        model_id, runtime_id, system = PLAN_ID, '@course/RUN_' + run_id, PLANNER
+        skills = value['catalog']['skills']
+        context_fields = {}
+        seed_id = None
+        if action != 'run':
+            prefix = 'EVO_STAGE1_' if action == 'evo_seed' else 'EVO_STAGE2_'
+            runtime_id = model_id = '@course/' + prefix + run_id
+            system = EVO_PLANNER
+            if action == 'evo_extend':
+                seed_id = request.get('seed_id')
+                if not value.get('seed') or seed_id != value['seed']['flow']['id']:
+                    raise ValueError('Seed is not executable for this sample')
+            # A preceding comparison arm may already be registered. Both planners see the same lineage.
+            skills = [item for item in value['registry'] if item['kind'] == 'atomic' or item['id'] == seed_id]
+            registry = {item['id']: item for item in skills}
+            if len(registry) != (10 if seed_id else 9) or (seed_id and seed_id not in registry):
+                raise ValueError('Missing registered evolution Skills')
+            context_fields = {'terminal': terminal, **({'seed_id': seed_id} if seed_id else {})}
+            self.record.update(evolution={'action': action, 'seed_id': seed_id, 'planner_catalog': skills})
         settings = read_settings()
         base = settings['THINGO_BASE_URL'].rstrip('/')
         self.key = settings['THINGO_API_KEY']
         self.model = resolve_model('gpt-6-sol', api_json(base + '/models', self.key))
         self.endpoint = base + '/chat/completions'
-        context = encode({'id': PLAN_ID, 'name': 'DR_SPIDER_PLAN', **self.context})
-        prompt = planning_prompt(context, planner_example(value['example']), value['catalog']['skills'], hint)
+        context = encode({'id': model_id, 'name': 'DR_SPIDER_PLAN', **context_fields, **self.context})
+        prompt = planning_prompt(context, planner_example(value['example']), skills, hint)
         issue = ''
         for attempt in range(1, 3):
             self.record['stage'] = 'model'
-            raw = self.completion('planner', PLANNER, prompt + issue)
+            raw = self.completion('planner', system, prompt + issue)
             self.record.update(flow_raw=raw, stage='validation')
             try:
-                self.bound = validate_and_bind(raw, PLAN_ID, '@course/RUN_' + run_id,
-                                               public['question'], columns_for(self.database))
+                args = (raw, model_id, runtime_id, public['question'], columns_for(self.database))
+                if action == 'run':
+                    self.bound = validate_and_bind(*args)
+                else:
+                    self.bound = validate_recursive(*args, registry, terminal=terminal,
+                                                    seed_id=seed_id, seed_plan=value.get('seed'))
             except ValueError as error:
                 self.record['validation'].append({'attempt': attempt, 'passed': False, 'raw': raw, 'error': str(error)})
                 self.flush()
@@ -169,10 +216,12 @@ class Session:
         arguments = dict(zip((port['name'] for port in step['params']), value['arguments'], strict=True))
         for port in step['params']:
             name = port['name']
-            literal = next((item for item in self.bound.literals
-                            if item['scope'] == port['scope'] and item['name'] == name), None)
-            if literal:
-                if arguments[name] != literal['value']:
+            expected = step.get('expected_literals', {}).get(name)
+            if expected is None:
+                expected = next((item['value'] for item in self.bound.literals
+                                 if item['scope'] == port['scope'] and item['name'] == name), None)
+            if expected is not None:
+                if arguments[name] != expected:
                     raise ValueError('Engine literal differs from the validated binding')
             else:
                 arguments[name] = strict_json(arguments[name])

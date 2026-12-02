@@ -7,6 +7,7 @@ from copy import deepcopy
 
 from course_dynamic.nodes import run_skill
 from course_dynamic.plan import validate_and_bind
+from course_dynamic import plan as planner
 from course_dynamic.sqlite_access import execute_sql
 from course_dynamic.structure import parse_structure, planning_prompt
 from run_course_dynamic import ARCHIVE, inputs, load
@@ -37,6 +38,27 @@ def plan():
 
 
 class DynamicPlanTest(unittest.TestCase):
+    def test_recursive_plan_expands_atom_and_requires_registered_seed(self):
+        seed = {'id': '@course/SEED', 'name': 'DR_SPIDER_PLAN', 'type': 'flow',
+                'params': [], 'results': [port('sql')],
+                'nodes': [{'id': 'evidence', 'type': 'flow', 'reference': '@course/SKILL_EVIDENCE',
+                           'params': [], 'results': [port('evidence')]},
+                          {'id': 'check', 'type': 'event', 'reference': 'CD_SEMANTICS',
+                           'params': [port('evidence')], 'results': [port('evidence')]},
+                          {'id': 'draft', 'type': 'event', 'reference': 'CD_GENERATE_EVIDENCE',
+                           'params': [port('evidence')], 'results': [port('sql')]}],
+                'routes': [{'source': a, 'target': b, 'condition': 'true'} for a, b in
+                           zip(('start', 'evidence', 'check', 'draft'), ('evidence', 'check', 'draft', 'end'))]}
+        atom = {'id': '@course/SKILL_EVIDENCE', 'kind': 'atomic', 'params': [],
+                'results': [port('evidence')]}
+        bound = planner.validate_recursive(json.dumps(seed), seed['id'], seed['id'], 'Question', {},
+                                           {atom['id']: atom}, terminal='sql')
+        self.assertEqual(bound.flow['nodes'][0]['type'], 'flow')
+        self.assertEqual(bound.steps[0]['reference'], 'CD_EVIDENCE')
+        self.assertEqual(bound.steps[0]['output']['scope'], atom['id'])
+        with self.assertRaises(ValueError):
+            planner.validate_recursive(json.dumps(seed), seed['id'], seed['id'], 'Question', {},
+                                       {}, terminal='sql')
     def validate(self, value):
         return validate_and_bind(json.dumps(value), '@course/DR_SPIDER_PLAN', '@course/RUN_test',
                                  'Which ships include Orion?', {'ships': {'name': 'TEXT', 'status': 'TEXT'}})

@@ -1,6 +1,7 @@
 package com.horsecoder.common.whuTalent.core.flow.Run.code;
 
 import cc.eamon.open.flow.core.FlowEngine;
+import cc.eamon.open.flow.config.flow.FlowConfig;
 import cc.eamon.open.flow.core.context.FlowContextHolder;
 import cc.eamon.open.flow.core.context.initializer.InitializerEnums;
 import cc.eamon.open.flow.core.stereotype.Flow;
@@ -26,6 +27,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.TreeMap;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
@@ -35,7 +38,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class CourseDynamicFlows {
     private static final String ENTRY = "@course/DR_SPIDER_DYNAMIC";
     private static final String EXAMPLE = "@course/DR_SPIDER_EXAMPLE";
+    private static final String RETRIEVE = "@course/FLOW_RETRIEVE";
     private static final AtomicInteger REGISTRATIONS = new AtomicInteger();
+    private static final Map<String, Seed> SEEDS = new ConcurrentHashMap<>();
     private static final ThreadLocal<Run> ACTIVE = new ThreadLocal<>();
     private static final ScheduledThreadPoolExecutor TIMEOUT = new ScheduledThreadPoolExecutor(1, task -> {
         Thread thread = new Thread(task, "course-dynamic-worker-timeout");
@@ -67,19 +72,66 @@ public class CourseDynamicFlows {
         }
     }
 
+    @Flow("CD_RETRIEVE")
+    public void retrieve() {
+        FlowEngine engine = FlowEngine.instance();
+        JSONArray skills = new JSONArray();
+        for (Map.Entry<String, FlowConfig> item : new TreeMap<>(engine.getFlows()).entrySet()) {
+            String id = item.getKey();
+            boolean atomic = id.startsWith("@course/SKILL_");
+            if ((!atomic && !id.startsWith("@course/EVO_STAGE")) || InitializerEnums.getFlowHolder(id) == null) continue;
+            FlowConfig config = item.getValue();
+            JSONObject skill = new JSONObject();
+            skill.put("id", id);
+            skill.put("description", config.getDescription());
+            skill.put("params", publicPorts(config.getParams()));
+            skill.put("results", publicPorts(config.getResults()));
+            skill.put("kind", atomic ? "atomic" : "composite");
+            skills.add(skill);
+        }
+        JSONObject result = new JSONObject();
+        result.put("skills", skills);
+        engine.register(RETRIEVE, "result", result.toJSONString());
+    }
+
+    private JSONArray publicPorts(Object ports) {
+        JSONArray result = new JSONArray();
+        for (Object entry : (JSONArray) JSON.toJSON(ports)) {
+            JSONObject port = (JSONObject) entry;
+            JSONObject output = new JSONObject();
+            for (String key : Arrays.asList("name", "type", "notnull")) output.put(key, port.get(key));
+            result.add(output);
+        }
+        return result;
+    }
+
     @Flow("CD_RUN")
     public void run(String structure) throws Exception {
         FlowEngine engine = FlowEngine.instance();
         try (Worker worker = new Worker()) {
             JSONObject request = new JSONObject();
-            request.put("request", JSON.parseObject(structure));
+            JSONObject input = JSON.parseObject(structure);
+            String action = input.getString("action");
+            request.put("request", input);
             request.put("catalog", catalog());
             request.put("example", engine.getFlows().get(EXAMPLE));
             request.put("run_id", UUID.randomUUID().toString().replace("-", ""));
             try {
+                if ("evo_seed".equals(action) || "evo_extend".equals(action)) {
+                    JSONObject available = JSON.parseObject((String) execute(engine, RETRIEVE, "result"));
+                    request.put("registry", available.getJSONArray("skills"));
+                    String seedId = input.getString("seed_id");
+                    Seed seed = seedId == null ? null : SEEDS.get(seedId);
+                    if (seed != null && seed.sample.equals(input.getString("sample_id"))) {
+                        request.put("seed", seed.plan);
+                    }
+                }
                 JSONObject reply = (JSONObject) worker.request("begin", request);
                 JSONObject plan = reply.getJSONObject("plan");
                 String output = plan == null ? reply.toJSONString() : runPlan(engine, worker, plan);
+                if ("evo_seed".equals(action) && plan != null) {
+                    SEEDS.put(plan.getJSONObject("flow").getString("id"), new Seed(input.getString("sample_id"), plan));
+                }
                 engine.register(ENTRY, "result", output);
             } catch (Exception error) {
                 String detail = error.getMessage();
@@ -116,15 +168,8 @@ public class CourseDynamicFlows {
                 JSONObject literal = (JSONObject) item;
                 engine.register(literal.getString("scope"), literal.getString("name"), literal.getString("value"));
             }
-            Routes outerRoutes = ExecutorHolder.get().getRoutes();
-            Object result;
-            try {
-                result = engine.run(id).retrieveFlowResults(id).get("result");
-            } finally {
-                // FlowHolder restores the parent only on the normal path.
-                if (ExecutorHolder.get().getRoutes() != outerRoutes) ExecutorHolder.recoverRoutes();
-                engine.setFlowScope(ENTRY);
-            }
+            String port = flow.getJSONArray("results").getJSONObject(0).getString("name");
+            Object result = execute(engine, id, port);
             if (run.position != run.steps.size() || !(result instanceof String)) {
                 throw new IOException("Incomplete execution or missing terminal result");
             }
@@ -132,6 +177,30 @@ public class CourseDynamicFlows {
         } finally {
             ACTIVE.remove();
         }
+    }
+
+    private Object execute(FlowEngine engine, String id, String port) throws Exception {
+        Routes outer = ExecutorHolder.get().getRoutes();
+        try {
+            return engine.run(id).retrieveFlowResults(id).get(port);
+        } finally {
+            // Nested FlowHolders can leave several route frames on an exception.
+            try {
+                while (ExecutorHolder.get().getRoutes() != outer) {
+                    Routes current = ExecutorHolder.get().getRoutes();
+                    ExecutorHolder.recoverRoutes();
+                    if (ExecutorHolder.get().getRoutes() == current) throw new IOException("Could not restore outer routes");
+                }
+            } finally {
+                engine.setFlowScope(ENTRY);
+            }
+        }
+    }
+
+    private static final class Seed {
+        final String sample;
+        final JSONObject plan;
+        Seed(String sample, JSONObject plan) { this.sample = sample; this.plan = plan; }
     }
 
     @Flow("CD_EVIDENCE") public void evidence() throws IOException { emit("CD_EVIDENCE"); }

@@ -48,8 +48,8 @@ def inputs(number):
     return [(number, side, view['samples'][side]['id'], hint, refs) for side in ('pre', 'post')]
 
 
-def request(url, body):
-    payload = {'flowId': ENTRY, 'params': {'structure': json.dumps(body, ensure_ascii=False)}}
+def request(url, body, *, entry=ENTRY):
+    payload = {'flowId': entry, 'params': {'structure': json.dumps(body, ensure_ascii=False)} if body else {}}
     req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={'Content-Type': 'application/json'})
     try:
         with urllib.request.urlopen(req, timeout=315) as response:

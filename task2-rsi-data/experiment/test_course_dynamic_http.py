@@ -29,7 +29,26 @@ class ModelFixture(BaseHTTPRequestHandler):
     def do_POST(self):
         request_body = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
         system, user = (message['content'] for message in request_body['messages'])
-        if system.startswith('Generate one course FlowEngine'):
+        if system.startswith('Generate one recursive'):
+            context = json.loads(user.split('\nRegistered example', 1)[0])
+            if context['terminal'] == 'sql':
+                steps = [('seed', '@course/SKILL_EVIDENCE', [], 'evidence'),
+                         ('probe', '@course/SKILL_SAMPLE', [port('evidence'), port('table', 'ship'),
+                                                           port('column', 'is_captured')], 'evidence'),
+                         ('check', '@course/SKILL_SEMANTICS', [port('evidence')], 'evidence'),
+                         ('draft', '@course/SKILL_GENERATE_EVIDENCE', [port('evidence')], 'sql')]
+            else:
+                steps = [('reuse', context['seed_id'], [], 'sql'),
+                         ('query', '@course/SKILL_EXECUTE', [port('sql')], 'result')]
+            ids = [row[0] for row in steps]
+            answer = json.dumps({'id': context['id'], 'name': context['name'], 'type': 'flow', 'params': [],
+                                 'results': [port(context['terminal'])],
+                                 'nodes': [{'id': key, 'type': 'flow', 'reference': ref,
+                                            'params': params, 'results': [port(out)]}
+                                           for key, ref, params, out in steps],
+                                 'routes': [{'source': a, 'target': b, 'condition': 'true'}
+                                            for a, b in zip(['start', *ids], [*ids, 'end'])]})
+        elif system.startswith('Generate one course FlowEngine'):
             flow = plan()
             cols = ('name', 'is_captured') if 'reverse fixture probe order' in user else ('is_captured', 'name')
             for step, column in zip(flow['nodes'][1:3], cols):
@@ -45,7 +64,9 @@ class ModelFixture(BaseHTTPRequestHandler):
                 flow['routes'].append({'source': 'a', 'target': 'f', 'condition': 'true'})
             answer = json.dumps(flow)
         elif system.startswith('Infer the query contract'):
-            answer = 'invalid-fixture-json' if 'query_contract' in user else json.dumps({'output': ['count'], 'sorting': None})
+            fail_nested = self.server.fail_semantics
+            self.server.fail_semantics = False
+            answer = 'invalid-fixture-json' if fail_nested or 'query_contract' in user else json.dumps({'output': ['count'], 'sorting': None})
         elif system.startswith('Check the draft'):
             answer = json.dumps({'action': 'keep', 'reason': 'fixture verifies the retained result'})
         else:
@@ -67,6 +88,7 @@ def main():
     output.mkdir(parents=True)
     assert not list((build / 'dataset').glob('*gold*'))
     with ThreadingHTTPServer(('127.0.0.1', 0), ModelFixture) as model:
+        model.fail_semantics = False
         thread = Thread(target=model.serve_forever, daemon=True)
         thread.start()
         env = {'THINGO_BASE_URL': f'http://127.0.0.1:{model.server_port}/v1', 'THINGO_API_KEY': 'fixture-only'}
@@ -119,11 +141,39 @@ def main():
                     trials.append(trial)
                 assert trials[0]['structure'] == trials[1]['structure']
                 assert [call['request'] for call in trials[0]['calls']] == [call['request'] for call in trials[1]['calls']]
+                def inventory():
+                    value = request(url, {}, entry='@course/FLOW_RETRIEVE')['result']
+                    return {item['id']: item for item in value['skills']}
+
+                before = inventory()
+                assert len(before) == 9 and {x['kind'] for x in before.values()} == {'atomic'}
+                seed = request(url, {'action': 'evo_seed', 'sample_id': SAMPLE, 'structure': flat})['result']
+                assert seed['status'] == 'finished', seed
+                seed_id = seed['registration']['id']
+                after = inventory()
+                assert set(after) - set(before) == {seed_id} and after[seed_id]['kind'] == 'composite'
+                extend = {'action': 'evo_extend', 'sample_id': SAMPLE, 'seed_id': seed_id}
+                model.fail_semantics = True
+                nested_failure = request(url, extend)['result']
+                assert nested_failure['status'] == 'failed' and nested_failure['registration']['passed'], nested_failure
+                assert 'restore outer routes' not in nested_failure['error']
+                with ThreadPoolExecutor(max_workers=2) as pool:
+                    nested = list(pool.map(lambda note: request(url, {**extend, 'structure': note})['result'],
+                                           (None, flat)))
+                for value in nested:
+                    assert value['status'] == 'finished' and value['result']['rows'], value
+                    trial = load(output / 'records' / f"{value['run_id']}.json")
+                    assert trial['registered_flow']['nodes'][0]['reference'] == seed_id
+                    assert trial['registered_flow']['nodes'][0]['type'] == 'flow'
+                    assert trial['trace'][1]['inputs']['column'] == 'is_captured'
+                    assert trial['trace'][-1]['skill'] == 'CD_EXECUTE'
+                assert nested[0]['run_id'] != nested[1]['run_id']
         finally:
             model.shutdown()
             thread.join()
     print(f'PASS: catalog, invalid-then-retry, post-registration failure, concurrent literal isolation, '
-          f'accumulated evidence, review, native ViewState equivalence and sensitive field isolation. {output}')
+          f'accumulated evidence, review, native ViewState, retrieval +1, nested execution, '
+          f'concurrent scope isolation and failure recovery. {output}')
 
 
 if __name__ == '__main__':

@@ -158,3 +158,79 @@ def validate_and_bind(raw, expected_id, runtime_id, question, columns):
                           'results': nodes[-1]['results']}, steps, literals)
     except (AttributeError, IndexError, KeyError, TypeError) as error:
         raise ValueError(f'Malformed flow JSON: {error}') from error
+
+def validate_recursive(raw, expected_id, runtime_id, question, columns, registry, *,
+                       terminal, seed_id=None, seed_plan=None):
+    """Bind an evolution plan against the verified engine catalog and expand its atomic trace."""
+    try:
+        graph = strict_json(raw)
+        allowed = {'id', 'name', 'type', 'params', 'results', 'nodes', 'routes', 'strategies', 'models'} | LABELS
+        result = {'name': terminal, 'type': 'String', 'notnull': True}
+        if graph.keys() - allowed or (graph['id'], graph['name'], graph['type']) != (expected_id, 'DR_SPIDER_PLAN', 'flow'):
+            raise ValueError('Incorrect flow ID, name, type or unexpected field')
+        if (graph['params'] != [] or graph['results'] != [result] or graph['results'][0]['notnull'] is not True
+                or any(graph.get(k, []) != [] for k in ('models', 'strategies'))):
+            raise ValueError('Invalid evolution flow interface')
+        if not isinstance(graph['nodes'], list) or not 2 <= len(graph['nodes']) <= 10 or not isinstance(graph['routes'], list):
+            raise ValueError('Expected a bounded serial flow with 2 to 10 nodes')
+        ordered = order_serial(graph['nodes'], graph['routes'])
+        if seed_id and (ordered[0]['reference'] != seed_id or sum(n['reference'] == seed_id for n in ordered) != 1):
+            raise ValueError('The first node must call the seeded composite exactly once')
+
+        nodes, steps, literals = [], [], []
+        for node in ordered:
+            previous = nodes[-1]['results'][0] if nodes else None
+            reference = node['reference']
+            if node['type'] == 'event':
+                bound, constants = bind_node(node, previous, runtime_id, question, columns)
+                output = bound['results'][0]
+                expanded = [{'id': node['id'], 'reference': reference, 'output': output, 'params': bound['params']}]
+            else:
+                skill = registry.get(reference)
+                if node['type'] != 'flow' or skill is None or node.keys() - (
+                        {'id', 'reference', 'type', 'params', 'results'} | LABELS):
+                    raise ValueError('Nested flow is not in the verified engine Skill catalog')
+                if skill['kind'] == 'atomic':
+                    event = 'CD_' + reference.removeprefix('@course/SKILL_')
+                    contract = SKILLS[event]
+                    if (skill['params'], skill['results']) != (
+                            [plain_port(p) for p in contract['params']], contract['results']):
+                        raise ValueError('Registered atomic wrapper differs from its event contract')
+                    bound, constants = bind_node({**node, 'type': 'event', 'reference': event},
+                                                  previous, runtime_id, question, columns)
+                    bound.update(type='flow', reference=reference)
+                    expanded = [{'id': f'{node["id"]}/event', 'reference': event,
+                                 'output': {**contract['results'][0], 'scope': reference},
+                                 'params': [{**plain_port(p), 'scope': reference} for p in contract['params']],
+                                 'expected_literals': {item['name']: item['value'] for item in constants}}]
+                elif reference == seed_id and skill['kind'] == 'composite' and seed_plan:
+                    if previous is not None or node['params'] != skill['params'] or node['params'] != []:
+                        raise ValueError('The seeded composite accepts no flow parameters')
+                    if node['results'] != skill['results'] or any(p['notnull'] is not True for p in node['results']):
+                        raise ValueError('Nested output differs from the registered composite contract')
+                    expected_result = [plain_port(p) for p in seed_plan['flow']['results']]
+                    if skill['results'] != expected_result:
+                        raise ValueError('Registered composite differs from the validated seed')
+                    bound = {**node, **labels(node), 'results': [{**node['results'][0],
+                             'scope': f'{runtime_id}/{node["id"]}'}]}
+                    constants = seed_plan['literals']
+                    expanded = [{**step, 'id': f'{node["id"]}/{step["id"]}'} for step in seed_plan['steps']]
+                else:
+                    raise ValueError('Composite reference is outside the current evolution lineage')
+            nodes.append(bound)
+            steps.extend(expanded)
+            literals.extend(constants)
+
+        counts = Counter(step['reference'] for step in steps)
+        if sum(counts[ref] for ref in GENERATE) != 1 or counts['CD_EXECUTE'] != int(terminal == 'result'):
+            raise ValueError('Require one SQL generator and the execution count for this evolution stage')
+        if counts['CD_REVIEW'] != counts['CD_FINALIZE'] or counts['CD_REVIEW'] > int(terminal == 'result'):
+            raise ValueError('Review and finalization must occur together, at most once in the extension')
+        if terminal == 'sql' and not any(counts[ref] for ref in ('CD_LOOKUP', 'CD_SAMPLE', 'CD_SEMANTICS')):
+            raise ValueError('The seed must use at least one evidence or semantic check')
+        if plain_port(nodes[-1]['results'][0]) != result:
+            raise ValueError(f'Terminal node must produce {terminal}')
+        return BoundPlan({**graph, **labels(graph), 'id': runtime_id, 'nodes': nodes,
+                          'results': nodes[-1]['results']}, steps, literals)
+    except (AttributeError, IndexError, KeyError, TypeError) as error:
+        raise ValueError(f'Malformed recursive flow JSON: {error}') from error
