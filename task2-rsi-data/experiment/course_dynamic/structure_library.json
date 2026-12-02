@@ -1,0 +1,873 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "description": "Projection restricted by a condition",
+      "signals": {
+        "projection_filter": 5
+      },
+      "structure": {
+        "version": 1,
+        "id": "case1",
+        "elements": [
+          {
+            "id": "match",
+            "kind": "projection_match_v2"
+          },
+          {
+            "id": "normalize",
+            "kind": "projection_normalize"
+          },
+          {
+            "id": "recheck",
+            "kind": "projection_recheck"
+          },
+          {
+            "id": "constraint",
+            "kind": "projection_constraint"
+          },
+          {
+            "id": "generate",
+            "kind": "projection_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "match",
+            "toElementId": "normalize"
+          },
+          {
+            "fromElementId": "normalize",
+            "toElementId": "recheck"
+          },
+          {
+            "fromElementId": "match",
+            "toElementId": "constraint"
+          },
+          {
+            "fromElementId": "recheck",
+            "toElementId": "constraint"
+          },
+          {
+            "fromElementId": "constraint",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Use a schema-grounded output contract to separate requested person fields from filter-only fields."
+      },
+      "compatible_categories": [
+        "返回内容多选"
+      ],
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "description": "Quoted or orthographically complex filter term",
+      "signals": {
+        "quoted": 5,
+        "complex_term": 1
+      },
+      "structure": {
+        "version": 1,
+        "id": "case2",
+        "elements": [
+          {
+            "id": "extract",
+            "kind": "format_extract"
+          },
+          {
+            "id": "exact",
+            "kind": "format_exact"
+          },
+          {
+            "id": "normalize",
+            "kind": "format_normalize"
+          },
+          {
+            "id": "generate",
+            "kind": "format_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "extract",
+            "toElementId": "exact"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "normalize"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "normalize",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Use exact or normalized evidence from the column storing the named value."
+      },
+      "compatible_categories": [
+        "筛选值和库内存法对不上"
+      ],
+      "expected_skill_options": [
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "description": "Named entity used as a filter",
+      "signals": {
+        "named_filter": 4,
+        "complex_term": 2
+      },
+      "structure": {
+        "version": 1,
+        "id": "case3",
+        "elements": [
+          {
+            "id": "extract",
+            "kind": "synonym_extract"
+          },
+          {
+            "id": "exact",
+            "kind": "synonym_exact"
+          },
+          {
+            "id": "match",
+            "kind": "synonym_match"
+          },
+          {
+            "id": "verify",
+            "kind": "synonym_verify"
+          },
+          {
+            "id": "generate",
+            "kind": "synonym_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "extract",
+            "toElementId": "exact"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "match"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "match",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "verify",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Look up the original term in its actual filter column and use verified same-column evidence."
+      },
+      "compatible_categories": [
+        "筛选值和库内存法对不上"
+      ],
+      "expected_skill_options": [
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "description": "Status question with a status-like column",
+      "signals": {
+        "status_schema": 5,
+        "quoted": 1
+      },
+      "structure": {
+        "version": 1,
+        "id": "case4",
+        "elements": [
+          {
+            "id": "extract",
+            "kind": "evidence_extract"
+          },
+          {
+            "id": "lookup",
+            "kind": "evidence_lookup"
+          },
+          {
+            "id": "generate",
+            "kind": "evidence_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "extract",
+            "toElementId": "lookup"
+          },
+          {
+            "fromElementId": "lookup",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Verify the storage type and values of the status predicate. Choose sampling or literal lookup as appropriate to the schema."
+      },
+      "compatible_categories": [
+        "筛选值和库内存法对不上"
+      ],
+      "expected_skill_options": [
+        [
+          "CD_SAMPLE"
+        ],
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "description": "Counting related records with possible missing details",
+      "signals": {
+        "zero_count": 7
+      },
+      "structure": {
+        "version": 1,
+        "id": "case5",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "count_intent"
+          },
+          {
+            "id": "policy",
+            "kind": "count_policy_v2"
+          },
+          {
+            "id": "generate",
+            "kind": "count_generate"
+          },
+          {
+            "id": "check",
+            "kind": "count_sql_check"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "policy"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "check"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "check"
+          },
+          {
+            "fromElementId": "check",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Check the count grain and how entities without matching detail rows enter the result."
+      },
+      "compatible_categories": [
+        "缺失记录被当成 0"
+      ],
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "description": "Split attributes requested together",
+      "signals": {
+        "split_attribute": 6
+      },
+      "structure": {
+        "version": 1,
+        "id": "case6",
+        "elements": [
+          {
+            "id": "draft",
+            "kind": "sql_review_draft"
+          },
+          {
+            "id": "audit",
+            "kind": "sql_review_audit"
+          },
+          {
+            "id": "gate",
+            "kind": "sql_review_gate"
+          },
+          {
+            "id": "confirm",
+            "kind": "sql_review_confirm"
+          },
+          {
+            "id": "execute",
+            "kind": "sql_review_execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "draft",
+            "toElementId": "audit"
+          },
+          {
+            "fromElementId": "audit",
+            "toElementId": "gate"
+          },
+          {
+            "fromElementId": "gate",
+            "toElementId": "confirm"
+          },
+          {
+            "fromElementId": "confirm",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Check how name fields are represented in the current schema and preserve the requested output grain."
+      },
+      "compatible_categories": [
+        "拆分后漏选字段"
+      ],
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "description": "Ranking with a numeric limit or a superlative",
+      "signals": {
+        "ranking": 5,
+        "rank_distinct": 2
+      },
+      "structure": {
+        "version": 1,
+        "id": "case7",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "top_n_intent_v4"
+          },
+          {
+            "id": "inspect",
+            "kind": "top_n_inspect_v4"
+          },
+          {
+            "id": "policy",
+            "kind": "top_n_policy_v4"
+          },
+          {
+            "id": "generate",
+            "kind": "top_n_generate_v4"
+          },
+          {
+            "id": "execute",
+            "kind": "top_n_execute_v4"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "inspect"
+          },
+          {
+            "fromElementId": "inspect",
+            "toElementId": "policy"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Check the ranking grain, repeated records, requested sort direction and the role of the limit."
+      },
+      "compatible_categories": [
+        "并列时取法不同",
+        "去重口径不同"
+      ],
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "description": "Ordering from an age or duration representation",
+      "signals": {
+        "duration_order": 7,
+        "ranking": 1
+      },
+      "structure": {
+        "version": 1,
+        "id": "case8",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "sort_select_v3"
+          },
+          {
+            "id": "probe",
+            "kind": "sort_verify_v3"
+          },
+          {
+            "id": "direction",
+            "kind": "sort_finalize_v3"
+          },
+          {
+            "id": "generate",
+            "kind": "sort_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "sort_execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "probe"
+          },
+          {
+            "fromElementId": "probe",
+            "toElementId": "direction"
+          },
+          {
+            "fromElementId": "direction",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Bind the ordering to the field available in the current schema and check the sort direction against its meaning."
+      },
+      "compatible_categories": [
+        "字段含义变了，排序方向没跟着变"
+      ],
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "description": "Several plausible candidate filter columns",
+      "signals": {
+        "ambiguous_filter": 6,
+        "named_filter": 1
+      },
+      "structure": {
+        "version": 1,
+        "id": "case9",
+        "elements": [
+          {
+            "id": "draft",
+            "kind": "column_draft_v2"
+          },
+          {
+            "id": "inspect",
+            "kind": "column_inspect_v2"
+          },
+          {
+            "id": "revise",
+            "kind": "column_revise_v2"
+          },
+          {
+            "id": "execute",
+            "kind": "column_execute_v2"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "draft",
+            "toElementId": "inspect"
+          },
+          {
+            "fromElementId": "inspect",
+            "toElementId": "revise"
+          },
+          {
+            "fromElementId": "revise",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Resolve the correct value and column, and preserve the entity scope of the requested join."
+      },
+      "compatible_categories": [
+        "题意和表、列没对上",
+        "筛选范围变了或漏掉限制"
+      ],
+      "expected_skill_options": [
+        [
+          "CD_SAMPLE"
+        ],
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "description": "Count distinct entities rather than events",
+      "signals": {
+        "entity_count": 5,
+        "rank_distinct": 1
+      },
+      "structure": {
+        "version": 1,
+        "id": "case10",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "filter_count_intent"
+          },
+          {
+            "id": "verify",
+            "kind": "filter_count_verify"
+          },
+          {
+            "id": "generate",
+            "kind": "filter_count_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "filter_count_execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "verify",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Verify the filter encoding and determine whether the question counts people or event rows."
+      },
+      "compatible_categories": [
+        "去重口径不同"
+      ],
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "description": "One group or one aggregate per named entity",
+      "signals": {
+        "grouping": 6
+      },
+      "structure": {
+        "version": 1,
+        "id": "group-grain",
+        "planning_note": "Identify each grouping key and the grain of the final result. Separate a grouped result from an overall aggregate.",
+        "elements": [
+          {
+            "id": "inspect_contract",
+            "kind": "inspect_contract"
+          },
+          {
+            "id": "verify_grain",
+            "kind": "verify_grain"
+          },
+          {
+            "id": "generate",
+            "kind": "generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "inspect_contract",
+            "toElementId": "verify_grain"
+          },
+          {
+            "fromElementId": "verify_grain",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ]
+      },
+      "compatible_categories": [
+        "分组粒度不同"
+      ],
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "description": "Multiple aggregate conditions before joining",
+      "signals": {
+        "multi_aggregate": 7
+      },
+      "structure": {
+        "version": 1,
+        "id": "join-aggregate",
+        "planning_note": "Determine each metric on the relation that defines it and check whether a join changes the counted population.",
+        "elements": [
+          {
+            "id": "inspect_contract",
+            "kind": "inspect_contract"
+          },
+          {
+            "id": "verify_grain",
+            "kind": "verify_grain"
+          },
+          {
+            "id": "generate",
+            "kind": "generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "inspect_contract",
+            "toElementId": "verify_grain"
+          },
+          {
+            "fromElementId": "verify_grain",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ]
+      },
+      "compatible_categories": [
+        "先连接再计数，缩小了统计范围"
+      ],
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "description": "Multiple conditions may apply to different entities or rows",
+      "signals": {
+        "filter_scope": 5
+      },
+      "structure": {
+        "version": 1,
+        "id": "filter-scope",
+        "planning_note": "Trace each restriction to its own table, column and relation before combining predicates. Preserve all independent restrictions.",
+        "elements": [
+          {
+            "id": "inspect_contract",
+            "kind": "inspect_contract"
+          },
+          {
+            "id": "verify_grain",
+            "kind": "verify_grain"
+          },
+          {
+            "id": "generate",
+            "kind": "generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "inspect_contract",
+            "toElementId": "verify_grain"
+          },
+          {
+            "fromElementId": "verify_grain",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ]
+      },
+      "compatible_categories": [
+        "筛选范围变了或漏掉限制"
+      ],
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "description": "Combined attributes can require multiple output fields",
+      "signals": {
+        "composition": 6
+      },
+      "structure": {
+        "version": 1,
+        "id": "field-composition",
+        "planning_note": "Determine whether requested attributes belong in separate output fields; concatenate only when the wording requires one combined value.",
+        "elements": [
+          {
+            "id": "inspect_contract",
+            "kind": "inspect_contract"
+          },
+          {
+            "id": "verify_grain",
+            "kind": "verify_grain"
+          },
+          {
+            "id": "generate",
+            "kind": "generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "inspect_contract",
+            "toElementId": "verify_grain"
+          },
+          {
+            "fromElementId": "verify_grain",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ]
+      },
+      "compatible_categories": [
+        "自行拼接字段"
+      ],
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "description": "Explicit request to preserve tied ranks",
+      "signals": {
+        "ties": 8
+      },
+      "structure": {
+        "version": 1,
+        "id": "tie-policy",
+        "planning_note": "Check the requested rank and how ties affect the number and identity of records in the result.",
+        "elements": [
+          {
+            "id": "inspect_contract",
+            "kind": "inspect_contract"
+          },
+          {
+            "id": "verify_grain",
+            "kind": "verify_grain"
+          },
+          {
+            "id": "generate",
+            "kind": "generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "inspect_contract",
+            "toElementId": "verify_grain"
+          },
+          {
+            "fromElementId": "verify_grain",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ]
+      },
+      "compatible_categories": [
+        "并列时取法不同"
+      ],
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    }
+  ]
+}
