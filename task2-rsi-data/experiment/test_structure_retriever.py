@@ -62,6 +62,7 @@ class StructureRetrieverTest(unittest.TestCase):
 
     def test_recovery_keeps_network_failures_distinct_from_sql_errors(self):
         self.assertEqual(failure_type({'response': {'error': 'execution: TLS connection reset'}}), 'transient')
+        self.assertEqual(failure_type({'response': {'error': 'model: Remote end closed connection without response'}}), 'transient')
         self.assertIsNone(failure_type({'response': {'result': {'status': 'finished', 'result': {'status': 'execution_error'}}}}))
 
 

@@ -14,6 +14,7 @@ from run_course_dynamic import backend_jar, load, request, serve
 ARMS = ('without', 'retrieved')
 SUITES = ('repair-87', 'stratified-85')
 TRANSIENT = re.compile(r'\b(?:TLS|SSL|EOF|timeout|timed out|broken pipe|reset|connection aborted|'
+                       r'remote end closed connection without response|incompleteread|remotedisconnected|'
                        r'winerror (?:5|32|10053|10054|10060)|HTTP (?:429|502|503|504)|worker exited)\b', re.I)
 
 
