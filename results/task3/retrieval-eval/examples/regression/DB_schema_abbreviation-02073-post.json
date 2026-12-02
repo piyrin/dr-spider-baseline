@@ -1,0 +1,2167 @@
+{
+  "score": {
+    "sample_id": "DB_schema_abbreviation-02073-post",
+    "arms": {
+      "without": {
+        "correct": true,
+        "status": "match",
+        "registered": true,
+        "finished": true,
+        "record": "shards/batch-e85be6ff8321/records/bf72c7ce24694d05ad8c37b023eb8276.json",
+        "skill_refs": [
+          "CD_EVIDENCE",
+          "CD_SEMANTICS",
+          "CD_GENERATE_EVIDENCE",
+          "CD_EXECUTE"
+        ],
+        "reference_rows": 1,
+        "prediction_rows": 1,
+        "columns": [
+          "continent"
+        ],
+        "shard": "batch-e85be6ff8321",
+        "failure": null,
+        "sqlite_returned": true,
+        "model_responses": {
+          "gpt-6-sol": 3
+        },
+        "fingerprints": {
+          "unavailable": 3
+        }
+      },
+      "retrieved": {
+        "correct": false,
+        "status": "mismatch",
+        "registered": true,
+        "finished": true,
+        "record": "shards/batch-e85be6ff8321/records/f54f7c96d4e04e3c86a3065ce0e8b320.json",
+        "skill_refs": [
+          "CD_EVIDENCE",
+          "CD_SAMPLE",
+          "CD_SAMPLE",
+          "CD_SEMANTICS",
+          "CD_GENERATE_EVIDENCE",
+          "CD_EXECUTE"
+        ],
+        "reference_rows": 1,
+        "prediction_rows": 1,
+        "columns": [
+          "country.cont",
+          "language_count"
+        ],
+        "shard": "batch-e85be6ff8321",
+        "failure": null,
+        "sqlite_returned": true,
+        "model_responses": {
+          "gpt-6-sol": 3
+        },
+        "fingerprints": {
+          "unavailable": 3
+        }
+      }
+    },
+    "selected_id": "case7",
+    "adopted": true,
+    "same_planning_control": true
+  },
+  "retrieval": {
+    "candidates": [
+      {
+        "id": "case7",
+        "description": "Ranking with a numeric limit or a superlative",
+        "score": 5,
+        "reasons": [
+          {
+            "feature": "ranking",
+            "weight": 5,
+            "reason": "Comparative rank, superlative or numeric cutoff in the question"
+          }
+        ]
+      },
+      {
+        "id": "case8",
+        "description": "Ordering from an age or duration representation",
+        "score": 1,
+        "reasons": [
+          {
+            "feature": "ranking",
+            "weight": 1,
+            "reason": "Comparative rank, superlative or numeric cutoff in the question"
+          }
+        ]
+      },
+      {
+        "id": "case1",
+        "description": "Projection restricted by a condition",
+        "score": 0,
+        "reasons": []
+      }
+    ],
+    "selected_id": "case7",
+    "decision_reason": "Selected: top score and margin meet thresholds",
+    "threshold": 4,
+    "margin": 4,
+    "structure": {
+      "version": 1,
+      "id": "case7",
+      "elements": [
+        {
+          "id": "intent",
+          "kind": "top_n_intent_v4"
+        },
+        {
+          "id": "inspect",
+          "kind": "top_n_inspect_v4"
+        },
+        {
+          "id": "policy",
+          "kind": "top_n_policy_v4"
+        },
+        {
+          "id": "generate",
+          "kind": "top_n_generate_v4"
+        },
+        {
+          "id": "execute",
+          "kind": "top_n_execute_v4"
+        }
+      ],
+      "links": [
+        {
+          "fromElementId": "intent",
+          "toElementId": "inspect"
+        },
+        {
+          "fromElementId": "inspect",
+          "toElementId": "policy"
+        },
+        {
+          "fromElementId": "policy",
+          "toElementId": "generate"
+        },
+        {
+          "fromElementId": "generate",
+          "toElementId": "execute"
+        }
+      ],
+      "planning_note": "Check the ranking grain, repeated records, requested sort direction and the role of the limit."
+    },
+    "planning_hint": {
+      "source_id": "case7",
+      "nodes": [
+        {
+          "id": "intent",
+          "kind": "top_n_intent_v4"
+        },
+        {
+          "id": "inspect",
+          "kind": "top_n_inspect_v4"
+        },
+        {
+          "id": "policy",
+          "kind": "top_n_policy_v4"
+        },
+        {
+          "id": "generate",
+          "kind": "top_n_generate_v4"
+        },
+        {
+          "id": "execute",
+          "kind": "top_n_execute_v4"
+        }
+      ],
+      "dependencies": [
+        {
+          "source": "intent",
+          "target": "inspect"
+        },
+        {
+          "source": "inspect",
+          "target": "policy"
+        },
+        {
+          "source": "policy",
+          "target": "generate"
+        },
+        {
+          "source": "generate",
+          "target": "execute"
+        }
+      ],
+      "planning_note": "Check the ranking grain, repeated records, requested sort direction and the role of the limit."
+    },
+    "expected_skill_options": [
+      [
+        "CD_SEMANTICS"
+      ]
+    ]
+  },
+  "envelopes": {
+    "without": {
+      "sample_id": "DB_schema_abbreviation-02073-post",
+      "arm": "without",
+      "shard": "batch-e85be6ff8321",
+      "observed_utc": "2026-12-02T14:51:14.018039+00:00",
+      "response": {
+        "request": {
+          "flowId": "@course/DR_SPIDER_DYNAMIC",
+          "params": {
+            "structure": "{\"action\": \"run\", \"sample_id\": \"DB_schema_abbreviation-02073-post\", \"structure\": null}"
+          }
+        },
+        "http": 200,
+        "service_status": 200,
+        "result": {
+          "status": "finished",
+          "run_id": "bf72c7ce24694d05ad8c37b023eb8276",
+          "sample_id": "DB_schema_abbreviation-02073-post",
+          "result": {
+            "status": "executed",
+            "sql": "SELECT c.cont AS continent\nFROM country AS c\nJOIN countrylanguage AS cl ON cl.CountryCode = c.Code\nGROUP BY c.cont\nORDER BY COUNT(DISTINCT cl.Language) DESC\nLIMIT 1;",
+            "columns": [
+              "continent"
+            ],
+            "rows": [
+              [
+                "Africa"
+              ]
+            ]
+          },
+          "registration": {
+            "passed": true,
+            "id": "@course/RUN_bf72c7ce24694d05ad8c37b023eb8276"
+          },
+          "skill_sequence": [
+            "CD_EVIDENCE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ]
+        }
+      }
+    },
+    "retrieved": {
+      "sample_id": "DB_schema_abbreviation-02073-post",
+      "arm": "retrieved",
+      "shard": "batch-e85be6ff8321",
+      "observed_utc": "2026-12-02T14:50:23.643448+00:00",
+      "response": {
+        "request": {
+          "flowId": "@course/DR_SPIDER_DYNAMIC",
+          "params": {
+            "structure": "{\"action\": \"run\", \"sample_id\": \"DB_schema_abbreviation-02073-post\", \"structure\": {\"version\": 1, \"id\": \"case7\", \"elements\": [{\"id\": \"intent\", \"kind\": \"top_n_intent_v4\"}, {\"id\": \"inspect\", \"kind\": \"top_n_inspect_v4\"}, {\"id\": \"policy\", \"kind\": \"top_n_policy_v4\"}, {\"id\": \"generate\", \"kind\": \"top_n_generate_v4\"}, {\"id\": \"execute\", \"kind\": \"top_n_execute_v4\"}], \"links\": [{\"fromElementId\": \"intent\", \"toElementId\": \"inspect\"}, {\"fromElementId\": \"inspect\", \"toElementId\": \"policy\"}, {\"fromElementId\": \"policy\", \"toElementId\": \"generate\"}, {\"fromElementId\": \"generate\", \"toElementId\": \"execute\"}], \"planning_note\": \"Check the ranking grain, repeated records, requested sort direction and the role of the limit.\"}}"
+          }
+        },
+        "http": 200,
+        "service_status": 200,
+        "result": {
+          "status": "finished",
+          "run_id": "f54f7c96d4e04e3c86a3065ce0e8b320",
+          "sample_id": "DB_schema_abbreviation-02073-post",
+          "result": {
+            "status": "executed",
+            "sql": "WITH language_counts AS (\n    SELECT country.cont, COUNT(DISTINCT countrylanguage.Language) AS language_count\n    FROM country\n    INNER JOIN countrylanguage ON country.Code = countrylanguage.CountryCode\n    GROUP BY country.cont\n)\nSELECT cont AS \"country.cont\", language_count\nFROM language_counts\nWHERE language_count = (SELECT MAX(language_count) FROM language_counts)\nORDER BY language_count DESC;",
+            "columns": [
+              "country.cont",
+              "language_count"
+            ],
+            "rows": [
+              [
+                "Africa",
+                215
+              ]
+            ]
+          },
+          "registration": {
+            "passed": true,
+            "id": "@course/RUN_f54f7c96d4e04e3c86a3065ce0e8b320"
+          },
+          "skill_sequence": [
+            "CD_EVIDENCE",
+            "CD_SAMPLE",
+            "CD_SAMPLE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ]
+        }
+      }
+    }
+  },
+  "records": {
+    "without": {
+      "started_utc": "2026-12-02T14:50:47.533526+00:00",
+      "calls": [
+        {
+          "stage": "planner",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Generate one course FlowEngine JSON object for the question. Copy the required flow id and name exactly.\nUse type flow, params [], results [{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}].\nUse a single unconditional serial chain from start to end with no branches. The supplied example shows the format.\nEach node is type event, has a distinct id, and uses a listed reference. Copy port name, type and notnull exactly and\nkeep the documented input order. Do not include the catalog's source annotation in a port. Omit scope fields.\nPredecessor inputs must bind directly to the preceding node's output with exactly the same name, type and nullability.\nLiteral ports table, column and term use notnull false and a String defaultValue. Only use current schema table/column\nnames and terms copied verbatim from the question. Do not put SQL or expected database values into the plan.\nDirect path: CD_GENERATE then CD_EXECUTE. Evidence path: CD_EVIDENCE, one or more evidence skills, then\nCD_GENERATE_EVIDENCE and CD_EXECUTE. Repeated probes append independent observations on their selected columns.\nUse CD_SEMANTICS for uncertain output shape, aggregation, duplicates, joins or sort direction. If useful, append\nCD_REVIEW then CD_FINALIZE after execution. Interpret the human workflow as guidance about dependencies and evidence.\nEvery route has source, target and condition \"true\". An optional strategies or models array must be empty."
+              },
+              {
+                "role": "user",
+                "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"question\":\"Which continent speaks the most languages?\",\"schema\":\"CREATE TABLE \\\"city\\\" (\\\"ID\\\" integer NOT NULL PRIMARY KEY AUTOINCREMENT,\\\"Name\\\" char(35) NOT NULL DEFAULT '',\\\"cntry_code\\\" char(3) NOT NULL DEFAULT '',\\\"District\\\" char(20) NOT NULL DEFAULT '',\\\"Population\\\" integer NOT NULL DEFAULT '0',FOREIGN KEY (\\\"cntry_code\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\\nCREATE TABLE \\\"country\\\" (\\\"Code\\\" char(3) NOT NULL DEFAULT '',\\\"Name\\\" char(52) NOT NULL DEFAULT '',\\\"cont\\\" text NOT NULL DEFAULT 'Asia',\\\"Region\\\" char(26) NOT NULL DEFAULT '',\\\"SurfaceArea\\\" float(10,2) NOT NULL DEFAULT '0.00',\\\"IndepYear\\\" integer DEFAULT NULL,\\\"popn\\\" integer NOT NULL DEFAULT '0',\\\"le\\\" float(3,1) DEFAULT NULL,\\\"GNP\\\" float(10,2) DEFAULT NULL,\\\"GNPOld\\\" float(10,2) DEFAULT NULL,\\\"LocalName\\\" char(45) NOT NULL DEFAULT '',\\\"GovernmentForm\\\" char(45) NOT NULL DEFAULT '',\\\"hos\\\" char(60) DEFAULT NULL,\\\"Capital\\\" integer DEFAULT NULL,\\\"Code2\\\" char(2) NOT NULL DEFAULT '',PRIMARY KEY (\\\"Code\\\"))\\nCREATE TABLE \\\"countrylanguage\\\" (\\\"CountryCode\\\" char(3) NOT NULL DEFAULT '',\\\"Language\\\" char(30) NOT NULL DEFAULT '',\\\"ofcl\\\" text NOT NULL DEFAULT 'F',\\\"pct\\\" float(4,1) NOT NULL DEFAULT '0.0',PRIMARY KEY (\\\"CountryCode\\\",\\\"Language\\\"),FOREIGN KEY (\\\"CountryCode\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\"}\nRegistered example\n{\"id\": \"@course/DR_SPIDER_EXAMPLE\", \"models\": [], \"name\": \"DR_SPIDER_EXAMPLE\", \"nodes\": [{\"id\": \"generate\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}, {\"id\": \"execute\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}], \"params\": [], \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"routes\": [{\"condition\": \"true\", \"source\": \"start\", \"target\": \"generate\"}, {\"condition\": \"true\", \"source\": \"generate\", \"target\": \"execute\"}, {\"condition\": \"true\", \"source\": \"execute\", \"target\": \"end\"}], \"strategies\": [], \"type\": \"flow\"}\nSkill catalog\n[{\"description\": \"Start an empty serial evidence list.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_EVIDENCE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append common values, types and counts from one schema column.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_SAMPLE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append exact or normalized matches or bounded same-column candidates for a verbatim term.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"term\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_LOOKUP\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append a schema-grounded interpretation of requested output columns, count grain, joins and sorting.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_SEMANTICS\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a read-only SQLite query from the question and schema.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a SQLite query using all accumulated evidence.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_GENERATE_EVIDENCE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Execute the SQLite query and attach its actual rows to the result.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Review the SQL and execution evidence once. Propose keep, revise, or clarify.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"result\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_REVIEW\", \"results\": [{\"name\": \"decision\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Keep the original result or execute the single reviewed correction.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"decision\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_FINALIZE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}]"
+              }
+            ]
+          },
+          "elapsed_s": 8.16,
+          "response": {
+            "id": "resp_0afc382256f10827016b103062b3ec87d0b2df625abbe45670",
+            "object": "chat.completion",
+            "created": 1796223081,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"models\":[],\"strategies\":[],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}]}"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 8948,
+              "completion_tokens": 485,
+              "total_tokens": 9433,
+              "completion_tokens_details": {
+                "reasoning_tokens": 172
+              }
+            },
+            "service_tier": "auto"
+          }
+        },
+        {
+          "stage": "semantics",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Infer the query contract from the question and schema. Return JSON with output, count_grain, joins, distinctness, sorting and uncertainties. Distinguish output columns from filter columns and do not invent stored values or SQL. Treat earlier evidence as observations."
+              },
+              {
+                "role": "user",
+                "content": "{\"query\":{\"question\":\"Which continent speaks the most languages?\",\"schema\":\"CREATE TABLE \\\"city\\\" (\\\"ID\\\" integer NOT NULL PRIMARY KEY AUTOINCREMENT,\\\"Name\\\" char(35) NOT NULL DEFAULT '',\\\"cntry_code\\\" char(3) NOT NULL DEFAULT '',\\\"District\\\" char(20) NOT NULL DEFAULT '',\\\"Population\\\" integer NOT NULL DEFAULT '0',FOREIGN KEY (\\\"cntry_code\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\\nCREATE TABLE \\\"country\\\" (\\\"Code\\\" char(3) NOT NULL DEFAULT '',\\\"Name\\\" char(52) NOT NULL DEFAULT '',\\\"cont\\\" text NOT NULL DEFAULT 'Asia',\\\"Region\\\" char(26) NOT NULL DEFAULT '',\\\"SurfaceArea\\\" float(10,2) NOT NULL DEFAULT '0.00',\\\"IndepYear\\\" integer DEFAULT NULL,\\\"popn\\\" integer NOT NULL DEFAULT '0',\\\"le\\\" float(3,1) DEFAULT NULL,\\\"GNP\\\" float(10,2) DEFAULT NULL,\\\"GNPOld\\\" float(10,2) DEFAULT NULL,\\\"LocalName\\\" char(45) NOT NULL DEFAULT '',\\\"GovernmentForm\\\" char(45) NOT NULL DEFAULT '',\\\"hos\\\" char(60) DEFAULT NULL,\\\"Capital\\\" integer DEFAULT NULL,\\\"Code2\\\" char(2) NOT NULL DEFAULT '',PRIMARY KEY (\\\"Code\\\"))\\nCREATE TABLE \\\"countrylanguage\\\" (\\\"CountryCode\\\" char(3) NOT NULL DEFAULT '',\\\"Language\\\" char(30) NOT NULL DEFAULT '',\\\"ofcl\\\" text NOT NULL DEFAULT 'F',\\\"pct\\\" float(4,1) NOT NULL DEFAULT '0.0',PRIMARY KEY (\\\"CountryCode\\\",\\\"Language\\\"),FOREIGN KEY (\\\"CountryCode\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\"},\"evidence\":[]}"
+              }
+            ]
+          },
+          "elapsed_s": 10.585,
+          "response": {
+            "id": "resp_0302853bd21ef869016b10306acf7087d088bf8b3ce51420cd",
+            "object": "chat.completion",
+            "created": 1796223091,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "{\"output\":{\"columns\":[{\"name\":\"continent\",\"source\":\"country.cont\",\"role\":\"answer\"}],\"grain\":\"continent with the highest language count\"},\"count_grain\":\"Distinct countrylanguage.Language values per country.cont, counted once per continent even when recorded for multiple countries there.\",\"joins\":[{\"from\":\"country.Code\",\"to\":\"countrylanguage.CountryCode\",\"type\":\"inner\",\"purpose\":\"Associate recorded languages with continents.\"}],\"distinctness\":\"Deduplicate languages within each continent; do not count country-language rows as separate languages.\",\"sorting\":\"Rank continents by distinct language count descending; return the highest-ranked continent. Tie handling is unspecified.\",\"uncertainties\":[\"No data is provided, so the winning continent cannot be identified.\",\"'Speaks' could imply filtering to countrylanguage.pct > 0, but the question specifies no such filter; ofcl is likewise not a filter.\",\"The question does not specify whether all tied continents should be returned.\"]}",
+                  "reasoning_content": "**Preparing continent language counts**"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 7497,
+              "completion_tokens": 539,
+              "total_tokens": 8036,
+              "completion_tokens_details": {
+                "reasoning_tokens": 350
+              }
+            },
+            "service_tier": "auto"
+          }
+        },
+        {
+          "stage": "generate",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Generate exactly one read-only SQLite SELECT or WITH query. Return SQL only. Respect the requested output columns, result grain, distinctness and sort order. Treat evidence as observations. Use matching values only when their meaning fits; an empty result can be valid."
+              },
+              {
+                "role": "user",
+                "content": "{\"query\":{\"question\":\"Which continent speaks the most languages?\",\"schema\":\"CREATE TABLE \\\"city\\\" (\\\"ID\\\" integer NOT NULL PRIMARY KEY AUTOINCREMENT,\\\"Name\\\" char(35) NOT NULL DEFAULT '',\\\"cntry_code\\\" char(3) NOT NULL DEFAULT '',\\\"District\\\" char(20) NOT NULL DEFAULT '',\\\"Population\\\" integer NOT NULL DEFAULT '0',FOREIGN KEY (\\\"cntry_code\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\\nCREATE TABLE \\\"country\\\" (\\\"Code\\\" char(3) NOT NULL DEFAULT '',\\\"Name\\\" char(52) NOT NULL DEFAULT '',\\\"cont\\\" text NOT NULL DEFAULT 'Asia',\\\"Region\\\" char(26) NOT NULL DEFAULT '',\\\"SurfaceArea\\\" float(10,2) NOT NULL DEFAULT '0.00',\\\"IndepYear\\\" integer DEFAULT NULL,\\\"popn\\\" integer NOT NULL DEFAULT '0',\\\"le\\\" float(3,1) DEFAULT NULL,\\\"GNP\\\" float(10,2) DEFAULT NULL,\\\"GNPOld\\\" float(10,2) DEFAULT NULL,\\\"LocalName\\\" char(45) NOT NULL DEFAULT '',\\\"GovernmentForm\\\" char(45) NOT NULL DEFAULT '',\\\"hos\\\" char(60) DEFAULT NULL,\\\"Capital\\\" integer DEFAULT NULL,\\\"Code2\\\" char(2) NOT NULL DEFAULT '',PRIMARY KEY (\\\"Code\\\"))\\nCREATE TABLE \\\"countrylanguage\\\" (\\\"CountryCode\\\" char(3) NOT NULL DEFAULT '',\\\"Language\\\" char(30) NOT NULL DEFAULT '',\\\"ofcl\\\" text NOT NULL DEFAULT 'F',\\\"pct\\\" float(4,1) NOT NULL DEFAULT '0.0',PRIMARY KEY (\\\"CountryCode\\\",\\\"Language\\\"),FOREIGN KEY (\\\"CountryCode\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\"},\"evidence\":[{\"kind\":\"query_contract\",\"contract\":{\"output\":{\"columns\":[{\"name\":\"continent\",\"source\":\"country.cont\",\"role\":\"answer\"}],\"grain\":\"continent with the highest language count\"},\"count_grain\":\"Distinct countrylanguage.Language values per country.cont, counted once per continent even when recorded for multiple countries there.\",\"joins\":[{\"from\":\"country.Code\",\"to\":\"countrylanguage.CountryCode\",\"type\":\"inner\",\"purpose\":\"Associate recorded languages with continents.\"}],\"distinctness\":\"Deduplicate languages within each continent; do not count country-language rows as separate languages.\",\"sorting\":\"Rank continents by distinct language count descending; return the highest-ranked continent. Tie handling is unspecified.\",\"uncertainties\":[\"No data is provided, so the winning continent cannot be identified.\",\"'Speaks' could imply filtering to countrylanguage.pct > 0, but the question specifies no such filter; ofcl is likewise not a filter.\",\"The question does not specify whether all tied continents should be returned.\"]}}]}"
+              }
+            ]
+          },
+          "elapsed_s": 7.543,
+          "response": {
+            "id": "resp_085087c7fbe60658016b10307568c887d08d928598acecfe8f",
+            "object": "chat.completion",
+            "created": 1796223099,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "SELECT c.cont AS continent\nFROM country AS c\nJOIN countrylanguage AS cl ON cl.CountryCode = c.Code\nGROUP BY c.cont\nORDER BY COUNT(DISTINCT cl.Language) DESC\nLIMIT 1;"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 7803,
+              "completion_tokens": 394,
+              "total_tokens": 8197,
+              "completion_tokens_details": {
+                "reasoning_tokens": 350
+              }
+            },
+            "service_tier": "auto"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "node": "evidence",
+          "skill": "CD_EVIDENCE",
+          "inputs": {},
+          "output": [],
+          "elapsed_s": 0.0
+        },
+        {
+          "node": "semantics",
+          "skill": "CD_SEMANTICS",
+          "inputs": {
+            "evidence": []
+          },
+          "output": [
+            {
+              "kind": "query_contract",
+              "contract": {
+                "output": {
+                  "columns": [
+                    {
+                      "name": "continent",
+                      "source": "country.cont",
+                      "role": "answer"
+                    }
+                  ],
+                  "grain": "continent with the highest language count"
+                },
+                "count_grain": "Distinct countrylanguage.Language values per country.cont, counted once per continent even when recorded for multiple countries there.",
+                "joins": [
+                  {
+                    "from": "country.Code",
+                    "to": "countrylanguage.CountryCode",
+                    "type": "inner",
+                    "purpose": "Associate recorded languages with continents."
+                  }
+                ],
+                "distinctness": "Deduplicate languages within each continent; do not count country-language rows as separate languages.",
+                "sorting": "Rank continents by distinct language count descending; return the highest-ranked continent. Tie handling is unspecified.",
+                "uncertainties": [
+                  "No data is provided, so the winning continent cannot be identified.",
+                  "'Speaks' could imply filtering to countrylanguage.pct > 0, but the question specifies no such filter; ofcl is likewise not a filter.",
+                  "The question does not specify whether all tied continents should be returned."
+                ]
+              }
+            }
+          ],
+          "elapsed_s": 10.587
+        },
+        {
+          "node": "generate",
+          "skill": "CD_GENERATE_EVIDENCE",
+          "inputs": {
+            "evidence": [
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": {
+                    "columns": [
+                      {
+                        "name": "continent",
+                        "source": "country.cont",
+                        "role": "answer"
+                      }
+                    ],
+                    "grain": "continent with the highest language count"
+                  },
+                  "count_grain": "Distinct countrylanguage.Language values per country.cont, counted once per continent even when recorded for multiple countries there.",
+                  "joins": [
+                    {
+                      "from": "country.Code",
+                      "to": "countrylanguage.CountryCode",
+                      "type": "inner",
+                      "purpose": "Associate recorded languages with continents."
+                    }
+                  ],
+                  "distinctness": "Deduplicate languages within each continent; do not count country-language rows as separate languages.",
+                  "sorting": "Rank continents by distinct language count descending; return the highest-ranked continent. Tie handling is unspecified.",
+                  "uncertainties": [
+                    "No data is provided, so the winning continent cannot be identified.",
+                    "'Speaks' could imply filtering to countrylanguage.pct > 0, but the question specifies no such filter; ofcl is likewise not a filter.",
+                    "The question does not specify whether all tied continents should be returned."
+                  ]
+                }
+              }
+            ]
+          },
+          "output": {
+            "sql": "SELECT c.cont AS continent\nFROM country AS c\nJOIN countrylanguage AS cl ON cl.CountryCode = c.Code\nGROUP BY c.cont\nORDER BY COUNT(DISTINCT cl.Language) DESC\nLIMIT 1;",
+            "evidence": [
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": {
+                    "columns": [
+                      {
+                        "name": "continent",
+                        "source": "country.cont",
+                        "role": "answer"
+                      }
+                    ],
+                    "grain": "continent with the highest language count"
+                  },
+                  "count_grain": "Distinct countrylanguage.Language values per country.cont, counted once per continent even when recorded for multiple countries there.",
+                  "joins": [
+                    {
+                      "from": "country.Code",
+                      "to": "countrylanguage.CountryCode",
+                      "type": "inner",
+                      "purpose": "Associate recorded languages with continents."
+                    }
+                  ],
+                  "distinctness": "Deduplicate languages within each continent; do not count country-language rows as separate languages.",
+                  "sorting": "Rank continents by distinct language count descending; return the highest-ranked continent. Tie handling is unspecified.",
+                  "uncertainties": [
+                    "No data is provided, so the winning continent cannot be identified.",
+                    "'Speaks' could imply filtering to countrylanguage.pct > 0, but the question specifies no such filter; ofcl is likewise not a filter.",
+                    "The question does not specify whether all tied continents should be returned."
+                  ]
+                }
+              }
+            ]
+          },
+          "elapsed_s": 7.546
+        },
+        {
+          "node": "execute",
+          "skill": "CD_EXECUTE",
+          "inputs": {
+            "sql": {
+              "sql": "SELECT c.cont AS continent\nFROM country AS c\nJOIN countrylanguage AS cl ON cl.CountryCode = c.Code\nGROUP BY c.cont\nORDER BY COUNT(DISTINCT cl.Language) DESC\nLIMIT 1;",
+              "evidence": [
+                {
+                  "kind": "query_contract",
+                  "contract": {
+                    "output": {
+                      "columns": [
+                        {
+                          "name": "continent",
+                          "source": "country.cont",
+                          "role": "answer"
+                        }
+                      ],
+                      "grain": "continent with the highest language count"
+                    },
+                    "count_grain": "Distinct countrylanguage.Language values per country.cont, counted once per continent even when recorded for multiple countries there.",
+                    "joins": [
+                      {
+                        "from": "country.Code",
+                        "to": "countrylanguage.CountryCode",
+                        "type": "inner",
+                        "purpose": "Associate recorded languages with continents."
+                      }
+                    ],
+                    "distinctness": "Deduplicate languages within each continent; do not count country-language rows as separate languages.",
+                    "sorting": "Rank continents by distinct language count descending; return the highest-ranked continent. Tie handling is unspecified.",
+                    "uncertainties": [
+                      "No data is provided, so the winning continent cannot be identified.",
+                      "'Speaks' could imply filtering to countrylanguage.pct > 0, but the question specifies no such filter; ofcl is likewise not a filter.",
+                      "The question does not specify whether all tied continents should be returned."
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "output": {
+            "status": "executed",
+            "sql": "SELECT c.cont AS continent\nFROM country AS c\nJOIN countrylanguage AS cl ON cl.CountryCode = c.Code\nGROUP BY c.cont\nORDER BY COUNT(DISTINCT cl.Language) DESC\nLIMIT 1;",
+            "rows": [
+              [
+                "Africa"
+              ]
+            ],
+            "columns": [
+              "continent"
+            ],
+            "evidence": [
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": {
+                    "columns": [
+                      {
+                        "name": "continent",
+                        "source": "country.cont",
+                        "role": "answer"
+                      }
+                    ],
+                    "grain": "continent with the highest language count"
+                  },
+                  "count_grain": "Distinct countrylanguage.Language values per country.cont, counted once per continent even when recorded for multiple countries there.",
+                  "joins": [
+                    {
+                      "from": "country.Code",
+                      "to": "countrylanguage.CountryCode",
+                      "type": "inner",
+                      "purpose": "Associate recorded languages with continents."
+                    }
+                  ],
+                  "distinctness": "Deduplicate languages within each continent; do not count country-language rows as separate languages.",
+                  "sorting": "Rank continents by distinct language count descending; return the highest-ranked continent. Tie handling is unspecified.",
+                  "uncertainties": [
+                    "No data is provided, so the winning continent cannot be identified.",
+                    "'Speaks' could imply filtering to countrylanguage.pct > 0, but the question specifies no such filter; ofcl is likewise not a filter.",
+                    "The question does not specify whether all tied continents should be returned."
+                  ]
+                }
+              }
+            ]
+          },
+          "elapsed_s": 0.002
+        }
+      ],
+      "stage": "finished",
+      "run_id": "bf72c7ce24694d05ad8c37b023eb8276",
+      "data": {
+        "question": "Which continent speaks the most languages?",
+        "original_id": 743,
+        "side": "post",
+        "db_id": "world_1_1",
+        "database": "data\\DB_schema_abbreviation\\database_post_perturbation\\world_1_1\\world_1_1.sqlite",
+        "sample_id": "DB_schema_abbreviation-02073-post",
+        "database_sha256": "7044b095c52830792bd07d81d588587c6b284a99a4b6d6d64e720a4e654ff693",
+        "schema": "CREATE TABLE \"city\" (\"ID\" integer NOT NULL PRIMARY KEY AUTOINCREMENT,\"Name\" char(35) NOT NULL DEFAULT '',\"cntry_code\" char(3) NOT NULL DEFAULT '',\"District\" char(20) NOT NULL DEFAULT '',\"Population\" integer NOT NULL DEFAULT '0',FOREIGN KEY (\"cntry_code\") REFERENCES \"country\"(\"Code\"))\nCREATE TABLE \"country\" (\"Code\" char(3) NOT NULL DEFAULT '',\"Name\" char(52) NOT NULL DEFAULT '',\"cont\" text NOT NULL DEFAULT 'Asia',\"Region\" char(26) NOT NULL DEFAULT '',\"SurfaceArea\" float(10,2) NOT NULL DEFAULT '0.00',\"IndepYear\" integer DEFAULT NULL,\"popn\" integer NOT NULL DEFAULT '0',\"le\" float(3,1) DEFAULT NULL,\"GNP\" float(10,2) DEFAULT NULL,\"GNPOld\" float(10,2) DEFAULT NULL,\"LocalName\" char(45) NOT NULL DEFAULT '',\"GovernmentForm\" char(45) NOT NULL DEFAULT '',\"hos\" char(60) DEFAULT NULL,\"Capital\" integer DEFAULT NULL,\"Code2\" char(2) NOT NULL DEFAULT '',PRIMARY KEY (\"Code\"))\nCREATE TABLE \"countrylanguage\" (\"CountryCode\" char(3) NOT NULL DEFAULT '',\"Language\" char(30) NOT NULL DEFAULT '',\"ofcl\" text NOT NULL DEFAULT 'F',\"pct\" float(4,1) NOT NULL DEFAULT '0.0',PRIMARY KEY (\"CountryCode\",\"Language\"),FOREIGN KEY (\"CountryCode\") REFERENCES \"country\"(\"Code\"))"
+      },
+      "structure": null,
+      "validation": [
+        {
+          "attempt": 1,
+          "passed": true
+        }
+      ],
+      "flow_raw": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"models\":[],\"strategies\":[],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}]}",
+      "registered_flow": {
+        "id": "@course/RUN_bf72c7ce24694d05ad8c37b023eb8276",
+        "name": "DR_SPIDER_PLAN",
+        "type": "flow",
+        "params": [],
+        "results": [
+          {
+            "name": "result",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_bf72c7ce24694d05ad8c37b023eb8276/execute"
+          }
+        ],
+        "models": [],
+        "strategies": [],
+        "nodes": [
+          {
+            "id": "evidence",
+            "type": "event",
+            "reference": "CD_EVIDENCE",
+            "params": [],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_bf72c7ce24694d05ad8c37b023eb8276/evidence"
+              }
+            ]
+          },
+          {
+            "id": "semantics",
+            "type": "event",
+            "reference": "CD_SEMANTICS",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_bf72c7ce24694d05ad8c37b023eb8276/evidence"
+              }
+            ],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_bf72c7ce24694d05ad8c37b023eb8276/semantics"
+              }
+            ]
+          },
+          {
+            "id": "generate",
+            "type": "event",
+            "reference": "CD_GENERATE_EVIDENCE",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_bf72c7ce24694d05ad8c37b023eb8276/semantics"
+              }
+            ],
+            "results": [
+              {
+                "name": "sql",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_bf72c7ce24694d05ad8c37b023eb8276/generate"
+              }
+            ]
+          },
+          {
+            "id": "execute",
+            "type": "event",
+            "reference": "CD_EXECUTE",
+            "params": [
+              {
+                "name": "sql",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_bf72c7ce24694d05ad8c37b023eb8276/generate"
+              }
+            ],
+            "results": [
+              {
+                "name": "result",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_bf72c7ce24694d05ad8c37b023eb8276/execute"
+              }
+            ]
+          }
+        ],
+        "routes": [
+          {
+            "source": "start",
+            "target": "evidence",
+            "condition": "true"
+          },
+          {
+            "source": "evidence",
+            "target": "semantics",
+            "condition": "true"
+          },
+          {
+            "source": "semantics",
+            "target": "generate",
+            "condition": "true"
+          },
+          {
+            "source": "generate",
+            "target": "execute",
+            "condition": "true"
+          },
+          {
+            "source": "execute",
+            "target": "end",
+            "condition": "true"
+          }
+        ]
+      },
+      "registration": {
+        "passed": true,
+        "id": "@course/RUN_bf72c7ce24694d05ad8c37b023eb8276"
+      },
+      "final": {
+        "status": "executed",
+        "sql": "SELECT c.cont AS continent\nFROM country AS c\nJOIN countrylanguage AS cl ON cl.CountryCode = c.Code\nGROUP BY c.cont\nORDER BY COUNT(DISTINCT cl.Language) DESC\nLIMIT 1;",
+        "rows": [
+          [
+            "Africa"
+          ]
+        ],
+        "columns": [
+          "continent"
+        ],
+        "evidence": [
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": {
+                "columns": [
+                  {
+                    "name": "continent",
+                    "source": "country.cont",
+                    "role": "answer"
+                  }
+                ],
+                "grain": "continent with the highest language count"
+              },
+              "count_grain": "Distinct countrylanguage.Language values per country.cont, counted once per continent even when recorded for multiple countries there.",
+              "joins": [
+                {
+                  "from": "country.Code",
+                  "to": "countrylanguage.CountryCode",
+                  "type": "inner",
+                  "purpose": "Associate recorded languages with continents."
+                }
+              ],
+              "distinctness": "Deduplicate languages within each continent; do not count country-language rows as separate languages.",
+              "sorting": "Rank continents by distinct language count descending; return the highest-ranked continent. Tie handling is unspecified.",
+              "uncertainties": [
+                "No data is provided, so the winning continent cannot be identified.",
+                "'Speaks' could imply filtering to countrylanguage.pct > 0, but the question specifies no such filter; ofcl is likewise not a filter.",
+                "The question does not specify whether all tied continents should be returned."
+              ]
+            }
+          }
+        ]
+      },
+      "finished_utc": "2026-12-02T14:51:14.013840+00:00"
+    },
+    "retrieved": {
+      "started_utc": "2026-12-02T14:50:02.422754+00:00",
+      "calls": [
+        {
+          "stage": "planner",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Generate one course FlowEngine JSON object for the question. Copy the required flow id and name exactly.\nUse type flow, params [], results [{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}].\nUse a single unconditional serial chain from start to end with no branches. The supplied example shows the format.\nEach node is type event, has a distinct id, and uses a listed reference. Copy port name, type and notnull exactly and\nkeep the documented input order. Do not include the catalog's source annotation in a port. Omit scope fields.\nPredecessor inputs must bind directly to the preceding node's output with exactly the same name, type and nullability.\nLiteral ports table, column and term use notnull false and a String defaultValue. Only use current schema table/column\nnames and terms copied verbatim from the question. Do not put SQL or expected database values into the plan.\nDirect path: CD_GENERATE then CD_EXECUTE. Evidence path: CD_EVIDENCE, one or more evidence skills, then\nCD_GENERATE_EVIDENCE and CD_EXECUTE. Repeated probes append independent observations on their selected columns.\nUse CD_SEMANTICS for uncertain output shape, aggregation, duplicates, joins or sort direction. If useful, append\nCD_REVIEW then CD_FINALIZE after execution. Interpret the human workflow as guidance about dependencies and evidence.\nEvery route has source, target and condition \"true\". An optional strategies or models array must be empty."
+              },
+              {
+                "role": "user",
+                "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"question\":\"Which continent speaks the most languages?\",\"schema\":\"CREATE TABLE \\\"city\\\" (\\\"ID\\\" integer NOT NULL PRIMARY KEY AUTOINCREMENT,\\\"Name\\\" char(35) NOT NULL DEFAULT '',\\\"cntry_code\\\" char(3) NOT NULL DEFAULT '',\\\"District\\\" char(20) NOT NULL DEFAULT '',\\\"Population\\\" integer NOT NULL DEFAULT '0',FOREIGN KEY (\\\"cntry_code\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\\nCREATE TABLE \\\"country\\\" (\\\"Code\\\" char(3) NOT NULL DEFAULT '',\\\"Name\\\" char(52) NOT NULL DEFAULT '',\\\"cont\\\" text NOT NULL DEFAULT 'Asia',\\\"Region\\\" char(26) NOT NULL DEFAULT '',\\\"SurfaceArea\\\" float(10,2) NOT NULL DEFAULT '0.00',\\\"IndepYear\\\" integer DEFAULT NULL,\\\"popn\\\" integer NOT NULL DEFAULT '0',\\\"le\\\" float(3,1) DEFAULT NULL,\\\"GNP\\\" float(10,2) DEFAULT NULL,\\\"GNPOld\\\" float(10,2) DEFAULT NULL,\\\"LocalName\\\" char(45) NOT NULL DEFAULT '',\\\"GovernmentForm\\\" char(45) NOT NULL DEFAULT '',\\\"hos\\\" char(60) DEFAULT NULL,\\\"Capital\\\" integer DEFAULT NULL,\\\"Code2\\\" char(2) NOT NULL DEFAULT '',PRIMARY KEY (\\\"Code\\\"))\\nCREATE TABLE \\\"countrylanguage\\\" (\\\"CountryCode\\\" char(3) NOT NULL DEFAULT '',\\\"Language\\\" char(30) NOT NULL DEFAULT '',\\\"ofcl\\\" text NOT NULL DEFAULT 'F',\\\"pct\\\" float(4,1) NOT NULL DEFAULT '0.0',PRIMARY KEY (\\\"CountryCode\\\",\\\"Language\\\"),FOREIGN KEY (\\\"CountryCode\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\"}\nRegistered example\n{\"id\": \"@course/DR_SPIDER_EXAMPLE\", \"models\": [], \"name\": \"DR_SPIDER_EXAMPLE\", \"nodes\": [{\"id\": \"generate\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}, {\"id\": \"execute\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}], \"params\": [], \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"routes\": [{\"condition\": \"true\", \"source\": \"start\", \"target\": \"generate\"}, {\"condition\": \"true\", \"source\": \"generate\", \"target\": \"execute\"}, {\"condition\": \"true\", \"source\": \"execute\", \"target\": \"end\"}], \"strategies\": [], \"type\": \"flow\"}\nSkill catalog\n[{\"description\": \"Start an empty serial evidence list.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_EVIDENCE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append common values, types and counts from one schema column.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_SAMPLE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append exact or normalized matches or bounded same-column candidates for a verbatim term.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"term\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_LOOKUP\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append a schema-grounded interpretation of requested output columns, count grain, joins and sorting.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_SEMANTICS\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a read-only SQLite query from the question and schema.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a SQLite query using all accumulated evidence.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_GENERATE_EVIDENCE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Execute the SQLite query and attach its actual rows to the result.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Review the SQL and execution evidence once. Propose keep, revise, or clarify.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"result\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_REVIEW\", \"results\": [{\"name\": \"decision\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Keep the original result or execute the single reviewed correction.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"decision\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_FINALIZE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}]\nHuman workflow structure\n{\"dependencies\": [{\"source\": \"intent\", \"target\": \"inspect\"}, {\"source\": \"inspect\", \"target\": \"policy\"}, {\"source\": \"policy\", \"target\": \"generate\"}, {\"source\": \"generate\", \"target\": \"execute\"}], \"nodes\": [{\"id\": \"intent\", \"kind\": \"top_n_intent_v4\"}, {\"id\": \"inspect\", \"kind\": \"top_n_inspect_v4\"}, {\"id\": \"policy\", \"kind\": \"top_n_policy_v4\"}, {\"id\": \"generate\", \"kind\": \"top_n_generate_v4\"}, {\"id\": \"execute\", \"kind\": \"top_n_execute_v4\"}], \"planning_note\": \"Check the ranking grain, repeated records, requested sort direction and the role of the limit.\", \"source_id\": \"case7\"}"
+              }
+            ]
+          },
+          "elapsed_s": 10.803,
+          "response": {
+            "id": "resp_03880a9461449e1e016b1030357dd887d082d2f6d2f722ef32",
+            "object": "chat.completion",
+            "created": 1796223039,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"models\":[],\"strategies\":[],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"sample_cont\",\"type\":\"event\",\"reference\":\"CD_SAMPLE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"country\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"cont\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"sample_language\",\"type\":\"event\",\"reference\":\"CD_SAMPLE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"countrylanguage\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Language\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"sample_cont\",\"condition\":\"true\"},{\"source\":\"sample_cont\",\"target\":\"sample_language\",\"condition\":\"true\"},{\"source\":\"sample_language\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}]}",
+                  "reasoning_content": "**Selecting evidence samples**"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 9127,
+              "completion_tokens": 740,
+              "total_tokens": 9867,
+              "completion_tokens_details": {
+                "reasoning_tokens": 226
+              }
+            },
+            "service_tier": "auto"
+          }
+        },
+        {
+          "stage": "semantics",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Infer the query contract from the question and schema. Return JSON with output, count_grain, joins, distinctness, sorting and uncertainties. Distinguish output columns from filter columns and do not invent stored values or SQL. Treat earlier evidence as observations."
+              },
+              {
+                "role": "user",
+                "content": "{\"query\":{\"question\":\"Which continent speaks the most languages?\",\"schema\":\"CREATE TABLE \\\"city\\\" (\\\"ID\\\" integer NOT NULL PRIMARY KEY AUTOINCREMENT,\\\"Name\\\" char(35) NOT NULL DEFAULT '',\\\"cntry_code\\\" char(3) NOT NULL DEFAULT '',\\\"District\\\" char(20) NOT NULL DEFAULT '',\\\"Population\\\" integer NOT NULL DEFAULT '0',FOREIGN KEY (\\\"cntry_code\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\\nCREATE TABLE \\\"country\\\" (\\\"Code\\\" char(3) NOT NULL DEFAULT '',\\\"Name\\\" char(52) NOT NULL DEFAULT '',\\\"cont\\\" text NOT NULL DEFAULT 'Asia',\\\"Region\\\" char(26) NOT NULL DEFAULT '',\\\"SurfaceArea\\\" float(10,2) NOT NULL DEFAULT '0.00',\\\"IndepYear\\\" integer DEFAULT NULL,\\\"popn\\\" integer NOT NULL DEFAULT '0',\\\"le\\\" float(3,1) DEFAULT NULL,\\\"GNP\\\" float(10,2) DEFAULT NULL,\\\"GNPOld\\\" float(10,2) DEFAULT NULL,\\\"LocalName\\\" char(45) NOT NULL DEFAULT '',\\\"GovernmentForm\\\" char(45) NOT NULL DEFAULT '',\\\"hos\\\" char(60) DEFAULT NULL,\\\"Capital\\\" integer DEFAULT NULL,\\\"Code2\\\" char(2) NOT NULL DEFAULT '',PRIMARY KEY (\\\"Code\\\"))\\nCREATE TABLE \\\"countrylanguage\\\" (\\\"CountryCode\\\" char(3) NOT NULL DEFAULT '',\\\"Language\\\" char(30) NOT NULL DEFAULT '',\\\"ofcl\\\" text NOT NULL DEFAULT 'F',\\\"pct\\\" float(4,1) NOT NULL DEFAULT '0.0',PRIMARY KEY (\\\"CountryCode\\\",\\\"Language\\\"),FOREIGN KEY (\\\"CountryCode\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\"},\"evidence\":[{\"table\":\"country\",\"column\":\"cont\",\"status\":\"observed\",\"values\":[{\"value\":\"Africa\",\"type\":\"text\",\"count\":58},{\"value\":\"Asia\",\"type\":\"text\",\"count\":51},{\"value\":\"Europe\",\"type\":\"text\",\"count\":46},{\"value\":\"North America\",\"type\":\"text\",\"count\":37},{\"value\":\"Oceania\",\"type\":\"text\",\"count\":28},{\"value\":\"South America\",\"type\":\"text\",\"count\":14}]},{\"table\":\"countrylanguage\",\"column\":\"Language\",\"status\":\"observed\",\"values\":[{\"value\":\"English\",\"type\":\"text\",\"count\":60},{\"value\":\"Arabic\",\"type\":\"text\",\"count\":33},{\"value\":\"Spanish\",\"type\":\"text\",\"count\":28},{\"value\":\"French\",\"type\":\"text\",\"count\":25},{\"value\":\"Chinese\",\"type\":\"text\",\"count\":19},{\"value\":\"German\",\"type\":\"text\",\"count\":19}]}]}"
+              }
+            ]
+          },
+          "elapsed_s": 5.642,
+          "response": {
+            "id": "resp_0b883d40582b14ec016b103040496487d2869b445a514c41b3",
+            "object": "chat.completion",
+            "created": 1796223044,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "{\"output\":{\"columns\":[\"country.cont\",\"language_count\"],\"result\":\"Continent(s) with the highest number of distinct languages\"},\"count_grain\":\"Count distinct countrylanguage.Language per country.cont; return the maximum count, including ties.\",\"joins\":[{\"from\":\"country.Code\",\"to\":\"countrylanguage.CountryCode\",\"type\":\"inner\"}],\"distinctness\":\"Deduplicate languages across countries within each continent; a language may count once in each continent where it occurs.\",\"sorting\":\"Descending by language_count; retain all continents tied for first.\",\"uncertainties\":[\"'Speaks' is interpreted as any listed language, regardless of countrylanguage.ofcl or pct; neither column is a requested filter.\",\"Observed continent and language values are examples, not exhaustive counts or evidence of which continent leads.\"]}"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 7702,
+              "completion_tokens": 322,
+              "total_tokens": 8024,
+              "completion_tokens_details": {
+                "reasoning_tokens": 165
+              }
+            },
+            "service_tier": "auto"
+          }
+        },
+        {
+          "stage": "generate",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Generate exactly one read-only SQLite SELECT or WITH query. Return SQL only. Respect the requested output columns, result grain, distinctness and sort order. Treat evidence as observations. Use matching values only when their meaning fits; an empty result can be valid."
+              },
+              {
+                "role": "user",
+                "content": "{\"query\":{\"question\":\"Which continent speaks the most languages?\",\"schema\":\"CREATE TABLE \\\"city\\\" (\\\"ID\\\" integer NOT NULL PRIMARY KEY AUTOINCREMENT,\\\"Name\\\" char(35) NOT NULL DEFAULT '',\\\"cntry_code\\\" char(3) NOT NULL DEFAULT '',\\\"District\\\" char(20) NOT NULL DEFAULT '',\\\"Population\\\" integer NOT NULL DEFAULT '0',FOREIGN KEY (\\\"cntry_code\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\\nCREATE TABLE \\\"country\\\" (\\\"Code\\\" char(3) NOT NULL DEFAULT '',\\\"Name\\\" char(52) NOT NULL DEFAULT '',\\\"cont\\\" text NOT NULL DEFAULT 'Asia',\\\"Region\\\" char(26) NOT NULL DEFAULT '',\\\"SurfaceArea\\\" float(10,2) NOT NULL DEFAULT '0.00',\\\"IndepYear\\\" integer DEFAULT NULL,\\\"popn\\\" integer NOT NULL DEFAULT '0',\\\"le\\\" float(3,1) DEFAULT NULL,\\\"GNP\\\" float(10,2) DEFAULT NULL,\\\"GNPOld\\\" float(10,2) DEFAULT NULL,\\\"LocalName\\\" char(45) NOT NULL DEFAULT '',\\\"GovernmentForm\\\" char(45) NOT NULL DEFAULT '',\\\"hos\\\" char(60) DEFAULT NULL,\\\"Capital\\\" integer DEFAULT NULL,\\\"Code2\\\" char(2) NOT NULL DEFAULT '',PRIMARY KEY (\\\"Code\\\"))\\nCREATE TABLE \\\"countrylanguage\\\" (\\\"CountryCode\\\" char(3) NOT NULL DEFAULT '',\\\"Language\\\" char(30) NOT NULL DEFAULT '',\\\"ofcl\\\" text NOT NULL DEFAULT 'F',\\\"pct\\\" float(4,1) NOT NULL DEFAULT '0.0',PRIMARY KEY (\\\"CountryCode\\\",\\\"Language\\\"),FOREIGN KEY (\\\"CountryCode\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\"},\"evidence\":[{\"table\":\"country\",\"column\":\"cont\",\"status\":\"observed\",\"values\":[{\"value\":\"Africa\",\"type\":\"text\",\"count\":58},{\"value\":\"Asia\",\"type\":\"text\",\"count\":51},{\"value\":\"Europe\",\"type\":\"text\",\"count\":46},{\"value\":\"North America\",\"type\":\"text\",\"count\":37},{\"value\":\"Oceania\",\"type\":\"text\",\"count\":28},{\"value\":\"South America\",\"type\":\"text\",\"count\":14}]},{\"table\":\"countrylanguage\",\"column\":\"Language\",\"status\":\"observed\",\"values\":[{\"value\":\"English\",\"type\":\"text\",\"count\":60},{\"value\":\"Arabic\",\"type\":\"text\",\"count\":33},{\"value\":\"Spanish\",\"type\":\"text\",\"count\":28},{\"value\":\"French\",\"type\":\"text\",\"count\":25},{\"value\":\"Chinese\",\"type\":\"text\",\"count\":19},{\"value\":\"German\",\"type\":\"text\",\"count\":19}]},{\"kind\":\"query_contract\",\"contract\":{\"output\":{\"columns\":[\"country.cont\",\"language_count\"],\"result\":\"Continent(s) with the highest number of distinct languages\"},\"count_grain\":\"Count distinct countrylanguage.Language per country.cont; return the maximum count, including ties.\",\"joins\":[{\"from\":\"country.Code\",\"to\":\"countrylanguage.CountryCode\",\"type\":\"inner\"}],\"distinctness\":\"Deduplicate languages across countries within each continent; a language may count once in each continent where it occurs.\",\"sorting\":\"Descending by language_count; retain all continents tied for first.\",\"uncertainties\":[\"'Speaks' is interpreted as any listed language, regardless of countrylanguage.ofcl or pct; neither column is a requested filter.\",\"Observed continent and language values are examples, not exhaustive counts or evidence of which continent leads.\"]}}]}"
+              }
+            ]
+          },
+          "elapsed_s": 4.569,
+          "response": {
+            "id": "resp_0dd665def828c21e016b103045e01487d2954b1d3b21ac64d0",
+            "object": "chat.completion",
+            "created": 1796223049,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "WITH language_counts AS (\n    SELECT country.cont, COUNT(DISTINCT countrylanguage.Language) AS language_count\n    FROM country\n    INNER JOIN countrylanguage ON country.Code = countrylanguage.CountryCode\n    GROUP BY country.cont\n)\nSELECT cont AS \"country.cont\", language_count\nFROM language_counts\nWHERE language_count = (SELECT MAX(language_count) FROM language_counts)\nORDER BY language_count DESC;",
+                  "reasoning_content": "**Writing SQL query**"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 7956,
+              "completion_tokens": 258,
+              "total_tokens": 8214,
+              "completion_tokens_details": {
+                "reasoning_tokens": 177
+              }
+            },
+            "service_tier": "auto"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "node": "evidence",
+          "skill": "CD_EVIDENCE",
+          "inputs": {},
+          "output": [],
+          "elapsed_s": 0.0
+        },
+        {
+          "node": "sample_cont",
+          "skill": "CD_SAMPLE",
+          "inputs": {
+            "evidence": [],
+            "table": "country",
+            "column": "cont"
+          },
+          "output": [
+            {
+              "table": "country",
+              "column": "cont",
+              "status": "observed",
+              "values": [
+                {
+                  "value": "Africa",
+                  "type": "text",
+                  "count": 58
+                },
+                {
+                  "value": "Asia",
+                  "type": "text",
+                  "count": 51
+                },
+                {
+                  "value": "Europe",
+                  "type": "text",
+                  "count": 46
+                },
+                {
+                  "value": "North America",
+                  "type": "text",
+                  "count": 37
+                },
+                {
+                  "value": "Oceania",
+                  "type": "text",
+                  "count": 28
+                },
+                {
+                  "value": "South America",
+                  "type": "text",
+                  "count": 14
+                }
+              ]
+            }
+          ],
+          "elapsed_s": 0.001
+        },
+        {
+          "node": "sample_language",
+          "skill": "CD_SAMPLE",
+          "inputs": {
+            "evidence": [
+              {
+                "table": "country",
+                "column": "cont",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": "Africa",
+                    "type": "text",
+                    "count": 58
+                  },
+                  {
+                    "value": "Asia",
+                    "type": "text",
+                    "count": 51
+                  },
+                  {
+                    "value": "Europe",
+                    "type": "text",
+                    "count": 46
+                  },
+                  {
+                    "value": "North America",
+                    "type": "text",
+                    "count": 37
+                  },
+                  {
+                    "value": "Oceania",
+                    "type": "text",
+                    "count": 28
+                  },
+                  {
+                    "value": "South America",
+                    "type": "text",
+                    "count": 14
+                  }
+                ]
+              }
+            ],
+            "table": "countrylanguage",
+            "column": "Language"
+          },
+          "output": [
+            {
+              "table": "country",
+              "column": "cont",
+              "status": "observed",
+              "values": [
+                {
+                  "value": "Africa",
+                  "type": "text",
+                  "count": 58
+                },
+                {
+                  "value": "Asia",
+                  "type": "text",
+                  "count": 51
+                },
+                {
+                  "value": "Europe",
+                  "type": "text",
+                  "count": 46
+                },
+                {
+                  "value": "North America",
+                  "type": "text",
+                  "count": 37
+                },
+                {
+                  "value": "Oceania",
+                  "type": "text",
+                  "count": 28
+                },
+                {
+                  "value": "South America",
+                  "type": "text",
+                  "count": 14
+                }
+              ]
+            },
+            {
+              "table": "countrylanguage",
+              "column": "Language",
+              "status": "observed",
+              "values": [
+                {
+                  "value": "English",
+                  "type": "text",
+                  "count": 60
+                },
+                {
+                  "value": "Arabic",
+                  "type": "text",
+                  "count": 33
+                },
+                {
+                  "value": "Spanish",
+                  "type": "text",
+                  "count": 28
+                },
+                {
+                  "value": "French",
+                  "type": "text",
+                  "count": 25
+                },
+                {
+                  "value": "Chinese",
+                  "type": "text",
+                  "count": 19
+                },
+                {
+                  "value": "German",
+                  "type": "text",
+                  "count": 19
+                }
+              ]
+            }
+          ],
+          "elapsed_s": 0.001
+        },
+        {
+          "node": "semantics",
+          "skill": "CD_SEMANTICS",
+          "inputs": {
+            "evidence": [
+              {
+                "table": "country",
+                "column": "cont",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": "Africa",
+                    "type": "text",
+                    "count": 58
+                  },
+                  {
+                    "value": "Asia",
+                    "type": "text",
+                    "count": 51
+                  },
+                  {
+                    "value": "Europe",
+                    "type": "text",
+                    "count": 46
+                  },
+                  {
+                    "value": "North America",
+                    "type": "text",
+                    "count": 37
+                  },
+                  {
+                    "value": "Oceania",
+                    "type": "text",
+                    "count": 28
+                  },
+                  {
+                    "value": "South America",
+                    "type": "text",
+                    "count": 14
+                  }
+                ]
+              },
+              {
+                "table": "countrylanguage",
+                "column": "Language",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": "English",
+                    "type": "text",
+                    "count": 60
+                  },
+                  {
+                    "value": "Arabic",
+                    "type": "text",
+                    "count": 33
+                  },
+                  {
+                    "value": "Spanish",
+                    "type": "text",
+                    "count": 28
+                  },
+                  {
+                    "value": "French",
+                    "type": "text",
+                    "count": 25
+                  },
+                  {
+                    "value": "Chinese",
+                    "type": "text",
+                    "count": 19
+                  },
+                  {
+                    "value": "German",
+                    "type": "text",
+                    "count": 19
+                  }
+                ]
+              }
+            ]
+          },
+          "output": [
+            {
+              "table": "country",
+              "column": "cont",
+              "status": "observed",
+              "values": [
+                {
+                  "value": "Africa",
+                  "type": "text",
+                  "count": 58
+                },
+                {
+                  "value": "Asia",
+                  "type": "text",
+                  "count": 51
+                },
+                {
+                  "value": "Europe",
+                  "type": "text",
+                  "count": 46
+                },
+                {
+                  "value": "North America",
+                  "type": "text",
+                  "count": 37
+                },
+                {
+                  "value": "Oceania",
+                  "type": "text",
+                  "count": 28
+                },
+                {
+                  "value": "South America",
+                  "type": "text",
+                  "count": 14
+                }
+              ]
+            },
+            {
+              "table": "countrylanguage",
+              "column": "Language",
+              "status": "observed",
+              "values": [
+                {
+                  "value": "English",
+                  "type": "text",
+                  "count": 60
+                },
+                {
+                  "value": "Arabic",
+                  "type": "text",
+                  "count": 33
+                },
+                {
+                  "value": "Spanish",
+                  "type": "text",
+                  "count": 28
+                },
+                {
+                  "value": "French",
+                  "type": "text",
+                  "count": 25
+                },
+                {
+                  "value": "Chinese",
+                  "type": "text",
+                  "count": 19
+                },
+                {
+                  "value": "German",
+                  "type": "text",
+                  "count": 19
+                }
+              ]
+            },
+            {
+              "kind": "query_contract",
+              "contract": {
+                "output": {
+                  "columns": [
+                    "country.cont",
+                    "language_count"
+                  ],
+                  "result": "Continent(s) with the highest number of distinct languages"
+                },
+                "count_grain": "Count distinct countrylanguage.Language per country.cont; return the maximum count, including ties.",
+                "joins": [
+                  {
+                    "from": "country.Code",
+                    "to": "countrylanguage.CountryCode",
+                    "type": "inner"
+                  }
+                ],
+                "distinctness": "Deduplicate languages across countries within each continent; a language may count once in each continent where it occurs.",
+                "sorting": "Descending by language_count; retain all continents tied for first.",
+                "uncertainties": [
+                  "'Speaks' is interpreted as any listed language, regardless of countrylanguage.ofcl or pct; neither column is a requested filter.",
+                  "Observed continent and language values are examples, not exhaustive counts or evidence of which continent leads."
+                ]
+              }
+            }
+          ],
+          "elapsed_s": 5.645
+        },
+        {
+          "node": "generate",
+          "skill": "CD_GENERATE_EVIDENCE",
+          "inputs": {
+            "evidence": [
+              {
+                "table": "country",
+                "column": "cont",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": "Africa",
+                    "type": "text",
+                    "count": 58
+                  },
+                  {
+                    "value": "Asia",
+                    "type": "text",
+                    "count": 51
+                  },
+                  {
+                    "value": "Europe",
+                    "type": "text",
+                    "count": 46
+                  },
+                  {
+                    "value": "North America",
+                    "type": "text",
+                    "count": 37
+                  },
+                  {
+                    "value": "Oceania",
+                    "type": "text",
+                    "count": 28
+                  },
+                  {
+                    "value": "South America",
+                    "type": "text",
+                    "count": 14
+                  }
+                ]
+              },
+              {
+                "table": "countrylanguage",
+                "column": "Language",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": "English",
+                    "type": "text",
+                    "count": 60
+                  },
+                  {
+                    "value": "Arabic",
+                    "type": "text",
+                    "count": 33
+                  },
+                  {
+                    "value": "Spanish",
+                    "type": "text",
+                    "count": 28
+                  },
+                  {
+                    "value": "French",
+                    "type": "text",
+                    "count": 25
+                  },
+                  {
+                    "value": "Chinese",
+                    "type": "text",
+                    "count": 19
+                  },
+                  {
+                    "value": "German",
+                    "type": "text",
+                    "count": 19
+                  }
+                ]
+              },
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": {
+                    "columns": [
+                      "country.cont",
+                      "language_count"
+                    ],
+                    "result": "Continent(s) with the highest number of distinct languages"
+                  },
+                  "count_grain": "Count distinct countrylanguage.Language per country.cont; return the maximum count, including ties.",
+                  "joins": [
+                    {
+                      "from": "country.Code",
+                      "to": "countrylanguage.CountryCode",
+                      "type": "inner"
+                    }
+                  ],
+                  "distinctness": "Deduplicate languages across countries within each continent; a language may count once in each continent where it occurs.",
+                  "sorting": "Descending by language_count; retain all continents tied for first.",
+                  "uncertainties": [
+                    "'Speaks' is interpreted as any listed language, regardless of countrylanguage.ofcl or pct; neither column is a requested filter.",
+                    "Observed continent and language values are examples, not exhaustive counts or evidence of which continent leads."
+                  ]
+                }
+              }
+            ]
+          },
+          "output": {
+            "sql": "WITH language_counts AS (\n    SELECT country.cont, COUNT(DISTINCT countrylanguage.Language) AS language_count\n    FROM country\n    INNER JOIN countrylanguage ON country.Code = countrylanguage.CountryCode\n    GROUP BY country.cont\n)\nSELECT cont AS \"country.cont\", language_count\nFROM language_counts\nWHERE language_count = (SELECT MAX(language_count) FROM language_counts)\nORDER BY language_count DESC;",
+            "evidence": [
+              {
+                "table": "country",
+                "column": "cont",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": "Africa",
+                    "type": "text",
+                    "count": 58
+                  },
+                  {
+                    "value": "Asia",
+                    "type": "text",
+                    "count": 51
+                  },
+                  {
+                    "value": "Europe",
+                    "type": "text",
+                    "count": 46
+                  },
+                  {
+                    "value": "North America",
+                    "type": "text",
+                    "count": 37
+                  },
+                  {
+                    "value": "Oceania",
+                    "type": "text",
+                    "count": 28
+                  },
+                  {
+                    "value": "South America",
+                    "type": "text",
+                    "count": 14
+                  }
+                ]
+              },
+              {
+                "table": "countrylanguage",
+                "column": "Language",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": "English",
+                    "type": "text",
+                    "count": 60
+                  },
+                  {
+                    "value": "Arabic",
+                    "type": "text",
+                    "count": 33
+                  },
+                  {
+                    "value": "Spanish",
+                    "type": "text",
+                    "count": 28
+                  },
+                  {
+                    "value": "French",
+                    "type": "text",
+                    "count": 25
+                  },
+                  {
+                    "value": "Chinese",
+                    "type": "text",
+                    "count": 19
+                  },
+                  {
+                    "value": "German",
+                    "type": "text",
+                    "count": 19
+                  }
+                ]
+              },
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": {
+                    "columns": [
+                      "country.cont",
+                      "language_count"
+                    ],
+                    "result": "Continent(s) with the highest number of distinct languages"
+                  },
+                  "count_grain": "Count distinct countrylanguage.Language per country.cont; return the maximum count, including ties.",
+                  "joins": [
+                    {
+                      "from": "country.Code",
+                      "to": "countrylanguage.CountryCode",
+                      "type": "inner"
+                    }
+                  ],
+                  "distinctness": "Deduplicate languages across countries within each continent; a language may count once in each continent where it occurs.",
+                  "sorting": "Descending by language_count; retain all continents tied for first.",
+                  "uncertainties": [
+                    "'Speaks' is interpreted as any listed language, regardless of countrylanguage.ofcl or pct; neither column is a requested filter.",
+                    "Observed continent and language values are examples, not exhaustive counts or evidence of which continent leads."
+                  ]
+                }
+              }
+            ]
+          },
+          "elapsed_s": 4.572
+        },
+        {
+          "node": "execute",
+          "skill": "CD_EXECUTE",
+          "inputs": {
+            "sql": {
+              "sql": "WITH language_counts AS (\n    SELECT country.cont, COUNT(DISTINCT countrylanguage.Language) AS language_count\n    FROM country\n    INNER JOIN countrylanguage ON country.Code = countrylanguage.CountryCode\n    GROUP BY country.cont\n)\nSELECT cont AS \"country.cont\", language_count\nFROM language_counts\nWHERE language_count = (SELECT MAX(language_count) FROM language_counts)\nORDER BY language_count DESC;",
+              "evidence": [
+                {
+                  "table": "country",
+                  "column": "cont",
+                  "status": "observed",
+                  "values": [
+                    {
+                      "value": "Africa",
+                      "type": "text",
+                      "count": 58
+                    },
+                    {
+                      "value": "Asia",
+                      "type": "text",
+                      "count": 51
+                    },
+                    {
+                      "value": "Europe",
+                      "type": "text",
+                      "count": 46
+                    },
+                    {
+                      "value": "North America",
+                      "type": "text",
+                      "count": 37
+                    },
+                    {
+                      "value": "Oceania",
+                      "type": "text",
+                      "count": 28
+                    },
+                    {
+                      "value": "South America",
+                      "type": "text",
+                      "count": 14
+                    }
+                  ]
+                },
+                {
+                  "table": "countrylanguage",
+                  "column": "Language",
+                  "status": "observed",
+                  "values": [
+                    {
+                      "value": "English",
+                      "type": "text",
+                      "count": 60
+                    },
+                    {
+                      "value": "Arabic",
+                      "type": "text",
+                      "count": 33
+                    },
+                    {
+                      "value": "Spanish",
+                      "type": "text",
+                      "count": 28
+                    },
+                    {
+                      "value": "French",
+                      "type": "text",
+                      "count": 25
+                    },
+                    {
+                      "value": "Chinese",
+                      "type": "text",
+                      "count": 19
+                    },
+                    {
+                      "value": "German",
+                      "type": "text",
+                      "count": 19
+                    }
+                  ]
+                },
+                {
+                  "kind": "query_contract",
+                  "contract": {
+                    "output": {
+                      "columns": [
+                        "country.cont",
+                        "language_count"
+                      ],
+                      "result": "Continent(s) with the highest number of distinct languages"
+                    },
+                    "count_grain": "Count distinct countrylanguage.Language per country.cont; return the maximum count, including ties.",
+                    "joins": [
+                      {
+                        "from": "country.Code",
+                        "to": "countrylanguage.CountryCode",
+                        "type": "inner"
+                      }
+                    ],
+                    "distinctness": "Deduplicate languages across countries within each continent; a language may count once in each continent where it occurs.",
+                    "sorting": "Descending by language_count; retain all continents tied for first.",
+                    "uncertainties": [
+                      "'Speaks' is interpreted as any listed language, regardless of countrylanguage.ofcl or pct; neither column is a requested filter.",
+                      "Observed continent and language values are examples, not exhaustive counts or evidence of which continent leads."
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "output": {
+            "status": "executed",
+            "sql": "WITH language_counts AS (\n    SELECT country.cont, COUNT(DISTINCT countrylanguage.Language) AS language_count\n    FROM country\n    INNER JOIN countrylanguage ON country.Code = countrylanguage.CountryCode\n    GROUP BY country.cont\n)\nSELECT cont AS \"country.cont\", language_count\nFROM language_counts\nWHERE language_count = (SELECT MAX(language_count) FROM language_counts)\nORDER BY language_count DESC;",
+            "rows": [
+              [
+                "Africa",
+                215
+              ]
+            ],
+            "columns": [
+              "country.cont",
+              "language_count"
+            ],
+            "evidence": [
+              {
+                "table": "country",
+                "column": "cont",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": "Africa",
+                    "type": "text",
+                    "count": 58
+                  },
+                  {
+                    "value": "Asia",
+                    "type": "text",
+                    "count": 51
+                  },
+                  {
+                    "value": "Europe",
+                    "type": "text",
+                    "count": 46
+                  },
+                  {
+                    "value": "North America",
+                    "type": "text",
+                    "count": 37
+                  },
+                  {
+                    "value": "Oceania",
+                    "type": "text",
+                    "count": 28
+                  },
+                  {
+                    "value": "South America",
+                    "type": "text",
+                    "count": 14
+                  }
+                ]
+              },
+              {
+                "table": "countrylanguage",
+                "column": "Language",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": "English",
+                    "type": "text",
+                    "count": 60
+                  },
+                  {
+                    "value": "Arabic",
+                    "type": "text",
+                    "count": 33
+                  },
+                  {
+                    "value": "Spanish",
+                    "type": "text",
+                    "count": 28
+                  },
+                  {
+                    "value": "French",
+                    "type": "text",
+                    "count": 25
+                  },
+                  {
+                    "value": "Chinese",
+                    "type": "text",
+                    "count": 19
+                  },
+                  {
+                    "value": "German",
+                    "type": "text",
+                    "count": 19
+                  }
+                ]
+              },
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": {
+                    "columns": [
+                      "country.cont",
+                      "language_count"
+                    ],
+                    "result": "Continent(s) with the highest number of distinct languages"
+                  },
+                  "count_grain": "Count distinct countrylanguage.Language per country.cont; return the maximum count, including ties.",
+                  "joins": [
+                    {
+                      "from": "country.Code",
+                      "to": "countrylanguage.CountryCode",
+                      "type": "inner"
+                    }
+                  ],
+                  "distinctness": "Deduplicate languages across countries within each continent; a language may count once in each continent where it occurs.",
+                  "sorting": "Descending by language_count; retain all continents tied for first.",
+                  "uncertainties": [
+                    "'Speaks' is interpreted as any listed language, regardless of countrylanguage.ofcl or pct; neither column is a requested filter.",
+                    "Observed continent and language values are examples, not exhaustive counts or evidence of which continent leads."
+                  ]
+                }
+              }
+            ]
+          },
+          "elapsed_s": 0.002
+        }
+      ],
+      "stage": "finished",
+      "run_id": "f54f7c96d4e04e3c86a3065ce0e8b320",
+      "data": {
+        "question": "Which continent speaks the most languages?",
+        "original_id": 743,
+        "side": "post",
+        "db_id": "world_1_1",
+        "database": "data\\DB_schema_abbreviation\\database_post_perturbation\\world_1_1\\world_1_1.sqlite",
+        "sample_id": "DB_schema_abbreviation-02073-post",
+        "database_sha256": "7044b095c52830792bd07d81d588587c6b284a99a4b6d6d64e720a4e654ff693",
+        "schema": "CREATE TABLE \"city\" (\"ID\" integer NOT NULL PRIMARY KEY AUTOINCREMENT,\"Name\" char(35) NOT NULL DEFAULT '',\"cntry_code\" char(3) NOT NULL DEFAULT '',\"District\" char(20) NOT NULL DEFAULT '',\"Population\" integer NOT NULL DEFAULT '0',FOREIGN KEY (\"cntry_code\") REFERENCES \"country\"(\"Code\"))\nCREATE TABLE \"country\" (\"Code\" char(3) NOT NULL DEFAULT '',\"Name\" char(52) NOT NULL DEFAULT '',\"cont\" text NOT NULL DEFAULT 'Asia',\"Region\" char(26) NOT NULL DEFAULT '',\"SurfaceArea\" float(10,2) NOT NULL DEFAULT '0.00',\"IndepYear\" integer DEFAULT NULL,\"popn\" integer NOT NULL DEFAULT '0',\"le\" float(3,1) DEFAULT NULL,\"GNP\" float(10,2) DEFAULT NULL,\"GNPOld\" float(10,2) DEFAULT NULL,\"LocalName\" char(45) NOT NULL DEFAULT '',\"GovernmentForm\" char(45) NOT NULL DEFAULT '',\"hos\" char(60) DEFAULT NULL,\"Capital\" integer DEFAULT NULL,\"Code2\" char(2) NOT NULL DEFAULT '',PRIMARY KEY (\"Code\"))\nCREATE TABLE \"countrylanguage\" (\"CountryCode\" char(3) NOT NULL DEFAULT '',\"Language\" char(30) NOT NULL DEFAULT '',\"ofcl\" text NOT NULL DEFAULT 'F',\"pct\" float(4,1) NOT NULL DEFAULT '0.0',PRIMARY KEY (\"CountryCode\",\"Language\"),FOREIGN KEY (\"CountryCode\") REFERENCES \"country\"(\"Code\"))"
+      },
+      "structure": {
+        "source_id": "case7",
+        "nodes": [
+          {
+            "id": "intent",
+            "kind": "top_n_intent_v4"
+          },
+          {
+            "id": "inspect",
+            "kind": "top_n_inspect_v4"
+          },
+          {
+            "id": "policy",
+            "kind": "top_n_policy_v4"
+          },
+          {
+            "id": "generate",
+            "kind": "top_n_generate_v4"
+          },
+          {
+            "id": "execute",
+            "kind": "top_n_execute_v4"
+          }
+        ],
+        "dependencies": [
+          {
+            "source": "intent",
+            "target": "inspect"
+          },
+          {
+            "source": "inspect",
+            "target": "policy"
+          },
+          {
+            "source": "policy",
+            "target": "generate"
+          },
+          {
+            "source": "generate",
+            "target": "execute"
+          }
+        ],
+        "planning_note": "Check the ranking grain, repeated records, requested sort direction and the role of the limit."
+      },
+      "validation": [
+        {
+          "attempt": 1,
+          "passed": true
+        }
+      ],
+      "flow_raw": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"models\":[],\"strategies\":[],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"sample_cont\",\"type\":\"event\",\"reference\":\"CD_SAMPLE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"country\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"cont\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"sample_language\",\"type\":\"event\",\"reference\":\"CD_SAMPLE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"countrylanguage\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Language\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"sample_cont\",\"condition\":\"true\"},{\"source\":\"sample_cont\",\"target\":\"sample_language\",\"condition\":\"true\"},{\"source\":\"sample_language\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}]}",
+      "registered_flow": {
+        "id": "@course/RUN_f54f7c96d4e04e3c86a3065ce0e8b320",
+        "name": "DR_SPIDER_PLAN",
+        "type": "flow",
+        "params": [],
+        "results": [
+          {
+            "name": "result",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_f54f7c96d4e04e3c86a3065ce0e8b320/execute"
+          }
+        ],
+        "models": [],
+        "strategies": [],
+        "nodes": [
+          {
+            "id": "evidence",
+            "type": "event",
+            "reference": "CD_EVIDENCE",
+            "params": [],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_f54f7c96d4e04e3c86a3065ce0e8b320/evidence"
+              }
+            ]
+          },
+          {
+            "id": "sample_cont",
+            "type": "event",
+            "reference": "CD_SAMPLE",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_f54f7c96d4e04e3c86a3065ce0e8b320/evidence"
+              },
+              {
+                "name": "table",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_f54f7c96d4e04e3c86a3065ce0e8b320/sample_cont"
+              },
+              {
+                "name": "column",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_f54f7c96d4e04e3c86a3065ce0e8b320/sample_cont"
+              }
+            ],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_f54f7c96d4e04e3c86a3065ce0e8b320/sample_cont"
+              }
+            ]
+          },
+          {
+            "id": "sample_language",
+            "type": "event",
+            "reference": "CD_SAMPLE",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_f54f7c96d4e04e3c86a3065ce0e8b320/sample_cont"
+              },
+              {
+                "name": "table",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_f54f7c96d4e04e3c86a3065ce0e8b320/sample_language"
+              },
+              {
+                "name": "column",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_f54f7c96d4e04e3c86a3065ce0e8b320/sample_language"
+              }
+            ],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_f54f7c96d4e04e3c86a3065ce0e8b320/sample_language"
+              }
+            ]
+          },
+          {
+            "id": "semantics",
+            "type": "event",
+            "reference": "CD_SEMANTICS",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_f54f7c96d4e04e3c86a3065ce0e8b320/sample_language"
+              }
+            ],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_f54f7c96d4e04e3c86a3065ce0e8b320/semantics"
+              }
+            ]
+          },
+          {
+            "id": "generate",
+            "type": "event",
+            "reference": "CD_GENERATE_EVIDENCE",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_f54f7c96d4e04e3c86a3065ce0e8b320/semantics"
+              }
+            ],
+            "results": [
+              {
+                "name": "sql",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_f54f7c96d4e04e3c86a3065ce0e8b320/generate"
+              }
+            ]
+          },
+          {
+            "id": "execute",
+            "type": "event",
+            "reference": "CD_EXECUTE",
+            "params": [
+              {
+                "name": "sql",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_f54f7c96d4e04e3c86a3065ce0e8b320/generate"
+              }
+            ],
+            "results": [
+              {
+                "name": "result",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_f54f7c96d4e04e3c86a3065ce0e8b320/execute"
+              }
+            ]
+          }
+        ],
+        "routes": [
+          {
+            "source": "start",
+            "target": "evidence",
+            "condition": "true"
+          },
+          {
+            "source": "evidence",
+            "target": "sample_cont",
+            "condition": "true"
+          },
+          {
+            "source": "sample_cont",
+            "target": "sample_language",
+            "condition": "true"
+          },
+          {
+            "source": "sample_language",
+            "target": "semantics",
+            "condition": "true"
+          },
+          {
+            "source": "semantics",
+            "target": "generate",
+            "condition": "true"
+          },
+          {
+            "source": "generate",
+            "target": "execute",
+            "condition": "true"
+          },
+          {
+            "source": "execute",
+            "target": "end",
+            "condition": "true"
+          }
+        ]
+      },
+      "registration": {
+        "passed": true,
+        "id": "@course/RUN_f54f7c96d4e04e3c86a3065ce0e8b320"
+      },
+      "final": {
+        "status": "executed",
+        "sql": "WITH language_counts AS (\n    SELECT country.cont, COUNT(DISTINCT countrylanguage.Language) AS language_count\n    FROM country\n    INNER JOIN countrylanguage ON country.Code = countrylanguage.CountryCode\n    GROUP BY country.cont\n)\nSELECT cont AS \"country.cont\", language_count\nFROM language_counts\nWHERE language_count = (SELECT MAX(language_count) FROM language_counts)\nORDER BY language_count DESC;",
+        "rows": [
+          [
+            "Africa",
+            215
+          ]
+        ],
+        "columns": [
+          "country.cont",
+          "language_count"
+        ],
+        "evidence": [
+          {
+            "table": "country",
+            "column": "cont",
+            "status": "observed",
+            "values": [
+              {
+                "value": "Africa",
+                "type": "text",
+                "count": 58
+              },
+              {
+                "value": "Asia",
+                "type": "text",
+                "count": 51
+              },
+              {
+                "value": "Europe",
+                "type": "text",
+                "count": 46
+              },
+              {
+                "value": "North America",
+                "type": "text",
+                "count": 37
+              },
+              {
+                "value": "Oceania",
+                "type": "text",
+                "count": 28
+              },
+              {
+                "value": "South America",
+                "type": "text",
+                "count": 14
+              }
+            ]
+          },
+          {
+            "table": "countrylanguage",
+            "column": "Language",
+            "status": "observed",
+            "values": [
+              {
+                "value": "English",
+                "type": "text",
+                "count": 60
+              },
+              {
+                "value": "Arabic",
+                "type": "text",
+                "count": 33
+              },
+              {
+                "value": "Spanish",
+                "type": "text",
+                "count": 28
+              },
+              {
+                "value": "French",
+                "type": "text",
+                "count": 25
+              },
+              {
+                "value": "Chinese",
+                "type": "text",
+                "count": 19
+              },
+              {
+                "value": "German",
+                "type": "text",
+                "count": 19
+              }
+            ]
+          },
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": {
+                "columns": [
+                  "country.cont",
+                  "language_count"
+                ],
+                "result": "Continent(s) with the highest number of distinct languages"
+              },
+              "count_grain": "Count distinct countrylanguage.Language per country.cont; return the maximum count, including ties.",
+              "joins": [
+                {
+                  "from": "country.Code",
+                  "to": "countrylanguage.CountryCode",
+                  "type": "inner"
+                }
+              ],
+              "distinctness": "Deduplicate languages across countries within each continent; a language may count once in each continent where it occurs.",
+              "sorting": "Descending by language_count; retain all continents tied for first.",
+              "uncertainties": [
+                "'Speaks' is interpreted as any listed language, regardless of countrylanguage.ofcl or pct; neither column is a requested filter.",
+                "Observed continent and language values are examples, not exhaustive counts or evidence of which continent leads."
+              ]
+            }
+          }
+        ]
+      },
+      "finished_utc": "2026-12-02T14:50:23.639604+00:00"
+    }
+  }
+}

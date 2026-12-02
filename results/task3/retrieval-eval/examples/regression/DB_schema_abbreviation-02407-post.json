@@ -1,0 +1,2246 @@
+{
+  "score": {
+    "sample_id": "DB_schema_abbreviation-02407-post",
+    "arms": {
+      "without": {
+        "correct": true,
+        "status": "match",
+        "registered": true,
+        "finished": true,
+        "record": "shards/batch-e85be6ff8321/records/49300fee033249d48dc5b4a687cd5984.json",
+        "skill_refs": [
+          "CD_EVIDENCE",
+          "CD_SEMANTICS",
+          "CD_GENERATE_EVIDENCE",
+          "CD_EXECUTE"
+        ],
+        "reference_rows": 5,
+        "prediction_rows": 5,
+        "columns": [
+          "Name"
+        ],
+        "shard": "batch-e85be6ff8321",
+        "failure": null,
+        "sqlite_returned": true,
+        "model_responses": {
+          "gpt-6-sol": 3
+        },
+        "fingerprints": {
+          "unavailable": 3
+        }
+      },
+      "retrieved": {
+        "correct": false,
+        "status": "mismatch",
+        "registered": true,
+        "finished": true,
+        "record": "shards/batch-e85be6ff8321/records/2f8a148f89b54a5f8b68ab782664fdeb.json",
+        "skill_refs": [
+          "CD_EVIDENCE",
+          "CD_LOOKUP",
+          "CD_LOOKUP",
+          "CD_SEMANTICS",
+          "CD_GENERATE_EVIDENCE",
+          "CD_EXECUTE"
+        ],
+        "reference_rows": 5,
+        "prediction_rows": 58,
+        "columns": [
+          "Name"
+        ],
+        "shard": "batch-e85be6ff8321",
+        "failure": null,
+        "sqlite_returned": true,
+        "model_responses": {
+          "gpt-6-sol": 3
+        },
+        "fingerprints": {
+          "unavailable": 3
+        }
+      }
+    },
+    "selected_id": "case9",
+    "adopted": true,
+    "same_planning_control": true
+  },
+  "retrieval": {
+    "candidates": [
+      {
+        "id": "case9",
+        "description": "Several plausible candidate filter columns",
+        "score": 7,
+        "reasons": [
+          {
+            "feature": "ambiguous_filter",
+            "weight": 6,
+            "reason": "Named restriction with several plausible name-like columns"
+          },
+          {
+            "feature": "named_filter",
+            "weight": 1,
+            "reason": "Proper-name cue after a relation or filter phrase"
+          }
+        ]
+      },
+      {
+        "id": "case3",
+        "description": "Named entity used as a filter",
+        "score": 4,
+        "reasons": [
+          {
+            "feature": "named_filter",
+            "weight": 4,
+            "reason": "Proper-name cue after a relation or filter phrase"
+          }
+        ]
+      },
+      {
+        "id": "case1",
+        "description": "Projection restricted by a condition",
+        "score": 0,
+        "reasons": []
+      }
+    ],
+    "selected_id": "case9",
+    "decision_reason": "Selected: top score and margin meet thresholds",
+    "threshold": 4,
+    "margin": 3,
+    "structure": {
+      "version": 1,
+      "id": "case9",
+      "elements": [
+        {
+          "id": "draft",
+          "kind": "column_draft_v2"
+        },
+        {
+          "id": "inspect",
+          "kind": "column_inspect_v2"
+        },
+        {
+          "id": "revise",
+          "kind": "column_revise_v2"
+        },
+        {
+          "id": "execute",
+          "kind": "column_execute_v2"
+        }
+      ],
+      "links": [
+        {
+          "fromElementId": "draft",
+          "toElementId": "inspect"
+        },
+        {
+          "fromElementId": "inspect",
+          "toElementId": "revise"
+        },
+        {
+          "fromElementId": "revise",
+          "toElementId": "execute"
+        }
+      ],
+      "planning_note": "Resolve the correct value and column, and preserve the entity scope of the requested join."
+    },
+    "planning_hint": {
+      "source_id": "case9",
+      "nodes": [
+        {
+          "id": "draft",
+          "kind": "column_draft_v2"
+        },
+        {
+          "id": "inspect",
+          "kind": "column_inspect_v2"
+        },
+        {
+          "id": "revise",
+          "kind": "column_revise_v2"
+        },
+        {
+          "id": "execute",
+          "kind": "column_execute_v2"
+        }
+      ],
+      "dependencies": [
+        {
+          "source": "draft",
+          "target": "inspect"
+        },
+        {
+          "source": "inspect",
+          "target": "revise"
+        },
+        {
+          "source": "revise",
+          "target": "execute"
+        }
+      ],
+      "planning_note": "Resolve the correct value and column, and preserve the entity scope of the requested join."
+    },
+    "expected_skill_options": [
+      [
+        "CD_SAMPLE"
+      ],
+      [
+        "CD_LOOKUP"
+      ]
+    ]
+  },
+  "envelopes": {
+    "without": {
+      "sample_id": "DB_schema_abbreviation-02407-post",
+      "arm": "without",
+      "shard": "batch-e85be6ff8321",
+      "observed_utc": "2026-12-02T14:51:23.558639+00:00",
+      "response": {
+        "request": {
+          "flowId": "@course/DR_SPIDER_DYNAMIC",
+          "params": {
+            "structure": "{\"action\": \"run\", \"sample_id\": \"DB_schema_abbreviation-02407-post\", \"structure\": null}"
+          }
+        },
+        "http": 200,
+        "service_status": 200,
+        "result": {
+          "status": "finished",
+          "run_id": "49300fee033249d48dc5b4a687cd5984",
+          "sample_id": "DB_schema_abbreviation-02407-post",
+          "result": {
+            "status": "executed",
+            "sql": "SELECT c.Name\nFROM country AS c\nWHERE c.Continent = 'Africa'\n  AND c.popn < (\n    SELECT MIN(a.popn)\n    FROM country AS a\n    WHERE a.Continent = 'Asia'\n  );",
+            "columns": [
+              "Name"
+            ],
+            "rows": [
+              [
+                "British Indian Ocean Territory"
+              ],
+              [
+                "Mayotte"
+              ],
+              [
+                "Saint Helena"
+              ],
+              [
+                "Sao Tome and Principe"
+              ],
+              [
+                "Seychelles"
+              ]
+            ]
+          },
+          "registration": {
+            "passed": true,
+            "id": "@course/RUN_49300fee033249d48dc5b4a687cd5984"
+          },
+          "skill_sequence": [
+            "CD_EVIDENCE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ]
+        }
+      }
+    },
+    "retrieved": {
+      "sample_id": "DB_schema_abbreviation-02407-post",
+      "arm": "retrieved",
+      "shard": "batch-e85be6ff8321",
+      "observed_utc": "2026-12-02T14:50:43.183780+00:00",
+      "response": {
+        "request": {
+          "flowId": "@course/DR_SPIDER_DYNAMIC",
+          "params": {
+            "structure": "{\"action\": \"run\", \"sample_id\": \"DB_schema_abbreviation-02407-post\", \"structure\": {\"version\": 1, \"id\": \"case9\", \"elements\": [{\"id\": \"draft\", \"kind\": \"column_draft_v2\"}, {\"id\": \"inspect\", \"kind\": \"column_inspect_v2\"}, {\"id\": \"revise\", \"kind\": \"column_revise_v2\"}, {\"id\": \"execute\", \"kind\": \"column_execute_v2\"}], \"links\": [{\"fromElementId\": \"draft\", \"toElementId\": \"inspect\"}, {\"fromElementId\": \"inspect\", \"toElementId\": \"revise\"}, {\"fromElementId\": \"revise\", \"toElementId\": \"execute\"}], \"planning_note\": \"Resolve the correct value and column, and preserve the entity scope of the requested join.\"}}"
+          }
+        },
+        "http": 200,
+        "service_status": 200,
+        "result": {
+          "status": "finished",
+          "run_id": "2f8a148f89b54a5f8b68ab782664fdeb",
+          "sample_id": "DB_schema_abbreviation-02407-post",
+          "result": {
+            "status": "executed",
+            "sql": "SELECT a.Name\nFROM country AS a\nWHERE a.Continent = 'Africa'\n  AND EXISTS (\n    SELECT 1\n    FROM country AS b\n    WHERE b.Continent = 'Asia'\n      AND a.popn < b.popn\n  );",
+            "columns": [
+              "Name"
+            ],
+            "rows": [
+              [
+                "Angola"
+              ],
+              [
+                "Burundi"
+              ],
+              [
+                "Benin"
+              ],
+              [
+                "Burkina Faso"
+              ],
+              [
+                "Botswana"
+              ],
+              [
+                "Central African Republic"
+              ],
+              [
+                "Côte d’Ivoire"
+              ],
+              [
+                "Cameroon"
+              ],
+              [
+                "Congo, The Democratic Republic of the"
+              ],
+              [
+                "Congo"
+              ],
+              [
+                "Comoros"
+              ],
+              [
+                "Cape Verde"
+              ],
+              [
+                "Djibouti"
+              ],
+              [
+                "Algeria"
+              ],
+              [
+                "Egypt"
+              ],
+              [
+                "Eritrea"
+              ],
+              [
+                "Western Sahara"
+              ],
+              [
+                "Ethiopia"
+              ],
+              [
+                "Gabon"
+              ],
+              [
+                "Ghana"
+              ],
+              [
+                "Guinea"
+              ],
+              [
+                "Gambia"
+              ],
+              [
+                "Guinea-Bissau"
+              ],
+              [
+                "Equatorial Guinea"
+              ],
+              [
+                "British Indian Ocean Territory"
+              ],
+              [
+                "Kenya"
+              ],
+              [
+                "Liberia"
+              ],
+              [
+                "Libyan Arab Jamahiriya"
+              ],
+              [
+                "Lesotho"
+              ],
+              [
+                "Morocco"
+              ],
+              [
+                "Madagascar"
+              ],
+              [
+                "Mali"
+              ],
+              [
+                "Mozambique"
+              ],
+              [
+                "Mauritania"
+              ],
+              [
+                "Mauritius"
+              ],
+              [
+                "Malawi"
+              ],
+              [
+                "Mayotte"
+              ],
+              [
+                "Namibia"
+              ],
+              [
+                "Niger"
+              ],
+              [
+                "Nigeria"
+              ],
+              [
+                "Réunion"
+              ],
+              [
+                "Rwanda"
+              ],
+              [
+                "Sudan"
+              ],
+              [
+                "Senegal"
+              ],
+              [
+                "Saint Helena"
+              ],
+              [
+                "Sierra Leone"
+              ],
+              [
+                "Somalia"
+              ],
+              [
+                "Sao Tome and Principe"
+              ],
+              [
+                "Swaziland"
+              ],
+              [
+                "Seychelles"
+              ],
+              [
+                "Chad"
+              ],
+              [
+                "Togo"
+              ],
+              [
+                "Tunisia"
+              ],
+              [
+                "Tanzania"
+              ],
+              [
+                "Uganda"
+              ],
+              [
+                "South Africa"
+              ],
+              [
+                "Zambia"
+              ],
+              [
+                "Zimbabwe"
+              ]
+            ]
+          },
+          "registration": {
+            "passed": true,
+            "id": "@course/RUN_2f8a148f89b54a5f8b68ab782664fdeb"
+          },
+          "skill_sequence": [
+            "CD_EVIDENCE",
+            "CD_LOOKUP",
+            "CD_LOOKUP",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ]
+        }
+      }
+    }
+  },
+  "records": {
+    "without": {
+      "started_utc": "2026-12-02T14:50:58.117818+00:00",
+      "calls": [
+        {
+          "stage": "planner",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Generate one course FlowEngine JSON object for the question. Copy the required flow id and name exactly.\nUse type flow, params [], results [{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}].\nUse a single unconditional serial chain from start to end with no branches. The supplied example shows the format.\nEach node is type event, has a distinct id, and uses a listed reference. Copy port name, type and notnull exactly and\nkeep the documented input order. Do not include the catalog's source annotation in a port. Omit scope fields.\nPredecessor inputs must bind directly to the preceding node's output with exactly the same name, type and nullability.\nLiteral ports table, column and term use notnull false and a String defaultValue. Only use current schema table/column\nnames and terms copied verbatim from the question. Do not put SQL or expected database values into the plan.\nDirect path: CD_GENERATE then CD_EXECUTE. Evidence path: CD_EVIDENCE, one or more evidence skills, then\nCD_GENERATE_EVIDENCE and CD_EXECUTE. Repeated probes append independent observations on their selected columns.\nUse CD_SEMANTICS for uncertain output shape, aggregation, duplicates, joins or sort direction. If useful, append\nCD_REVIEW then CD_FINALIZE after execution. Interpret the human workflow as guidance about dependencies and evidence.\nEvery route has source, target and condition \"true\". An optional strategies or models array must be empty."
+              },
+              {
+                "role": "user",
+                "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"question\":\"Which African countries have a smaller population than that of any country in Asia?\",\"schema\":\"CREATE TABLE \\\"city\\\" (\\\"ID\\\" integer NOT NULL PRIMARY KEY AUTOINCREMENT,\\\"Name\\\" char(35) NOT NULL DEFAULT '',\\\"cntry_code\\\" char(3) NOT NULL DEFAULT '',\\\"District\\\" char(20) NOT NULL DEFAULT '',\\\"popn\\\" integer NOT NULL DEFAULT '0',FOREIGN KEY (\\\"cntry_code\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\\nCREATE TABLE \\\"country\\\" (\\\"Code\\\" char(3) NOT NULL DEFAULT '',\\\"Name\\\" char(52) NOT NULL DEFAULT '',\\\"Continent\\\" text NOT NULL DEFAULT 'Asia',\\\"Region\\\" char(26) NOT NULL DEFAULT '',\\\"SurfaceArea\\\" float(10,2) NOT NULL DEFAULT '0.00',\\\"IndepYear\\\" integer DEFAULT NULL,\\\"popn\\\" integer NOT NULL DEFAULT '0',\\\"LifeExpectancy\\\" float(3,1) DEFAULT NULL,\\\"GNP\\\" float(10,2) DEFAULT NULL,\\\"GNPOld\\\" float(10,2) DEFAULT NULL,\\\"LocalName\\\" char(45) NOT NULL DEFAULT '',\\\"gf\\\" char(45) NOT NULL DEFAULT '',\\\"hos\\\" char(60) DEFAULT NULL,\\\"Capital\\\" integer DEFAULT NULL,\\\"Code2\\\" char(2) NOT NULL DEFAULT '',PRIMARY KEY (\\\"Code\\\"))\\nCREATE TABLE \\\"countrylanguage\\\" (\\\"cntry_code\\\" char(3) NOT NULL DEFAULT '',\\\"lang\\\" char(30) NOT NULL DEFAULT '',\\\"ofcl\\\" text NOT NULL DEFAULT 'F',\\\"pct\\\" float(4,1) NOT NULL DEFAULT '0.0',PRIMARY KEY (\\\"cntry_code\\\",\\\"lang\\\"),FOREIGN KEY (\\\"cntry_code\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\"}\nRegistered example\n{\"id\": \"@course/DR_SPIDER_EXAMPLE\", \"models\": [], \"name\": \"DR_SPIDER_EXAMPLE\", \"nodes\": [{\"id\": \"generate\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}, {\"id\": \"execute\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}], \"params\": [], \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"routes\": [{\"condition\": \"true\", \"source\": \"start\", \"target\": \"generate\"}, {\"condition\": \"true\", \"source\": \"generate\", \"target\": \"execute\"}, {\"condition\": \"true\", \"source\": \"execute\", \"target\": \"end\"}], \"strategies\": [], \"type\": \"flow\"}\nSkill catalog\n[{\"description\": \"Start an empty serial evidence list.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_EVIDENCE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append common values, types and counts from one schema column.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_SAMPLE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append exact or normalized matches or bounded same-column candidates for a verbatim term.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"term\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_LOOKUP\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append a schema-grounded interpretation of requested output columns, count grain, joins and sorting.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_SEMANTICS\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a read-only SQLite query from the question and schema.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a SQLite query using all accumulated evidence.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_GENERATE_EVIDENCE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Execute the SQLite query and attach its actual rows to the result.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Review the SQL and execution evidence once. Propose keep, revise, or clarify.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"result\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_REVIEW\", \"results\": [{\"name\": \"decision\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Keep the original result or execute the single reviewed correction.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"decision\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_FINALIZE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}]"
+              }
+            ]
+          },
+          "elapsed_s": 8.866,
+          "response": {
+            "id": "resp_0efb3e7a751aad90016b10306d1bd887d2a73d88069b18126f",
+            "object": "chat.completion",
+            "created": 1796223092,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"models\":[],\"strategies\":[],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}]}",
+                  "reasoning_content": "**Choosing query semantics****Preparing evidence query**"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 8957,
+              "completion_tokens": 584,
+              "total_tokens": 9541,
+              "completion_tokens_details": {
+                "reasoning_tokens": 271
+              }
+            },
+            "service_tier": "auto"
+          }
+        },
+        {
+          "stage": "semantics",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Infer the query contract from the question and schema. Return JSON with output, count_grain, joins, distinctness, sorting and uncertainties. Distinguish output columns from filter columns and do not invent stored values or SQL. Treat earlier evidence as observations."
+              },
+              {
+                "role": "user",
+                "content": "{\"query\":{\"question\":\"Which African countries have a smaller population than that of any country in Asia?\",\"schema\":\"CREATE TABLE \\\"city\\\" (\\\"ID\\\" integer NOT NULL PRIMARY KEY AUTOINCREMENT,\\\"Name\\\" char(35) NOT NULL DEFAULT '',\\\"cntry_code\\\" char(3) NOT NULL DEFAULT '',\\\"District\\\" char(20) NOT NULL DEFAULT '',\\\"popn\\\" integer NOT NULL DEFAULT '0',FOREIGN KEY (\\\"cntry_code\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\\nCREATE TABLE \\\"country\\\" (\\\"Code\\\" char(3) NOT NULL DEFAULT '',\\\"Name\\\" char(52) NOT NULL DEFAULT '',\\\"Continent\\\" text NOT NULL DEFAULT 'Asia',\\\"Region\\\" char(26) NOT NULL DEFAULT '',\\\"SurfaceArea\\\" float(10,2) NOT NULL DEFAULT '0.00',\\\"IndepYear\\\" integer DEFAULT NULL,\\\"popn\\\" integer NOT NULL DEFAULT '0',\\\"LifeExpectancy\\\" float(3,1) DEFAULT NULL,\\\"GNP\\\" float(10,2) DEFAULT NULL,\\\"GNPOld\\\" float(10,2) DEFAULT NULL,\\\"LocalName\\\" char(45) NOT NULL DEFAULT '',\\\"gf\\\" char(45) NOT NULL DEFAULT '',\\\"hos\\\" char(60) DEFAULT NULL,\\\"Capital\\\" integer DEFAULT NULL,\\\"Code2\\\" char(2) NOT NULL DEFAULT '',PRIMARY KEY (\\\"Code\\\"))\\nCREATE TABLE \\\"countrylanguage\\\" (\\\"cntry_code\\\" char(3) NOT NULL DEFAULT '',\\\"lang\\\" char(30) NOT NULL DEFAULT '',\\\"ofcl\\\" text NOT NULL DEFAULT 'F',\\\"pct\\\" float(4,1) NOT NULL DEFAULT '0.0',PRIMARY KEY (\\\"cntry_code\\\",\\\"lang\\\"),FOREIGN KEY (\\\"cntry_code\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\"},\"evidence\":[]}"
+              }
+            ]
+          },
+          "elapsed_s": 10.368,
+          "response": {
+            "id": "resp_03ae57e95574fd2e016b1030762cec87d0b989dd980b8c498f",
+            "object": "chat.completion",
+            "created": 1796223101,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "{\"output\":[{\"column\":\"country.Name\",\"role\":\"output\"}],\"count_grain\":\"One African country (country.Code).\",\"joins\":\"None; compare rows within country.\",\"distinctness\":\"country.Code is unique, so no deduplication is needed.\",\"sorting\":\"Unspecified.\",\"uncertainties\":[\"Interpret 'smaller than that of any country in Asia' as strictly smaller than every Asian country's population; it could instead mean smaller than at least one Asian country's population.\",\"If there are no Asian countries, the natural-language comparison has no reference population; do not return countries on a vacuous comparison.\"],\"filters\":{\"candidate\":\"country.Continent = 'Africa'\",\"comparison_set\":\"country.Continent = 'Asia'\",\"population\":\"candidate country.popn < every comparison country.popn\"}}",
+                  "reasoning_content": "**Interpreting Asia population comparison****Clarifying Asia comparison**"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 7506,
+              "completion_tokens": 509,
+              "total_tokens": 8015,
+              "completion_tokens_details": {
+                "reasoning_tokens": 350
+              }
+            },
+            "service_tier": "auto"
+          }
+        },
+        {
+          "stage": "generate",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Generate exactly one read-only SQLite SELECT or WITH query. Return SQL only. Respect the requested output columns, result grain, distinctness and sort order. Treat evidence as observations. Use matching values only when their meaning fits; an empty result can be valid."
+              },
+              {
+                "role": "user",
+                "content": "{\"query\":{\"question\":\"Which African countries have a smaller population than that of any country in Asia?\",\"schema\":\"CREATE TABLE \\\"city\\\" (\\\"ID\\\" integer NOT NULL PRIMARY KEY AUTOINCREMENT,\\\"Name\\\" char(35) NOT NULL DEFAULT '',\\\"cntry_code\\\" char(3) NOT NULL DEFAULT '',\\\"District\\\" char(20) NOT NULL DEFAULT '',\\\"popn\\\" integer NOT NULL DEFAULT '0',FOREIGN KEY (\\\"cntry_code\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\\nCREATE TABLE \\\"country\\\" (\\\"Code\\\" char(3) NOT NULL DEFAULT '',\\\"Name\\\" char(52) NOT NULL DEFAULT '',\\\"Continent\\\" text NOT NULL DEFAULT 'Asia',\\\"Region\\\" char(26) NOT NULL DEFAULT '',\\\"SurfaceArea\\\" float(10,2) NOT NULL DEFAULT '0.00',\\\"IndepYear\\\" integer DEFAULT NULL,\\\"popn\\\" integer NOT NULL DEFAULT '0',\\\"LifeExpectancy\\\" float(3,1) DEFAULT NULL,\\\"GNP\\\" float(10,2) DEFAULT NULL,\\\"GNPOld\\\" float(10,2) DEFAULT NULL,\\\"LocalName\\\" char(45) NOT NULL DEFAULT '',\\\"gf\\\" char(45) NOT NULL DEFAULT '',\\\"hos\\\" char(60) DEFAULT NULL,\\\"Capital\\\" integer DEFAULT NULL,\\\"Code2\\\" char(2) NOT NULL DEFAULT '',PRIMARY KEY (\\\"Code\\\"))\\nCREATE TABLE \\\"countrylanguage\\\" (\\\"cntry_code\\\" char(3) NOT NULL DEFAULT '',\\\"lang\\\" char(30) NOT NULL DEFAULT '',\\\"ofcl\\\" text NOT NULL DEFAULT 'F',\\\"pct\\\" float(4,1) NOT NULL DEFAULT '0.0',PRIMARY KEY (\\\"cntry_code\\\",\\\"lang\\\"),FOREIGN KEY (\\\"cntry_code\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\"},\"evidence\":[{\"kind\":\"query_contract\",\"contract\":{\"output\":[{\"column\":\"country.Name\",\"role\":\"output\"}],\"count_grain\":\"One African country (country.Code).\",\"joins\":\"None; compare rows within country.\",\"distinctness\":\"country.Code is unique, so no deduplication is needed.\",\"sorting\":\"Unspecified.\",\"uncertainties\":[\"Interpret 'smaller than that of any country in Asia' as strictly smaller than every Asian country's population; it could instead mean smaller than at least one Asian country's population.\",\"If there are no Asian countries, the natural-language comparison has no reference population; do not return countries on a vacuous comparison.\"],\"filters\":{\"candidate\":\"country.Continent = 'Africa'\",\"comparison_set\":\"country.Continent = 'Asia'\",\"population\":\"candidate country.popn < every comparison country.popn\"}}}]}"
+              }
+            ]
+          },
+          "elapsed_s": 5.972,
+          "response": {
+            "id": "resp_08bcf94f3425198a016b1030804cc887d2be8b92af086eb2eb",
+            "object": "chat.completion",
+            "created": 1796223109,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "SELECT c.Name\nFROM country AS c\nWHERE c.Continent = 'Africa'\n  AND c.popn < (\n    SELECT MIN(a.popn)\n    FROM country AS a\n    WHERE a.Continent = 'Asia'\n  );",
+                  "reasoning_content": "**Formulating the SELECT query**"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 7748,
+              "completion_tokens": 360,
+              "total_tokens": 8108,
+              "completion_tokens_details": {
+                "reasoning_tokens": 310
+              }
+            },
+            "service_tier": "auto"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "node": "evidence",
+          "skill": "CD_EVIDENCE",
+          "inputs": {},
+          "output": [],
+          "elapsed_s": 0.0
+        },
+        {
+          "node": "semantics",
+          "skill": "CD_SEMANTICS",
+          "inputs": {
+            "evidence": []
+          },
+          "output": [
+            {
+              "kind": "query_contract",
+              "contract": {
+                "output": [
+                  {
+                    "column": "country.Name",
+                    "role": "output"
+                  }
+                ],
+                "count_grain": "One African country (country.Code).",
+                "joins": "None; compare rows within country.",
+                "distinctness": "country.Code is unique, so no deduplication is needed.",
+                "sorting": "Unspecified.",
+                "uncertainties": [
+                  "Interpret 'smaller than that of any country in Asia' as strictly smaller than every Asian country's population; it could instead mean smaller than at least one Asian country's population.",
+                  "If there are no Asian countries, the natural-language comparison has no reference population; do not return countries on a vacuous comparison."
+                ],
+                "filters": {
+                  "candidate": "country.Continent = 'Africa'",
+                  "comparison_set": "country.Continent = 'Asia'",
+                  "population": "candidate country.popn < every comparison country.popn"
+                }
+              }
+            }
+          ],
+          "elapsed_s": 10.374
+        },
+        {
+          "node": "generate",
+          "skill": "CD_GENERATE_EVIDENCE",
+          "inputs": {
+            "evidence": [
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": [
+                    {
+                      "column": "country.Name",
+                      "role": "output"
+                    }
+                  ],
+                  "count_grain": "One African country (country.Code).",
+                  "joins": "None; compare rows within country.",
+                  "distinctness": "country.Code is unique, so no deduplication is needed.",
+                  "sorting": "Unspecified.",
+                  "uncertainties": [
+                    "Interpret 'smaller than that of any country in Asia' as strictly smaller than every Asian country's population; it could instead mean smaller than at least one Asian country's population.",
+                    "If there are no Asian countries, the natural-language comparison has no reference population; do not return countries on a vacuous comparison."
+                  ],
+                  "filters": {
+                    "candidate": "country.Continent = 'Africa'",
+                    "comparison_set": "country.Continent = 'Asia'",
+                    "population": "candidate country.popn < every comparison country.popn"
+                  }
+                }
+              }
+            ]
+          },
+          "output": {
+            "sql": "SELECT c.Name\nFROM country AS c\nWHERE c.Continent = 'Africa'\n  AND c.popn < (\n    SELECT MIN(a.popn)\n    FROM country AS a\n    WHERE a.Continent = 'Asia'\n  );",
+            "evidence": [
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": [
+                    {
+                      "column": "country.Name",
+                      "role": "output"
+                    }
+                  ],
+                  "count_grain": "One African country (country.Code).",
+                  "joins": "None; compare rows within country.",
+                  "distinctness": "country.Code is unique, so no deduplication is needed.",
+                  "sorting": "Unspecified.",
+                  "uncertainties": [
+                    "Interpret 'smaller than that of any country in Asia' as strictly smaller than every Asian country's population; it could instead mean smaller than at least one Asian country's population.",
+                    "If there are no Asian countries, the natural-language comparison has no reference population; do not return countries on a vacuous comparison."
+                  ],
+                  "filters": {
+                    "candidate": "country.Continent = 'Africa'",
+                    "comparison_set": "country.Continent = 'Asia'",
+                    "population": "candidate country.popn < every comparison country.popn"
+                  }
+                }
+              }
+            ]
+          },
+          "elapsed_s": 5.976
+        },
+        {
+          "node": "execute",
+          "skill": "CD_EXECUTE",
+          "inputs": {
+            "sql": {
+              "sql": "SELECT c.Name\nFROM country AS c\nWHERE c.Continent = 'Africa'\n  AND c.popn < (\n    SELECT MIN(a.popn)\n    FROM country AS a\n    WHERE a.Continent = 'Asia'\n  );",
+              "evidence": [
+                {
+                  "kind": "query_contract",
+                  "contract": {
+                    "output": [
+                      {
+                        "column": "country.Name",
+                        "role": "output"
+                      }
+                    ],
+                    "count_grain": "One African country (country.Code).",
+                    "joins": "None; compare rows within country.",
+                    "distinctness": "country.Code is unique, so no deduplication is needed.",
+                    "sorting": "Unspecified.",
+                    "uncertainties": [
+                      "Interpret 'smaller than that of any country in Asia' as strictly smaller than every Asian country's population; it could instead mean smaller than at least one Asian country's population.",
+                      "If there are no Asian countries, the natural-language comparison has no reference population; do not return countries on a vacuous comparison."
+                    ],
+                    "filters": {
+                      "candidate": "country.Continent = 'Africa'",
+                      "comparison_set": "country.Continent = 'Asia'",
+                      "population": "candidate country.popn < every comparison country.popn"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "output": {
+            "status": "executed",
+            "sql": "SELECT c.Name\nFROM country AS c\nWHERE c.Continent = 'Africa'\n  AND c.popn < (\n    SELECT MIN(a.popn)\n    FROM country AS a\n    WHERE a.Continent = 'Asia'\n  );",
+            "rows": [
+              [
+                "British Indian Ocean Territory"
+              ],
+              [
+                "Mayotte"
+              ],
+              [
+                "Saint Helena"
+              ],
+              [
+                "Sao Tome and Principe"
+              ],
+              [
+                "Seychelles"
+              ]
+            ],
+            "columns": [
+              "Name"
+            ],
+            "evidence": [
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": [
+                    {
+                      "column": "country.Name",
+                      "role": "output"
+                    }
+                  ],
+                  "count_grain": "One African country (country.Code).",
+                  "joins": "None; compare rows within country.",
+                  "distinctness": "country.Code is unique, so no deduplication is needed.",
+                  "sorting": "Unspecified.",
+                  "uncertainties": [
+                    "Interpret 'smaller than that of any country in Asia' as strictly smaller than every Asian country's population; it could instead mean smaller than at least one Asian country's population.",
+                    "If there are no Asian countries, the natural-language comparison has no reference population; do not return countries on a vacuous comparison."
+                  ],
+                  "filters": {
+                    "candidate": "country.Continent = 'Africa'",
+                    "comparison_set": "country.Continent = 'Asia'",
+                    "population": "candidate country.popn < every comparison country.popn"
+                  }
+                }
+              }
+            ]
+          },
+          "elapsed_s": 0.003
+        }
+      ],
+      "stage": "finished",
+      "run_id": "49300fee033249d48dc5b4a687cd5984",
+      "data": {
+        "question": "Which African countries have a smaller population than that of any country in Asia?",
+        "original_id": 775,
+        "side": "post",
+        "db_id": "world_1_4",
+        "database": "data\\DB_schema_abbreviation\\database_post_perturbation\\world_1_4\\world_1_4.sqlite",
+        "sample_id": "DB_schema_abbreviation-02407-post",
+        "database_sha256": "c95c1d28c450ebe9b9046899baa5188d1fe102817c1f74b99f17f10229eb32b0",
+        "schema": "CREATE TABLE \"city\" (\"ID\" integer NOT NULL PRIMARY KEY AUTOINCREMENT,\"Name\" char(35) NOT NULL DEFAULT '',\"cntry_code\" char(3) NOT NULL DEFAULT '',\"District\" char(20) NOT NULL DEFAULT '',\"popn\" integer NOT NULL DEFAULT '0',FOREIGN KEY (\"cntry_code\") REFERENCES \"country\"(\"Code\"))\nCREATE TABLE \"country\" (\"Code\" char(3) NOT NULL DEFAULT '',\"Name\" char(52) NOT NULL DEFAULT '',\"Continent\" text NOT NULL DEFAULT 'Asia',\"Region\" char(26) NOT NULL DEFAULT '',\"SurfaceArea\" float(10,2) NOT NULL DEFAULT '0.00',\"IndepYear\" integer DEFAULT NULL,\"popn\" integer NOT NULL DEFAULT '0',\"LifeExpectancy\" float(3,1) DEFAULT NULL,\"GNP\" float(10,2) DEFAULT NULL,\"GNPOld\" float(10,2) DEFAULT NULL,\"LocalName\" char(45) NOT NULL DEFAULT '',\"gf\" char(45) NOT NULL DEFAULT '',\"hos\" char(60) DEFAULT NULL,\"Capital\" integer DEFAULT NULL,\"Code2\" char(2) NOT NULL DEFAULT '',PRIMARY KEY (\"Code\"))\nCREATE TABLE \"countrylanguage\" (\"cntry_code\" char(3) NOT NULL DEFAULT '',\"lang\" char(30) NOT NULL DEFAULT '',\"ofcl\" text NOT NULL DEFAULT 'F',\"pct\" float(4,1) NOT NULL DEFAULT '0.0',PRIMARY KEY (\"cntry_code\",\"lang\"),FOREIGN KEY (\"cntry_code\") REFERENCES \"country\"(\"Code\"))"
+      },
+      "structure": null,
+      "validation": [
+        {
+          "attempt": 1,
+          "passed": true
+        }
+      ],
+      "flow_raw": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"models\":[],\"strategies\":[],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}]}",
+      "registered_flow": {
+        "id": "@course/RUN_49300fee033249d48dc5b4a687cd5984",
+        "name": "DR_SPIDER_PLAN",
+        "type": "flow",
+        "params": [],
+        "results": [
+          {
+            "name": "result",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_49300fee033249d48dc5b4a687cd5984/execute"
+          }
+        ],
+        "models": [],
+        "strategies": [],
+        "nodes": [
+          {
+            "id": "evidence",
+            "type": "event",
+            "reference": "CD_EVIDENCE",
+            "params": [],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_49300fee033249d48dc5b4a687cd5984/evidence"
+              }
+            ]
+          },
+          {
+            "id": "semantics",
+            "type": "event",
+            "reference": "CD_SEMANTICS",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_49300fee033249d48dc5b4a687cd5984/evidence"
+              }
+            ],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_49300fee033249d48dc5b4a687cd5984/semantics"
+              }
+            ]
+          },
+          {
+            "id": "generate",
+            "type": "event",
+            "reference": "CD_GENERATE_EVIDENCE",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_49300fee033249d48dc5b4a687cd5984/semantics"
+              }
+            ],
+            "results": [
+              {
+                "name": "sql",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_49300fee033249d48dc5b4a687cd5984/generate"
+              }
+            ]
+          },
+          {
+            "id": "execute",
+            "type": "event",
+            "reference": "CD_EXECUTE",
+            "params": [
+              {
+                "name": "sql",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_49300fee033249d48dc5b4a687cd5984/generate"
+              }
+            ],
+            "results": [
+              {
+                "name": "result",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_49300fee033249d48dc5b4a687cd5984/execute"
+              }
+            ]
+          }
+        ],
+        "routes": [
+          {
+            "source": "start",
+            "target": "evidence",
+            "condition": "true"
+          },
+          {
+            "source": "evidence",
+            "target": "semantics",
+            "condition": "true"
+          },
+          {
+            "source": "semantics",
+            "target": "generate",
+            "condition": "true"
+          },
+          {
+            "source": "generate",
+            "target": "execute",
+            "condition": "true"
+          },
+          {
+            "source": "execute",
+            "target": "end",
+            "condition": "true"
+          }
+        ]
+      },
+      "registration": {
+        "passed": true,
+        "id": "@course/RUN_49300fee033249d48dc5b4a687cd5984"
+      },
+      "final": {
+        "status": "executed",
+        "sql": "SELECT c.Name\nFROM country AS c\nWHERE c.Continent = 'Africa'\n  AND c.popn < (\n    SELECT MIN(a.popn)\n    FROM country AS a\n    WHERE a.Continent = 'Asia'\n  );",
+        "rows": [
+          [
+            "British Indian Ocean Territory"
+          ],
+          [
+            "Mayotte"
+          ],
+          [
+            "Saint Helena"
+          ],
+          [
+            "Sao Tome and Principe"
+          ],
+          [
+            "Seychelles"
+          ]
+        ],
+        "columns": [
+          "Name"
+        ],
+        "evidence": [
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": [
+                {
+                  "column": "country.Name",
+                  "role": "output"
+                }
+              ],
+              "count_grain": "One African country (country.Code).",
+              "joins": "None; compare rows within country.",
+              "distinctness": "country.Code is unique, so no deduplication is needed.",
+              "sorting": "Unspecified.",
+              "uncertainties": [
+                "Interpret 'smaller than that of any country in Asia' as strictly smaller than every Asian country's population; it could instead mean smaller than at least one Asian country's population.",
+                "If there are no Asian countries, the natural-language comparison has no reference population; do not return countries on a vacuous comparison."
+              ],
+              "filters": {
+                "candidate": "country.Continent = 'Africa'",
+                "comparison_set": "country.Continent = 'Asia'",
+                "population": "candidate country.popn < every comparison country.popn"
+              }
+            }
+          }
+        ]
+      },
+      "finished_utc": "2026-12-02T14:51:23.551836+00:00"
+    },
+    "retrieved": {
+      "started_utc": "2026-12-02T14:50:06.871602+00:00",
+      "calls": [
+        {
+          "stage": "planner",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Generate one course FlowEngine JSON object for the question. Copy the required flow id and name exactly.\nUse type flow, params [], results [{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}].\nUse a single unconditional serial chain from start to end with no branches. The supplied example shows the format.\nEach node is type event, has a distinct id, and uses a listed reference. Copy port name, type and notnull exactly and\nkeep the documented input order. Do not include the catalog's source annotation in a port. Omit scope fields.\nPredecessor inputs must bind directly to the preceding node's output with exactly the same name, type and nullability.\nLiteral ports table, column and term use notnull false and a String defaultValue. Only use current schema table/column\nnames and terms copied verbatim from the question. Do not put SQL or expected database values into the plan.\nDirect path: CD_GENERATE then CD_EXECUTE. Evidence path: CD_EVIDENCE, one or more evidence skills, then\nCD_GENERATE_EVIDENCE and CD_EXECUTE. Repeated probes append independent observations on their selected columns.\nUse CD_SEMANTICS for uncertain output shape, aggregation, duplicates, joins or sort direction. If useful, append\nCD_REVIEW then CD_FINALIZE after execution. Interpret the human workflow as guidance about dependencies and evidence.\nEvery route has source, target and condition \"true\". An optional strategies or models array must be empty."
+              },
+              {
+                "role": "user",
+                "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"question\":\"Which African countries have a smaller population than that of any country in Asia?\",\"schema\":\"CREATE TABLE \\\"city\\\" (\\\"ID\\\" integer NOT NULL PRIMARY KEY AUTOINCREMENT,\\\"Name\\\" char(35) NOT NULL DEFAULT '',\\\"cntry_code\\\" char(3) NOT NULL DEFAULT '',\\\"District\\\" char(20) NOT NULL DEFAULT '',\\\"popn\\\" integer NOT NULL DEFAULT '0',FOREIGN KEY (\\\"cntry_code\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\\nCREATE TABLE \\\"country\\\" (\\\"Code\\\" char(3) NOT NULL DEFAULT '',\\\"Name\\\" char(52) NOT NULL DEFAULT '',\\\"Continent\\\" text NOT NULL DEFAULT 'Asia',\\\"Region\\\" char(26) NOT NULL DEFAULT '',\\\"SurfaceArea\\\" float(10,2) NOT NULL DEFAULT '0.00',\\\"IndepYear\\\" integer DEFAULT NULL,\\\"popn\\\" integer NOT NULL DEFAULT '0',\\\"LifeExpectancy\\\" float(3,1) DEFAULT NULL,\\\"GNP\\\" float(10,2) DEFAULT NULL,\\\"GNPOld\\\" float(10,2) DEFAULT NULL,\\\"LocalName\\\" char(45) NOT NULL DEFAULT '',\\\"gf\\\" char(45) NOT NULL DEFAULT '',\\\"hos\\\" char(60) DEFAULT NULL,\\\"Capital\\\" integer DEFAULT NULL,\\\"Code2\\\" char(2) NOT NULL DEFAULT '',PRIMARY KEY (\\\"Code\\\"))\\nCREATE TABLE \\\"countrylanguage\\\" (\\\"cntry_code\\\" char(3) NOT NULL DEFAULT '',\\\"lang\\\" char(30) NOT NULL DEFAULT '',\\\"ofcl\\\" text NOT NULL DEFAULT 'F',\\\"pct\\\" float(4,1) NOT NULL DEFAULT '0.0',PRIMARY KEY (\\\"cntry_code\\\",\\\"lang\\\"),FOREIGN KEY (\\\"cntry_code\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\"}\nRegistered example\n{\"id\": \"@course/DR_SPIDER_EXAMPLE\", \"models\": [], \"name\": \"DR_SPIDER_EXAMPLE\", \"nodes\": [{\"id\": \"generate\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}, {\"id\": \"execute\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}], \"params\": [], \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"routes\": [{\"condition\": \"true\", \"source\": \"start\", \"target\": \"generate\"}, {\"condition\": \"true\", \"source\": \"generate\", \"target\": \"execute\"}, {\"condition\": \"true\", \"source\": \"execute\", \"target\": \"end\"}], \"strategies\": [], \"type\": \"flow\"}\nSkill catalog\n[{\"description\": \"Start an empty serial evidence list.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_EVIDENCE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append common values, types and counts from one schema column.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_SAMPLE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append exact or normalized matches or bounded same-column candidates for a verbatim term.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"term\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_LOOKUP\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append a schema-grounded interpretation of requested output columns, count grain, joins and sorting.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_SEMANTICS\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a read-only SQLite query from the question and schema.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a SQLite query using all accumulated evidence.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_GENERATE_EVIDENCE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Execute the SQLite query and attach its actual rows to the result.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Review the SQL and execution evidence once. Propose keep, revise, or clarify.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"result\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_REVIEW\", \"results\": [{\"name\": \"decision\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Keep the original result or execute the single reviewed correction.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"decision\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_FINALIZE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}]\nHuman workflow structure\n{\"dependencies\": [{\"source\": \"draft\", \"target\": \"inspect\"}, {\"source\": \"inspect\", \"target\": \"revise\"}, {\"source\": \"revise\", \"target\": \"execute\"}], \"nodes\": [{\"id\": \"draft\", \"kind\": \"column_draft_v2\"}, {\"id\": \"inspect\", \"kind\": \"column_inspect_v2\"}, {\"id\": \"revise\", \"kind\": \"column_revise_v2\"}, {\"id\": \"execute\", \"kind\": \"column_execute_v2\"}], \"planning_note\": \"Resolve the correct value and column, and preserve the entity scope of the requested join.\", \"source_id\": \"case9\"}"
+              }
+            ]
+          },
+          "elapsed_s": 13.064,
+          "response": {
+            "id": "resp_0c0be312500dc2b6016b103039f08087d0898d3dd8c1dac089",
+            "object": "chat.completion",
+            "created": 1796223045,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"lookup_african\",\"type\":\"event\",\"reference\":\"CD_LOOKUP\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"country\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Continent\"},{\"name\":\"term\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"African\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"lookup_asia\",\"type\":\"event\",\"reference\":\"CD_LOOKUP\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"country\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Continent\"},{\"name\":\"term\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Asia\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"lookup_african\",\"condition\":\"true\"},{\"source\":\"lookup_african\",\"target\":\"lookup_asia\",\"condition\":\"true\"},{\"source\":\"lookup_asia\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}],\"strategies\":[],\"models\":[]}",
+                  "reasoning_content": "**Selecting evidence path****Preparing evidence terms**"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 9107,
+              "completion_tokens": 912,
+              "total_tokens": 10019,
+              "completion_tokens_details": {
+                "reasoning_tokens": 350
+              }
+            },
+            "service_tier": "auto"
+          }
+        },
+        {
+          "stage": "semantics",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Infer the query contract from the question and schema. Return JSON with output, count_grain, joins, distinctness, sorting and uncertainties. Distinguish output columns from filter columns and do not invent stored values or SQL. Treat earlier evidence as observations."
+              },
+              {
+                "role": "user",
+                "content": "{\"query\":{\"question\":\"Which African countries have a smaller population than that of any country in Asia?\",\"schema\":\"CREATE TABLE \\\"city\\\" (\\\"ID\\\" integer NOT NULL PRIMARY KEY AUTOINCREMENT,\\\"Name\\\" char(35) NOT NULL DEFAULT '',\\\"cntry_code\\\" char(3) NOT NULL DEFAULT '',\\\"District\\\" char(20) NOT NULL DEFAULT '',\\\"popn\\\" integer NOT NULL DEFAULT '0',FOREIGN KEY (\\\"cntry_code\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\\nCREATE TABLE \\\"country\\\" (\\\"Code\\\" char(3) NOT NULL DEFAULT '',\\\"Name\\\" char(52) NOT NULL DEFAULT '',\\\"Continent\\\" text NOT NULL DEFAULT 'Asia',\\\"Region\\\" char(26) NOT NULL DEFAULT '',\\\"SurfaceArea\\\" float(10,2) NOT NULL DEFAULT '0.00',\\\"IndepYear\\\" integer DEFAULT NULL,\\\"popn\\\" integer NOT NULL DEFAULT '0',\\\"LifeExpectancy\\\" float(3,1) DEFAULT NULL,\\\"GNP\\\" float(10,2) DEFAULT NULL,\\\"GNPOld\\\" float(10,2) DEFAULT NULL,\\\"LocalName\\\" char(45) NOT NULL DEFAULT '',\\\"gf\\\" char(45) NOT NULL DEFAULT '',\\\"hos\\\" char(60) DEFAULT NULL,\\\"Capital\\\" integer DEFAULT NULL,\\\"Code2\\\" char(2) NOT NULL DEFAULT '',PRIMARY KEY (\\\"Code\\\"))\\nCREATE TABLE \\\"countrylanguage\\\" (\\\"cntry_code\\\" char(3) NOT NULL DEFAULT '',\\\"lang\\\" char(30) NOT NULL DEFAULT '',\\\"ofcl\\\" text NOT NULL DEFAULT 'F',\\\"pct\\\" float(4,1) NOT NULL DEFAULT '0.0',PRIMARY KEY (\\\"cntry_code\\\",\\\"lang\\\"),FOREIGN KEY (\\\"cntry_code\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\"},\"evidence\":[{\"table\":\"country\",\"column\":\"Continent\",\"term\":\"African\",\"status\":\"miss\",\"values\":[],\"candidate_limit_exceeded\":false,\"candidates\":[\"Africa\",\"Antarctica\",\"Asia\",\"Europe\",\"North America\",\"Oceania\",\"South America\"]},{\"table\":\"country\",\"column\":\"Continent\",\"term\":\"Asia\",\"status\":\"match\",\"match_type\":\"exact\",\"values\":[{\"value\":\"Asia\",\"type\":\"text\"}]}]}"
+              }
+            ]
+          },
+          "elapsed_s": 14.563,
+          "response": {
+            "id": "resp_0d52e80be6919069016b10304742dc87d28b83969056553dc2",
+            "object": "chat.completion",
+            "created": 1796223060,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "{\"output\":[{\"table\":\"country\",\"column\":\"Name\",\"role\":\"output\"}],\"count_grain\":\"One qualifying African country (country.Code); this is a list, not a count.\",\"joins\":[],\"distinctness\":\"No join-induced duplicates. country.Code uniquely identifies countries, but country.Name is not declared unique; do not assume name-level uniqueness.\",\"sorting\":\"Unspecified.\",\"uncertainties\":[\"Interpret 'smaller than ... any country in Asia' as smaller than at least one Asian country's population; 'smaller than every Asian country's population' is an alternative reading.\",\"The Africa filter is inferred from 'African' and the observed Continent candidate 'Africa'; the evidence did not confirm an exact match for 'African'.\",\"Filter columns are country.Continent (Africa for results, Asia for comparison) and country.popn (strictly less than a qualifying Asian country.popn); none are requested output columns.\"]}",
+                  "reasoning_content": "**Interpreting population comparison****Choosing existential interpretation**"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 7610,
+              "completion_tokens": 535,
+              "total_tokens": 8145,
+              "completion_tokens_details": {
+                "reasoning_tokens": 350
+              }
+            },
+            "service_tier": "auto"
+          }
+        },
+        {
+          "stage": "generate",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Generate exactly one read-only SQLite SELECT or WITH query. Return SQL only. Respect the requested output columns, result grain, distinctness and sort order. Treat evidence as observations. Use matching values only when their meaning fits; an empty result can be valid."
+              },
+              {
+                "role": "user",
+                "content": "{\"query\":{\"question\":\"Which African countries have a smaller population than that of any country in Asia?\",\"schema\":\"CREATE TABLE \\\"city\\\" (\\\"ID\\\" integer NOT NULL PRIMARY KEY AUTOINCREMENT,\\\"Name\\\" char(35) NOT NULL DEFAULT '',\\\"cntry_code\\\" char(3) NOT NULL DEFAULT '',\\\"District\\\" char(20) NOT NULL DEFAULT '',\\\"popn\\\" integer NOT NULL DEFAULT '0',FOREIGN KEY (\\\"cntry_code\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\\nCREATE TABLE \\\"country\\\" (\\\"Code\\\" char(3) NOT NULL DEFAULT '',\\\"Name\\\" char(52) NOT NULL DEFAULT '',\\\"Continent\\\" text NOT NULL DEFAULT 'Asia',\\\"Region\\\" char(26) NOT NULL DEFAULT '',\\\"SurfaceArea\\\" float(10,2) NOT NULL DEFAULT '0.00',\\\"IndepYear\\\" integer DEFAULT NULL,\\\"popn\\\" integer NOT NULL DEFAULT '0',\\\"LifeExpectancy\\\" float(3,1) DEFAULT NULL,\\\"GNP\\\" float(10,2) DEFAULT NULL,\\\"GNPOld\\\" float(10,2) DEFAULT NULL,\\\"LocalName\\\" char(45) NOT NULL DEFAULT '',\\\"gf\\\" char(45) NOT NULL DEFAULT '',\\\"hos\\\" char(60) DEFAULT NULL,\\\"Capital\\\" integer DEFAULT NULL,\\\"Code2\\\" char(2) NOT NULL DEFAULT '',PRIMARY KEY (\\\"Code\\\"))\\nCREATE TABLE \\\"countrylanguage\\\" (\\\"cntry_code\\\" char(3) NOT NULL DEFAULT '',\\\"lang\\\" char(30) NOT NULL DEFAULT '',\\\"ofcl\\\" text NOT NULL DEFAULT 'F',\\\"pct\\\" float(4,1) NOT NULL DEFAULT '0.0',PRIMARY KEY (\\\"cntry_code\\\",\\\"lang\\\"),FOREIGN KEY (\\\"cntry_code\\\") REFERENCES \\\"country\\\"(\\\"Code\\\"))\"},\"evidence\":[{\"table\":\"country\",\"column\":\"Continent\",\"term\":\"African\",\"status\":\"miss\",\"values\":[],\"candidate_limit_exceeded\":false,\"candidates\":[\"Africa\",\"Antarctica\",\"Asia\",\"Europe\",\"North America\",\"Oceania\",\"South America\"]},{\"table\":\"country\",\"column\":\"Continent\",\"term\":\"Asia\",\"status\":\"match\",\"match_type\":\"exact\",\"values\":[{\"value\":\"Asia\",\"type\":\"text\"}]},{\"kind\":\"query_contract\",\"contract\":{\"output\":[{\"table\":\"country\",\"column\":\"Name\",\"role\":\"output\"}],\"count_grain\":\"One qualifying African country (country.Code); this is a list, not a count.\",\"joins\":[],\"distinctness\":\"No join-induced duplicates. country.Code uniquely identifies countries, but country.Name is not declared unique; do not assume name-level uniqueness.\",\"sorting\":\"Unspecified.\",\"uncertainties\":[\"Interpret 'smaller than ... any country in Asia' as smaller than at least one Asian country's population; 'smaller than every Asian country's population' is an alternative reading.\",\"The Africa filter is inferred from 'African' and the observed Continent candidate 'Africa'; the evidence did not confirm an exact match for 'African'.\",\"Filter columns are country.Continent (Africa for results, Asia for comparison) and country.popn (strictly less than a qualifying Asian country.popn); none are requested output columns.\"]}}]}"
+              }
+            ]
+          },
+          "elapsed_s": 8.478,
+          "response": {
+            "id": "resp_0f2e7de851de4b28016b1030557ef887d08885c6d35b2cbf0c",
+            "object": "chat.completion",
+            "created": 1796223068,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "SELECT a.Name\nFROM country AS a\nWHERE a.Continent = 'Africa'\n  AND EXISTS (\n    SELECT 1\n    FROM country AS b\n    WHERE b.Continent = 'Asia'\n      AND a.popn < b.popn\n  );",
+                  "reasoning_content": "**Preparing correlated SQL**"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 7890,
+              "completion_tokens": 405,
+              "total_tokens": 8295,
+              "completion_tokens_details": {
+                "reasoning_tokens": 350
+              }
+            },
+            "service_tier": "auto"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "node": "evidence",
+          "skill": "CD_EVIDENCE",
+          "inputs": {},
+          "output": [],
+          "elapsed_s": 0.0
+        },
+        {
+          "node": "lookup_african",
+          "skill": "CD_LOOKUP",
+          "inputs": {
+            "evidence": [],
+            "table": "country",
+            "column": "Continent",
+            "term": "African"
+          },
+          "output": [
+            {
+              "table": "country",
+              "column": "Continent",
+              "term": "African",
+              "status": "miss",
+              "values": [],
+              "candidate_limit_exceeded": false,
+              "candidates": [
+                "Africa",
+                "Antarctica",
+                "Asia",
+                "Europe",
+                "North America",
+                "Oceania",
+                "South America"
+              ]
+            }
+          ],
+          "elapsed_s": 0.002
+        },
+        {
+          "node": "lookup_asia",
+          "skill": "CD_LOOKUP",
+          "inputs": {
+            "evidence": [
+              {
+                "table": "country",
+                "column": "Continent",
+                "term": "African",
+                "status": "miss",
+                "values": [],
+                "candidate_limit_exceeded": false,
+                "candidates": [
+                  "Africa",
+                  "Antarctica",
+                  "Asia",
+                  "Europe",
+                  "North America",
+                  "Oceania",
+                  "South America"
+                ]
+              }
+            ],
+            "table": "country",
+            "column": "Continent",
+            "term": "Asia"
+          },
+          "output": [
+            {
+              "table": "country",
+              "column": "Continent",
+              "term": "African",
+              "status": "miss",
+              "values": [],
+              "candidate_limit_exceeded": false,
+              "candidates": [
+                "Africa",
+                "Antarctica",
+                "Asia",
+                "Europe",
+                "North America",
+                "Oceania",
+                "South America"
+              ]
+            },
+            {
+              "table": "country",
+              "column": "Continent",
+              "term": "Asia",
+              "status": "match",
+              "match_type": "exact",
+              "values": [
+                {
+                  "value": "Asia",
+                  "type": "text"
+                }
+              ]
+            }
+          ],
+          "elapsed_s": 0.001
+        },
+        {
+          "node": "semantics",
+          "skill": "CD_SEMANTICS",
+          "inputs": {
+            "evidence": [
+              {
+                "table": "country",
+                "column": "Continent",
+                "term": "African",
+                "status": "miss",
+                "values": [],
+                "candidate_limit_exceeded": false,
+                "candidates": [
+                  "Africa",
+                  "Antarctica",
+                  "Asia",
+                  "Europe",
+                  "North America",
+                  "Oceania",
+                  "South America"
+                ]
+              },
+              {
+                "table": "country",
+                "column": "Continent",
+                "term": "Asia",
+                "status": "match",
+                "match_type": "exact",
+                "values": [
+                  {
+                    "value": "Asia",
+                    "type": "text"
+                  }
+                ]
+              }
+            ]
+          },
+          "output": [
+            {
+              "table": "country",
+              "column": "Continent",
+              "term": "African",
+              "status": "miss",
+              "values": [],
+              "candidate_limit_exceeded": false,
+              "candidates": [
+                "Africa",
+                "Antarctica",
+                "Asia",
+                "Europe",
+                "North America",
+                "Oceania",
+                "South America"
+              ]
+            },
+            {
+              "table": "country",
+              "column": "Continent",
+              "term": "Asia",
+              "status": "match",
+              "match_type": "exact",
+              "values": [
+                {
+                  "value": "Asia",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "kind": "query_contract",
+              "contract": {
+                "output": [
+                  {
+                    "table": "country",
+                    "column": "Name",
+                    "role": "output"
+                  }
+                ],
+                "count_grain": "One qualifying African country (country.Code); this is a list, not a count.",
+                "joins": [],
+                "distinctness": "No join-induced duplicates. country.Code uniquely identifies countries, but country.Name is not declared unique; do not assume name-level uniqueness.",
+                "sorting": "Unspecified.",
+                "uncertainties": [
+                  "Interpret 'smaller than ... any country in Asia' as smaller than at least one Asian country's population; 'smaller than every Asian country's population' is an alternative reading.",
+                  "The Africa filter is inferred from 'African' and the observed Continent candidate 'Africa'; the evidence did not confirm an exact match for 'African'.",
+                  "Filter columns are country.Continent (Africa for results, Asia for comparison) and country.popn (strictly less than a qualifying Asian country.popn); none are requested output columns."
+                ]
+              }
+            }
+          ],
+          "elapsed_s": 14.566
+        },
+        {
+          "node": "generate",
+          "skill": "CD_GENERATE_EVIDENCE",
+          "inputs": {
+            "evidence": [
+              {
+                "table": "country",
+                "column": "Continent",
+                "term": "African",
+                "status": "miss",
+                "values": [],
+                "candidate_limit_exceeded": false,
+                "candidates": [
+                  "Africa",
+                  "Antarctica",
+                  "Asia",
+                  "Europe",
+                  "North America",
+                  "Oceania",
+                  "South America"
+                ]
+              },
+              {
+                "table": "country",
+                "column": "Continent",
+                "term": "Asia",
+                "status": "match",
+                "match_type": "exact",
+                "values": [
+                  {
+                    "value": "Asia",
+                    "type": "text"
+                  }
+                ]
+              },
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": [
+                    {
+                      "table": "country",
+                      "column": "Name",
+                      "role": "output"
+                    }
+                  ],
+                  "count_grain": "One qualifying African country (country.Code); this is a list, not a count.",
+                  "joins": [],
+                  "distinctness": "No join-induced duplicates. country.Code uniquely identifies countries, but country.Name is not declared unique; do not assume name-level uniqueness.",
+                  "sorting": "Unspecified.",
+                  "uncertainties": [
+                    "Interpret 'smaller than ... any country in Asia' as smaller than at least one Asian country's population; 'smaller than every Asian country's population' is an alternative reading.",
+                    "The Africa filter is inferred from 'African' and the observed Continent candidate 'Africa'; the evidence did not confirm an exact match for 'African'.",
+                    "Filter columns are country.Continent (Africa for results, Asia for comparison) and country.popn (strictly less than a qualifying Asian country.popn); none are requested output columns."
+                  ]
+                }
+              }
+            ]
+          },
+          "output": {
+            "sql": "SELECT a.Name\nFROM country AS a\nWHERE a.Continent = 'Africa'\n  AND EXISTS (\n    SELECT 1\n    FROM country AS b\n    WHERE b.Continent = 'Asia'\n      AND a.popn < b.popn\n  );",
+            "evidence": [
+              {
+                "table": "country",
+                "column": "Continent",
+                "term": "African",
+                "status": "miss",
+                "values": [],
+                "candidate_limit_exceeded": false,
+                "candidates": [
+                  "Africa",
+                  "Antarctica",
+                  "Asia",
+                  "Europe",
+                  "North America",
+                  "Oceania",
+                  "South America"
+                ]
+              },
+              {
+                "table": "country",
+                "column": "Continent",
+                "term": "Asia",
+                "status": "match",
+                "match_type": "exact",
+                "values": [
+                  {
+                    "value": "Asia",
+                    "type": "text"
+                  }
+                ]
+              },
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": [
+                    {
+                      "table": "country",
+                      "column": "Name",
+                      "role": "output"
+                    }
+                  ],
+                  "count_grain": "One qualifying African country (country.Code); this is a list, not a count.",
+                  "joins": [],
+                  "distinctness": "No join-induced duplicates. country.Code uniquely identifies countries, but country.Name is not declared unique; do not assume name-level uniqueness.",
+                  "sorting": "Unspecified.",
+                  "uncertainties": [
+                    "Interpret 'smaller than ... any country in Asia' as smaller than at least one Asian country's population; 'smaller than every Asian country's population' is an alternative reading.",
+                    "The Africa filter is inferred from 'African' and the observed Continent candidate 'Africa'; the evidence did not confirm an exact match for 'African'.",
+                    "Filter columns are country.Continent (Africa for results, Asia for comparison) and country.popn (strictly less than a qualifying Asian country.popn); none are requested output columns."
+                  ]
+                }
+              }
+            ]
+          },
+          "elapsed_s": 8.481
+        },
+        {
+          "node": "execute",
+          "skill": "CD_EXECUTE",
+          "inputs": {
+            "sql": {
+              "sql": "SELECT a.Name\nFROM country AS a\nWHERE a.Continent = 'Africa'\n  AND EXISTS (\n    SELECT 1\n    FROM country AS b\n    WHERE b.Continent = 'Asia'\n      AND a.popn < b.popn\n  );",
+              "evidence": [
+                {
+                  "table": "country",
+                  "column": "Continent",
+                  "term": "African",
+                  "status": "miss",
+                  "values": [],
+                  "candidate_limit_exceeded": false,
+                  "candidates": [
+                    "Africa",
+                    "Antarctica",
+                    "Asia",
+                    "Europe",
+                    "North America",
+                    "Oceania",
+                    "South America"
+                  ]
+                },
+                {
+                  "table": "country",
+                  "column": "Continent",
+                  "term": "Asia",
+                  "status": "match",
+                  "match_type": "exact",
+                  "values": [
+                    {
+                      "value": "Asia",
+                      "type": "text"
+                    }
+                  ]
+                },
+                {
+                  "kind": "query_contract",
+                  "contract": {
+                    "output": [
+                      {
+                        "table": "country",
+                        "column": "Name",
+                        "role": "output"
+                      }
+                    ],
+                    "count_grain": "One qualifying African country (country.Code); this is a list, not a count.",
+                    "joins": [],
+                    "distinctness": "No join-induced duplicates. country.Code uniquely identifies countries, but country.Name is not declared unique; do not assume name-level uniqueness.",
+                    "sorting": "Unspecified.",
+                    "uncertainties": [
+                      "Interpret 'smaller than ... any country in Asia' as smaller than at least one Asian country's population; 'smaller than every Asian country's population' is an alternative reading.",
+                      "The Africa filter is inferred from 'African' and the observed Continent candidate 'Africa'; the evidence did not confirm an exact match for 'African'.",
+                      "Filter columns are country.Continent (Africa for results, Asia for comparison) and country.popn (strictly less than a qualifying Asian country.popn); none are requested output columns."
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "output": {
+            "status": "executed",
+            "sql": "SELECT a.Name\nFROM country AS a\nWHERE a.Continent = 'Africa'\n  AND EXISTS (\n    SELECT 1\n    FROM country AS b\n    WHERE b.Continent = 'Asia'\n      AND a.popn < b.popn\n  );",
+            "rows": [
+              [
+                "Angola"
+              ],
+              [
+                "Burundi"
+              ],
+              [
+                "Benin"
+              ],
+              [
+                "Burkina Faso"
+              ],
+              [
+                "Botswana"
+              ],
+              [
+                "Central African Republic"
+              ],
+              [
+                "Côte d’Ivoire"
+              ],
+              [
+                "Cameroon"
+              ],
+              [
+                "Congo, The Democratic Republic of the"
+              ],
+              [
+                "Congo"
+              ],
+              [
+                "Comoros"
+              ],
+              [
+                "Cape Verde"
+              ],
+              [
+                "Djibouti"
+              ],
+              [
+                "Algeria"
+              ],
+              [
+                "Egypt"
+              ],
+              [
+                "Eritrea"
+              ],
+              [
+                "Western Sahara"
+              ],
+              [
+                "Ethiopia"
+              ],
+              [
+                "Gabon"
+              ],
+              [
+                "Ghana"
+              ],
+              [
+                "Guinea"
+              ],
+              [
+                "Gambia"
+              ],
+              [
+                "Guinea-Bissau"
+              ],
+              [
+                "Equatorial Guinea"
+              ],
+              [
+                "British Indian Ocean Territory"
+              ],
+              [
+                "Kenya"
+              ],
+              [
+                "Liberia"
+              ],
+              [
+                "Libyan Arab Jamahiriya"
+              ],
+              [
+                "Lesotho"
+              ],
+              [
+                "Morocco"
+              ],
+              [
+                "Madagascar"
+              ],
+              [
+                "Mali"
+              ],
+              [
+                "Mozambique"
+              ],
+              [
+                "Mauritania"
+              ],
+              [
+                "Mauritius"
+              ],
+              [
+                "Malawi"
+              ],
+              [
+                "Mayotte"
+              ],
+              [
+                "Namibia"
+              ],
+              [
+                "Niger"
+              ],
+              [
+                "Nigeria"
+              ],
+              [
+                "Réunion"
+              ],
+              [
+                "Rwanda"
+              ],
+              [
+                "Sudan"
+              ],
+              [
+                "Senegal"
+              ],
+              [
+                "Saint Helena"
+              ],
+              [
+                "Sierra Leone"
+              ],
+              [
+                "Somalia"
+              ],
+              [
+                "Sao Tome and Principe"
+              ],
+              [
+                "Swaziland"
+              ],
+              [
+                "Seychelles"
+              ],
+              [
+                "Chad"
+              ],
+              [
+                "Togo"
+              ],
+              [
+                "Tunisia"
+              ],
+              [
+                "Tanzania"
+              ],
+              [
+                "Uganda"
+              ],
+              [
+                "South Africa"
+              ],
+              [
+                "Zambia"
+              ],
+              [
+                "Zimbabwe"
+              ]
+            ],
+            "columns": [
+              "Name"
+            ],
+            "evidence": [
+              {
+                "table": "country",
+                "column": "Continent",
+                "term": "African",
+                "status": "miss",
+                "values": [],
+                "candidate_limit_exceeded": false,
+                "candidates": [
+                  "Africa",
+                  "Antarctica",
+                  "Asia",
+                  "Europe",
+                  "North America",
+                  "Oceania",
+                  "South America"
+                ]
+              },
+              {
+                "table": "country",
+                "column": "Continent",
+                "term": "Asia",
+                "status": "match",
+                "match_type": "exact",
+                "values": [
+                  {
+                    "value": "Asia",
+                    "type": "text"
+                  }
+                ]
+              },
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": [
+                    {
+                      "table": "country",
+                      "column": "Name",
+                      "role": "output"
+                    }
+                  ],
+                  "count_grain": "One qualifying African country (country.Code); this is a list, not a count.",
+                  "joins": [],
+                  "distinctness": "No join-induced duplicates. country.Code uniquely identifies countries, but country.Name is not declared unique; do not assume name-level uniqueness.",
+                  "sorting": "Unspecified.",
+                  "uncertainties": [
+                    "Interpret 'smaller than ... any country in Asia' as smaller than at least one Asian country's population; 'smaller than every Asian country's population' is an alternative reading.",
+                    "The Africa filter is inferred from 'African' and the observed Continent candidate 'Africa'; the evidence did not confirm an exact match for 'African'.",
+                    "Filter columns are country.Continent (Africa for results, Asia for comparison) and country.popn (strictly less than a qualifying Asian country.popn); none are requested output columns."
+                  ]
+                }
+              }
+            ]
+          },
+          "elapsed_s": 0.001
+        }
+      ],
+      "stage": "finished",
+      "run_id": "2f8a148f89b54a5f8b68ab782664fdeb",
+      "data": {
+        "question": "Which African countries have a smaller population than that of any country in Asia?",
+        "original_id": 775,
+        "side": "post",
+        "db_id": "world_1_4",
+        "database": "data\\DB_schema_abbreviation\\database_post_perturbation\\world_1_4\\world_1_4.sqlite",
+        "sample_id": "DB_schema_abbreviation-02407-post",
+        "database_sha256": "c95c1d28c450ebe9b9046899baa5188d1fe102817c1f74b99f17f10229eb32b0",
+        "schema": "CREATE TABLE \"city\" (\"ID\" integer NOT NULL PRIMARY KEY AUTOINCREMENT,\"Name\" char(35) NOT NULL DEFAULT '',\"cntry_code\" char(3) NOT NULL DEFAULT '',\"District\" char(20) NOT NULL DEFAULT '',\"popn\" integer NOT NULL DEFAULT '0',FOREIGN KEY (\"cntry_code\") REFERENCES \"country\"(\"Code\"))\nCREATE TABLE \"country\" (\"Code\" char(3) NOT NULL DEFAULT '',\"Name\" char(52) NOT NULL DEFAULT '',\"Continent\" text NOT NULL DEFAULT 'Asia',\"Region\" char(26) NOT NULL DEFAULT '',\"SurfaceArea\" float(10,2) NOT NULL DEFAULT '0.00',\"IndepYear\" integer DEFAULT NULL,\"popn\" integer NOT NULL DEFAULT '0',\"LifeExpectancy\" float(3,1) DEFAULT NULL,\"GNP\" float(10,2) DEFAULT NULL,\"GNPOld\" float(10,2) DEFAULT NULL,\"LocalName\" char(45) NOT NULL DEFAULT '',\"gf\" char(45) NOT NULL DEFAULT '',\"hos\" char(60) DEFAULT NULL,\"Capital\" integer DEFAULT NULL,\"Code2\" char(2) NOT NULL DEFAULT '',PRIMARY KEY (\"Code\"))\nCREATE TABLE \"countrylanguage\" (\"cntry_code\" char(3) NOT NULL DEFAULT '',\"lang\" char(30) NOT NULL DEFAULT '',\"ofcl\" text NOT NULL DEFAULT 'F',\"pct\" float(4,1) NOT NULL DEFAULT '0.0',PRIMARY KEY (\"cntry_code\",\"lang\"),FOREIGN KEY (\"cntry_code\") REFERENCES \"country\"(\"Code\"))"
+      },
+      "structure": {
+        "source_id": "case9",
+        "nodes": [
+          {
+            "id": "draft",
+            "kind": "column_draft_v2"
+          },
+          {
+            "id": "inspect",
+            "kind": "column_inspect_v2"
+          },
+          {
+            "id": "revise",
+            "kind": "column_revise_v2"
+          },
+          {
+            "id": "execute",
+            "kind": "column_execute_v2"
+          }
+        ],
+        "dependencies": [
+          {
+            "source": "draft",
+            "target": "inspect"
+          },
+          {
+            "source": "inspect",
+            "target": "revise"
+          },
+          {
+            "source": "revise",
+            "target": "execute"
+          }
+        ],
+        "planning_note": "Resolve the correct value and column, and preserve the entity scope of the requested join."
+      },
+      "validation": [
+        {
+          "attempt": 1,
+          "passed": true
+        }
+      ],
+      "flow_raw": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"lookup_african\",\"type\":\"event\",\"reference\":\"CD_LOOKUP\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"country\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Continent\"},{\"name\":\"term\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"African\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"lookup_asia\",\"type\":\"event\",\"reference\":\"CD_LOOKUP\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"country\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Continent\"},{\"name\":\"term\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Asia\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"lookup_african\",\"condition\":\"true\"},{\"source\":\"lookup_african\",\"target\":\"lookup_asia\",\"condition\":\"true\"},{\"source\":\"lookup_asia\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}],\"strategies\":[],\"models\":[]}",
+      "registered_flow": {
+        "id": "@course/RUN_2f8a148f89b54a5f8b68ab782664fdeb",
+        "name": "DR_SPIDER_PLAN",
+        "type": "flow",
+        "params": [],
+        "results": [
+          {
+            "name": "result",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_2f8a148f89b54a5f8b68ab782664fdeb/execute"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "evidence",
+            "type": "event",
+            "reference": "CD_EVIDENCE",
+            "params": [],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_2f8a148f89b54a5f8b68ab782664fdeb/evidence"
+              }
+            ]
+          },
+          {
+            "id": "lookup_african",
+            "type": "event",
+            "reference": "CD_LOOKUP",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_2f8a148f89b54a5f8b68ab782664fdeb/evidence"
+              },
+              {
+                "name": "table",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_2f8a148f89b54a5f8b68ab782664fdeb/lookup_african"
+              },
+              {
+                "name": "column",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_2f8a148f89b54a5f8b68ab782664fdeb/lookup_african"
+              },
+              {
+                "name": "term",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_2f8a148f89b54a5f8b68ab782664fdeb/lookup_african"
+              }
+            ],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_2f8a148f89b54a5f8b68ab782664fdeb/lookup_african"
+              }
+            ]
+          },
+          {
+            "id": "lookup_asia",
+            "type": "event",
+            "reference": "CD_LOOKUP",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_2f8a148f89b54a5f8b68ab782664fdeb/lookup_african"
+              },
+              {
+                "name": "table",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_2f8a148f89b54a5f8b68ab782664fdeb/lookup_asia"
+              },
+              {
+                "name": "column",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_2f8a148f89b54a5f8b68ab782664fdeb/lookup_asia"
+              },
+              {
+                "name": "term",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_2f8a148f89b54a5f8b68ab782664fdeb/lookup_asia"
+              }
+            ],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_2f8a148f89b54a5f8b68ab782664fdeb/lookup_asia"
+              }
+            ]
+          },
+          {
+            "id": "semantics",
+            "type": "event",
+            "reference": "CD_SEMANTICS",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_2f8a148f89b54a5f8b68ab782664fdeb/lookup_asia"
+              }
+            ],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_2f8a148f89b54a5f8b68ab782664fdeb/semantics"
+              }
+            ]
+          },
+          {
+            "id": "generate",
+            "type": "event",
+            "reference": "CD_GENERATE_EVIDENCE",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_2f8a148f89b54a5f8b68ab782664fdeb/semantics"
+              }
+            ],
+            "results": [
+              {
+                "name": "sql",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_2f8a148f89b54a5f8b68ab782664fdeb/generate"
+              }
+            ]
+          },
+          {
+            "id": "execute",
+            "type": "event",
+            "reference": "CD_EXECUTE",
+            "params": [
+              {
+                "name": "sql",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_2f8a148f89b54a5f8b68ab782664fdeb/generate"
+              }
+            ],
+            "results": [
+              {
+                "name": "result",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_2f8a148f89b54a5f8b68ab782664fdeb/execute"
+              }
+            ]
+          }
+        ],
+        "routes": [
+          {
+            "source": "start",
+            "target": "evidence",
+            "condition": "true"
+          },
+          {
+            "source": "evidence",
+            "target": "lookup_african",
+            "condition": "true"
+          },
+          {
+            "source": "lookup_african",
+            "target": "lookup_asia",
+            "condition": "true"
+          },
+          {
+            "source": "lookup_asia",
+            "target": "semantics",
+            "condition": "true"
+          },
+          {
+            "source": "semantics",
+            "target": "generate",
+            "condition": "true"
+          },
+          {
+            "source": "generate",
+            "target": "execute",
+            "condition": "true"
+          },
+          {
+            "source": "execute",
+            "target": "end",
+            "condition": "true"
+          }
+        ],
+        "strategies": [],
+        "models": []
+      },
+      "registration": {
+        "passed": true,
+        "id": "@course/RUN_2f8a148f89b54a5f8b68ab782664fdeb"
+      },
+      "final": {
+        "status": "executed",
+        "sql": "SELECT a.Name\nFROM country AS a\nWHERE a.Continent = 'Africa'\n  AND EXISTS (\n    SELECT 1\n    FROM country AS b\n    WHERE b.Continent = 'Asia'\n      AND a.popn < b.popn\n  );",
+        "rows": [
+          [
+            "Angola"
+          ],
+          [
+            "Burundi"
+          ],
+          [
+            "Benin"
+          ],
+          [
+            "Burkina Faso"
+          ],
+          [
+            "Botswana"
+          ],
+          [
+            "Central African Republic"
+          ],
+          [
+            "Côte d’Ivoire"
+          ],
+          [
+            "Cameroon"
+          ],
+          [
+            "Congo, The Democratic Republic of the"
+          ],
+          [
+            "Congo"
+          ],
+          [
+            "Comoros"
+          ],
+          [
+            "Cape Verde"
+          ],
+          [
+            "Djibouti"
+          ],
+          [
+            "Algeria"
+          ],
+          [
+            "Egypt"
+          ],
+          [
+            "Eritrea"
+          ],
+          [
+            "Western Sahara"
+          ],
+          [
+            "Ethiopia"
+          ],
+          [
+            "Gabon"
+          ],
+          [
+            "Ghana"
+          ],
+          [
+            "Guinea"
+          ],
+          [
+            "Gambia"
+          ],
+          [
+            "Guinea-Bissau"
+          ],
+          [
+            "Equatorial Guinea"
+          ],
+          [
+            "British Indian Ocean Territory"
+          ],
+          [
+            "Kenya"
+          ],
+          [
+            "Liberia"
+          ],
+          [
+            "Libyan Arab Jamahiriya"
+          ],
+          [
+            "Lesotho"
+          ],
+          [
+            "Morocco"
+          ],
+          [
+            "Madagascar"
+          ],
+          [
+            "Mali"
+          ],
+          [
+            "Mozambique"
+          ],
+          [
+            "Mauritania"
+          ],
+          [
+            "Mauritius"
+          ],
+          [
+            "Malawi"
+          ],
+          [
+            "Mayotte"
+          ],
+          [
+            "Namibia"
+          ],
+          [
+            "Niger"
+          ],
+          [
+            "Nigeria"
+          ],
+          [
+            "Réunion"
+          ],
+          [
+            "Rwanda"
+          ],
+          [
+            "Sudan"
+          ],
+          [
+            "Senegal"
+          ],
+          [
+            "Saint Helena"
+          ],
+          [
+            "Sierra Leone"
+          ],
+          [
+            "Somalia"
+          ],
+          [
+            "Sao Tome and Principe"
+          ],
+          [
+            "Swaziland"
+          ],
+          [
+            "Seychelles"
+          ],
+          [
+            "Chad"
+          ],
+          [
+            "Togo"
+          ],
+          [
+            "Tunisia"
+          ],
+          [
+            "Tanzania"
+          ],
+          [
+            "Uganda"
+          ],
+          [
+            "South Africa"
+          ],
+          [
+            "Zambia"
+          ],
+          [
+            "Zimbabwe"
+          ]
+        ],
+        "columns": [
+          "Name"
+        ],
+        "evidence": [
+          {
+            "table": "country",
+            "column": "Continent",
+            "term": "African",
+            "status": "miss",
+            "values": [],
+            "candidate_limit_exceeded": false,
+            "candidates": [
+              "Africa",
+              "Antarctica",
+              "Asia",
+              "Europe",
+              "North America",
+              "Oceania",
+              "South America"
+            ]
+          },
+          {
+            "table": "country",
+            "column": "Continent",
+            "term": "Asia",
+            "status": "match",
+            "match_type": "exact",
+            "values": [
+              {
+                "value": "Asia",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": [
+                {
+                  "table": "country",
+                  "column": "Name",
+                  "role": "output"
+                }
+              ],
+              "count_grain": "One qualifying African country (country.Code); this is a list, not a count.",
+              "joins": [],
+              "distinctness": "No join-induced duplicates. country.Code uniquely identifies countries, but country.Name is not declared unique; do not assume name-level uniqueness.",
+              "sorting": "Unspecified.",
+              "uncertainties": [
+                "Interpret 'smaller than ... any country in Asia' as smaller than at least one Asian country's population; 'smaller than every Asian country's population' is an alternative reading.",
+                "The Africa filter is inferred from 'African' and the observed Continent candidate 'Africa'; the evidence did not confirm an exact match for 'African'.",
+                "Filter columns are country.Continent (Africa for results, Asia for comparison) and country.popn (strictly less than a qualifying Asian country.popn); none are requested output columns."
+              ]
+            }
+          }
+        ]
+      },
+      "finished_utc": "2026-12-02T14:50:43.179482+00:00"
+    }
+  }
+}

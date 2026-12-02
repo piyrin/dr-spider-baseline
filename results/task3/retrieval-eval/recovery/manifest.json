@@ -1,0 +1,89 @@
+{
+  "build": {
+    "backend_commit": "4b5ebe3b11aac128c4428ed4a9c63f6c9787f168",
+    "engine_commit": "58e38382e3a3a5f3a8047ce489e37f154966dc5b",
+    "engine_sha256": "89aa68f1624602f3cae61167e4b571d76fbc07b67a325dcb2ce210c40ef94fd8",
+    "backend_sha256": "2efcff814ec2c2c4f94eca26a62425ce0abd5c0a674ed5c4aacbcfd4c788e17a"
+  },
+  "public_index_sha256": "1ad99f02cab0cc27ffce5b0e0157115627644bf25c7a82f860a6e6db3b2ba3da",
+  "dataset": {
+    "samples": 30538,
+    "sqlite_paths": 250,
+    "source": {
+      "repository": "https://github.com/awslabs/diagnostic-robustness-text-to-sql",
+      "commit": "c64694a4a278ab0faff08ce7a3501d46f458b431",
+      "url": "https://media.githubusercontent.com/media/awslabs/diagnostic-robustness-text-to-sql/c64694a4a278ab0faff08ce7a3501d46f458b431/data.tar.gz",
+      "sha256": "d0f47e4d2c9202f4fd2d956a34e9dd1ff8180c1c9e58cf5b530c13fefaaa3ba9",
+      "bytes": 168450638,
+      "retrieved_date": "2026-11-16"
+    }
+  },
+  "source_commit": "1eda12ebd3b4e1af6b137a73c4556c5d99e89baa",
+  "source_sha256": {
+    "task2-rsi-data/experiment/course_dynamic/nodes.py": "a662ff9db1c33e358aa1bc507c77df5ea220341c28ab8aa2873382077b52ac1e",
+    "task2-rsi-data/experiment/course_dynamic/plan.py": "cbc6157fce6c0f58232255c6b4a39e6aa92707b75f005b5982b1deb1a01db124",
+    "task2-rsi-data/experiment/course_dynamic/retriever.py": "570943ecb02d6a06a789dbd3c3821cbeccb6cd92d3c293f6e98efe18d0296cee",
+    "task2-rsi-data/experiment/course_dynamic/sqlite_access.py": "73fdd0f1827181dd36d9d9f866ef6113af41ea39124a670ab9a5a89a6ea3a9eb",
+    "task2-rsi-data/experiment/course_dynamic/structure.py": "a7105451b70a1bd62fa76af6ec06d248163bf95da1514ed4ad7d68ed99cde1f6",
+    "task2-rsi-data/experiment/course_dynamic/structure_library.json": "cb850051d3bb17eb7f2acdbdd403d62639ae611031c4193a55b247cd1f8bd648",
+    "task2-rsi-data/experiment/course_dynamic/worker.py": "a77ef5586d287c670afe31f24c2fc511cc231ba3792322da5635390096fb9db8",
+    "task2-rsi-data/experiment/prepare_retrieval_suites.py": "1ffa32145aa382b8d0f2ee9fbaff2d13d6c6b97a0eddf663c6c448f43ce42321",
+    "task2-rsi-data/experiment/run_course_dynamic.py": "75e95c7cc3963849a7e9c7c1935e5dac7763cbbd34f280a67a8572a56479a447",
+    "task2-rsi-data/experiment/run_retrieved_dynamic.py": "97d6d92de55edb9bdc18677ed6a3a4ad742c15002197ec2973b048f08a7b739a",
+    "task2-rsi-data/experiment/score_retrieved_dynamic.py": "5afe7288af9f0b98b97cfd95612711b9f0e35e8c9352b3dba5a090d97f733f54"
+  },
+  "suite_sha256": {
+    "repair-87": "2b22c65d20178a5cedc96d11f29d71837c6c90c3b0746ddfd405fa491f05b860",
+    "stratified-85": "8187cb0345929b6b8538a941df3d5125e787629ed6eff208fee058ddb127cabd"
+  },
+  "sample_ids": [
+    "NLQ_column_carrier-00148-post",
+    "NLQ_column_carrier-00148-pre",
+    "NLQ_column_carrier-00243-post",
+    "NLQ_column_carrier-00243-pre",
+    "NLQ_column_carrier-00275-post",
+    "NLQ_column_carrier-00275-pre",
+    "NLQ_column_carrier-00287-post",
+    "NLQ_column_carrier-00287-pre",
+    "NLQ_column_carrier-00317-post",
+    "NLQ_column_carrier-00317-pre",
+    "NLQ_column_carrier-00324-post",
+    "NLQ_column_carrier-00324-pre",
+    "NLQ_column_carrier-00326-post",
+    "NLQ_column_carrier-00326-pre",
+    "NLQ_column_carrier-00341-post",
+    "NLQ_column_carrier-00341-pre",
+    "NLQ_column_carrier-00364-post",
+    "NLQ_column_carrier-00364-pre",
+    "NLQ_value_synonym-00195-post",
+    "NLQ_value_synonym-00195-pre",
+    "NLQ_value_synonym-00211-post",
+    "NLQ_value_synonym-00211-pre",
+    "NLQ_value_synonym-00219-post",
+    "NLQ_value_synonym-00219-pre",
+    "SQL_sort_order-00139-post",
+    "SQL_sort_order-00139-pre"
+  ],
+  "recovery_pairs": [
+    "NLQ_column_carrier-00148",
+    "NLQ_column_carrier-00243",
+    "NLQ_column_carrier-00275",
+    "NLQ_column_carrier-00287",
+    "NLQ_column_carrier-00317",
+    "NLQ_column_carrier-00324",
+    "NLQ_column_carrier-00326",
+    "NLQ_column_carrier-00341",
+    "NLQ_column_carrier-00364",
+    "NLQ_value_synonym-00195",
+    "NLQ_value_synonym-00211",
+    "NLQ_value_synonym-00219",
+    "SQL_sort_order-00139"
+  ],
+  "model": "gpt-6-sol",
+  "reasoning_effort": "high",
+  "stream": false,
+  "execution_policy": "One run per exact sample ID and arm, shared by both suites. NONE still receives a separate no-structure model run.",
+  "started_utc": "2026-12-02T15:35:52.643949+00:00",
+  "initial_workers": 12,
+  "initial_shard_size": 100
+}

@@ -1,0 +1,1836 @@
+{
+  "score": {
+    "sample_id": "NLQ_keyword_synonym-00419-post",
+    "arms": {
+      "without": {
+        "correct": true,
+        "status": "match",
+        "registered": true,
+        "finished": true,
+        "record": "shards/batch-ed27c9e1eb55/records/cc43e9a1c026460c902a972bfe89562e.json",
+        "skill_refs": [
+          "CD_EVIDENCE",
+          "CD_SEMANTICS",
+          "CD_GENERATE_EVIDENCE",
+          "CD_EXECUTE"
+        ],
+        "reference_rows": 7,
+        "prediction_rows": 7,
+        "columns": [
+          "Name"
+        ],
+        "shard": "batch-ed27c9e1eb55",
+        "failure": null,
+        "sqlite_returned": true,
+        "model_responses": {
+          "gpt-6-sol": 3
+        },
+        "fingerprints": {
+          "unavailable": 3
+        }
+      },
+      "retrieved": {
+        "correct": false,
+        "status": "mismatch",
+        "registered": true,
+        "finished": true,
+        "record": "shards/batch-ed27c9e1eb55/records/98efb334f1394f6a95c62bd435fccc2f.json",
+        "skill_refs": [
+          "CD_EVIDENCE",
+          "CD_SAMPLE",
+          "CD_SEMANTICS",
+          "CD_GENERATE_EVIDENCE",
+          "CD_EXECUTE"
+        ],
+        "reference_rows": 7,
+        "prediction_rows": 7,
+        "columns": [
+          "Name",
+          "Age"
+        ],
+        "shard": "batch-ed27c9e1eb55",
+        "failure": null,
+        "sqlite_returned": true,
+        "model_responses": {
+          "gpt-6-sol": 3
+        },
+        "fingerprints": {
+          "unavailable": 3
+        }
+      }
+    },
+    "selected_id": "case8",
+    "adopted": true,
+    "same_planning_control": true
+  },
+  "retrieval": {
+    "candidates": [
+      {
+        "id": "case8",
+        "description": "Ordering from an age or duration representation",
+        "score": 7,
+        "reasons": [
+          {
+            "feature": "duration_order",
+            "weight": 7,
+            "reason": "Order request with a compatible duration or age column"
+          }
+        ]
+      },
+      {
+        "id": "case1",
+        "description": "Projection restricted by a condition",
+        "score": 0,
+        "reasons": []
+      },
+      {
+        "id": "case10",
+        "description": "Count distinct entities rather than events",
+        "score": 0,
+        "reasons": []
+      }
+    ],
+    "selected_id": "case8",
+    "decision_reason": "Selected: top score and margin meet thresholds",
+    "threshold": 4,
+    "margin": 7,
+    "structure": {
+      "version": 1,
+      "id": "case8",
+      "elements": [
+        {
+          "id": "intent",
+          "kind": "sort_select_v3"
+        },
+        {
+          "id": "probe",
+          "kind": "sort_verify_v3"
+        },
+        {
+          "id": "direction",
+          "kind": "sort_finalize_v3"
+        },
+        {
+          "id": "generate",
+          "kind": "sort_generate"
+        },
+        {
+          "id": "execute",
+          "kind": "sort_execute"
+        }
+      ],
+      "links": [
+        {
+          "fromElementId": "intent",
+          "toElementId": "probe"
+        },
+        {
+          "fromElementId": "probe",
+          "toElementId": "direction"
+        },
+        {
+          "fromElementId": "direction",
+          "toElementId": "generate"
+        },
+        {
+          "fromElementId": "generate",
+          "toElementId": "execute"
+        }
+      ],
+      "planning_note": "Bind the ordering to the field available in the current schema and check the sort direction against its meaning."
+    },
+    "planning_hint": {
+      "source_id": "case8",
+      "nodes": [
+        {
+          "id": "intent",
+          "kind": "sort_select_v3"
+        },
+        {
+          "id": "probe",
+          "kind": "sort_verify_v3"
+        },
+        {
+          "id": "direction",
+          "kind": "sort_finalize_v3"
+        },
+        {
+          "id": "generate",
+          "kind": "sort_generate"
+        },
+        {
+          "id": "execute",
+          "kind": "sort_execute"
+        }
+      ],
+      "dependencies": [
+        {
+          "source": "intent",
+          "target": "probe"
+        },
+        {
+          "source": "probe",
+          "target": "direction"
+        },
+        {
+          "source": "direction",
+          "target": "generate"
+        },
+        {
+          "source": "generate",
+          "target": "execute"
+        }
+      ],
+      "planning_note": "Bind the ordering to the field available in the current schema and check the sort direction against its meaning."
+    },
+    "expected_skill_options": [
+      [
+        "CD_SEMANTICS"
+      ]
+    ]
+  },
+  "envelopes": {
+    "without": {
+      "sample_id": "NLQ_keyword_synonym-00419-post",
+      "arm": "without",
+      "shard": "batch-ed27c9e1eb55",
+      "observed_utc": "2026-12-02T15:05:26.750961+00:00",
+      "response": {
+        "request": {
+          "flowId": "@course/DR_SPIDER_DYNAMIC",
+          "params": {
+            "structure": "{\"action\": \"run\", \"sample_id\": \"NLQ_keyword_synonym-00419-post\", \"structure\": null}"
+          }
+        },
+        "http": 200,
+        "service_status": 200,
+        "result": {
+          "status": "finished",
+          "run_id": "cc43e9a1c026460c902a972bfe89562e",
+          "sample_id": "NLQ_keyword_synonym-00419-post",
+          "result": {
+            "status": "executed",
+            "sql": "SELECT \"Name\" FROM \"teacher\" ORDER BY CAST(\"Age\" AS INTEGER) ASC;",
+            "columns": [
+              "Name"
+            ],
+            "rows": [
+              [
+                "Vicente Carretero"
+              ],
+              [
+                "Gustaaf Deloor"
+              ],
+              [
+                "Joseph Huts"
+              ],
+              [
+                "John Deloor"
+              ],
+              [
+                "Lucy Wong"
+              ],
+              [
+                "Anne Walker"
+              ],
+              [
+                "Kearsley Brown"
+              ]
+            ]
+          },
+          "registration": {
+            "passed": true,
+            "id": "@course/RUN_cc43e9a1c026460c902a972bfe89562e"
+          },
+          "skill_sequence": [
+            "CD_EVIDENCE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ]
+        }
+      }
+    },
+    "retrieved": {
+      "sample_id": "NLQ_keyword_synonym-00419-post",
+      "arm": "retrieved",
+      "shard": "batch-ed27c9e1eb55",
+      "observed_utc": "2026-12-02T15:04:26.435001+00:00",
+      "response": {
+        "request": {
+          "flowId": "@course/DR_SPIDER_DYNAMIC",
+          "params": {
+            "structure": "{\"action\": \"run\", \"sample_id\": \"NLQ_keyword_synonym-00419-post\", \"structure\": {\"version\": 1, \"id\": \"case8\", \"elements\": [{\"id\": \"intent\", \"kind\": \"sort_select_v3\"}, {\"id\": \"probe\", \"kind\": \"sort_verify_v3\"}, {\"id\": \"direction\", \"kind\": \"sort_finalize_v3\"}, {\"id\": \"generate\", \"kind\": \"sort_generate\"}, {\"id\": \"execute\", \"kind\": \"sort_execute\"}], \"links\": [{\"fromElementId\": \"intent\", \"toElementId\": \"probe\"}, {\"fromElementId\": \"probe\", \"toElementId\": \"direction\"}, {\"fromElementId\": \"direction\", \"toElementId\": \"generate\"}, {\"fromElementId\": \"generate\", \"toElementId\": \"execute\"}], \"planning_note\": \"Bind the ordering to the field available in the current schema and check the sort direction against its meaning.\"}}"
+          }
+        },
+        "http": 200,
+        "service_status": 200,
+        "result": {
+          "status": "finished",
+          "run_id": "98efb334f1394f6a95c62bd435fccc2f",
+          "sample_id": "NLQ_keyword_synonym-00419-post",
+          "result": {
+            "status": "executed",
+            "sql": "SELECT \"Name\", \"Age\"\nFROM \"teacher\"\nORDER BY CAST(\"Age\" AS INTEGER) ASC;",
+            "columns": [
+              "Name",
+              "Age"
+            ],
+            "rows": [
+              [
+                "Vicente Carretero",
+                "26"
+              ],
+              [
+                "Gustaaf Deloor",
+                "29"
+              ],
+              [
+                "Joseph Huts",
+                "32"
+              ],
+              [
+                "John Deloor",
+                "33"
+              ],
+              [
+                "Lucy Wong",
+                "39"
+              ],
+              [
+                "Anne Walker",
+                "41"
+              ],
+              [
+                "Kearsley Brown",
+                "45"
+              ]
+            ]
+          },
+          "registration": {
+            "passed": true,
+            "id": "@course/RUN_98efb334f1394f6a95c62bd435fccc2f"
+          },
+          "skill_sequence": [
+            "CD_EVIDENCE",
+            "CD_SAMPLE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ]
+        }
+      }
+    }
+  },
+  "records": {
+    "without": {
+      "started_utc": "2026-12-02T15:04:51.729067+00:00",
+      "calls": [
+        {
+          "stage": "planner",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Generate one course FlowEngine JSON object for the question. Copy the required flow id and name exactly.\nUse type flow, params [], results [{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}].\nUse a single unconditional serial chain from start to end with no branches. The supplied example shows the format.\nEach node is type event, has a distinct id, and uses a listed reference. Copy port name, type and notnull exactly and\nkeep the documented input order. Do not include the catalog's source annotation in a port. Omit scope fields.\nPredecessor inputs must bind directly to the preceding node's output with exactly the same name, type and nullability.\nLiteral ports table, column and term use notnull false and a String defaultValue. Only use current schema table/column\nnames and terms copied verbatim from the question. Do not put SQL or expected database values into the plan.\nDirect path: CD_GENERATE then CD_EXECUTE. Evidence path: CD_EVIDENCE, one or more evidence skills, then\nCD_GENERATE_EVIDENCE and CD_EXECUTE. Repeated probes append independent observations on their selected columns.\nUse CD_SEMANTICS for uncertain output shape, aggregation, duplicates, joins or sort direction. If useful, append\nCD_REVIEW then CD_FINALIZE after execution. Interpret the human workflow as guidance about dependencies and evidence.\nEvery route has source, target and condition \"true\". An optional strategies or models array must be empty."
+              },
+              {
+                "role": "user",
+                "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"question\":\"Show me a list of teachers in increasing order of age.\",\"schema\":\"CREATE TABLE \\\"course\\\" (\\\"Course_ID\\\" int,\\\"Staring_Date\\\" text,\\\"Course\\\" text,PRIMARY KEY (\\\"Course_ID\\\"))\\nCREATE TABLE \\\"course_arrange\\\" (\\\"Course_ID\\\" int,\\\"Teacher_ID\\\" int,\\\"Grade\\\" int,PRIMARY KEY (\\\"Course_ID\\\",\\\"Teacher_ID\\\",\\\"Grade\\\"),FOREIGN KEY (\\\"Course_ID\\\") REFERENCES \\\"course\\\" (\\\"Course_ID\\\"),FOREIGN KEY (\\\"Teacher_ID\\\") REFERENCES \\\"teacher\\\" (\\\"Teacher_ID\\\"))\\nCREATE TABLE \\\"teacher\\\" (\\\"Teacher_ID\\\" int,\\\"Name\\\" text,\\\"Age\\\" text,\\\"Hometown\\\" text,PRIMARY KEY (\\\"Teacher_ID\\\"))\"}\nRegistered example\n{\"id\": \"@course/DR_SPIDER_EXAMPLE\", \"models\": [], \"name\": \"DR_SPIDER_EXAMPLE\", \"nodes\": [{\"id\": \"generate\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}, {\"id\": \"execute\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}], \"params\": [], \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"routes\": [{\"condition\": \"true\", \"source\": \"start\", \"target\": \"generate\"}, {\"condition\": \"true\", \"source\": \"generate\", \"target\": \"execute\"}, {\"condition\": \"true\", \"source\": \"execute\", \"target\": \"end\"}], \"strategies\": [], \"type\": \"flow\"}\nSkill catalog\n[{\"description\": \"Start an empty serial evidence list.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_EVIDENCE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append common values, types and counts from one schema column.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_SAMPLE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append exact or normalized matches or bounded same-column candidates for a verbatim term.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"term\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_LOOKUP\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append a schema-grounded interpretation of requested output columns, count grain, joins and sorting.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_SEMANTICS\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a read-only SQLite query from the question and schema.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a SQLite query using all accumulated evidence.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_GENERATE_EVIDENCE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Execute the SQLite query and attach its actual rows to the result.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Review the SQL and execution evidence once. Propose keep, revise, or clarify.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"result\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_REVIEW\", \"results\": [{\"name\": \"decision\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Keep the original result or execute the single reviewed correction.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"decision\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_FINALIZE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}]"
+              }
+            ]
+          },
+          "elapsed_s": 9.165,
+          "response": {
+            "id": "resp_06caf5a692e13d8e016b1033af180887d18f51db1f01e7d0f0",
+            "object": "chat.completion",
+            "created": 1796223926,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"models\":[],\"strategies\":[],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}]}"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 8737,
+              "completion_tokens": 596,
+              "total_tokens": 9333,
+              "completion_tokens_details": {
+                "reasoning_tokens": 283
+              }
+            },
+            "service_tier": "auto"
+          }
+        },
+        {
+          "stage": "semantics",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Infer the query contract from the question and schema. Return JSON with output, count_grain, joins, distinctness, sorting and uncertainties. Distinguish output columns from filter columns and do not invent stored values or SQL. Treat earlier evidence as observations."
+              },
+              {
+                "role": "user",
+                "content": "{\"query\":{\"question\":\"Show me a list of teachers in increasing order of age.\",\"schema\":\"CREATE TABLE \\\"course\\\" (\\\"Course_ID\\\" int,\\\"Staring_Date\\\" text,\\\"Course\\\" text,PRIMARY KEY (\\\"Course_ID\\\"))\\nCREATE TABLE \\\"course_arrange\\\" (\\\"Course_ID\\\" int,\\\"Teacher_ID\\\" int,\\\"Grade\\\" int,PRIMARY KEY (\\\"Course_ID\\\",\\\"Teacher_ID\\\",\\\"Grade\\\"),FOREIGN KEY (\\\"Course_ID\\\") REFERENCES \\\"course\\\" (\\\"Course_ID\\\"),FOREIGN KEY (\\\"Teacher_ID\\\") REFERENCES \\\"teacher\\\" (\\\"Teacher_ID\\\"))\\nCREATE TABLE \\\"teacher\\\" (\\\"Teacher_ID\\\" int,\\\"Name\\\" text,\\\"Age\\\" text,\\\"Hometown\\\" text,PRIMARY KEY (\\\"Teacher_ID\\\"))\"},\"evidence\":[]}"
+              }
+            ]
+          },
+          "elapsed_s": 21.235,
+          "response": {
+            "id": "resp_01a3b9ac8689de5b016b1033c5614887d09e4c9c80b5b6be84",
+            "object": "chat.completion",
+            "created": 1796223948,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "{\"output\":{\"table\":\"teacher\",\"columns\":[\"Name\"],\"filter_columns\":[]},\"count_grain\":\"one row per teacher (Teacher_ID)\",\"joins\":[],\"distinctness\":\"No DISTINCT needed; teacher rows are unique by Teacher_ID.\",\"sorting\":[{\"column\":\"Age\",\"direction\":\"ascending\",\"output_column\":false}],\"uncertainties\":[\"'List of teachers' may mean names or full teacher records; Name is the minimal inferred output.\",\"Age is stored as text, so numeric age order may require numeric interpretation; the schema does not specify its stored format.\",\"Order among teachers with the same age is unspecified.\"]}",
+                  "reasoning_content": "**Determining teacher-list fields**"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 7285,
+              "completion_tokens": 475,
+              "total_tokens": 7760,
+              "prompt_tokens_details": {
+                "cached_tokens": 6528
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 350
+              }
+            },
+            "service_tier": "auto"
+          }
+        },
+        {
+          "stage": "generate",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Generate exactly one read-only SQLite SELECT or WITH query. Return SQL only. Respect the requested output columns, result grain, distinctness and sort order. Treat evidence as observations. Use matching values only when their meaning fits; an empty result can be valid."
+              },
+              {
+                "role": "user",
+                "content": "{\"query\":{\"question\":\"Show me a list of teachers in increasing order of age.\",\"schema\":\"CREATE TABLE \\\"course\\\" (\\\"Course_ID\\\" int,\\\"Staring_Date\\\" text,\\\"Course\\\" text,PRIMARY KEY (\\\"Course_ID\\\"))\\nCREATE TABLE \\\"course_arrange\\\" (\\\"Course_ID\\\" int,\\\"Teacher_ID\\\" int,\\\"Grade\\\" int,PRIMARY KEY (\\\"Course_ID\\\",\\\"Teacher_ID\\\",\\\"Grade\\\"),FOREIGN KEY (\\\"Course_ID\\\") REFERENCES \\\"course\\\" (\\\"Course_ID\\\"),FOREIGN KEY (\\\"Teacher_ID\\\") REFERENCES \\\"teacher\\\" (\\\"Teacher_ID\\\"))\\nCREATE TABLE \\\"teacher\\\" (\\\"Teacher_ID\\\" int,\\\"Name\\\" text,\\\"Age\\\" text,\\\"Hometown\\\" text,PRIMARY KEY (\\\"Teacher_ID\\\"))\"},\"evidence\":[{\"kind\":\"query_contract\",\"contract\":{\"output\":{\"table\":\"teacher\",\"columns\":[\"Name\"],\"filter_columns\":[]},\"count_grain\":\"one row per teacher (Teacher_ID)\",\"joins\":[],\"distinctness\":\"No DISTINCT needed; teacher rows are unique by Teacher_ID.\",\"sorting\":[{\"column\":\"Age\",\"direction\":\"ascending\",\"output_column\":false}],\"uncertainties\":[\"'List of teachers' may mean names or full teacher records; Name is the minimal inferred output.\",\"Age is stored as text, so numeric age order may require numeric interpretation; the schema does not specify its stored format.\",\"Order among teachers with the same age is unspecified.\"]}}]}"
+              }
+            ]
+          },
+          "elapsed_s": 4.421,
+          "response": {
+            "id": "resp_00c0ccda55b93a58016b1033cd16dc87d286af581cd39f6ea1",
+            "object": "chat.completion",
+            "created": 1796223952,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "SELECT \"Name\" FROM \"teacher\" ORDER BY CAST(\"Age\" AS INTEGER) ASC;",
+                  "reasoning_content": "**Writing age-sorted query**"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 7471,
+              "completion_tokens": 261,
+              "total_tokens": 7732,
+              "completion_tokens_details": {
+                "reasoning_tokens": 242
+              }
+            },
+            "service_tier": "auto"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "node": "evidence",
+          "skill": "CD_EVIDENCE",
+          "inputs": {},
+          "output": [],
+          "elapsed_s": 0.0
+        },
+        {
+          "node": "semantics",
+          "skill": "CD_SEMANTICS",
+          "inputs": {
+            "evidence": []
+          },
+          "output": [
+            {
+              "kind": "query_contract",
+              "contract": {
+                "output": {
+                  "table": "teacher",
+                  "columns": [
+                    "Name"
+                  ],
+                  "filter_columns": []
+                },
+                "count_grain": "one row per teacher (Teacher_ID)",
+                "joins": [],
+                "distinctness": "No DISTINCT needed; teacher rows are unique by Teacher_ID.",
+                "sorting": [
+                  {
+                    "column": "Age",
+                    "direction": "ascending",
+                    "output_column": false
+                  }
+                ],
+                "uncertainties": [
+                  "'List of teachers' may mean names or full teacher records; Name is the minimal inferred output.",
+                  "Age is stored as text, so numeric age order may require numeric interpretation; the schema does not specify its stored format.",
+                  "Order among teachers with the same age is unspecified."
+                ]
+              }
+            }
+          ],
+          "elapsed_s": 21.237
+        },
+        {
+          "node": "generate",
+          "skill": "CD_GENERATE_EVIDENCE",
+          "inputs": {
+            "evidence": [
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": {
+                    "table": "teacher",
+                    "columns": [
+                      "Name"
+                    ],
+                    "filter_columns": []
+                  },
+                  "count_grain": "one row per teacher (Teacher_ID)",
+                  "joins": [],
+                  "distinctness": "No DISTINCT needed; teacher rows are unique by Teacher_ID.",
+                  "sorting": [
+                    {
+                      "column": "Age",
+                      "direction": "ascending",
+                      "output_column": false
+                    }
+                  ],
+                  "uncertainties": [
+                    "'List of teachers' may mean names or full teacher records; Name is the minimal inferred output.",
+                    "Age is stored as text, so numeric age order may require numeric interpretation; the schema does not specify its stored format.",
+                    "Order among teachers with the same age is unspecified."
+                  ]
+                }
+              }
+            ]
+          },
+          "output": {
+            "sql": "SELECT \"Name\" FROM \"teacher\" ORDER BY CAST(\"Age\" AS INTEGER) ASC;",
+            "evidence": [
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": {
+                    "table": "teacher",
+                    "columns": [
+                      "Name"
+                    ],
+                    "filter_columns": []
+                  },
+                  "count_grain": "one row per teacher (Teacher_ID)",
+                  "joins": [],
+                  "distinctness": "No DISTINCT needed; teacher rows are unique by Teacher_ID.",
+                  "sorting": [
+                    {
+                      "column": "Age",
+                      "direction": "ascending",
+                      "output_column": false
+                    }
+                  ],
+                  "uncertainties": [
+                    "'List of teachers' may mean names or full teacher records; Name is the minimal inferred output.",
+                    "Age is stored as text, so numeric age order may require numeric interpretation; the schema does not specify its stored format.",
+                    "Order among teachers with the same age is unspecified."
+                  ]
+                }
+              }
+            ]
+          },
+          "elapsed_s": 4.423
+        },
+        {
+          "node": "execute",
+          "skill": "CD_EXECUTE",
+          "inputs": {
+            "sql": {
+              "sql": "SELECT \"Name\" FROM \"teacher\" ORDER BY CAST(\"Age\" AS INTEGER) ASC;",
+              "evidence": [
+                {
+                  "kind": "query_contract",
+                  "contract": {
+                    "output": {
+                      "table": "teacher",
+                      "columns": [
+                        "Name"
+                      ],
+                      "filter_columns": []
+                    },
+                    "count_grain": "one row per teacher (Teacher_ID)",
+                    "joins": [],
+                    "distinctness": "No DISTINCT needed; teacher rows are unique by Teacher_ID.",
+                    "sorting": [
+                      {
+                        "column": "Age",
+                        "direction": "ascending",
+                        "output_column": false
+                      }
+                    ],
+                    "uncertainties": [
+                      "'List of teachers' may mean names or full teacher records; Name is the minimal inferred output.",
+                      "Age is stored as text, so numeric age order may require numeric interpretation; the schema does not specify its stored format.",
+                      "Order among teachers with the same age is unspecified."
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "output": {
+            "status": "executed",
+            "sql": "SELECT \"Name\" FROM \"teacher\" ORDER BY CAST(\"Age\" AS INTEGER) ASC;",
+            "rows": [
+              [
+                "Vicente Carretero"
+              ],
+              [
+                "Gustaaf Deloor"
+              ],
+              [
+                "Joseph Huts"
+              ],
+              [
+                "John Deloor"
+              ],
+              [
+                "Lucy Wong"
+              ],
+              [
+                "Anne Walker"
+              ],
+              [
+                "Kearsley Brown"
+              ]
+            ],
+            "columns": [
+              "Name"
+            ],
+            "evidence": [
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": {
+                    "table": "teacher",
+                    "columns": [
+                      "Name"
+                    ],
+                    "filter_columns": []
+                  },
+                  "count_grain": "one row per teacher (Teacher_ID)",
+                  "joins": [],
+                  "distinctness": "No DISTINCT needed; teacher rows are unique by Teacher_ID.",
+                  "sorting": [
+                    {
+                      "column": "Age",
+                      "direction": "ascending",
+                      "output_column": false
+                    }
+                  ],
+                  "uncertainties": [
+                    "'List of teachers' may mean names or full teacher records; Name is the minimal inferred output.",
+                    "Age is stored as text, so numeric age order may require numeric interpretation; the schema does not specify its stored format.",
+                    "Order among teachers with the same age is unspecified."
+                  ]
+                }
+              }
+            ]
+          },
+          "elapsed_s": 0.001
+        }
+      ],
+      "stage": "finished",
+      "run_id": "cc43e9a1c026460c902a972bfe89562e",
+      "data": {
+        "question": "Show me a list of teachers in increasing order of age.",
+        "original_id": 383,
+        "side": "post",
+        "db_id": "course_teach",
+        "database": "data\\Spider-dev\\databases\\course_teach\\course_teach.sqlite",
+        "sample_id": "NLQ_keyword_synonym-00419-post",
+        "database_sha256": "45d28aa55d8ad188d69bfd6f77f4167257e00e2a810775a10b2c01d427e6879e",
+        "schema": "CREATE TABLE \"course\" (\"Course_ID\" int,\"Staring_Date\" text,\"Course\" text,PRIMARY KEY (\"Course_ID\"))\nCREATE TABLE \"course_arrange\" (\"Course_ID\" int,\"Teacher_ID\" int,\"Grade\" int,PRIMARY KEY (\"Course_ID\",\"Teacher_ID\",\"Grade\"),FOREIGN KEY (\"Course_ID\") REFERENCES \"course\" (\"Course_ID\"),FOREIGN KEY (\"Teacher_ID\") REFERENCES \"teacher\" (\"Teacher_ID\"))\nCREATE TABLE \"teacher\" (\"Teacher_ID\" int,\"Name\" text,\"Age\" text,\"Hometown\" text,PRIMARY KEY (\"Teacher_ID\"))"
+      },
+      "structure": null,
+      "validation": [
+        {
+          "attempt": 1,
+          "passed": true
+        }
+      ],
+      "flow_raw": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"models\":[],\"strategies\":[],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}]}",
+      "registered_flow": {
+        "id": "@course/RUN_cc43e9a1c026460c902a972bfe89562e",
+        "name": "DR_SPIDER_PLAN",
+        "type": "flow",
+        "params": [],
+        "results": [
+          {
+            "name": "result",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_cc43e9a1c026460c902a972bfe89562e/execute"
+          }
+        ],
+        "models": [],
+        "strategies": [],
+        "nodes": [
+          {
+            "id": "evidence",
+            "type": "event",
+            "reference": "CD_EVIDENCE",
+            "params": [],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_cc43e9a1c026460c902a972bfe89562e/evidence"
+              }
+            ]
+          },
+          {
+            "id": "semantics",
+            "type": "event",
+            "reference": "CD_SEMANTICS",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_cc43e9a1c026460c902a972bfe89562e/evidence"
+              }
+            ],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_cc43e9a1c026460c902a972bfe89562e/semantics"
+              }
+            ]
+          },
+          {
+            "id": "generate",
+            "type": "event",
+            "reference": "CD_GENERATE_EVIDENCE",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_cc43e9a1c026460c902a972bfe89562e/semantics"
+              }
+            ],
+            "results": [
+              {
+                "name": "sql",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_cc43e9a1c026460c902a972bfe89562e/generate"
+              }
+            ]
+          },
+          {
+            "id": "execute",
+            "type": "event",
+            "reference": "CD_EXECUTE",
+            "params": [
+              {
+                "name": "sql",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_cc43e9a1c026460c902a972bfe89562e/generate"
+              }
+            ],
+            "results": [
+              {
+                "name": "result",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_cc43e9a1c026460c902a972bfe89562e/execute"
+              }
+            ]
+          }
+        ],
+        "routes": [
+          {
+            "source": "start",
+            "target": "evidence",
+            "condition": "true"
+          },
+          {
+            "source": "evidence",
+            "target": "semantics",
+            "condition": "true"
+          },
+          {
+            "source": "semantics",
+            "target": "generate",
+            "condition": "true"
+          },
+          {
+            "source": "generate",
+            "target": "execute",
+            "condition": "true"
+          },
+          {
+            "source": "execute",
+            "target": "end",
+            "condition": "true"
+          }
+        ]
+      },
+      "registration": {
+        "passed": true,
+        "id": "@course/RUN_cc43e9a1c026460c902a972bfe89562e"
+      },
+      "final": {
+        "status": "executed",
+        "sql": "SELECT \"Name\" FROM \"teacher\" ORDER BY CAST(\"Age\" AS INTEGER) ASC;",
+        "rows": [
+          [
+            "Vicente Carretero"
+          ],
+          [
+            "Gustaaf Deloor"
+          ],
+          [
+            "Joseph Huts"
+          ],
+          [
+            "John Deloor"
+          ],
+          [
+            "Lucy Wong"
+          ],
+          [
+            "Anne Walker"
+          ],
+          [
+            "Kearsley Brown"
+          ]
+        ],
+        "columns": [
+          "Name"
+        ],
+        "evidence": [
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": {
+                "table": "teacher",
+                "columns": [
+                  "Name"
+                ],
+                "filter_columns": []
+              },
+              "count_grain": "one row per teacher (Teacher_ID)",
+              "joins": [],
+              "distinctness": "No DISTINCT needed; teacher rows are unique by Teacher_ID.",
+              "sorting": [
+                {
+                  "column": "Age",
+                  "direction": "ascending",
+                  "output_column": false
+                }
+              ],
+              "uncertainties": [
+                "'List of teachers' may mean names or full teacher records; Name is the minimal inferred output.",
+                "Age is stored as text, so numeric age order may require numeric interpretation; the schema does not specify its stored format.",
+                "Order among teachers with the same age is unspecified."
+              ]
+            }
+          }
+        ]
+      },
+      "finished_utc": "2026-12-02T15:05:26.748422+00:00"
+    },
+    "retrieved": {
+      "started_utc": "2026-12-02T15:03:57.872147+00:00",
+      "calls": [
+        {
+          "stage": "planner",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Generate one course FlowEngine JSON object for the question. Copy the required flow id and name exactly.\nUse type flow, params [], results [{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}].\nUse a single unconditional serial chain from start to end with no branches. The supplied example shows the format.\nEach node is type event, has a distinct id, and uses a listed reference. Copy port name, type and notnull exactly and\nkeep the documented input order. Do not include the catalog's source annotation in a port. Omit scope fields.\nPredecessor inputs must bind directly to the preceding node's output with exactly the same name, type and nullability.\nLiteral ports table, column and term use notnull false and a String defaultValue. Only use current schema table/column\nnames and terms copied verbatim from the question. Do not put SQL or expected database values into the plan.\nDirect path: CD_GENERATE then CD_EXECUTE. Evidence path: CD_EVIDENCE, one or more evidence skills, then\nCD_GENERATE_EVIDENCE and CD_EXECUTE. Repeated probes append independent observations on their selected columns.\nUse CD_SEMANTICS for uncertain output shape, aggregation, duplicates, joins or sort direction. If useful, append\nCD_REVIEW then CD_FINALIZE after execution. Interpret the human workflow as guidance about dependencies and evidence.\nEvery route has source, target and condition \"true\". An optional strategies or models array must be empty."
+              },
+              {
+                "role": "user",
+                "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"question\":\"Show me a list of teachers in increasing order of age.\",\"schema\":\"CREATE TABLE \\\"course\\\" (\\\"Course_ID\\\" int,\\\"Staring_Date\\\" text,\\\"Course\\\" text,PRIMARY KEY (\\\"Course_ID\\\"))\\nCREATE TABLE \\\"course_arrange\\\" (\\\"Course_ID\\\" int,\\\"Teacher_ID\\\" int,\\\"Grade\\\" int,PRIMARY KEY (\\\"Course_ID\\\",\\\"Teacher_ID\\\",\\\"Grade\\\"),FOREIGN KEY (\\\"Course_ID\\\") REFERENCES \\\"course\\\" (\\\"Course_ID\\\"),FOREIGN KEY (\\\"Teacher_ID\\\") REFERENCES \\\"teacher\\\" (\\\"Teacher_ID\\\"))\\nCREATE TABLE \\\"teacher\\\" (\\\"Teacher_ID\\\" int,\\\"Name\\\" text,\\\"Age\\\" text,\\\"Hometown\\\" text,PRIMARY KEY (\\\"Teacher_ID\\\"))\"}\nRegistered example\n{\"id\": \"@course/DR_SPIDER_EXAMPLE\", \"models\": [], \"name\": \"DR_SPIDER_EXAMPLE\", \"nodes\": [{\"id\": \"generate\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}, {\"id\": \"execute\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}], \"params\": [], \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"routes\": [{\"condition\": \"true\", \"source\": \"start\", \"target\": \"generate\"}, {\"condition\": \"true\", \"source\": \"generate\", \"target\": \"execute\"}, {\"condition\": \"true\", \"source\": \"execute\", \"target\": \"end\"}], \"strategies\": [], \"type\": \"flow\"}\nSkill catalog\n[{\"description\": \"Start an empty serial evidence list.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_EVIDENCE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append common values, types and counts from one schema column.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_SAMPLE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append exact or normalized matches or bounded same-column candidates for a verbatim term.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"term\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_LOOKUP\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append a schema-grounded interpretation of requested output columns, count grain, joins and sorting.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_SEMANTICS\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a read-only SQLite query from the question and schema.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a SQLite query using all accumulated evidence.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_GENERATE_EVIDENCE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Execute the SQLite query and attach its actual rows to the result.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Review the SQL and execution evidence once. Propose keep, revise, or clarify.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"result\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_REVIEW\", \"results\": [{\"name\": \"decision\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Keep the original result or execute the single reviewed correction.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"decision\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_FINALIZE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}]\nHuman workflow structure\n{\"dependencies\": [{\"source\": \"intent\", \"target\": \"probe\"}, {\"source\": \"probe\", \"target\": \"direction\"}, {\"source\": \"direction\", \"target\": \"generate\"}, {\"source\": \"generate\", \"target\": \"execute\"}], \"nodes\": [{\"id\": \"intent\", \"kind\": \"sort_select_v3\"}, {\"id\": \"probe\", \"kind\": \"sort_verify_v3\"}, {\"id\": \"direction\", \"kind\": \"sort_finalize_v3\"}, {\"id\": \"generate\", \"kind\": \"sort_generate\"}, {\"id\": \"execute\", \"kind\": \"sort_execute\"}], \"planning_note\": \"Bind the ordering to the field available in the current schema and check the sort direction against its meaning.\", \"source_id\": \"case8\"}"
+              }
+            ]
+          },
+          "elapsed_s": 9.35,
+          "response": {
+            "id": "resp_07bb6ea100e1627e016b103379227887d2bee67107650c19b4",
+            "object": "chat.completion",
+            "created": 1796223873,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"models\":[],\"strategies\":[],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"sample_age\",\"type\":\"event\",\"reference\":\"CD_SAMPLE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"teacher\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Age\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"sample_age\",\"condition\":\"true\"},{\"source\":\"sample_age\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}]}"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 8918,
+              "completion_tokens": 599,
+              "total_tokens": 9517,
+              "completion_tokens_details": {
+                "reasoning_tokens": 186
+              }
+            },
+            "service_tier": "auto"
+          }
+        },
+        {
+          "stage": "semantics",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Infer the query contract from the question and schema. Return JSON with output, count_grain, joins, distinctness, sorting and uncertainties. Distinguish output columns from filter columns and do not invent stored values or SQL. Treat earlier evidence as observations."
+              },
+              {
+                "role": "user",
+                "content": "{\"query\":{\"question\":\"Show me a list of teachers in increasing order of age.\",\"schema\":\"CREATE TABLE \\\"course\\\" (\\\"Course_ID\\\" int,\\\"Staring_Date\\\" text,\\\"Course\\\" text,PRIMARY KEY (\\\"Course_ID\\\"))\\nCREATE TABLE \\\"course_arrange\\\" (\\\"Course_ID\\\" int,\\\"Teacher_ID\\\" int,\\\"Grade\\\" int,PRIMARY KEY (\\\"Course_ID\\\",\\\"Teacher_ID\\\",\\\"Grade\\\"),FOREIGN KEY (\\\"Course_ID\\\") REFERENCES \\\"course\\\" (\\\"Course_ID\\\"),FOREIGN KEY (\\\"Teacher_ID\\\") REFERENCES \\\"teacher\\\" (\\\"Teacher_ID\\\"))\\nCREATE TABLE \\\"teacher\\\" (\\\"Teacher_ID\\\" int,\\\"Name\\\" text,\\\"Age\\\" text,\\\"Hometown\\\" text,PRIMARY KEY (\\\"Teacher_ID\\\"))\"},\"evidence\":[{\"table\":\"teacher\",\"column\":\"Age\",\"status\":\"observed\",\"values\":[{\"value\":\"26\",\"type\":\"text\",\"count\":1},{\"value\":\"29\",\"type\":\"text\",\"count\":1},{\"value\":\"32\",\"type\":\"text\",\"count\":1},{\"value\":\"33\",\"type\":\"text\",\"count\":1},{\"value\":\"39\",\"type\":\"text\",\"count\":1},{\"value\":\"41\",\"type\":\"text\",\"count\":1}]}]}"
+              }
+            ]
+          },
+          "elapsed_s": 14.074,
+          "response": {
+            "id": "resp_0c2ac50fef48e324016b103382553c87d087a59165999bc20c",
+            "object": "chat.completion",
+            "created": 1796223887,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "{\"output\":{\"columns\":[\"teacher.Name\",\"teacher.Age\"],\"filter_columns\":[]},\"count_grain\":\"One row per teacher (teacher.Teacher_ID).\",\"joins\":[],\"distinctness\":\"No DISTINCT needed; teacher.Teacher_ID is the primary key.\",\"sorting\":{\"column\":\"teacher.Age\",\"direction\":\"ascending\",\"interpretation\":\"numeric age, despite the text column type\",\"ties\":\"unspecified\"},\"uncertainties\":[\"The question does not specify whether the list should include only names or also ages; Name and Age make the requested ordering visible.\",\"Age is stored as text, so lexicographic ordering may differ from numeric ordering for other values. Observed values are evidence, not a filter or an exhaustive list.\"]}"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 7375,
+              "completion_tokens": 497,
+              "total_tokens": 7872,
+              "completion_tokens_details": {
+                "reasoning_tokens": 350
+              }
+            },
+            "service_tier": "auto"
+          }
+        },
+        {
+          "stage": "generate",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Generate exactly one read-only SQLite SELECT or WITH query. Return SQL only. Respect the requested output columns, result grain, distinctness and sort order. Treat evidence as observations. Use matching values only when their meaning fits; an empty result can be valid."
+              },
+              {
+                "role": "user",
+                "content": "{\"query\":{\"question\":\"Show me a list of teachers in increasing order of age.\",\"schema\":\"CREATE TABLE \\\"course\\\" (\\\"Course_ID\\\" int,\\\"Staring_Date\\\" text,\\\"Course\\\" text,PRIMARY KEY (\\\"Course_ID\\\"))\\nCREATE TABLE \\\"course_arrange\\\" (\\\"Course_ID\\\" int,\\\"Teacher_ID\\\" int,\\\"Grade\\\" int,PRIMARY KEY (\\\"Course_ID\\\",\\\"Teacher_ID\\\",\\\"Grade\\\"),FOREIGN KEY (\\\"Course_ID\\\") REFERENCES \\\"course\\\" (\\\"Course_ID\\\"),FOREIGN KEY (\\\"Teacher_ID\\\") REFERENCES \\\"teacher\\\" (\\\"Teacher_ID\\\"))\\nCREATE TABLE \\\"teacher\\\" (\\\"Teacher_ID\\\" int,\\\"Name\\\" text,\\\"Age\\\" text,\\\"Hometown\\\" text,PRIMARY KEY (\\\"Teacher_ID\\\"))\"},\"evidence\":[{\"table\":\"teacher\",\"column\":\"Age\",\"status\":\"observed\",\"values\":[{\"value\":\"26\",\"type\":\"text\",\"count\":1},{\"value\":\"29\",\"type\":\"text\",\"count\":1},{\"value\":\"32\",\"type\":\"text\",\"count\":1},{\"value\":\"33\",\"type\":\"text\",\"count\":1},{\"value\":\"39\",\"type\":\"text\",\"count\":1},{\"value\":\"41\",\"type\":\"text\",\"count\":1}]},{\"kind\":\"query_contract\",\"contract\":{\"output\":{\"columns\":[\"teacher.Name\",\"teacher.Age\"],\"filter_columns\":[]},\"count_grain\":\"One row per teacher (teacher.Teacher_ID).\",\"joins\":[],\"distinctness\":\"No DISTINCT needed; teacher.Teacher_ID is the primary key.\",\"sorting\":{\"column\":\"teacher.Age\",\"direction\":\"ascending\",\"interpretation\":\"numeric age, despite the text column type\",\"ties\":\"unspecified\"},\"uncertainties\":[\"The question does not specify whether the list should include only names or also ages; Name and Age make the requested ordering visible.\",\"Age is stored as text, so lexicographic ordering may differ from numeric ordering for other values. Observed values are evidence, not a filter or an exhaustive list.\"]}}]}"
+              }
+            ]
+          },
+          "elapsed_s": 4.956,
+          "response": {
+            "id": "resp_0df30cab0313e530016b103390d1e887d09aa6b4b75c8f893e",
+            "object": "chat.completion",
+            "created": 1796223892,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "SELECT \"Name\", \"Age\"\nFROM \"teacher\"\nORDER BY CAST(\"Age\" AS INTEGER) ASC;"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 7591,
+              "completion_tokens": 232,
+              "total_tokens": 7823,
+              "completion_tokens_details": {
+                "reasoning_tokens": 210
+              }
+            },
+            "service_tier": "auto"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "node": "evidence",
+          "skill": "CD_EVIDENCE",
+          "inputs": {},
+          "output": [],
+          "elapsed_s": 0.0
+        },
+        {
+          "node": "sample_age",
+          "skill": "CD_SAMPLE",
+          "inputs": {
+            "evidence": [],
+            "table": "teacher",
+            "column": "Age"
+          },
+          "output": [
+            {
+              "table": "teacher",
+              "column": "Age",
+              "status": "observed",
+              "values": [
+                {
+                  "value": "26",
+                  "type": "text",
+                  "count": 1
+                },
+                {
+                  "value": "29",
+                  "type": "text",
+                  "count": 1
+                },
+                {
+                  "value": "32",
+                  "type": "text",
+                  "count": 1
+                },
+                {
+                  "value": "33",
+                  "type": "text",
+                  "count": 1
+                },
+                {
+                  "value": "39",
+                  "type": "text",
+                  "count": 1
+                },
+                {
+                  "value": "41",
+                  "type": "text",
+                  "count": 1
+                }
+              ]
+            }
+          ],
+          "elapsed_s": 0.001
+        },
+        {
+          "node": "semantics",
+          "skill": "CD_SEMANTICS",
+          "inputs": {
+            "evidence": [
+              {
+                "table": "teacher",
+                "column": "Age",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": "26",
+                    "type": "text",
+                    "count": 1
+                  },
+                  {
+                    "value": "29",
+                    "type": "text",
+                    "count": 1
+                  },
+                  {
+                    "value": "32",
+                    "type": "text",
+                    "count": 1
+                  },
+                  {
+                    "value": "33",
+                    "type": "text",
+                    "count": 1
+                  },
+                  {
+                    "value": "39",
+                    "type": "text",
+                    "count": 1
+                  },
+                  {
+                    "value": "41",
+                    "type": "text",
+                    "count": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "output": [
+            {
+              "table": "teacher",
+              "column": "Age",
+              "status": "observed",
+              "values": [
+                {
+                  "value": "26",
+                  "type": "text",
+                  "count": 1
+                },
+                {
+                  "value": "29",
+                  "type": "text",
+                  "count": 1
+                },
+                {
+                  "value": "32",
+                  "type": "text",
+                  "count": 1
+                },
+                {
+                  "value": "33",
+                  "type": "text",
+                  "count": 1
+                },
+                {
+                  "value": "39",
+                  "type": "text",
+                  "count": 1
+                },
+                {
+                  "value": "41",
+                  "type": "text",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "kind": "query_contract",
+              "contract": {
+                "output": {
+                  "columns": [
+                    "teacher.Name",
+                    "teacher.Age"
+                  ],
+                  "filter_columns": []
+                },
+                "count_grain": "One row per teacher (teacher.Teacher_ID).",
+                "joins": [],
+                "distinctness": "No DISTINCT needed; teacher.Teacher_ID is the primary key.",
+                "sorting": {
+                  "column": "teacher.Age",
+                  "direction": "ascending",
+                  "interpretation": "numeric age, despite the text column type",
+                  "ties": "unspecified"
+                },
+                "uncertainties": [
+                  "The question does not specify whether the list should include only names or also ages; Name and Age make the requested ordering visible.",
+                  "Age is stored as text, so lexicographic ordering may differ from numeric ordering for other values. Observed values are evidence, not a filter or an exhaustive list."
+                ]
+              }
+            }
+          ],
+          "elapsed_s": 14.076
+        },
+        {
+          "node": "generate",
+          "skill": "CD_GENERATE_EVIDENCE",
+          "inputs": {
+            "evidence": [
+              {
+                "table": "teacher",
+                "column": "Age",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": "26",
+                    "type": "text",
+                    "count": 1
+                  },
+                  {
+                    "value": "29",
+                    "type": "text",
+                    "count": 1
+                  },
+                  {
+                    "value": "32",
+                    "type": "text",
+                    "count": 1
+                  },
+                  {
+                    "value": "33",
+                    "type": "text",
+                    "count": 1
+                  },
+                  {
+                    "value": "39",
+                    "type": "text",
+                    "count": 1
+                  },
+                  {
+                    "value": "41",
+                    "type": "text",
+                    "count": 1
+                  }
+                ]
+              },
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": {
+                    "columns": [
+                      "teacher.Name",
+                      "teacher.Age"
+                    ],
+                    "filter_columns": []
+                  },
+                  "count_grain": "One row per teacher (teacher.Teacher_ID).",
+                  "joins": [],
+                  "distinctness": "No DISTINCT needed; teacher.Teacher_ID is the primary key.",
+                  "sorting": {
+                    "column": "teacher.Age",
+                    "direction": "ascending",
+                    "interpretation": "numeric age, despite the text column type",
+                    "ties": "unspecified"
+                  },
+                  "uncertainties": [
+                    "The question does not specify whether the list should include only names or also ages; Name and Age make the requested ordering visible.",
+                    "Age is stored as text, so lexicographic ordering may differ from numeric ordering for other values. Observed values are evidence, not a filter or an exhaustive list."
+                  ]
+                }
+              }
+            ]
+          },
+          "output": {
+            "sql": "SELECT \"Name\", \"Age\"\nFROM \"teacher\"\nORDER BY CAST(\"Age\" AS INTEGER) ASC;",
+            "evidence": [
+              {
+                "table": "teacher",
+                "column": "Age",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": "26",
+                    "type": "text",
+                    "count": 1
+                  },
+                  {
+                    "value": "29",
+                    "type": "text",
+                    "count": 1
+                  },
+                  {
+                    "value": "32",
+                    "type": "text",
+                    "count": 1
+                  },
+                  {
+                    "value": "33",
+                    "type": "text",
+                    "count": 1
+                  },
+                  {
+                    "value": "39",
+                    "type": "text",
+                    "count": 1
+                  },
+                  {
+                    "value": "41",
+                    "type": "text",
+                    "count": 1
+                  }
+                ]
+              },
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": {
+                    "columns": [
+                      "teacher.Name",
+                      "teacher.Age"
+                    ],
+                    "filter_columns": []
+                  },
+                  "count_grain": "One row per teacher (teacher.Teacher_ID).",
+                  "joins": [],
+                  "distinctness": "No DISTINCT needed; teacher.Teacher_ID is the primary key.",
+                  "sorting": {
+                    "column": "teacher.Age",
+                    "direction": "ascending",
+                    "interpretation": "numeric age, despite the text column type",
+                    "ties": "unspecified"
+                  },
+                  "uncertainties": [
+                    "The question does not specify whether the list should include only names or also ages; Name and Age make the requested ordering visible.",
+                    "Age is stored as text, so lexicographic ordering may differ from numeric ordering for other values. Observed values are evidence, not a filter or an exhaustive list."
+                  ]
+                }
+              }
+            ]
+          },
+          "elapsed_s": 4.959
+        },
+        {
+          "node": "execute",
+          "skill": "CD_EXECUTE",
+          "inputs": {
+            "sql": {
+              "sql": "SELECT \"Name\", \"Age\"\nFROM \"teacher\"\nORDER BY CAST(\"Age\" AS INTEGER) ASC;",
+              "evidence": [
+                {
+                  "table": "teacher",
+                  "column": "Age",
+                  "status": "observed",
+                  "values": [
+                    {
+                      "value": "26",
+                      "type": "text",
+                      "count": 1
+                    },
+                    {
+                      "value": "29",
+                      "type": "text",
+                      "count": 1
+                    },
+                    {
+                      "value": "32",
+                      "type": "text",
+                      "count": 1
+                    },
+                    {
+                      "value": "33",
+                      "type": "text",
+                      "count": 1
+                    },
+                    {
+                      "value": "39",
+                      "type": "text",
+                      "count": 1
+                    },
+                    {
+                      "value": "41",
+                      "type": "text",
+                      "count": 1
+                    }
+                  ]
+                },
+                {
+                  "kind": "query_contract",
+                  "contract": {
+                    "output": {
+                      "columns": [
+                        "teacher.Name",
+                        "teacher.Age"
+                      ],
+                      "filter_columns": []
+                    },
+                    "count_grain": "One row per teacher (teacher.Teacher_ID).",
+                    "joins": [],
+                    "distinctness": "No DISTINCT needed; teacher.Teacher_ID is the primary key.",
+                    "sorting": {
+                      "column": "teacher.Age",
+                      "direction": "ascending",
+                      "interpretation": "numeric age, despite the text column type",
+                      "ties": "unspecified"
+                    },
+                    "uncertainties": [
+                      "The question does not specify whether the list should include only names or also ages; Name and Age make the requested ordering visible.",
+                      "Age is stored as text, so lexicographic ordering may differ from numeric ordering for other values. Observed values are evidence, not a filter or an exhaustive list."
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "output": {
+            "status": "executed",
+            "sql": "SELECT \"Name\", \"Age\"\nFROM \"teacher\"\nORDER BY CAST(\"Age\" AS INTEGER) ASC;",
+            "rows": [
+              [
+                "Vicente Carretero",
+                "26"
+              ],
+              [
+                "Gustaaf Deloor",
+                "29"
+              ],
+              [
+                "Joseph Huts",
+                "32"
+              ],
+              [
+                "John Deloor",
+                "33"
+              ],
+              [
+                "Lucy Wong",
+                "39"
+              ],
+              [
+                "Anne Walker",
+                "41"
+              ],
+              [
+                "Kearsley Brown",
+                "45"
+              ]
+            ],
+            "columns": [
+              "Name",
+              "Age"
+            ],
+            "evidence": [
+              {
+                "table": "teacher",
+                "column": "Age",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": "26",
+                    "type": "text",
+                    "count": 1
+                  },
+                  {
+                    "value": "29",
+                    "type": "text",
+                    "count": 1
+                  },
+                  {
+                    "value": "32",
+                    "type": "text",
+                    "count": 1
+                  },
+                  {
+                    "value": "33",
+                    "type": "text",
+                    "count": 1
+                  },
+                  {
+                    "value": "39",
+                    "type": "text",
+                    "count": 1
+                  },
+                  {
+                    "value": "41",
+                    "type": "text",
+                    "count": 1
+                  }
+                ]
+              },
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": {
+                    "columns": [
+                      "teacher.Name",
+                      "teacher.Age"
+                    ],
+                    "filter_columns": []
+                  },
+                  "count_grain": "One row per teacher (teacher.Teacher_ID).",
+                  "joins": [],
+                  "distinctness": "No DISTINCT needed; teacher.Teacher_ID is the primary key.",
+                  "sorting": {
+                    "column": "teacher.Age",
+                    "direction": "ascending",
+                    "interpretation": "numeric age, despite the text column type",
+                    "ties": "unspecified"
+                  },
+                  "uncertainties": [
+                    "The question does not specify whether the list should include only names or also ages; Name and Age make the requested ordering visible.",
+                    "Age is stored as text, so lexicographic ordering may differ from numeric ordering for other values. Observed values are evidence, not a filter or an exhaustive list."
+                  ]
+                }
+              }
+            ]
+          },
+          "elapsed_s": 0.001
+        }
+      ],
+      "stage": "finished",
+      "run_id": "98efb334f1394f6a95c62bd435fccc2f",
+      "data": {
+        "question": "Show me a list of teachers in increasing order of age.",
+        "original_id": 383,
+        "side": "post",
+        "db_id": "course_teach",
+        "database": "data\\Spider-dev\\databases\\course_teach\\course_teach.sqlite",
+        "sample_id": "NLQ_keyword_synonym-00419-post",
+        "database_sha256": "45d28aa55d8ad188d69bfd6f77f4167257e00e2a810775a10b2c01d427e6879e",
+        "schema": "CREATE TABLE \"course\" (\"Course_ID\" int,\"Staring_Date\" text,\"Course\" text,PRIMARY KEY (\"Course_ID\"))\nCREATE TABLE \"course_arrange\" (\"Course_ID\" int,\"Teacher_ID\" int,\"Grade\" int,PRIMARY KEY (\"Course_ID\",\"Teacher_ID\",\"Grade\"),FOREIGN KEY (\"Course_ID\") REFERENCES \"course\" (\"Course_ID\"),FOREIGN KEY (\"Teacher_ID\") REFERENCES \"teacher\" (\"Teacher_ID\"))\nCREATE TABLE \"teacher\" (\"Teacher_ID\" int,\"Name\" text,\"Age\" text,\"Hometown\" text,PRIMARY KEY (\"Teacher_ID\"))"
+      },
+      "structure": {
+        "source_id": "case8",
+        "nodes": [
+          {
+            "id": "intent",
+            "kind": "sort_select_v3"
+          },
+          {
+            "id": "probe",
+            "kind": "sort_verify_v3"
+          },
+          {
+            "id": "direction",
+            "kind": "sort_finalize_v3"
+          },
+          {
+            "id": "generate",
+            "kind": "sort_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "sort_execute"
+          }
+        ],
+        "dependencies": [
+          {
+            "source": "intent",
+            "target": "probe"
+          },
+          {
+            "source": "probe",
+            "target": "direction"
+          },
+          {
+            "source": "direction",
+            "target": "generate"
+          },
+          {
+            "source": "generate",
+            "target": "execute"
+          }
+        ],
+        "planning_note": "Bind the ordering to the field available in the current schema and check the sort direction against its meaning."
+      },
+      "validation": [
+        {
+          "attempt": 1,
+          "passed": true
+        }
+      ],
+      "flow_raw": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"models\":[],\"strategies\":[],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"sample_age\",\"type\":\"event\",\"reference\":\"CD_SAMPLE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"teacher\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Age\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"sample_age\",\"condition\":\"true\"},{\"source\":\"sample_age\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}]}",
+      "registered_flow": {
+        "id": "@course/RUN_98efb334f1394f6a95c62bd435fccc2f",
+        "name": "DR_SPIDER_PLAN",
+        "type": "flow",
+        "params": [],
+        "results": [
+          {
+            "name": "result",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_98efb334f1394f6a95c62bd435fccc2f/execute"
+          }
+        ],
+        "models": [],
+        "strategies": [],
+        "nodes": [
+          {
+            "id": "evidence",
+            "type": "event",
+            "reference": "CD_EVIDENCE",
+            "params": [],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_98efb334f1394f6a95c62bd435fccc2f/evidence"
+              }
+            ]
+          },
+          {
+            "id": "sample_age",
+            "type": "event",
+            "reference": "CD_SAMPLE",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_98efb334f1394f6a95c62bd435fccc2f/evidence"
+              },
+              {
+                "name": "table",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_98efb334f1394f6a95c62bd435fccc2f/sample_age"
+              },
+              {
+                "name": "column",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_98efb334f1394f6a95c62bd435fccc2f/sample_age"
+              }
+            ],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_98efb334f1394f6a95c62bd435fccc2f/sample_age"
+              }
+            ]
+          },
+          {
+            "id": "semantics",
+            "type": "event",
+            "reference": "CD_SEMANTICS",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_98efb334f1394f6a95c62bd435fccc2f/sample_age"
+              }
+            ],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_98efb334f1394f6a95c62bd435fccc2f/semantics"
+              }
+            ]
+          },
+          {
+            "id": "generate",
+            "type": "event",
+            "reference": "CD_GENERATE_EVIDENCE",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_98efb334f1394f6a95c62bd435fccc2f/semantics"
+              }
+            ],
+            "results": [
+              {
+                "name": "sql",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_98efb334f1394f6a95c62bd435fccc2f/generate"
+              }
+            ]
+          },
+          {
+            "id": "execute",
+            "type": "event",
+            "reference": "CD_EXECUTE",
+            "params": [
+              {
+                "name": "sql",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_98efb334f1394f6a95c62bd435fccc2f/generate"
+              }
+            ],
+            "results": [
+              {
+                "name": "result",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_98efb334f1394f6a95c62bd435fccc2f/execute"
+              }
+            ]
+          }
+        ],
+        "routes": [
+          {
+            "source": "start",
+            "target": "evidence",
+            "condition": "true"
+          },
+          {
+            "source": "evidence",
+            "target": "sample_age",
+            "condition": "true"
+          },
+          {
+            "source": "sample_age",
+            "target": "semantics",
+            "condition": "true"
+          },
+          {
+            "source": "semantics",
+            "target": "generate",
+            "condition": "true"
+          },
+          {
+            "source": "generate",
+            "target": "execute",
+            "condition": "true"
+          },
+          {
+            "source": "execute",
+            "target": "end",
+            "condition": "true"
+          }
+        ]
+      },
+      "registration": {
+        "passed": true,
+        "id": "@course/RUN_98efb334f1394f6a95c62bd435fccc2f"
+      },
+      "final": {
+        "status": "executed",
+        "sql": "SELECT \"Name\", \"Age\"\nFROM \"teacher\"\nORDER BY CAST(\"Age\" AS INTEGER) ASC;",
+        "rows": [
+          [
+            "Vicente Carretero",
+            "26"
+          ],
+          [
+            "Gustaaf Deloor",
+            "29"
+          ],
+          [
+            "Joseph Huts",
+            "32"
+          ],
+          [
+            "John Deloor",
+            "33"
+          ],
+          [
+            "Lucy Wong",
+            "39"
+          ],
+          [
+            "Anne Walker",
+            "41"
+          ],
+          [
+            "Kearsley Brown",
+            "45"
+          ]
+        ],
+        "columns": [
+          "Name",
+          "Age"
+        ],
+        "evidence": [
+          {
+            "table": "teacher",
+            "column": "Age",
+            "status": "observed",
+            "values": [
+              {
+                "value": "26",
+                "type": "text",
+                "count": 1
+              },
+              {
+                "value": "29",
+                "type": "text",
+                "count": 1
+              },
+              {
+                "value": "32",
+                "type": "text",
+                "count": 1
+              },
+              {
+                "value": "33",
+                "type": "text",
+                "count": 1
+              },
+              {
+                "value": "39",
+                "type": "text",
+                "count": 1
+              },
+              {
+                "value": "41",
+                "type": "text",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": {
+                "columns": [
+                  "teacher.Name",
+                  "teacher.Age"
+                ],
+                "filter_columns": []
+              },
+              "count_grain": "One row per teacher (teacher.Teacher_ID).",
+              "joins": [],
+              "distinctness": "No DISTINCT needed; teacher.Teacher_ID is the primary key.",
+              "sorting": {
+                "column": "teacher.Age",
+                "direction": "ascending",
+                "interpretation": "numeric age, despite the text column type",
+                "ties": "unspecified"
+              },
+              "uncertainties": [
+                "The question does not specify whether the list should include only names or also ages; Name and Age make the requested ordering visible.",
+                "Age is stored as text, so lexicographic ordering may differ from numeric ordering for other values. Observed values are evidence, not a filter or an exhaustive list."
+              ]
+            }
+          }
+        ]
+      },
+      "finished_utc": "2026-12-02T15:04:26.432887+00:00"
+    }
+  }
+}

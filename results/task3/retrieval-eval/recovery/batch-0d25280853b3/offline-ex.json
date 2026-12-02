@@ -1,0 +1,1546 @@
+{
+  "arms": [
+    {
+      "sample_id": "NLQ_column_carrier-00148-post",
+      "arm": "without",
+      "correct": false,
+      "status": "mismatch",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/45535f67bea049a4bf9dc2c5cb55940c.json",
+      "skill_refs": [
+        "CD_GENERATE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 2,
+      "prediction_rows": 6,
+      "columns": [
+        "Document_Name",
+        "Template_ID"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 2
+      },
+      "fingerprints": {
+        "unavailable": 2
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00148-post",
+      "arm": "retrieved",
+      "correct": false,
+      "status": "mismatch",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/5e631ce20dfd4fb9afbd4a12dcb77731.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_LOOKUP",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 2,
+      "prediction_rows": 6,
+      "columns": [
+        "Document_Name",
+        "Template_ID"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 2
+      },
+      "fingerprints": {
+        "unavailable": 2
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00148-pre",
+      "arm": "without",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/b66fd24634c44f7c8f7c9cec89b63576.json",
+      "skill_refs": [
+        "CD_GENERATE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 2,
+      "prediction_rows": 2,
+      "columns": [
+        "Document_Name",
+        "Template_ID"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 2
+      },
+      "fingerprints": {
+        "unavailable": 2
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00148-pre",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/d600826fbcfd4498b065de2412e52928.json",
+      "skill_refs": [
+        "CD_GENERATE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 2,
+      "prediction_rows": 2,
+      "columns": [
+        "Document_Name",
+        "Template_ID"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 2
+      },
+      "fingerprints": {
+        "unavailable": 2
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00243-post",
+      "arm": "without",
+      "correct": false,
+      "status": "mismatch",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/3d064f780b6e41b0a6ee36b2d3ba6e5b.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "transcript_id",
+        "transcript_date",
+        "other_details"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00243-post",
+      "arm": "retrieved",
+      "correct": false,
+      "status": "mismatch",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/654f26e8fad947a8ad0b9e6df849c8dc.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "transcript_id",
+        "transcript_date",
+        "other_details",
+        "associated_course_details"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00243-pre",
+      "arm": "without",
+      "correct": false,
+      "status": "mismatch",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/913acf81ffd7482d86b3bb3a8534471c.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SAMPLE",
+        "CD_SAMPLE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "transcript_date",
+        "transcript_id",
+        "other_details"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00243-pre",
+      "arm": "retrieved",
+      "correct": false,
+      "status": "mismatch",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/ab57f43ff2824d5aa90abfa9638a0413.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SAMPLE",
+        "CD_SAMPLE",
+        "CD_SAMPLE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "transcript_date",
+        "transcript_id",
+        "other_details"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00275-post",
+      "arm": "without",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/be6b5d994dda46b7a723b1ae50204e0f.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_LOOKUP",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "series_name"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00275-post",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/d3364959a2da44079ce619f4b512591f.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_LOOKUP",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "series_name"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00275-pre",
+      "arm": "without",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/6beb7c5cce2f40f1a27c1a2488f88d01.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_LOOKUP",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "series_name"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 2
+      },
+      "fingerprints": {
+        "unavailable": 2
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00275-pre",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/2fb48eb26a794278b5cf305dee29da19.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_LOOKUP",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "series_name"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00287-post",
+      "arm": "without",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/e7eba031aaa94dbda43f24e0efb27bd4.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_LOOKUP",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "Air_Date"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00287-post",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/e528609929a64f61b14e4a150cd9eff4.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_LOOKUP",
+        "CD_LOOKUP",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "Air_Date"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 2
+      },
+      "fingerprints": {
+        "unavailable": 2
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00287-pre",
+      "arm": "without",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/6ed3a3b826a648038f3061c4bfbd2ca3.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_LOOKUP",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "Air_Date"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00287-pre",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/45b5d651de074f4885803e1930b80a1d.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_LOOKUP",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "Air_Date"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 2
+      },
+      "fingerprints": {
+        "unavailable": 2
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00317-post",
+      "arm": "without",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/af7bd52a1cbf421d948e4c8ad9c369fa.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 2,
+      "prediction_rows": 2,
+      "columns": [
+        "Name"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00317-post",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/c6b3a85257134a20beb2341a0a2cf4e5.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 2,
+      "prediction_rows": 2,
+      "columns": [
+        "Name"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00317-pre",
+      "arm": "without",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/d9946c5928b4412b90620dca197f7f2d.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 2,
+      "prediction_rows": 2,
+      "columns": [
+        "Name"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00317-pre",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/3bdb78ebcb4f49ca8b2c749fb524db9e.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 2,
+      "prediction_rows": 2,
+      "columns": [
+        "Name"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00324-post",
+      "arm": "without",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/c9fcaacb03e149af9a91b1b6ac757205.json",
+      "skill_refs": [
+        "CD_GENERATE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 10,
+      "prediction_rows": 10,
+      "columns": [
+        "contestant_name"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 2
+      },
+      "fingerprints": {
+        "unavailable": 2
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00324-post",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/8fcca59dc74a41d58378c3e3676c707a.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_LOOKUP",
+        "CD_LOOKUP",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 10,
+      "prediction_rows": 10,
+      "columns": [
+        "contestant_name"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 2
+      },
+      "fingerprints": {
+        "unavailable": 2
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00324-pre",
+      "arm": "without",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/61dbd09dc28b4f69955ae7a69602951d.json",
+      "skill_refs": [
+        "CD_GENERATE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 10,
+      "prediction_rows": 10,
+      "columns": [
+        "contestant_name"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 2
+      },
+      "fingerprints": {
+        "unavailable": 2
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00324-pre",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/567f7b92952a4b8795a13def960df463.json",
+      "skill_refs": [
+        "CD_GENERATE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 10,
+      "prediction_rows": 10,
+      "columns": [
+        "contestant_name"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 2
+      },
+      "fingerprints": {
+        "unavailable": 2
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00326-post",
+      "arm": "without",
+      "correct": false,
+      "status": "mismatch",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/0a552bc4676445fa854a72eb0795695a.json",
+      "skill_refs": [
+        "CD_GENERATE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 10,
+      "prediction_rows": 10,
+      "columns": [
+        "contestant_number",
+        "contestant_name"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 2
+      },
+      "fingerprints": {
+        "unavailable": 2
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00326-post",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/08a5062cd9c54c009039dc6e1a7c5c58.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_LOOKUP",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 10,
+      "prediction_rows": 10,
+      "columns": [
+        "contestant_name"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00326-pre",
+      "arm": "without",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/df5314b00cdc4f3b8c770641bdf12c8c.json",
+      "skill_refs": [
+        "CD_GENERATE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 10,
+      "prediction_rows": 10,
+      "columns": [
+        "contestant_name"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 2
+      },
+      "fingerprints": {
+        "unavailable": 2
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00326-pre",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/020724e1821745a6b8b2f3e001a97a23.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_LOOKUP",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 10,
+      "prediction_rows": 10,
+      "columns": [
+        "contestant_name"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 2
+      },
+      "fingerprints": {
+        "unavailable": 2
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00341-post",
+      "arm": "without",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/3a2af8be8214440497a34de4ed226915.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_LOOKUP",
+        "CD_SAMPLE",
+        "CD_SAMPLE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "average_life_expectancy"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00341-post",
+      "arm": "retrieved",
+      "correct": false,
+      "status": "mismatch",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/d5c78e9d97be411b954b9d7dba4e9f2c.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_LOOKUP",
+        "CD_SAMPLE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "AVG(country.LifeExpectancy)"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00341-pre",
+      "arm": "without",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/7e6085bd22ec4b08b54c0e7fc36cf2e5.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SAMPLE",
+        "CD_LOOKUP",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "AVG(c.LifeExpectancy)"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00341-pre",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/e2b8ac5dbea745f99977b5f5b5caf16e.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_LOOKUP",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "mean_life_expectancy"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00364-post",
+      "arm": "without",
+      "correct": false,
+      "status": "mismatch",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/4fa797643ebc442b8de5318731fcf1dd.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 3,
+      "prediction_rows": 3,
+      "columns": [
+        "Name",
+        "Population"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00364-post",
+      "arm": "retrieved",
+      "correct": false,
+      "status": "mismatch",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/befdf229a880480c9cbb47dec9e9e3f2.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 3,
+      "prediction_rows": 3,
+      "columns": [
+        "Name",
+        "Population"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00364-pre",
+      "arm": "without",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/350619363b2b4a0180d7c50fc3e2b919.json",
+      "skill_refs": [
+        "CD_GENERATE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 3,
+      "prediction_rows": 3,
+      "columns": [
+        "Name"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 2
+      },
+      "fingerprints": {
+        "unavailable": 2
+      }
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00364-pre",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/cc5391b278f6468a97a73684c07cdc5d.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 3,
+      "prediction_rows": 3,
+      "columns": [
+        "Name"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_value_synonym-00195-post",
+      "arm": "without",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/dc0c0553e57f4feda1bfcb145adb07b2.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 0,
+      "prediction_rows": 0,
+      "columns": [
+        "District"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_value_synonym-00195-post",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/742ed47e5fa44390a4d15e400652b99e.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 0,
+      "prediction_rows": 0,
+      "columns": [
+        "District"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_value_synonym-00195-pre",
+      "arm": "without",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/caafabd76eb546158975297b21cb32c5.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 0,
+      "prediction_rows": 0,
+      "columns": [
+        "District"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_value_synonym-00195-pre",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/edfacfc3d27843dda717bda4474bf197.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 0,
+      "prediction_rows": 0,
+      "columns": [
+        "District"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_value_synonym-00211-post",
+      "arm": "without",
+      "correct": false,
+      "status": "mismatch",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/d159f2ad7f44472fb527cf4632be6cc7.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_LOOKUP",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 2,
+      "prediction_rows": 0,
+      "columns": [
+        "Paragraph_ID",
+        "Paragraph_Text"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_value_synonym-00211-post",
+      "arm": "retrieved",
+      "correct": false,
+      "status": "mismatch",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/0912e9685cd1400a81450e69fcdd229a.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_LOOKUP",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 2,
+      "prediction_rows": 0,
+      "columns": [
+        "Paragraph_ID",
+        "Paragraph_Text"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_value_synonym-00211-pre",
+      "arm": "without",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/cc1d16dfa44b4406baea06f198c47d03.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_LOOKUP",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 2,
+      "prediction_rows": 2,
+      "columns": [
+        "Paragraph_ID",
+        "Paragraph_Text"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_value_synonym-00211-pre",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/a813907e1e3745d59b4e3a16622f7574.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_LOOKUP",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 2,
+      "prediction_rows": 2,
+      "columns": [
+        "Paragraph_ID",
+        "Paragraph_Text"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 2
+      },
+      "fingerprints": {
+        "unavailable": 2
+      }
+    },
+    {
+      "sample_id": "NLQ_value_synonym-00219-post",
+      "arm": "without",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/e93a8666aa9f47ffb1879580a1943820.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 4,
+      "prediction_rows": 4,
+      "columns": [
+        "Document_ID"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_value_synonym-00219-post",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/1e4720ea5bc5450ea4f5da4413697f6b.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 4,
+      "prediction_rows": 4,
+      "columns": [
+        "Document_ID"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_value_synonym-00219-pre",
+      "arm": "without",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/892c698807ba415ebb47dc18644a6deb.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 4,
+      "prediction_rows": 4,
+      "columns": [
+        "Document_ID"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "NLQ_value_synonym-00219-pre",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/0977d6fd4a0645c5a09b36ec0d79ce7a.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 4,
+      "prediction_rows": 4,
+      "columns": [
+        "Document_ID"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "SQL_sort_order-00139-post",
+      "arm": "without",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/901f312dd8914cc1aca89ad6a703f5a4.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SAMPLE",
+        "CD_SAMPLE",
+        "CD_SAMPLE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "Continent"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "SQL_sort_order-00139-post",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/00dea3641a164bc9ac3c13cfbd5d0bed.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SAMPLE",
+        "CD_SAMPLE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "Continent"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "SQL_sort_order-00139-pre",
+      "arm": "without",
+      "correct": false,
+      "status": "mismatch",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/0cb17b836d8543af85eba6ddae0b6677.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SAMPLE",
+        "CD_SAMPLE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "Continent",
+        "distinct_language_count"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "SQL_sort_order-00139-pre",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-0d25280853b3/records/71de408f205344f3ae672907f58be3ec.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "Continent"
+      ],
+      "shard": "batch-0d25280853b3",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    }
+  ]
+}

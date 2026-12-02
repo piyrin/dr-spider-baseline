@@ -1,0 +1,2105 @@
+{
+  "score": {
+    "sample_id": "DB_DBcontent_equivalence-00037-post",
+    "arms": {
+      "without": {
+        "correct": true,
+        "status": "match",
+        "registered": true,
+        "finished": true,
+        "record": "shards/batch-e85be6ff8321/records/1edc413ac9034223863481c198a2333d.json",
+        "skill_refs": [
+          "CD_EVIDENCE",
+          "CD_SAMPLE",
+          "CD_LOOKUP",
+          "CD_SEMANTICS",
+          "CD_GENERATE_EVIDENCE",
+          "CD_EXECUTE"
+        ],
+        "reference_rows": 1,
+        "prediction_rows": 1,
+        "columns": [
+          "dog_pet_count"
+        ],
+        "shard": "batch-e85be6ff8321",
+        "failure": null,
+        "sqlite_returned": true,
+        "model_responses": {
+          "gpt-6-sol": 3
+        },
+        "fingerprints": {
+          "unavailable": 3
+        }
+      },
+      "retrieved": {
+        "correct": true,
+        "status": "match",
+        "registered": true,
+        "finished": true,
+        "record": "shards/batch-e85be6ff8321/records/637f2fd26f6f4655a02338f11f07d24f.json",
+        "skill_refs": [
+          "CD_EVIDENCE",
+          "CD_SAMPLE",
+          "CD_LOOKUP",
+          "CD_SEMANTICS",
+          "CD_GENERATE_EVIDENCE",
+          "CD_EXECUTE"
+        ],
+        "reference_rows": 1,
+        "prediction_rows": 1,
+        "columns": [
+          "count of dog pets raised by female students"
+        ],
+        "shard": "batch-e85be6ff8321",
+        "failure": null,
+        "sqlite_returned": true,
+        "model_responses": {
+          "gpt-6-sol": 3
+        },
+        "fingerprints": {
+          "unavailable": 3
+        }
+      }
+    },
+    "selected_id": null,
+    "adopted": false,
+    "same_planning_control": true
+  },
+  "retrieval": {
+    "candidates": [
+      {
+        "id": "case1",
+        "description": "Projection restricted by a condition",
+        "score": 0,
+        "reasons": []
+      },
+      {
+        "id": "case10",
+        "description": "Count distinct entities rather than events",
+        "score": 0,
+        "reasons": []
+      },
+      {
+        "id": "case2",
+        "description": "Quoted or orthographically complex filter term",
+        "score": 0,
+        "reasons": []
+      }
+    ],
+    "selected_id": null,
+    "decision_reason": "NONE: top score below threshold",
+    "threshold": 4,
+    "margin": 0,
+    "structure": null,
+    "planning_hint": null,
+    "expected_skill_options": []
+  },
+  "envelopes": {
+    "without": {
+      "sample_id": "DB_DBcontent_equivalence-00037-post",
+      "arm": "without",
+      "shard": "batch-e85be6ff8321",
+      "observed_utc": "2026-12-02T14:47:39.206661+00:00",
+      "response": {
+        "request": {
+          "flowId": "@course/DR_SPIDER_DYNAMIC",
+          "params": {
+            "structure": "{\"action\": \"run\", \"sample_id\": \"DB_DBcontent_equivalence-00037-post\", \"structure\": null}"
+          }
+        },
+        "http": 200,
+        "service_status": 200,
+        "result": {
+          "status": "finished",
+          "run_id": "1edc413ac9034223863481c198a2333d",
+          "sample_id": "DB_DBcontent_equivalence-00037-post",
+          "result": {
+            "status": "executed",
+            "sql": "SELECT COUNT(DISTINCT p.PetID) AS dog_pet_count\nFROM Pets AS p\nJOIN Has_Pet AS hp ON hp.PetID = p.PetID\nJOIN Student AS s ON s.StuID = hp.StuID\nWHERE p.PetType = 'dog' AND s.is_male = 'F';",
+            "columns": [
+              "dog_pet_count"
+            ],
+            "rows": [
+              [
+                2
+              ]
+            ]
+          },
+          "registration": {
+            "passed": true,
+            "id": "@course/RUN_1edc413ac9034223863481c198a2333d"
+          },
+          "skill_sequence": [
+            "CD_EVIDENCE",
+            "CD_SAMPLE",
+            "CD_LOOKUP",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ]
+        }
+      }
+    },
+    "retrieved": {
+      "sample_id": "DB_DBcontent_equivalence-00037-post",
+      "arm": "retrieved",
+      "shard": "batch-e85be6ff8321",
+      "observed_utc": "2026-12-02T14:46:52.871436+00:00",
+      "response": {
+        "request": {
+          "flowId": "@course/DR_SPIDER_DYNAMIC",
+          "params": {
+            "structure": "{\"action\": \"run\", \"sample_id\": \"DB_DBcontent_equivalence-00037-post\", \"structure\": null}"
+          }
+        },
+        "http": 200,
+        "service_status": 200,
+        "result": {
+          "status": "finished",
+          "run_id": "637f2fd26f6f4655a02338f11f07d24f",
+          "sample_id": "DB_DBcontent_equivalence-00037-post",
+          "result": {
+            "status": "executed",
+            "sql": "SELECT COUNT(DISTINCT p.PetID) AS \"count of dog pets raised by female students\"\nFROM Pets AS p\nJOIN Has_Pet AS hp ON hp.PetID = p.PetID\nJOIN Student AS s ON s.StuID = hp.StuID\nWHERE p.PetType = 'dog' AND s.is_male = 'F';",
+            "columns": [
+              "count of dog pets raised by female students"
+            ],
+            "rows": [
+              [
+                2
+              ]
+            ]
+          },
+          "registration": {
+            "passed": true,
+            "id": "@course/RUN_637f2fd26f6f4655a02338f11f07d24f"
+          },
+          "skill_sequence": [
+            "CD_EVIDENCE",
+            "CD_SAMPLE",
+            "CD_LOOKUP",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ]
+        }
+      }
+    }
+  },
+  "records": {
+    "without": {
+      "started_utc": "2026-12-02T14:47:16.022089+00:00",
+      "calls": [
+        {
+          "stage": "planner",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Generate one course FlowEngine JSON object for the question. Copy the required flow id and name exactly.\nUse type flow, params [], results [{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}].\nUse a single unconditional serial chain from start to end with no branches. The supplied example shows the format.\nEach node is type event, has a distinct id, and uses a listed reference. Copy port name, type and notnull exactly and\nkeep the documented input order. Do not include the catalog's source annotation in a port. Omit scope fields.\nPredecessor inputs must bind directly to the preceding node's output with exactly the same name, type and nullability.\nLiteral ports table, column and term use notnull false and a String defaultValue. Only use current schema table/column\nnames and terms copied verbatim from the question. Do not put SQL or expected database values into the plan.\nDirect path: CD_GENERATE then CD_EXECUTE. Evidence path: CD_EVIDENCE, one or more evidence skills, then\nCD_GENERATE_EVIDENCE and CD_EXECUTE. Repeated probes append independent observations on their selected columns.\nUse CD_SEMANTICS for uncertain output shape, aggregation, duplicates, joins or sort direction. If useful, append\nCD_REVIEW then CD_FINALIZE after execution. Interpret the human workflow as guidance about dependencies and evidence.\nEvery route has source, target and condition \"true\". An optional strategies or models array must be empty."
+              },
+              {
+                "role": "user",
+                "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"question\":\"How many dog pets are raised by female students?\",\"schema\":\"CREATE TABLE \\\"Has_Pet\\\" (\\\"StuID\\\" INTEGER,\\\"PetID\\\" INTEGER,FOREIGN KEY (\\\"PetID\\\") REFERENCES \\\"Pets\\\"(\\\"PetID\\\"),FOREIGN KEY (\\\"StuID\\\") REFERENCES \\\"Student\\\"(\\\"StuID\\\"))\\nCREATE TABLE \\\"Pets\\\" (\\\"PetID\\\" INTEGER PRIMARY KEY,\\\"PetType\\\" VARCHAR(20),\\\"pet_age\\\" INTEGER,\\\"weight\\\" REAL)\\nCREATE TABLE \\\"Student\\\" (\\\"StuID\\\" INTEGER PRIMARY KEY,\\\"LName\\\" VARCHAR(12),\\\"Fname\\\" VARCHAR(12),\\\"Age\\\" INTEGER,\\\"is_male\\\" bool,\\\"Major\\\" INTEGER,\\\"Advisor\\\" INTEGER,\\\"city_code\\\" VARCHAR(3))\"}\nRegistered example\n{\"id\": \"@course/DR_SPIDER_EXAMPLE\", \"models\": [], \"name\": \"DR_SPIDER_EXAMPLE\", \"nodes\": [{\"id\": \"generate\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}, {\"id\": \"execute\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}], \"params\": [], \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"routes\": [{\"condition\": \"true\", \"source\": \"start\", \"target\": \"generate\"}, {\"condition\": \"true\", \"source\": \"generate\", \"target\": \"execute\"}, {\"condition\": \"true\", \"source\": \"execute\", \"target\": \"end\"}], \"strategies\": [], \"type\": \"flow\"}\nSkill catalog\n[{\"description\": \"Start an empty serial evidence list.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_EVIDENCE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append common values, types and counts from one schema column.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_SAMPLE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append exact or normalized matches or bounded same-column candidates for a verbatim term.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"term\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_LOOKUP\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append a schema-grounded interpretation of requested output columns, count grain, joins and sorting.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_SEMANTICS\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a read-only SQLite query from the question and schema.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a SQLite query using all accumulated evidence.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_GENERATE_EVIDENCE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Execute the SQLite query and attach its actual rows to the result.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Review the SQL and execution evidence once. Propose keep, revise, or clarify.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"result\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_REVIEW\", \"results\": [{\"name\": \"decision\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Keep the original result or execute the single reviewed correction.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"decision\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_FINALIZE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}]"
+              }
+            ]
+          },
+          "elapsed_s": 12.161,
+          "response": {
+            "id": "resp_05311e7c8e38e4bf016b102f8f3a0c87d0852b2e7bb221b10d",
+            "object": "chat.completion",
+            "created": 1796222873,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"models\":[],\"strategies\":[],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"sample_gender\",\"type\":\"event\",\"reference\":\"CD_SAMPLE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Student\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"is_male\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"lookup_pet\",\"type\":\"event\",\"reference\":\"CD_LOOKUP\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Pets\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"PetType\"},{\"name\":\"term\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"dog\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"sample_gender\",\"condition\":\"true\"},{\"source\":\"sample_gender\",\"target\":\"lookup_pet\",\"condition\":\"true\"},{\"source\":\"lookup_pet\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}]}",
+                  "reasoning_content": "**Selecting evidence fields**"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 8729,
+              "completion_tokens": 813,
+              "total_tokens": 9542,
+              "prompt_tokens_details": {
+                "cached_tokens": 7808
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 278
+              }
+            },
+            "service_tier": "auto"
+          }
+        },
+        {
+          "stage": "semantics",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Infer the query contract from the question and schema. Return JSON with output, count_grain, joins, distinctness, sorting and uncertainties. Distinguish output columns from filter columns and do not invent stored values or SQL. Treat earlier evidence as observations."
+              },
+              {
+                "role": "user",
+                "content": "{\"query\":{\"question\":\"How many dog pets are raised by female students?\",\"schema\":\"CREATE TABLE \\\"Has_Pet\\\" (\\\"StuID\\\" INTEGER,\\\"PetID\\\" INTEGER,FOREIGN KEY (\\\"PetID\\\") REFERENCES \\\"Pets\\\"(\\\"PetID\\\"),FOREIGN KEY (\\\"StuID\\\") REFERENCES \\\"Student\\\"(\\\"StuID\\\"))\\nCREATE TABLE \\\"Pets\\\" (\\\"PetID\\\" INTEGER PRIMARY KEY,\\\"PetType\\\" VARCHAR(20),\\\"pet_age\\\" INTEGER,\\\"weight\\\" REAL)\\nCREATE TABLE \\\"Student\\\" (\\\"StuID\\\" INTEGER PRIMARY KEY,\\\"LName\\\" VARCHAR(12),\\\"Fname\\\" VARCHAR(12),\\\"Age\\\" INTEGER,\\\"is_male\\\" bool,\\\"Major\\\" INTEGER,\\\"Advisor\\\" INTEGER,\\\"city_code\\\" VARCHAR(3))\"},\"evidence\":[{\"table\":\"Student\",\"column\":\"is_male\",\"status\":\"observed\",\"values\":[{\"value\":\"T\",\"type\":\"text\",\"count\":24},{\"value\":\"F\",\"type\":\"text\",\"count\":10}]},{\"table\":\"Pets\",\"column\":\"PetType\",\"term\":\"dog\",\"status\":\"match\",\"match_type\":\"exact\",\"values\":[{\"value\":\"dog\",\"type\":\"text\"}]}]}"
+              }
+            ]
+          },
+          "elapsed_s": 6.643,
+          "response": {
+            "id": "resp_0da9c550beb0c029016b102f9b7ea487d2a59860df22abe4e4",
+            "object": "chat.completion",
+            "created": 1796222880,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "{\"output\":{\"columns\":[{\"name\":\"dog_pet_count\",\"meaning\":\"Number of dog pets raised by at least one female student\",\"aggregation\":\"count of distinct Pets.PetID\"}],\"filter_columns\":[\"Pets.PetType\",\"Student.is_male\"]},\"count_grain\":\"Unique pet (Pets.PetID), not student or student-pet relationship\",\"joins\":[{\"from\":\"Pets.PetID\",\"to\":\"Has_Pet.PetID\"},{\"from\":\"Has_Pet.StuID\",\"to\":\"Student.StuID\"}],\"distinctness\":\"Count each qualifying pet once, even if linked to multiple female students or duplicate relationships.\",\"sorting\":\"None; one aggregate result.\",\"uncertainties\":[\"The observed exact PetType match is 'dog'; whether other labels should count as dogs is unspecified.\",\"Observed Student.is_male values include text 'F' and 'T', despite the bool declaration. 'F' suggests female, but the evidence is observational, not a guarantee about every stored row.\",\"If 'how many' is intended to count student-pet relationships instead of unique pets, the count grain would differ.\"]}"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 7361,
+              "completion_tokens": 394,
+              "total_tokens": 7755,
+              "prompt_tokens_details": {
+                "cached_tokens": 6784
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 169
+              }
+            },
+            "service_tier": "auto"
+          }
+        },
+        {
+          "stage": "generate",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Generate exactly one read-only SQLite SELECT or WITH query. Return SQL only. Respect the requested output columns, result grain, distinctness and sort order. Treat evidence as observations. Use matching values only when their meaning fits; an empty result can be valid."
+              },
+              {
+                "role": "user",
+                "content": "{\"query\":{\"question\":\"How many dog pets are raised by female students?\",\"schema\":\"CREATE TABLE \\\"Has_Pet\\\" (\\\"StuID\\\" INTEGER,\\\"PetID\\\" INTEGER,FOREIGN KEY (\\\"PetID\\\") REFERENCES \\\"Pets\\\"(\\\"PetID\\\"),FOREIGN KEY (\\\"StuID\\\") REFERENCES \\\"Student\\\"(\\\"StuID\\\"))\\nCREATE TABLE \\\"Pets\\\" (\\\"PetID\\\" INTEGER PRIMARY KEY,\\\"PetType\\\" VARCHAR(20),\\\"pet_age\\\" INTEGER,\\\"weight\\\" REAL)\\nCREATE TABLE \\\"Student\\\" (\\\"StuID\\\" INTEGER PRIMARY KEY,\\\"LName\\\" VARCHAR(12),\\\"Fname\\\" VARCHAR(12),\\\"Age\\\" INTEGER,\\\"is_male\\\" bool,\\\"Major\\\" INTEGER,\\\"Advisor\\\" INTEGER,\\\"city_code\\\" VARCHAR(3))\"},\"evidence\":[{\"table\":\"Student\",\"column\":\"is_male\",\"status\":\"observed\",\"values\":[{\"value\":\"T\",\"type\":\"text\",\"count\":24},{\"value\":\"F\",\"type\":\"text\",\"count\":10}]},{\"table\":\"Pets\",\"column\":\"PetType\",\"term\":\"dog\",\"status\":\"match\",\"match_type\":\"exact\",\"values\":[{\"value\":\"dog\",\"type\":\"text\"}]},{\"kind\":\"query_contract\",\"contract\":{\"output\":{\"columns\":[{\"name\":\"dog_pet_count\",\"meaning\":\"Number of dog pets raised by at least one female student\",\"aggregation\":\"count of distinct Pets.PetID\"}],\"filter_columns\":[\"Pets.PetType\",\"Student.is_male\"]},\"count_grain\":\"Unique pet (Pets.PetID), not student or student-pet relationship\",\"joins\":[{\"from\":\"Pets.PetID\",\"to\":\"Has_Pet.PetID\"},{\"from\":\"Has_Pet.StuID\",\"to\":\"Student.StuID\"}],\"distinctness\":\"Count each qualifying pet once, even if linked to multiple female students or duplicate relationships.\",\"sorting\":\"None; one aggregate result.\",\"uncertainties\":[\"The observed exact PetType match is 'dog'; whether other labels should count as dogs is unspecified.\",\"Observed Student.is_male values include text 'F' and 'T', despite the bool declaration. 'F' suggests female, but the evidence is observational, not a guarantee about every stored row.\",\"If 'how many' is intended to count student-pet relationships instead of unique pets, the count grain would differ.\"]}}]}"
+              }
+            ]
+          },
+          "elapsed_s": 4.138,
+          "response": {
+            "id": "resp_0ae1888616c26e27016b102fa1d3ec87d2b0732d28dc776c2b",
+            "object": "chat.completion",
+            "created": 1796222884,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "SELECT COUNT(DISTINCT p.PetID) AS dog_pet_count\nFROM Pets AS p\nJOIN Has_Pet AS hp ON hp.PetID = p.PetID\nJOIN Student AS s ON s.StuID = hp.StuID\nWHERE p.PetType = 'dog' AND s.is_male = 'F';"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 7665,
+              "completion_tokens": 185,
+              "total_tokens": 7850,
+              "completion_tokens_details": {
+                "reasoning_tokens": 115
+              }
+            },
+            "service_tier": "auto"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "node": "evidence",
+          "skill": "CD_EVIDENCE",
+          "inputs": {},
+          "output": [],
+          "elapsed_s": 0.0
+        },
+        {
+          "node": "sample_gender",
+          "skill": "CD_SAMPLE",
+          "inputs": {
+            "evidence": [],
+            "table": "Student",
+            "column": "is_male"
+          },
+          "output": [
+            {
+              "table": "Student",
+              "column": "is_male",
+              "status": "observed",
+              "values": [
+                {
+                  "value": "T",
+                  "type": "text",
+                  "count": 24
+                },
+                {
+                  "value": "F",
+                  "type": "text",
+                  "count": 10
+                }
+              ]
+            }
+          ],
+          "elapsed_s": 0.001
+        },
+        {
+          "node": "lookup_pet",
+          "skill": "CD_LOOKUP",
+          "inputs": {
+            "evidence": [
+              {
+                "table": "Student",
+                "column": "is_male",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": "T",
+                    "type": "text",
+                    "count": 24
+                  },
+                  {
+                    "value": "F",
+                    "type": "text",
+                    "count": 10
+                  }
+                ]
+              }
+            ],
+            "table": "Pets",
+            "column": "PetType",
+            "term": "dog"
+          },
+          "output": [
+            {
+              "table": "Student",
+              "column": "is_male",
+              "status": "observed",
+              "values": [
+                {
+                  "value": "T",
+                  "type": "text",
+                  "count": 24
+                },
+                {
+                  "value": "F",
+                  "type": "text",
+                  "count": 10
+                }
+              ]
+            },
+            {
+              "table": "Pets",
+              "column": "PetType",
+              "term": "dog",
+              "status": "match",
+              "match_type": "exact",
+              "values": [
+                {
+                  "value": "dog",
+                  "type": "text"
+                }
+              ]
+            }
+          ],
+          "elapsed_s": 0.001
+        },
+        {
+          "node": "semantics",
+          "skill": "CD_SEMANTICS",
+          "inputs": {
+            "evidence": [
+              {
+                "table": "Student",
+                "column": "is_male",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": "T",
+                    "type": "text",
+                    "count": 24
+                  },
+                  {
+                    "value": "F",
+                    "type": "text",
+                    "count": 10
+                  }
+                ]
+              },
+              {
+                "table": "Pets",
+                "column": "PetType",
+                "term": "dog",
+                "status": "match",
+                "match_type": "exact",
+                "values": [
+                  {
+                    "value": "dog",
+                    "type": "text"
+                  }
+                ]
+              }
+            ]
+          },
+          "output": [
+            {
+              "table": "Student",
+              "column": "is_male",
+              "status": "observed",
+              "values": [
+                {
+                  "value": "T",
+                  "type": "text",
+                  "count": 24
+                },
+                {
+                  "value": "F",
+                  "type": "text",
+                  "count": 10
+                }
+              ]
+            },
+            {
+              "table": "Pets",
+              "column": "PetType",
+              "term": "dog",
+              "status": "match",
+              "match_type": "exact",
+              "values": [
+                {
+                  "value": "dog",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "kind": "query_contract",
+              "contract": {
+                "output": {
+                  "columns": [
+                    {
+                      "name": "dog_pet_count",
+                      "meaning": "Number of dog pets raised by at least one female student",
+                      "aggregation": "count of distinct Pets.PetID"
+                    }
+                  ],
+                  "filter_columns": [
+                    "Pets.PetType",
+                    "Student.is_male"
+                  ]
+                },
+                "count_grain": "Unique pet (Pets.PetID), not student or student-pet relationship",
+                "joins": [
+                  {
+                    "from": "Pets.PetID",
+                    "to": "Has_Pet.PetID"
+                  },
+                  {
+                    "from": "Has_Pet.StuID",
+                    "to": "Student.StuID"
+                  }
+                ],
+                "distinctness": "Count each qualifying pet once, even if linked to multiple female students or duplicate relationships.",
+                "sorting": "None; one aggregate result.",
+                "uncertainties": [
+                  "The observed exact PetType match is 'dog'; whether other labels should count as dogs is unspecified.",
+                  "Observed Student.is_male values include text 'F' and 'T', despite the bool declaration. 'F' suggests female, but the evidence is observational, not a guarantee about every stored row.",
+                  "If 'how many' is intended to count student-pet relationships instead of unique pets, the count grain would differ."
+                ]
+              }
+            }
+          ],
+          "elapsed_s": 6.646
+        },
+        {
+          "node": "generate",
+          "skill": "CD_GENERATE_EVIDENCE",
+          "inputs": {
+            "evidence": [
+              {
+                "table": "Student",
+                "column": "is_male",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": "T",
+                    "type": "text",
+                    "count": 24
+                  },
+                  {
+                    "value": "F",
+                    "type": "text",
+                    "count": 10
+                  }
+                ]
+              },
+              {
+                "table": "Pets",
+                "column": "PetType",
+                "term": "dog",
+                "status": "match",
+                "match_type": "exact",
+                "values": [
+                  {
+                    "value": "dog",
+                    "type": "text"
+                  }
+                ]
+              },
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": {
+                    "columns": [
+                      {
+                        "name": "dog_pet_count",
+                        "meaning": "Number of dog pets raised by at least one female student",
+                        "aggregation": "count of distinct Pets.PetID"
+                      }
+                    ],
+                    "filter_columns": [
+                      "Pets.PetType",
+                      "Student.is_male"
+                    ]
+                  },
+                  "count_grain": "Unique pet (Pets.PetID), not student or student-pet relationship",
+                  "joins": [
+                    {
+                      "from": "Pets.PetID",
+                      "to": "Has_Pet.PetID"
+                    },
+                    {
+                      "from": "Has_Pet.StuID",
+                      "to": "Student.StuID"
+                    }
+                  ],
+                  "distinctness": "Count each qualifying pet once, even if linked to multiple female students or duplicate relationships.",
+                  "sorting": "None; one aggregate result.",
+                  "uncertainties": [
+                    "The observed exact PetType match is 'dog'; whether other labels should count as dogs is unspecified.",
+                    "Observed Student.is_male values include text 'F' and 'T', despite the bool declaration. 'F' suggests female, but the evidence is observational, not a guarantee about every stored row.",
+                    "If 'how many' is intended to count student-pet relationships instead of unique pets, the count grain would differ."
+                  ]
+                }
+              }
+            ]
+          },
+          "output": {
+            "sql": "SELECT COUNT(DISTINCT p.PetID) AS dog_pet_count\nFROM Pets AS p\nJOIN Has_Pet AS hp ON hp.PetID = p.PetID\nJOIN Student AS s ON s.StuID = hp.StuID\nWHERE p.PetType = 'dog' AND s.is_male = 'F';",
+            "evidence": [
+              {
+                "table": "Student",
+                "column": "is_male",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": "T",
+                    "type": "text",
+                    "count": 24
+                  },
+                  {
+                    "value": "F",
+                    "type": "text",
+                    "count": 10
+                  }
+                ]
+              },
+              {
+                "table": "Pets",
+                "column": "PetType",
+                "term": "dog",
+                "status": "match",
+                "match_type": "exact",
+                "values": [
+                  {
+                    "value": "dog",
+                    "type": "text"
+                  }
+                ]
+              },
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": {
+                    "columns": [
+                      {
+                        "name": "dog_pet_count",
+                        "meaning": "Number of dog pets raised by at least one female student",
+                        "aggregation": "count of distinct Pets.PetID"
+                      }
+                    ],
+                    "filter_columns": [
+                      "Pets.PetType",
+                      "Student.is_male"
+                    ]
+                  },
+                  "count_grain": "Unique pet (Pets.PetID), not student or student-pet relationship",
+                  "joins": [
+                    {
+                      "from": "Pets.PetID",
+                      "to": "Has_Pet.PetID"
+                    },
+                    {
+                      "from": "Has_Pet.StuID",
+                      "to": "Student.StuID"
+                    }
+                  ],
+                  "distinctness": "Count each qualifying pet once, even if linked to multiple female students or duplicate relationships.",
+                  "sorting": "None; one aggregate result.",
+                  "uncertainties": [
+                    "The observed exact PetType match is 'dog'; whether other labels should count as dogs is unspecified.",
+                    "Observed Student.is_male values include text 'F' and 'T', despite the bool declaration. 'F' suggests female, but the evidence is observational, not a guarantee about every stored row.",
+                    "If 'how many' is intended to count student-pet relationships instead of unique pets, the count grain would differ."
+                  ]
+                }
+              }
+            ]
+          },
+          "elapsed_s": 4.141
+        },
+        {
+          "node": "execute",
+          "skill": "CD_EXECUTE",
+          "inputs": {
+            "sql": {
+              "sql": "SELECT COUNT(DISTINCT p.PetID) AS dog_pet_count\nFROM Pets AS p\nJOIN Has_Pet AS hp ON hp.PetID = p.PetID\nJOIN Student AS s ON s.StuID = hp.StuID\nWHERE p.PetType = 'dog' AND s.is_male = 'F';",
+              "evidence": [
+                {
+                  "table": "Student",
+                  "column": "is_male",
+                  "status": "observed",
+                  "values": [
+                    {
+                      "value": "T",
+                      "type": "text",
+                      "count": 24
+                    },
+                    {
+                      "value": "F",
+                      "type": "text",
+                      "count": 10
+                    }
+                  ]
+                },
+                {
+                  "table": "Pets",
+                  "column": "PetType",
+                  "term": "dog",
+                  "status": "match",
+                  "match_type": "exact",
+                  "values": [
+                    {
+                      "value": "dog",
+                      "type": "text"
+                    }
+                  ]
+                },
+                {
+                  "kind": "query_contract",
+                  "contract": {
+                    "output": {
+                      "columns": [
+                        {
+                          "name": "dog_pet_count",
+                          "meaning": "Number of dog pets raised by at least one female student",
+                          "aggregation": "count of distinct Pets.PetID"
+                        }
+                      ],
+                      "filter_columns": [
+                        "Pets.PetType",
+                        "Student.is_male"
+                      ]
+                    },
+                    "count_grain": "Unique pet (Pets.PetID), not student or student-pet relationship",
+                    "joins": [
+                      {
+                        "from": "Pets.PetID",
+                        "to": "Has_Pet.PetID"
+                      },
+                      {
+                        "from": "Has_Pet.StuID",
+                        "to": "Student.StuID"
+                      }
+                    ],
+                    "distinctness": "Count each qualifying pet once, even if linked to multiple female students or duplicate relationships.",
+                    "sorting": "None; one aggregate result.",
+                    "uncertainties": [
+                      "The observed exact PetType match is 'dog'; whether other labels should count as dogs is unspecified.",
+                      "Observed Student.is_male values include text 'F' and 'T', despite the bool declaration. 'F' suggests female, but the evidence is observational, not a guarantee about every stored row.",
+                      "If 'how many' is intended to count student-pet relationships instead of unique pets, the count grain would differ."
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "output": {
+            "status": "executed",
+            "sql": "SELECT COUNT(DISTINCT p.PetID) AS dog_pet_count\nFROM Pets AS p\nJOIN Has_Pet AS hp ON hp.PetID = p.PetID\nJOIN Student AS s ON s.StuID = hp.StuID\nWHERE p.PetType = 'dog' AND s.is_male = 'F';",
+            "rows": [
+              [
+                2
+              ]
+            ],
+            "columns": [
+              "dog_pet_count"
+            ],
+            "evidence": [
+              {
+                "table": "Student",
+                "column": "is_male",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": "T",
+                    "type": "text",
+                    "count": 24
+                  },
+                  {
+                    "value": "F",
+                    "type": "text",
+                    "count": 10
+                  }
+                ]
+              },
+              {
+                "table": "Pets",
+                "column": "PetType",
+                "term": "dog",
+                "status": "match",
+                "match_type": "exact",
+                "values": [
+                  {
+                    "value": "dog",
+                    "type": "text"
+                  }
+                ]
+              },
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": {
+                    "columns": [
+                      {
+                        "name": "dog_pet_count",
+                        "meaning": "Number of dog pets raised by at least one female student",
+                        "aggregation": "count of distinct Pets.PetID"
+                      }
+                    ],
+                    "filter_columns": [
+                      "Pets.PetType",
+                      "Student.is_male"
+                    ]
+                  },
+                  "count_grain": "Unique pet (Pets.PetID), not student or student-pet relationship",
+                  "joins": [
+                    {
+                      "from": "Pets.PetID",
+                      "to": "Has_Pet.PetID"
+                    },
+                    {
+                      "from": "Has_Pet.StuID",
+                      "to": "Student.StuID"
+                    }
+                  ],
+                  "distinctness": "Count each qualifying pet once, even if linked to multiple female students or duplicate relationships.",
+                  "sorting": "None; one aggregate result.",
+                  "uncertainties": [
+                    "The observed exact PetType match is 'dog'; whether other labels should count as dogs is unspecified.",
+                    "Observed Student.is_male values include text 'F' and 'T', despite the bool declaration. 'F' suggests female, but the evidence is observational, not a guarantee about every stored row.",
+                    "If 'how many' is intended to count student-pet relationships instead of unique pets, the count grain would differ."
+                  ]
+                }
+              }
+            ]
+          },
+          "elapsed_s": 0.001
+        }
+      ],
+      "stage": "finished",
+      "run_id": "1edc413ac9034223863481c198a2333d",
+      "data": {
+        "question": "How many dog pets are raised by female students?",
+        "original_id": 54,
+        "side": "post",
+        "db_id": "pets_1_2",
+        "database": "data\\DB_DBcontent_equivalence\\database_post_perturbation\\pets_1_2\\pets_1_2.sqlite",
+        "sample_id": "DB_DBcontent_equivalence-00037-post",
+        "database_sha256": "05e4ca07d5a9da26a3a38aba1641fb82a94d175f9da505c38ed9605373b00ef2",
+        "schema": "CREATE TABLE \"Has_Pet\" (\"StuID\" INTEGER,\"PetID\" INTEGER,FOREIGN KEY (\"PetID\") REFERENCES \"Pets\"(\"PetID\"),FOREIGN KEY (\"StuID\") REFERENCES \"Student\"(\"StuID\"))\nCREATE TABLE \"Pets\" (\"PetID\" INTEGER PRIMARY KEY,\"PetType\" VARCHAR(20),\"pet_age\" INTEGER,\"weight\" REAL)\nCREATE TABLE \"Student\" (\"StuID\" INTEGER PRIMARY KEY,\"LName\" VARCHAR(12),\"Fname\" VARCHAR(12),\"Age\" INTEGER,\"is_male\" bool,\"Major\" INTEGER,\"Advisor\" INTEGER,\"city_code\" VARCHAR(3))"
+      },
+      "structure": null,
+      "validation": [
+        {
+          "attempt": 1,
+          "passed": true
+        }
+      ],
+      "flow_raw": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"models\":[],\"strategies\":[],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"sample_gender\",\"type\":\"event\",\"reference\":\"CD_SAMPLE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Student\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"is_male\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"lookup_pet\",\"type\":\"event\",\"reference\":\"CD_LOOKUP\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Pets\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"PetType\"},{\"name\":\"term\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"dog\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"sample_gender\",\"condition\":\"true\"},{\"source\":\"sample_gender\",\"target\":\"lookup_pet\",\"condition\":\"true\"},{\"source\":\"lookup_pet\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}]}",
+      "registered_flow": {
+        "id": "@course/RUN_1edc413ac9034223863481c198a2333d",
+        "name": "DR_SPIDER_PLAN",
+        "type": "flow",
+        "params": [],
+        "results": [
+          {
+            "name": "result",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_1edc413ac9034223863481c198a2333d/execute"
+          }
+        ],
+        "models": [],
+        "strategies": [],
+        "nodes": [
+          {
+            "id": "evidence",
+            "type": "event",
+            "reference": "CD_EVIDENCE",
+            "params": [],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_1edc413ac9034223863481c198a2333d/evidence"
+              }
+            ]
+          },
+          {
+            "id": "sample_gender",
+            "type": "event",
+            "reference": "CD_SAMPLE",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_1edc413ac9034223863481c198a2333d/evidence"
+              },
+              {
+                "name": "table",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_1edc413ac9034223863481c198a2333d/sample_gender"
+              },
+              {
+                "name": "column",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_1edc413ac9034223863481c198a2333d/sample_gender"
+              }
+            ],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_1edc413ac9034223863481c198a2333d/sample_gender"
+              }
+            ]
+          },
+          {
+            "id": "lookup_pet",
+            "type": "event",
+            "reference": "CD_LOOKUP",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_1edc413ac9034223863481c198a2333d/sample_gender"
+              },
+              {
+                "name": "table",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_1edc413ac9034223863481c198a2333d/lookup_pet"
+              },
+              {
+                "name": "column",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_1edc413ac9034223863481c198a2333d/lookup_pet"
+              },
+              {
+                "name": "term",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_1edc413ac9034223863481c198a2333d/lookup_pet"
+              }
+            ],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_1edc413ac9034223863481c198a2333d/lookup_pet"
+              }
+            ]
+          },
+          {
+            "id": "semantics",
+            "type": "event",
+            "reference": "CD_SEMANTICS",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_1edc413ac9034223863481c198a2333d/lookup_pet"
+              }
+            ],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_1edc413ac9034223863481c198a2333d/semantics"
+              }
+            ]
+          },
+          {
+            "id": "generate",
+            "type": "event",
+            "reference": "CD_GENERATE_EVIDENCE",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_1edc413ac9034223863481c198a2333d/semantics"
+              }
+            ],
+            "results": [
+              {
+                "name": "sql",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_1edc413ac9034223863481c198a2333d/generate"
+              }
+            ]
+          },
+          {
+            "id": "execute",
+            "type": "event",
+            "reference": "CD_EXECUTE",
+            "params": [
+              {
+                "name": "sql",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_1edc413ac9034223863481c198a2333d/generate"
+              }
+            ],
+            "results": [
+              {
+                "name": "result",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_1edc413ac9034223863481c198a2333d/execute"
+              }
+            ]
+          }
+        ],
+        "routes": [
+          {
+            "source": "start",
+            "target": "evidence",
+            "condition": "true"
+          },
+          {
+            "source": "evidence",
+            "target": "sample_gender",
+            "condition": "true"
+          },
+          {
+            "source": "sample_gender",
+            "target": "lookup_pet",
+            "condition": "true"
+          },
+          {
+            "source": "lookup_pet",
+            "target": "semantics",
+            "condition": "true"
+          },
+          {
+            "source": "semantics",
+            "target": "generate",
+            "condition": "true"
+          },
+          {
+            "source": "generate",
+            "target": "execute",
+            "condition": "true"
+          },
+          {
+            "source": "execute",
+            "target": "end",
+            "condition": "true"
+          }
+        ]
+      },
+      "registration": {
+        "passed": true,
+        "id": "@course/RUN_1edc413ac9034223863481c198a2333d"
+      },
+      "final": {
+        "status": "executed",
+        "sql": "SELECT COUNT(DISTINCT p.PetID) AS dog_pet_count\nFROM Pets AS p\nJOIN Has_Pet AS hp ON hp.PetID = p.PetID\nJOIN Student AS s ON s.StuID = hp.StuID\nWHERE p.PetType = 'dog' AND s.is_male = 'F';",
+        "rows": [
+          [
+            2
+          ]
+        ],
+        "columns": [
+          "dog_pet_count"
+        ],
+        "evidence": [
+          {
+            "table": "Student",
+            "column": "is_male",
+            "status": "observed",
+            "values": [
+              {
+                "value": "T",
+                "type": "text",
+                "count": 24
+              },
+              {
+                "value": "F",
+                "type": "text",
+                "count": 10
+              }
+            ]
+          },
+          {
+            "table": "Pets",
+            "column": "PetType",
+            "term": "dog",
+            "status": "match",
+            "match_type": "exact",
+            "values": [
+              {
+                "value": "dog",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": {
+                "columns": [
+                  {
+                    "name": "dog_pet_count",
+                    "meaning": "Number of dog pets raised by at least one female student",
+                    "aggregation": "count of distinct Pets.PetID"
+                  }
+                ],
+                "filter_columns": [
+                  "Pets.PetType",
+                  "Student.is_male"
+                ]
+              },
+              "count_grain": "Unique pet (Pets.PetID), not student or student-pet relationship",
+              "joins": [
+                {
+                  "from": "Pets.PetID",
+                  "to": "Has_Pet.PetID"
+                },
+                {
+                  "from": "Has_Pet.StuID",
+                  "to": "Student.StuID"
+                }
+              ],
+              "distinctness": "Count each qualifying pet once, even if linked to multiple female students or duplicate relationships.",
+              "sorting": "None; one aggregate result.",
+              "uncertainties": [
+                "The observed exact PetType match is 'dog'; whether other labels should count as dogs is unspecified.",
+                "Observed Student.is_male values include text 'F' and 'T', despite the bool declaration. 'F' suggests female, but the evidence is observational, not a guarantee about every stored row.",
+                "If 'how many' is intended to count student-pet relationships instead of unique pets, the count grain would differ."
+              ]
+            }
+          }
+        ]
+      },
+      "finished_utc": "2026-12-02T14:47:39.202997+00:00"
+    },
+    "retrieved": {
+      "started_utc": "2026-12-02T14:46:26.622276+00:00",
+      "calls": [
+        {
+          "stage": "planner",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Generate one course FlowEngine JSON object for the question. Copy the required flow id and name exactly.\nUse type flow, params [], results [{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}].\nUse a single unconditional serial chain from start to end with no branches. The supplied example shows the format.\nEach node is type event, has a distinct id, and uses a listed reference. Copy port name, type and notnull exactly and\nkeep the documented input order. Do not include the catalog's source annotation in a port. Omit scope fields.\nPredecessor inputs must bind directly to the preceding node's output with exactly the same name, type and nullability.\nLiteral ports table, column and term use notnull false and a String defaultValue. Only use current schema table/column\nnames and terms copied verbatim from the question. Do not put SQL or expected database values into the plan.\nDirect path: CD_GENERATE then CD_EXECUTE. Evidence path: CD_EVIDENCE, one or more evidence skills, then\nCD_GENERATE_EVIDENCE and CD_EXECUTE. Repeated probes append independent observations on their selected columns.\nUse CD_SEMANTICS for uncertain output shape, aggregation, duplicates, joins or sort direction. If useful, append\nCD_REVIEW then CD_FINALIZE after execution. Interpret the human workflow as guidance about dependencies and evidence.\nEvery route has source, target and condition \"true\". An optional strategies or models array must be empty."
+              },
+              {
+                "role": "user",
+                "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"question\":\"How many dog pets are raised by female students?\",\"schema\":\"CREATE TABLE \\\"Has_Pet\\\" (\\\"StuID\\\" INTEGER,\\\"PetID\\\" INTEGER,FOREIGN KEY (\\\"PetID\\\") REFERENCES \\\"Pets\\\"(\\\"PetID\\\"),FOREIGN KEY (\\\"StuID\\\") REFERENCES \\\"Student\\\"(\\\"StuID\\\"))\\nCREATE TABLE \\\"Pets\\\" (\\\"PetID\\\" INTEGER PRIMARY KEY,\\\"PetType\\\" VARCHAR(20),\\\"pet_age\\\" INTEGER,\\\"weight\\\" REAL)\\nCREATE TABLE \\\"Student\\\" (\\\"StuID\\\" INTEGER PRIMARY KEY,\\\"LName\\\" VARCHAR(12),\\\"Fname\\\" VARCHAR(12),\\\"Age\\\" INTEGER,\\\"is_male\\\" bool,\\\"Major\\\" INTEGER,\\\"Advisor\\\" INTEGER,\\\"city_code\\\" VARCHAR(3))\"}\nRegistered example\n{\"id\": \"@course/DR_SPIDER_EXAMPLE\", \"models\": [], \"name\": \"DR_SPIDER_EXAMPLE\", \"nodes\": [{\"id\": \"generate\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}, {\"id\": \"execute\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}], \"params\": [], \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"routes\": [{\"condition\": \"true\", \"source\": \"start\", \"target\": \"generate\"}, {\"condition\": \"true\", \"source\": \"generate\", \"target\": \"execute\"}, {\"condition\": \"true\", \"source\": \"execute\", \"target\": \"end\"}], \"strategies\": [], \"type\": \"flow\"}\nSkill catalog\n[{\"description\": \"Start an empty serial evidence list.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_EVIDENCE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append common values, types and counts from one schema column.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_SAMPLE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append exact or normalized matches or bounded same-column candidates for a verbatim term.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"term\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_LOOKUP\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append a schema-grounded interpretation of requested output columns, count grain, joins and sorting.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_SEMANTICS\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a read-only SQLite query from the question and schema.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a SQLite query using all accumulated evidence.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_GENERATE_EVIDENCE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Execute the SQLite query and attach its actual rows to the result.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Review the SQL and execution evidence once. Propose keep, revise, or clarify.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"result\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_REVIEW\", \"results\": [{\"name\": \"decision\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Keep the original result or execute the single reviewed correction.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"decision\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_FINALIZE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}]"
+              }
+            ]
+          },
+          "elapsed_s": 12.945,
+          "response": {
+            "id": "resp_072898daf016a99f016b102f5dfe6487d09c4c502310063cca",
+            "object": "chat.completion",
+            "created": 1796222825,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"models\":[],\"strategies\":[],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"sample_gender\",\"type\":\"event\",\"reference\":\"CD_SAMPLE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Student\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"is_male\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"lookup_dog\",\"type\":\"event\",\"reference\":\"CD_LOOKUP\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Pets\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"PetType\"},{\"name\":\"term\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"dog\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"sample_gender\",\"condition\":\"true\"},{\"source\":\"sample_gender\",\"target\":\"lookup_dog\",\"condition\":\"true\"},{\"source\":\"lookup_dog\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}]}",
+                  "reasoning_content": "**Selecting flow evidence**"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 8729,
+              "completion_tokens": 852,
+              "total_tokens": 9581,
+              "completion_tokens_details": {
+                "reasoning_tokens": 314
+              }
+            },
+            "service_tier": "auto"
+          }
+        },
+        {
+          "stage": "semantics",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Infer the query contract from the question and schema. Return JSON with output, count_grain, joins, distinctness, sorting and uncertainties. Distinguish output columns from filter columns and do not invent stored values or SQL. Treat earlier evidence as observations."
+              },
+              {
+                "role": "user",
+                "content": "{\"query\":{\"question\":\"How many dog pets are raised by female students?\",\"schema\":\"CREATE TABLE \\\"Has_Pet\\\" (\\\"StuID\\\" INTEGER,\\\"PetID\\\" INTEGER,FOREIGN KEY (\\\"PetID\\\") REFERENCES \\\"Pets\\\"(\\\"PetID\\\"),FOREIGN KEY (\\\"StuID\\\") REFERENCES \\\"Student\\\"(\\\"StuID\\\"))\\nCREATE TABLE \\\"Pets\\\" (\\\"PetID\\\" INTEGER PRIMARY KEY,\\\"PetType\\\" VARCHAR(20),\\\"pet_age\\\" INTEGER,\\\"weight\\\" REAL)\\nCREATE TABLE \\\"Student\\\" (\\\"StuID\\\" INTEGER PRIMARY KEY,\\\"LName\\\" VARCHAR(12),\\\"Fname\\\" VARCHAR(12),\\\"Age\\\" INTEGER,\\\"is_male\\\" bool,\\\"Major\\\" INTEGER,\\\"Advisor\\\" INTEGER,\\\"city_code\\\" VARCHAR(3))\"},\"evidence\":[{\"table\":\"Student\",\"column\":\"is_male\",\"status\":\"observed\",\"values\":[{\"value\":\"T\",\"type\":\"text\",\"count\":24},{\"value\":\"F\",\"type\":\"text\",\"count\":10}]},{\"table\":\"Pets\",\"column\":\"PetType\",\"term\":\"dog\",\"status\":\"match\",\"match_type\":\"exact\",\"values\":[{\"value\":\"dog\",\"type\":\"text\"}]}]}"
+              }
+            ]
+          },
+          "elapsed_s": 8.008,
+          "response": {
+            "id": "resp_03ff846ce514ec13016b102f6ad2a087d08e45c19e34be3542",
+            "object": "chat.completion",
+            "created": 1796222832,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "{\"output\":{\"type\":\"aggregate\",\"measure\":\"count\",\"target\":\"Pets.PetID\",\"output_columns\":[\"count of dog pets raised by female students\"],\"filter_columns\":[\"Pets.PetType\",\"Student.is_male\"]},\"count_grain\":\"Unique pet (Pets.PetID) with at least one female student linked through Has_Pet.\",\"joins\":[{\"from\":\"Pets.PetID\",\"to\":\"Has_Pet.PetID\"},{\"from\":\"Has_Pet.StuID\",\"to\":\"Student.StuID\"}],\"distinctness\":\"Count distinct Pets.PetID so a dog linked to multiple female students is counted once.\",\"sorting\":\"None; a single aggregate result.\",\"uncertainties\":[\"No stored rows are provided, so the numeric count cannot be determined.\",\"Student.is_male is declared bool, but observed values are text T and F; the observed F represents female, subject to the data's encoding.\",\"If 'raised by' means ownership relationships rather than individual pets, the counting grain would instead be Has_Pet links.\"]}"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 7361,
+              "completion_tokens": 450,
+              "total_tokens": 7811,
+              "completion_tokens_details": {
+                "reasoning_tokens": 241
+              }
+            },
+            "service_tier": "auto"
+          }
+        },
+        {
+          "stage": "generate",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Generate exactly one read-only SQLite SELECT or WITH query. Return SQL only. Respect the requested output columns, result grain, distinctness and sort order. Treat evidence as observations. Use matching values only when their meaning fits; an empty result can be valid."
+              },
+              {
+                "role": "user",
+                "content": "{\"query\":{\"question\":\"How many dog pets are raised by female students?\",\"schema\":\"CREATE TABLE \\\"Has_Pet\\\" (\\\"StuID\\\" INTEGER,\\\"PetID\\\" INTEGER,FOREIGN KEY (\\\"PetID\\\") REFERENCES \\\"Pets\\\"(\\\"PetID\\\"),FOREIGN KEY (\\\"StuID\\\") REFERENCES \\\"Student\\\"(\\\"StuID\\\"))\\nCREATE TABLE \\\"Pets\\\" (\\\"PetID\\\" INTEGER PRIMARY KEY,\\\"PetType\\\" VARCHAR(20),\\\"pet_age\\\" INTEGER,\\\"weight\\\" REAL)\\nCREATE TABLE \\\"Student\\\" (\\\"StuID\\\" INTEGER PRIMARY KEY,\\\"LName\\\" VARCHAR(12),\\\"Fname\\\" VARCHAR(12),\\\"Age\\\" INTEGER,\\\"is_male\\\" bool,\\\"Major\\\" INTEGER,\\\"Advisor\\\" INTEGER,\\\"city_code\\\" VARCHAR(3))\"},\"evidence\":[{\"table\":\"Student\",\"column\":\"is_male\",\"status\":\"observed\",\"values\":[{\"value\":\"T\",\"type\":\"text\",\"count\":24},{\"value\":\"F\",\"type\":\"text\",\"count\":10}]},{\"table\":\"Pets\",\"column\":\"PetType\",\"term\":\"dog\",\"status\":\"match\",\"match_type\":\"exact\",\"values\":[{\"value\":\"dog\",\"type\":\"text\"}]},{\"kind\":\"query_contract\",\"contract\":{\"output\":{\"type\":\"aggregate\",\"measure\":\"count\",\"target\":\"Pets.PetID\",\"output_columns\":[\"count of dog pets raised by female students\"],\"filter_columns\":[\"Pets.PetType\",\"Student.is_male\"]},\"count_grain\":\"Unique pet (Pets.PetID) with at least one female student linked through Has_Pet.\",\"joins\":[{\"from\":\"Pets.PetID\",\"to\":\"Has_Pet.PetID\"},{\"from\":\"Has_Pet.StuID\",\"to\":\"Student.StuID\"}],\"distinctness\":\"Count distinct Pets.PetID so a dog linked to multiple female students is counted once.\",\"sorting\":\"None; a single aggregate result.\",\"uncertainties\":[\"No stored rows are provided, so the numeric count cannot be determined.\",\"Student.is_male is declared bool, but observed values are text T and F; the observed F represents female, subject to the data's encoding.\",\"If 'raised by' means ownership relationships rather than individual pets, the counting grain would instead be Has_Pet links.\"]}}]}"
+              }
+            ]
+          },
+          "elapsed_s": 5.058,
+          "response": {
+            "id": "resp_07d991cac1e0a7b6016b102f72c05c87d0bdbafb516d59ee09",
+            "object": "chat.completion",
+            "created": 1796222837,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "SELECT COUNT(DISTINCT p.PetID) AS \"count of dog pets raised by female students\"\nFROM Pets AS p\nJOIN Has_Pet AS hp ON hp.PetID = p.PetID\nJOIN Student AS s ON s.StuID = hp.StuID\nWHERE p.PetType = 'dog' AND s.is_male = 'F';"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 7638,
+              "completion_tokens": 218,
+              "total_tokens": 7856,
+              "completion_tokens_details": {
+                "reasoning_tokens": 142
+              }
+            },
+            "service_tier": "auto"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "node": "evidence",
+          "skill": "CD_EVIDENCE",
+          "inputs": {},
+          "output": [],
+          "elapsed_s": 0.0
+        },
+        {
+          "node": "sample_gender",
+          "skill": "CD_SAMPLE",
+          "inputs": {
+            "evidence": [],
+            "table": "Student",
+            "column": "is_male"
+          },
+          "output": [
+            {
+              "table": "Student",
+              "column": "is_male",
+              "status": "observed",
+              "values": [
+                {
+                  "value": "T",
+                  "type": "text",
+                  "count": 24
+                },
+                {
+                  "value": "F",
+                  "type": "text",
+                  "count": 10
+                }
+              ]
+            }
+          ],
+          "elapsed_s": 0.001
+        },
+        {
+          "node": "lookup_dog",
+          "skill": "CD_LOOKUP",
+          "inputs": {
+            "evidence": [
+              {
+                "table": "Student",
+                "column": "is_male",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": "T",
+                    "type": "text",
+                    "count": 24
+                  },
+                  {
+                    "value": "F",
+                    "type": "text",
+                    "count": 10
+                  }
+                ]
+              }
+            ],
+            "table": "Pets",
+            "column": "PetType",
+            "term": "dog"
+          },
+          "output": [
+            {
+              "table": "Student",
+              "column": "is_male",
+              "status": "observed",
+              "values": [
+                {
+                  "value": "T",
+                  "type": "text",
+                  "count": 24
+                },
+                {
+                  "value": "F",
+                  "type": "text",
+                  "count": 10
+                }
+              ]
+            },
+            {
+              "table": "Pets",
+              "column": "PetType",
+              "term": "dog",
+              "status": "match",
+              "match_type": "exact",
+              "values": [
+                {
+                  "value": "dog",
+                  "type": "text"
+                }
+              ]
+            }
+          ],
+          "elapsed_s": 0.001
+        },
+        {
+          "node": "semantics",
+          "skill": "CD_SEMANTICS",
+          "inputs": {
+            "evidence": [
+              {
+                "table": "Student",
+                "column": "is_male",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": "T",
+                    "type": "text",
+                    "count": 24
+                  },
+                  {
+                    "value": "F",
+                    "type": "text",
+                    "count": 10
+                  }
+                ]
+              },
+              {
+                "table": "Pets",
+                "column": "PetType",
+                "term": "dog",
+                "status": "match",
+                "match_type": "exact",
+                "values": [
+                  {
+                    "value": "dog",
+                    "type": "text"
+                  }
+                ]
+              }
+            ]
+          },
+          "output": [
+            {
+              "table": "Student",
+              "column": "is_male",
+              "status": "observed",
+              "values": [
+                {
+                  "value": "T",
+                  "type": "text",
+                  "count": 24
+                },
+                {
+                  "value": "F",
+                  "type": "text",
+                  "count": 10
+                }
+              ]
+            },
+            {
+              "table": "Pets",
+              "column": "PetType",
+              "term": "dog",
+              "status": "match",
+              "match_type": "exact",
+              "values": [
+                {
+                  "value": "dog",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "kind": "query_contract",
+              "contract": {
+                "output": {
+                  "type": "aggregate",
+                  "measure": "count",
+                  "target": "Pets.PetID",
+                  "output_columns": [
+                    "count of dog pets raised by female students"
+                  ],
+                  "filter_columns": [
+                    "Pets.PetType",
+                    "Student.is_male"
+                  ]
+                },
+                "count_grain": "Unique pet (Pets.PetID) with at least one female student linked through Has_Pet.",
+                "joins": [
+                  {
+                    "from": "Pets.PetID",
+                    "to": "Has_Pet.PetID"
+                  },
+                  {
+                    "from": "Has_Pet.StuID",
+                    "to": "Student.StuID"
+                  }
+                ],
+                "distinctness": "Count distinct Pets.PetID so a dog linked to multiple female students is counted once.",
+                "sorting": "None; a single aggregate result.",
+                "uncertainties": [
+                  "No stored rows are provided, so the numeric count cannot be determined.",
+                  "Student.is_male is declared bool, but observed values are text T and F; the observed F represents female, subject to the data's encoding.",
+                  "If 'raised by' means ownership relationships rather than individual pets, the counting grain would instead be Has_Pet links."
+                ]
+              }
+            }
+          ],
+          "elapsed_s": 8.01
+        },
+        {
+          "node": "generate",
+          "skill": "CD_GENERATE_EVIDENCE",
+          "inputs": {
+            "evidence": [
+              {
+                "table": "Student",
+                "column": "is_male",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": "T",
+                    "type": "text",
+                    "count": 24
+                  },
+                  {
+                    "value": "F",
+                    "type": "text",
+                    "count": 10
+                  }
+                ]
+              },
+              {
+                "table": "Pets",
+                "column": "PetType",
+                "term": "dog",
+                "status": "match",
+                "match_type": "exact",
+                "values": [
+                  {
+                    "value": "dog",
+                    "type": "text"
+                  }
+                ]
+              },
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": {
+                    "type": "aggregate",
+                    "measure": "count",
+                    "target": "Pets.PetID",
+                    "output_columns": [
+                      "count of dog pets raised by female students"
+                    ],
+                    "filter_columns": [
+                      "Pets.PetType",
+                      "Student.is_male"
+                    ]
+                  },
+                  "count_grain": "Unique pet (Pets.PetID) with at least one female student linked through Has_Pet.",
+                  "joins": [
+                    {
+                      "from": "Pets.PetID",
+                      "to": "Has_Pet.PetID"
+                    },
+                    {
+                      "from": "Has_Pet.StuID",
+                      "to": "Student.StuID"
+                    }
+                  ],
+                  "distinctness": "Count distinct Pets.PetID so a dog linked to multiple female students is counted once.",
+                  "sorting": "None; a single aggregate result.",
+                  "uncertainties": [
+                    "No stored rows are provided, so the numeric count cannot be determined.",
+                    "Student.is_male is declared bool, but observed values are text T and F; the observed F represents female, subject to the data's encoding.",
+                    "If 'raised by' means ownership relationships rather than individual pets, the counting grain would instead be Has_Pet links."
+                  ]
+                }
+              }
+            ]
+          },
+          "output": {
+            "sql": "SELECT COUNT(DISTINCT p.PetID) AS \"count of dog pets raised by female students\"\nFROM Pets AS p\nJOIN Has_Pet AS hp ON hp.PetID = p.PetID\nJOIN Student AS s ON s.StuID = hp.StuID\nWHERE p.PetType = 'dog' AND s.is_male = 'F';",
+            "evidence": [
+              {
+                "table": "Student",
+                "column": "is_male",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": "T",
+                    "type": "text",
+                    "count": 24
+                  },
+                  {
+                    "value": "F",
+                    "type": "text",
+                    "count": 10
+                  }
+                ]
+              },
+              {
+                "table": "Pets",
+                "column": "PetType",
+                "term": "dog",
+                "status": "match",
+                "match_type": "exact",
+                "values": [
+                  {
+                    "value": "dog",
+                    "type": "text"
+                  }
+                ]
+              },
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": {
+                    "type": "aggregate",
+                    "measure": "count",
+                    "target": "Pets.PetID",
+                    "output_columns": [
+                      "count of dog pets raised by female students"
+                    ],
+                    "filter_columns": [
+                      "Pets.PetType",
+                      "Student.is_male"
+                    ]
+                  },
+                  "count_grain": "Unique pet (Pets.PetID) with at least one female student linked through Has_Pet.",
+                  "joins": [
+                    {
+                      "from": "Pets.PetID",
+                      "to": "Has_Pet.PetID"
+                    },
+                    {
+                      "from": "Has_Pet.StuID",
+                      "to": "Student.StuID"
+                    }
+                  ],
+                  "distinctness": "Count distinct Pets.PetID so a dog linked to multiple female students is counted once.",
+                  "sorting": "None; a single aggregate result.",
+                  "uncertainties": [
+                    "No stored rows are provided, so the numeric count cannot be determined.",
+                    "Student.is_male is declared bool, but observed values are text T and F; the observed F represents female, subject to the data's encoding.",
+                    "If 'raised by' means ownership relationships rather than individual pets, the counting grain would instead be Has_Pet links."
+                  ]
+                }
+              }
+            ]
+          },
+          "elapsed_s": 5.061
+        },
+        {
+          "node": "execute",
+          "skill": "CD_EXECUTE",
+          "inputs": {
+            "sql": {
+              "sql": "SELECT COUNT(DISTINCT p.PetID) AS \"count of dog pets raised by female students\"\nFROM Pets AS p\nJOIN Has_Pet AS hp ON hp.PetID = p.PetID\nJOIN Student AS s ON s.StuID = hp.StuID\nWHERE p.PetType = 'dog' AND s.is_male = 'F';",
+              "evidence": [
+                {
+                  "table": "Student",
+                  "column": "is_male",
+                  "status": "observed",
+                  "values": [
+                    {
+                      "value": "T",
+                      "type": "text",
+                      "count": 24
+                    },
+                    {
+                      "value": "F",
+                      "type": "text",
+                      "count": 10
+                    }
+                  ]
+                },
+                {
+                  "table": "Pets",
+                  "column": "PetType",
+                  "term": "dog",
+                  "status": "match",
+                  "match_type": "exact",
+                  "values": [
+                    {
+                      "value": "dog",
+                      "type": "text"
+                    }
+                  ]
+                },
+                {
+                  "kind": "query_contract",
+                  "contract": {
+                    "output": {
+                      "type": "aggregate",
+                      "measure": "count",
+                      "target": "Pets.PetID",
+                      "output_columns": [
+                        "count of dog pets raised by female students"
+                      ],
+                      "filter_columns": [
+                        "Pets.PetType",
+                        "Student.is_male"
+                      ]
+                    },
+                    "count_grain": "Unique pet (Pets.PetID) with at least one female student linked through Has_Pet.",
+                    "joins": [
+                      {
+                        "from": "Pets.PetID",
+                        "to": "Has_Pet.PetID"
+                      },
+                      {
+                        "from": "Has_Pet.StuID",
+                        "to": "Student.StuID"
+                      }
+                    ],
+                    "distinctness": "Count distinct Pets.PetID so a dog linked to multiple female students is counted once.",
+                    "sorting": "None; a single aggregate result.",
+                    "uncertainties": [
+                      "No stored rows are provided, so the numeric count cannot be determined.",
+                      "Student.is_male is declared bool, but observed values are text T and F; the observed F represents female, subject to the data's encoding.",
+                      "If 'raised by' means ownership relationships rather than individual pets, the counting grain would instead be Has_Pet links."
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "output": {
+            "status": "executed",
+            "sql": "SELECT COUNT(DISTINCT p.PetID) AS \"count of dog pets raised by female students\"\nFROM Pets AS p\nJOIN Has_Pet AS hp ON hp.PetID = p.PetID\nJOIN Student AS s ON s.StuID = hp.StuID\nWHERE p.PetType = 'dog' AND s.is_male = 'F';",
+            "rows": [
+              [
+                2
+              ]
+            ],
+            "columns": [
+              "count of dog pets raised by female students"
+            ],
+            "evidence": [
+              {
+                "table": "Student",
+                "column": "is_male",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": "T",
+                    "type": "text",
+                    "count": 24
+                  },
+                  {
+                    "value": "F",
+                    "type": "text",
+                    "count": 10
+                  }
+                ]
+              },
+              {
+                "table": "Pets",
+                "column": "PetType",
+                "term": "dog",
+                "status": "match",
+                "match_type": "exact",
+                "values": [
+                  {
+                    "value": "dog",
+                    "type": "text"
+                  }
+                ]
+              },
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": {
+                    "type": "aggregate",
+                    "measure": "count",
+                    "target": "Pets.PetID",
+                    "output_columns": [
+                      "count of dog pets raised by female students"
+                    ],
+                    "filter_columns": [
+                      "Pets.PetType",
+                      "Student.is_male"
+                    ]
+                  },
+                  "count_grain": "Unique pet (Pets.PetID) with at least one female student linked through Has_Pet.",
+                  "joins": [
+                    {
+                      "from": "Pets.PetID",
+                      "to": "Has_Pet.PetID"
+                    },
+                    {
+                      "from": "Has_Pet.StuID",
+                      "to": "Student.StuID"
+                    }
+                  ],
+                  "distinctness": "Count distinct Pets.PetID so a dog linked to multiple female students is counted once.",
+                  "sorting": "None; a single aggregate result.",
+                  "uncertainties": [
+                    "No stored rows are provided, so the numeric count cannot be determined.",
+                    "Student.is_male is declared bool, but observed values are text T and F; the observed F represents female, subject to the data's encoding.",
+                    "If 'raised by' means ownership relationships rather than individual pets, the counting grain would instead be Has_Pet links."
+                  ]
+                }
+              }
+            ]
+          },
+          "elapsed_s": 0.001
+        }
+      ],
+      "stage": "finished",
+      "run_id": "637f2fd26f6f4655a02338f11f07d24f",
+      "data": {
+        "question": "How many dog pets are raised by female students?",
+        "original_id": 54,
+        "side": "post",
+        "db_id": "pets_1_2",
+        "database": "data\\DB_DBcontent_equivalence\\database_post_perturbation\\pets_1_2\\pets_1_2.sqlite",
+        "sample_id": "DB_DBcontent_equivalence-00037-post",
+        "database_sha256": "05e4ca07d5a9da26a3a38aba1641fb82a94d175f9da505c38ed9605373b00ef2",
+        "schema": "CREATE TABLE \"Has_Pet\" (\"StuID\" INTEGER,\"PetID\" INTEGER,FOREIGN KEY (\"PetID\") REFERENCES \"Pets\"(\"PetID\"),FOREIGN KEY (\"StuID\") REFERENCES \"Student\"(\"StuID\"))\nCREATE TABLE \"Pets\" (\"PetID\" INTEGER PRIMARY KEY,\"PetType\" VARCHAR(20),\"pet_age\" INTEGER,\"weight\" REAL)\nCREATE TABLE \"Student\" (\"StuID\" INTEGER PRIMARY KEY,\"LName\" VARCHAR(12),\"Fname\" VARCHAR(12),\"Age\" INTEGER,\"is_male\" bool,\"Major\" INTEGER,\"Advisor\" INTEGER,\"city_code\" VARCHAR(3))"
+      },
+      "structure": null,
+      "validation": [
+        {
+          "attempt": 1,
+          "passed": true
+        }
+      ],
+      "flow_raw": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"models\":[],\"strategies\":[],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"sample_gender\",\"type\":\"event\",\"reference\":\"CD_SAMPLE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Student\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"is_male\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"lookup_dog\",\"type\":\"event\",\"reference\":\"CD_LOOKUP\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Pets\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"PetType\"},{\"name\":\"term\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"dog\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"sample_gender\",\"condition\":\"true\"},{\"source\":\"sample_gender\",\"target\":\"lookup_dog\",\"condition\":\"true\"},{\"source\":\"lookup_dog\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}]}",
+      "registered_flow": {
+        "id": "@course/RUN_637f2fd26f6f4655a02338f11f07d24f",
+        "name": "DR_SPIDER_PLAN",
+        "type": "flow",
+        "params": [],
+        "results": [
+          {
+            "name": "result",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_637f2fd26f6f4655a02338f11f07d24f/execute"
+          }
+        ],
+        "models": [],
+        "strategies": [],
+        "nodes": [
+          {
+            "id": "evidence",
+            "type": "event",
+            "reference": "CD_EVIDENCE",
+            "params": [],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_637f2fd26f6f4655a02338f11f07d24f/evidence"
+              }
+            ]
+          },
+          {
+            "id": "sample_gender",
+            "type": "event",
+            "reference": "CD_SAMPLE",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_637f2fd26f6f4655a02338f11f07d24f/evidence"
+              },
+              {
+                "name": "table",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_637f2fd26f6f4655a02338f11f07d24f/sample_gender"
+              },
+              {
+                "name": "column",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_637f2fd26f6f4655a02338f11f07d24f/sample_gender"
+              }
+            ],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_637f2fd26f6f4655a02338f11f07d24f/sample_gender"
+              }
+            ]
+          },
+          {
+            "id": "lookup_dog",
+            "type": "event",
+            "reference": "CD_LOOKUP",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_637f2fd26f6f4655a02338f11f07d24f/sample_gender"
+              },
+              {
+                "name": "table",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_637f2fd26f6f4655a02338f11f07d24f/lookup_dog"
+              },
+              {
+                "name": "column",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_637f2fd26f6f4655a02338f11f07d24f/lookup_dog"
+              },
+              {
+                "name": "term",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_637f2fd26f6f4655a02338f11f07d24f/lookup_dog"
+              }
+            ],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_637f2fd26f6f4655a02338f11f07d24f/lookup_dog"
+              }
+            ]
+          },
+          {
+            "id": "semantics",
+            "type": "event",
+            "reference": "CD_SEMANTICS",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_637f2fd26f6f4655a02338f11f07d24f/lookup_dog"
+              }
+            ],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_637f2fd26f6f4655a02338f11f07d24f/semantics"
+              }
+            ]
+          },
+          {
+            "id": "generate",
+            "type": "event",
+            "reference": "CD_GENERATE_EVIDENCE",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_637f2fd26f6f4655a02338f11f07d24f/semantics"
+              }
+            ],
+            "results": [
+              {
+                "name": "sql",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_637f2fd26f6f4655a02338f11f07d24f/generate"
+              }
+            ]
+          },
+          {
+            "id": "execute",
+            "type": "event",
+            "reference": "CD_EXECUTE",
+            "params": [
+              {
+                "name": "sql",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_637f2fd26f6f4655a02338f11f07d24f/generate"
+              }
+            ],
+            "results": [
+              {
+                "name": "result",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_637f2fd26f6f4655a02338f11f07d24f/execute"
+              }
+            ]
+          }
+        ],
+        "routes": [
+          {
+            "source": "start",
+            "target": "evidence",
+            "condition": "true"
+          },
+          {
+            "source": "evidence",
+            "target": "sample_gender",
+            "condition": "true"
+          },
+          {
+            "source": "sample_gender",
+            "target": "lookup_dog",
+            "condition": "true"
+          },
+          {
+            "source": "lookup_dog",
+            "target": "semantics",
+            "condition": "true"
+          },
+          {
+            "source": "semantics",
+            "target": "generate",
+            "condition": "true"
+          },
+          {
+            "source": "generate",
+            "target": "execute",
+            "condition": "true"
+          },
+          {
+            "source": "execute",
+            "target": "end",
+            "condition": "true"
+          }
+        ]
+      },
+      "registration": {
+        "passed": true,
+        "id": "@course/RUN_637f2fd26f6f4655a02338f11f07d24f"
+      },
+      "final": {
+        "status": "executed",
+        "sql": "SELECT COUNT(DISTINCT p.PetID) AS \"count of dog pets raised by female students\"\nFROM Pets AS p\nJOIN Has_Pet AS hp ON hp.PetID = p.PetID\nJOIN Student AS s ON s.StuID = hp.StuID\nWHERE p.PetType = 'dog' AND s.is_male = 'F';",
+        "rows": [
+          [
+            2
+          ]
+        ],
+        "columns": [
+          "count of dog pets raised by female students"
+        ],
+        "evidence": [
+          {
+            "table": "Student",
+            "column": "is_male",
+            "status": "observed",
+            "values": [
+              {
+                "value": "T",
+                "type": "text",
+                "count": 24
+              },
+              {
+                "value": "F",
+                "type": "text",
+                "count": 10
+              }
+            ]
+          },
+          {
+            "table": "Pets",
+            "column": "PetType",
+            "term": "dog",
+            "status": "match",
+            "match_type": "exact",
+            "values": [
+              {
+                "value": "dog",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": {
+                "type": "aggregate",
+                "measure": "count",
+                "target": "Pets.PetID",
+                "output_columns": [
+                  "count of dog pets raised by female students"
+                ],
+                "filter_columns": [
+                  "Pets.PetType",
+                  "Student.is_male"
+                ]
+              },
+              "count_grain": "Unique pet (Pets.PetID) with at least one female student linked through Has_Pet.",
+              "joins": [
+                {
+                  "from": "Pets.PetID",
+                  "to": "Has_Pet.PetID"
+                },
+                {
+                  "from": "Has_Pet.StuID",
+                  "to": "Student.StuID"
+                }
+              ],
+              "distinctness": "Count distinct Pets.PetID so a dog linked to multiple female students is counted once.",
+              "sorting": "None; a single aggregate result.",
+              "uncertainties": [
+                "No stored rows are provided, so the numeric count cannot be determined.",
+                "Student.is_male is declared bool, but observed values are text T and F; the observed F represents female, subject to the data's encoding.",
+                "If 'raised by' means ownership relationships rather than individual pets, the counting grain would instead be Has_Pet links."
+              ]
+            }
+          }
+        ]
+      },
+      "finished_utc": "2026-12-02T14:46:52.867071+00:00"
+    }
+  }
+}

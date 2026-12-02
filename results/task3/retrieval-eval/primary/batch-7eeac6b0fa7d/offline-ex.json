@@ -1,0 +1,463 @@
+{
+  "arms": [
+    {
+      "sample_id": "SQL_sort_order-00041-pre",
+      "arm": "without",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-7eeac6b0fa7d/records/33169b9fed934268a560b95d3d2a6ac7.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SAMPLE",
+        "CD_SAMPLE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "Name"
+      ],
+      "shard": "batch-7eeac6b0fa7d",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "SQL_sort_order-00041-pre",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-7eeac6b0fa7d/records/a42edad4356f4884b4587ec0f0d081b9.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SAMPLE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "Name"
+      ],
+      "shard": "batch-7eeac6b0fa7d",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "SQL_sort_order-00041-post",
+      "arm": "without",
+      "correct": false,
+      "status": "mismatch",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-7eeac6b0fa7d/records/1bfd4e0079414c7fb2f291b66f4d3582.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SAMPLE",
+        "CD_SAMPLE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 5,
+      "columns": [
+        "Name"
+      ],
+      "shard": "batch-7eeac6b0fa7d",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "SQL_sort_order-00041-post",
+      "arm": "retrieved",
+      "correct": false,
+      "status": "mismatch",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-7eeac6b0fa7d/records/4f0f3d61a8f44e738b6daa3e5920eab6.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SAMPLE",
+        "CD_SAMPLE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE",
+        "CD_REVIEW",
+        "CD_FINALIZE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 5,
+      "columns": [
+        "Name"
+      ],
+      "shard": "batch-7eeac6b0fa7d",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 4
+      },
+      "fingerprints": {
+        "unavailable": 4
+      }
+    },
+    {
+      "sample_id": "SQL_sort_order-00082-pre",
+      "arm": "without",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-7eeac6b0fa7d/records/4d81f051c57b48bba7b3678fa73e6d49.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 7,
+      "prediction_rows": 7,
+      "columns": [
+        "name",
+        "tonnage"
+      ],
+      "shard": "batch-7eeac6b0fa7d",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "SQL_sort_order-00082-pre",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-7eeac6b0fa7d/records/e74628f7a3d041329b36eb533f3637d6.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 7,
+      "prediction_rows": 7,
+      "columns": [
+        "name",
+        "tonnage"
+      ],
+      "shard": "batch-7eeac6b0fa7d",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "SQL_sort_order-00082-post",
+      "arm": "without",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-7eeac6b0fa7d/records/1fdbcc5f343e47a4891664d4d902e5d1.json",
+      "skill_refs": [
+        "CD_GENERATE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 7,
+      "prediction_rows": 7,
+      "columns": [
+        "name",
+        "tonnage"
+      ],
+      "shard": "batch-7eeac6b0fa7d",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 2
+      },
+      "fingerprints": {
+        "unavailable": 2
+      }
+    },
+    {
+      "sample_id": "SQL_sort_order-00082-post",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-7eeac6b0fa7d/records/0e1f1c192aa943ccaf7a6a26658745d1.json",
+      "skill_refs": [
+        "CD_GENERATE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 7,
+      "prediction_rows": 7,
+      "columns": [
+        "name",
+        "tonnage"
+      ],
+      "shard": "batch-7eeac6b0fa7d",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 2
+      },
+      "fingerprints": {
+        "unavailable": 2
+      }
+    },
+    {
+      "sample_id": "SQL_sort_order-00137-pre",
+      "arm": "without",
+      "correct": false,
+      "status": "mismatch",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-7eeac6b0fa7d/records/d3c092d242b94f37979ca29bd6771586.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SAMPLE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "Name"
+      ],
+      "shard": "batch-7eeac6b0fa7d",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "SQL_sort_order-00137-pre",
+      "arm": "retrieved",
+      "correct": false,
+      "status": "mismatch",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-7eeac6b0fa7d/records/006b1b1f3e4d4b249c5a4b144fb3e5f0.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "Name"
+      ],
+      "shard": "batch-7eeac6b0fa7d",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "SQL_sort_order-00137-post",
+      "arm": "without",
+      "correct": false,
+      "status": "mismatch",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-7eeac6b0fa7d/records/d8bce9e679b2449b9a67c036a1b80b53.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SAMPLE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 21,
+      "columns": [
+        "Name"
+      ],
+      "shard": "batch-7eeac6b0fa7d",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "SQL_sort_order-00137-post",
+      "arm": "retrieved",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-7eeac6b0fa7d/records/d1f0ed546e9147c9aa5932863bd6dcd5.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SAMPLE",
+        "CD_SAMPLE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "Name"
+      ],
+      "shard": "batch-7eeac6b0fa7d",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "SQL_sort_order-00139-pre",
+      "arm": "without",
+      "correct": false,
+      "status": "mismatch",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-7eeac6b0fa7d/records/99753e93d8b14b4fbb0701ad3b0d980a.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SAMPLE",
+        "CD_SAMPLE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "continent",
+        "count of languages"
+      ],
+      "shard": "batch-7eeac6b0fa7d",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    },
+    {
+      "sample_id": "SQL_sort_order-00139-pre",
+      "arm": "retrieved",
+      "correct": false,
+      "status": "mismatch",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-7eeac6b0fa7d/records/44d30393e2c9430682138ad1f7747872.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SAMPLE",
+        "CD_SAMPLE",
+        "CD_SAMPLE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE",
+        "CD_REVIEW",
+        "CD_FINALIZE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "Continent",
+        "COUNT(DISTINCT countrylanguage.Language)"
+      ],
+      "shard": "batch-7eeac6b0fa7d",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 4
+      },
+      "fingerprints": {
+        "unavailable": 4
+      }
+    },
+    {
+      "sample_id": "SQL_sort_order-00139-post",
+      "arm": "without",
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "shards/batch-7eeac6b0fa7d/records/12a13b9c83dd4dbc87d2fc617dbd62ce.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_SAMPLE",
+        "CD_SAMPLE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 1,
+      "prediction_rows": 1,
+      "columns": [
+        "Continent"
+      ],
+      "shard": "batch-7eeac6b0fa7d",
+      "failure": null,
+      "sqlite_returned": true,
+      "model_responses": {
+        "gpt-6-sol": 3
+      },
+      "fingerprints": {
+        "unavailable": 3
+      }
+    }
+  ]
+}

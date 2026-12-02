@@ -1,0 +1,109 @@
+{
+  "verified_utc": "2026-12-02T15:31:18.839909+00:00",
+  "build": {
+    "backend_commit": "4b5ebe3b11aac128c4428ed4a9c63f6c9787f168",
+    "engine_commit": "58e38382e3a3a5f3a8047ce489e37f154966dc5b",
+    "engine_sha256": "89aa68f1624602f3cae61167e4b571d76fbc07b67a325dcb2ce210c40ef94fd8",
+    "backend_sha256": "2503ffa9d96ccebc0fce5d1e398e16a6fcb0caad1ed9040d11d5ea28a879b980"
+  },
+  "unit_tests": {
+    "tests": {
+      "passed": 6,
+      "failed": 0,
+      "command": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ]
+    },
+    "experiment": {
+      "passed": 110,
+      "failed": 0,
+      "command": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "task2-rsi-data/experiment"
+      ]
+    },
+    "test_auto_sql.py": {
+      "passed": 10,
+      "failed": 0,
+      "command": [
+        "task2-rsi-data/experiment/test_auto_sql.py"
+      ]
+    },
+    "test_course_dynamic.py": {
+      "passed": 7,
+      "failed": 0,
+      "command": [
+        "task2-rsi-data/experiment/test_course_dynamic.py"
+      ]
+    },
+    "test_structure_retriever.py": {
+      "passed": 7,
+      "failed": 0,
+      "command": [
+        "task2-rsi-data/experiment/test_structure_retriever.py"
+      ]
+    }
+  },
+  "course_acceptance": {
+    "pre": "10/10",
+    "post": "10/10",
+    "both": "10/10",
+    "stdout": [
+      "case1: pre=pass (4 rows), post=pass (4 rows)",
+      "case2: pre=pass (1 rows), post=pass (1 rows)",
+      "case3: pre=pass (12 rows), post=pass (12 rows)",
+      "case4: pre=pass (1 rows), post=pass (1 rows)",
+      "case5: pre=pass (149 rows), post=pass (21 rows)",
+      "case6: pre=pass (1 rows), post=pass (1 rows)",
+      "case7: pre=pass (3 rows), post=pass (5 rows)",
+      "case8: pre=pass (12 rows), post=pass (12 rows)",
+      "case9: pre=pass (13 rows), post=pass (14 rows)",
+      "case10: pre=pass (1 rows), post=pass (1 rows)",
+      "Archived SQL verified: pre 10/10, post 10/10, both 10/10."
+    ],
+    "git_diff_empty": true
+  },
+  "spring_http": {
+    "passed": true,
+    "http_requests": 13,
+    "checks": "catalog, invalid-then-retry, post-registration failure, concurrent literal isolation, accumulated evidence, review, native ViewState, retrieval +1, nested execution, concurrent scope isolation and failure recovery"
+  },
+  "protected_archive_git_diff_empty": [
+    "results/task2/submission/acceptance",
+    "results/task3/browser-e2e",
+    "results/task3/coverage-fixed",
+    "results/task3/stratified",
+    "results/task3/ten-cases"
+  ],
+  "retrieval_archive": {
+    "archive_index_sha256": "0053116aca54627872b98bee2670367b84da57d68a27570317c5213bc08fbe3d",
+    "archive_files": 33,
+    "archive_bytes": 3071123,
+    "primary_arms": 684,
+    "retained_quota_receipts": 207,
+    "primary_transient_arms": 21,
+    "recovery_arms": 52,
+    "recovery_finished": 52,
+    "recovery_sqlite_rows_available": 52,
+    "primary_failure_types": {
+      "none": 661,
+      "transient": 21,
+      "failed": 2
+    },
+    "recovery_failure_types": {
+      "none": 52
+    },
+    "examples": {
+      "fix": 3,
+      "none-both-correct": 3,
+      "regression": 3
+    }
+  }
+}

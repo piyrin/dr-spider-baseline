@@ -1,0 +1,1558 @@
+{
+  "score": {
+    "sample_id": "SQL_NonDB_number-00106-post",
+    "arms": {
+      "without": {
+        "correct": false,
+        "status": "mismatch",
+        "registered": true,
+        "finished": true,
+        "record": "shards/batch-d4e395d68e4b/records/edc81abce4f94e478a620c812be06024.json",
+        "skill_refs": [
+          "CD_GENERATE",
+          "CD_EXECUTE"
+        ],
+        "reference_rows": 8,
+        "prediction_rows": 8,
+        "columns": [
+          "Name"
+        ],
+        "shard": "batch-d4e395d68e4b",
+        "failure": null,
+        "sqlite_returned": true,
+        "model_responses": {
+          "gpt-6-sol": 2
+        },
+        "fingerprints": {
+          "unavailable": 2
+        }
+      },
+      "retrieved": {
+        "correct": true,
+        "status": "match",
+        "registered": true,
+        "finished": true,
+        "record": "shards/batch-d4e395d68e4b/records/3e5da2a54326467d88853fbb90acc1dd.json",
+        "skill_refs": [
+          "CD_EVIDENCE",
+          "CD_SAMPLE",
+          "CD_SEMANTICS",
+          "CD_GENERATE_EVIDENCE",
+          "CD_EXECUTE"
+        ],
+        "reference_rows": 8,
+        "prediction_rows": 8,
+        "columns": [
+          "Name"
+        ],
+        "shard": "batch-d4e395d68e4b",
+        "failure": null,
+        "sqlite_returned": true,
+        "model_responses": {
+          "gpt-6-sol": 3
+        },
+        "fingerprints": {
+          "unavailable": 3
+        }
+      }
+    },
+    "selected_id": "case7",
+    "adopted": true,
+    "same_planning_control": true
+  },
+  "retrieval": {
+    "candidates": [
+      {
+        "id": "case7",
+        "description": "Ranking with a numeric limit or a superlative",
+        "score": 5,
+        "reasons": [
+          {
+            "feature": "ranking",
+            "weight": 5,
+            "reason": "Comparative rank, superlative or numeric cutoff in the question"
+          }
+        ]
+      },
+      {
+        "id": "case8",
+        "description": "Ordering from an age or duration representation",
+        "score": 1,
+        "reasons": [
+          {
+            "feature": "ranking",
+            "weight": 1,
+            "reason": "Comparative rank, superlative or numeric cutoff in the question"
+          }
+        ]
+      },
+      {
+        "id": "case1",
+        "description": "Projection restricted by a condition",
+        "score": 0,
+        "reasons": []
+      }
+    ],
+    "selected_id": "case7",
+    "decision_reason": "Selected: top score and margin meet thresholds",
+    "threshold": 4,
+    "margin": 4,
+    "structure": {
+      "version": 1,
+      "id": "case7",
+      "elements": [
+        {
+          "id": "intent",
+          "kind": "top_n_intent_v4"
+        },
+        {
+          "id": "inspect",
+          "kind": "top_n_inspect_v4"
+        },
+        {
+          "id": "policy",
+          "kind": "top_n_policy_v4"
+        },
+        {
+          "id": "generate",
+          "kind": "top_n_generate_v4"
+        },
+        {
+          "id": "execute",
+          "kind": "top_n_execute_v4"
+        }
+      ],
+      "links": [
+        {
+          "fromElementId": "intent",
+          "toElementId": "inspect"
+        },
+        {
+          "fromElementId": "inspect",
+          "toElementId": "policy"
+        },
+        {
+          "fromElementId": "policy",
+          "toElementId": "generate"
+        },
+        {
+          "fromElementId": "generate",
+          "toElementId": "execute"
+        }
+      ],
+      "planning_note": "Check the ranking grain, repeated records, requested sort direction and the role of the limit."
+    },
+    "planning_hint": {
+      "source_id": "case7",
+      "nodes": [
+        {
+          "id": "intent",
+          "kind": "top_n_intent_v4"
+        },
+        {
+          "id": "inspect",
+          "kind": "top_n_inspect_v4"
+        },
+        {
+          "id": "policy",
+          "kind": "top_n_policy_v4"
+        },
+        {
+          "id": "generate",
+          "kind": "top_n_generate_v4"
+        },
+        {
+          "id": "execute",
+          "kind": "top_n_execute_v4"
+        }
+      ],
+      "dependencies": [
+        {
+          "source": "intent",
+          "target": "inspect"
+        },
+        {
+          "source": "inspect",
+          "target": "policy"
+        },
+        {
+          "source": "policy",
+          "target": "generate"
+        },
+        {
+          "source": "generate",
+          "target": "execute"
+        }
+      ],
+      "planning_note": "Check the ranking grain, repeated records, requested sort direction and the role of the limit."
+    },
+    "expected_skill_options": [
+      [
+        "CD_SEMANTICS"
+      ]
+    ]
+  },
+  "envelopes": {
+    "without": {
+      "sample_id": "SQL_NonDB_number-00106-post",
+      "arm": "without",
+      "shard": "batch-d4e395d68e4b",
+      "observed_utc": "2026-12-02T15:30:07.242102+00:00",
+      "response": {
+        "request": {
+          "flowId": "@course/DR_SPIDER_DYNAMIC",
+          "params": {
+            "structure": "{\"action\": \"run\", \"sample_id\": \"SQL_NonDB_number-00106-post\", \"structure\": null}"
+          }
+        },
+        "http": 200,
+        "service_status": 200,
+        "result": {
+          "status": "finished",
+          "run_id": "edc81abce4f94e478a620c812be06024",
+          "sample_id": "SQL_NonDB_number-00106-post",
+          "result": {
+            "status": "executed",
+            "sql": "SELECT \"Name\"\nFROM \"country\"\nORDER BY \"Population\" ASC, \"Name\" ASC\nLIMIT 8;",
+            "columns": [
+              "Name"
+            ],
+            "rows": [
+              [
+                "Antarctica"
+              ],
+              [
+                "Bouvet Island"
+              ],
+              [
+                "British Indian Ocean Territory"
+              ],
+              [
+                "French Southern territories"
+              ],
+              [
+                "Heard Island and McDonald Islands"
+              ],
+              [
+                "South Georgia and the South Sandwich Islands"
+              ],
+              [
+                "United States Minor Outlying Islands"
+              ],
+              [
+                "Pitcairn"
+              ]
+            ]
+          },
+          "registration": {
+            "passed": true,
+            "id": "@course/RUN_edc81abce4f94e478a620c812be06024"
+          },
+          "skill_sequence": [
+            "CD_GENERATE",
+            "CD_EXECUTE"
+          ]
+        }
+      }
+    },
+    "retrieved": {
+      "sample_id": "SQL_NonDB_number-00106-post",
+      "arm": "retrieved",
+      "shard": "batch-d4e395d68e4b",
+      "observed_utc": "2026-12-02T15:30:51.560521+00:00",
+      "response": {
+        "request": {
+          "flowId": "@course/DR_SPIDER_DYNAMIC",
+          "params": {
+            "structure": "{\"action\": \"run\", \"sample_id\": \"SQL_NonDB_number-00106-post\", \"structure\": {\"version\": 1, \"id\": \"case7\", \"elements\": [{\"id\": \"intent\", \"kind\": \"top_n_intent_v4\"}, {\"id\": \"inspect\", \"kind\": \"top_n_inspect_v4\"}, {\"id\": \"policy\", \"kind\": \"top_n_policy_v4\"}, {\"id\": \"generate\", \"kind\": \"top_n_generate_v4\"}, {\"id\": \"execute\", \"kind\": \"top_n_execute_v4\"}], \"links\": [{\"fromElementId\": \"intent\", \"toElementId\": \"inspect\"}, {\"fromElementId\": \"inspect\", \"toElementId\": \"policy\"}, {\"fromElementId\": \"policy\", \"toElementId\": \"generate\"}, {\"fromElementId\": \"generate\", \"toElementId\": \"execute\"}], \"planning_note\": \"Check the ranking grain, repeated records, requested sort direction and the role of the limit.\"}}"
+          }
+        },
+        "http": 200,
+        "service_status": 200,
+        "result": {
+          "status": "finished",
+          "run_id": "3e5da2a54326467d88853fbb90acc1dd",
+          "sample_id": "SQL_NonDB_number-00106-post",
+          "result": {
+            "status": "executed",
+            "sql": "SELECT Name\nFROM country\nORDER BY Population ASC\nLIMIT 8;",
+            "columns": [
+              "Name"
+            ],
+            "rows": [
+              [
+                "Antarctica"
+              ],
+              [
+                "French Southern territories"
+              ],
+              [
+                "Bouvet Island"
+              ],
+              [
+                "Heard Island and McDonald Islands"
+              ],
+              [
+                "British Indian Ocean Territory"
+              ],
+              [
+                "South Georgia and the South Sandwich Islands"
+              ],
+              [
+                "United States Minor Outlying Islands"
+              ],
+              [
+                "Pitcairn"
+              ]
+            ]
+          },
+          "registration": {
+            "passed": true,
+            "id": "@course/RUN_3e5da2a54326467d88853fbb90acc1dd"
+          },
+          "skill_sequence": [
+            "CD_EVIDENCE",
+            "CD_SAMPLE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ]
+        }
+      }
+    }
+  },
+  "records": {
+    "without": {
+      "started_utc": "2026-12-02T15:29:55.598560+00:00",
+      "calls": [
+        {
+          "stage": "planner",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Generate one course FlowEngine JSON object for the question. Copy the required flow id and name exactly.\nUse type flow, params [], results [{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}].\nUse a single unconditional serial chain from start to end with no branches. The supplied example shows the format.\nEach node is type event, has a distinct id, and uses a listed reference. Copy port name, type and notnull exactly and\nkeep the documented input order. Do not include the catalog's source annotation in a port. Omit scope fields.\nPredecessor inputs must bind directly to the preceding node's output with exactly the same name, type and nullability.\nLiteral ports table, column and term use notnull false and a String defaultValue. Only use current schema table/column\nnames and terms copied verbatim from the question. Do not put SQL or expected database values into the plan.\nDirect path: CD_GENERATE then CD_EXECUTE. Evidence path: CD_EVIDENCE, one or more evidence skills, then\nCD_GENERATE_EVIDENCE and CD_EXECUTE. Repeated probes append independent observations on their selected columns.\nUse CD_SEMANTICS for uncertain output shape, aggregation, duplicates, joins or sort direction. If useful, append\nCD_REVIEW then CD_FINALIZE after execution. Interpret the human workflow as guidance about dependencies and evidence.\nEvery route has source, target and condition \"true\". An optional strategies or models array must be empty."
+              },
+              {
+                "role": "user",
+                "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"question\":\"What are the names of the nations with the 8 lowest populations?\",\"schema\":\"CREATE TABLE \\\"city\\\" (\\\"ID\\\" integer NOT NULL PRIMARY KEY AUTOINCREMENT,\\\"Name\\\" char(35) NOT NULL DEFAULT '',\\\"CountryCode\\\" char(3) NOT NULL DEFAULT '',\\\"District\\\" char(20) NOT NULL DEFAULT '',\\\"Population\\\" integer NOT NULL DEFAULT '0',FOREIGN KEY (\\\"CountryCode\\\") REFERENCES \\\"country\\\" (\\\"Code\\\"))\\nCREATE TABLE \\\"country\\\" (\\\"Code\\\" char(3) NOT NULL DEFAULT '',\\\"Name\\\" char(52) NOT NULL DEFAULT '',\\\"Continent\\\" text NOT NULL DEFAULT 'Asia',\\\"Region\\\" char(26) NOT NULL DEFAULT '',\\\"SurfaceArea\\\" float(10,2) NOT NULL DEFAULT '0.00',\\\"IndepYear\\\" integer DEFAULT NULL,\\\"Population\\\" integer NOT NULL DEFAULT '0',\\\"LifeExpectancy\\\" float(3,1) DEFAULT NULL,\\\"GNP\\\" float(10,2) DEFAULT NULL,\\\"GNPOld\\\" float(10,2) DEFAULT NULL,\\\"LocalName\\\" char(45) NOT NULL DEFAULT '',\\\"GovernmentForm\\\" char(45) NOT NULL DEFAULT '',\\\"HeadOfState\\\" char(60) DEFAULT NULL,\\\"Capital\\\" integer DEFAULT NULL,\\\"Code2\\\" char(2) NOT NULL DEFAULT '',PRIMARY KEY (\\\"Code\\\"))\\nCREATE TABLE \\\"countrylanguage\\\" (\\\"CountryCode\\\" char(3) NOT NULL DEFAULT '',\\\"Language\\\" char(30) NOT NULL DEFAULT '',\\\"IsOfficial\\\" text NOT NULL DEFAULT 'F',\\\"Percentage\\\" float(4,1) NOT NULL DEFAULT '0.0',PRIMARY KEY (\\\"CountryCode\\\",\\\"Language\\\"),FOREIGN KEY (\\\"CountryCode\\\") REFERENCES \\\"country\\\" (\\\"Code\\\"))\"}\nRegistered example\n{\"id\": \"@course/DR_SPIDER_EXAMPLE\", \"models\": [], \"name\": \"DR_SPIDER_EXAMPLE\", \"nodes\": [{\"id\": \"generate\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}, {\"id\": \"execute\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}], \"params\": [], \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"routes\": [{\"condition\": \"true\", \"source\": \"start\", \"target\": \"generate\"}, {\"condition\": \"true\", \"source\": \"generate\", \"target\": \"execute\"}, {\"condition\": \"true\", \"source\": \"execute\", \"target\": \"end\"}], \"strategies\": [], \"type\": \"flow\"}\nSkill catalog\n[{\"description\": \"Start an empty serial evidence list.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_EVIDENCE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append common values, types and counts from one schema column.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_SAMPLE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append exact or normalized matches or bounded same-column candidates for a verbatim term.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"term\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_LOOKUP\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append a schema-grounded interpretation of requested output columns, count grain, joins and sorting.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_SEMANTICS\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a read-only SQLite query from the question and schema.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a SQLite query using all accumulated evidence.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_GENERATE_EVIDENCE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Execute the SQLite query and attach its actual rows to the result.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Review the SQL and execution evidence once. Propose keep, revise, or clarify.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"result\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_REVIEW\", \"results\": [{\"name\": \"decision\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Keep the original result or execute the single reviewed correction.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"decision\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_FINALIZE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}]"
+              }
+            ]
+          },
+          "elapsed_s": 7.19,
+          "response": {
+            "id": "resp_0abaa50d7ba7a90c016b10398eba6c87d094fe2c719feff25c",
+            "object": "chat.completion",
+            "created": 1796225428,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"nodes\":[{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE\",\"params\":[],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}],\"strategies\":[],\"models\":[]}"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 8969,
+              "completion_tokens": 457,
+              "total_tokens": 9426,
+              "completion_tokens_details": {
+                "reasoning_tokens": 280
+              }
+            },
+            "service_tier": "auto"
+          }
+        },
+        {
+          "stage": "generate",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Generate exactly one read-only SQLite SELECT or WITH query. Return SQL only. Respect the requested output columns, result grain, distinctness and sort order. Treat evidence as observations. Use matching values only when their meaning fits; an empty result can be valid."
+              },
+              {
+                "role": "user",
+                "content": "{\"query\":{\"question\":\"What are the names of the nations with the 8 lowest populations?\",\"schema\":\"CREATE TABLE \\\"city\\\" (\\\"ID\\\" integer NOT NULL PRIMARY KEY AUTOINCREMENT,\\\"Name\\\" char(35) NOT NULL DEFAULT '',\\\"CountryCode\\\" char(3) NOT NULL DEFAULT '',\\\"District\\\" char(20) NOT NULL DEFAULT '',\\\"Population\\\" integer NOT NULL DEFAULT '0',FOREIGN KEY (\\\"CountryCode\\\") REFERENCES \\\"country\\\" (\\\"Code\\\"))\\nCREATE TABLE \\\"country\\\" (\\\"Code\\\" char(3) NOT NULL DEFAULT '',\\\"Name\\\" char(52) NOT NULL DEFAULT '',\\\"Continent\\\" text NOT NULL DEFAULT 'Asia',\\\"Region\\\" char(26) NOT NULL DEFAULT '',\\\"SurfaceArea\\\" float(10,2) NOT NULL DEFAULT '0.00',\\\"IndepYear\\\" integer DEFAULT NULL,\\\"Population\\\" integer NOT NULL DEFAULT '0',\\\"LifeExpectancy\\\" float(3,1) DEFAULT NULL,\\\"GNP\\\" float(10,2) DEFAULT NULL,\\\"GNPOld\\\" float(10,2) DEFAULT NULL,\\\"LocalName\\\" char(45) NOT NULL DEFAULT '',\\\"GovernmentForm\\\" char(45) NOT NULL DEFAULT '',\\\"HeadOfState\\\" char(60) DEFAULT NULL,\\\"Capital\\\" integer DEFAULT NULL,\\\"Code2\\\" char(2) NOT NULL DEFAULT '',PRIMARY KEY (\\\"Code\\\"))\\nCREATE TABLE \\\"countrylanguage\\\" (\\\"CountryCode\\\" char(3) NOT NULL DEFAULT '',\\\"Language\\\" char(30) NOT NULL DEFAULT '',\\\"IsOfficial\\\" text NOT NULL DEFAULT 'F',\\\"Percentage\\\" float(4,1) NOT NULL DEFAULT '0.0',PRIMARY KEY (\\\"CountryCode\\\",\\\"Language\\\"),FOREIGN KEY (\\\"CountryCode\\\") REFERENCES \\\"country\\\" (\\\"Code\\\"))\"},\"evidence\":[]}"
+              }
+            ]
+          },
+          "elapsed_s": 4.266,
+          "response": {
+            "id": "resp_0f10032228edf7e1016b103995f10887d0b326d54fa4cb58ef",
+            "object": "chat.completion",
+            "created": 1796225433,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "SELECT \"Name\"\nFROM \"country\"\nORDER BY \"Population\" ASC, \"Name\" ASC\nLIMIT 8;"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 7520,
+              "completion_tokens": 203,
+              "total_tokens": 7723,
+              "completion_tokens_details": {
+                "reasoning_tokens": 179
+              }
+            },
+            "service_tier": "auto"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "node": "generate",
+          "skill": "CD_GENERATE",
+          "inputs": {},
+          "output": {
+            "sql": "SELECT \"Name\"\nFROM \"country\"\nORDER BY \"Population\" ASC, \"Name\" ASC\nLIMIT 8;",
+            "evidence": []
+          },
+          "elapsed_s": 4.268
+        },
+        {
+          "node": "execute",
+          "skill": "CD_EXECUTE",
+          "inputs": {
+            "sql": {
+              "sql": "SELECT \"Name\"\nFROM \"country\"\nORDER BY \"Population\" ASC, \"Name\" ASC\nLIMIT 8;",
+              "evidence": []
+            }
+          },
+          "output": {
+            "status": "executed",
+            "sql": "SELECT \"Name\"\nFROM \"country\"\nORDER BY \"Population\" ASC, \"Name\" ASC\nLIMIT 8;",
+            "rows": [
+              [
+                "Antarctica"
+              ],
+              [
+                "Bouvet Island"
+              ],
+              [
+                "British Indian Ocean Territory"
+              ],
+              [
+                "French Southern territories"
+              ],
+              [
+                "Heard Island and McDonald Islands"
+              ],
+              [
+                "South Georgia and the South Sandwich Islands"
+              ],
+              [
+                "United States Minor Outlying Islands"
+              ],
+              [
+                "Pitcairn"
+              ]
+            ],
+            "columns": [
+              "Name"
+            ],
+            "evidence": []
+          },
+          "elapsed_s": 0.001
+        }
+      ],
+      "stage": "finished",
+      "run_id": "edc81abce4f94e478a620c812be06024",
+      "data": {
+        "question": "What are the names of the nations with the 8 lowest populations?",
+        "original_id": 804,
+        "side": "post",
+        "db_id": "world_1",
+        "database": "data\\Spider-dev\\databases\\world_1\\world_1.sqlite",
+        "sample_id": "SQL_NonDB_number-00106-post",
+        "database_sha256": "f21ac0e799f04194de10460bed3309c123239090b3ab25c39ebb13629d7ace79",
+        "schema": "CREATE TABLE \"city\" (\"ID\" integer NOT NULL PRIMARY KEY AUTOINCREMENT,\"Name\" char(35) NOT NULL DEFAULT '',\"CountryCode\" char(3) NOT NULL DEFAULT '',\"District\" char(20) NOT NULL DEFAULT '',\"Population\" integer NOT NULL DEFAULT '0',FOREIGN KEY (\"CountryCode\") REFERENCES \"country\" (\"Code\"))\nCREATE TABLE \"country\" (\"Code\" char(3) NOT NULL DEFAULT '',\"Name\" char(52) NOT NULL DEFAULT '',\"Continent\" text NOT NULL DEFAULT 'Asia',\"Region\" char(26) NOT NULL DEFAULT '',\"SurfaceArea\" float(10,2) NOT NULL DEFAULT '0.00',\"IndepYear\" integer DEFAULT NULL,\"Population\" integer NOT NULL DEFAULT '0',\"LifeExpectancy\" float(3,1) DEFAULT NULL,\"GNP\" float(10,2) DEFAULT NULL,\"GNPOld\" float(10,2) DEFAULT NULL,\"LocalName\" char(45) NOT NULL DEFAULT '',\"GovernmentForm\" char(45) NOT NULL DEFAULT '',\"HeadOfState\" char(60) DEFAULT NULL,\"Capital\" integer DEFAULT NULL,\"Code2\" char(2) NOT NULL DEFAULT '',PRIMARY KEY (\"Code\"))\nCREATE TABLE \"countrylanguage\" (\"CountryCode\" char(3) NOT NULL DEFAULT '',\"Language\" char(30) NOT NULL DEFAULT '',\"IsOfficial\" text NOT NULL DEFAULT 'F',\"Percentage\" float(4,1) NOT NULL DEFAULT '0.0',PRIMARY KEY (\"CountryCode\",\"Language\"),FOREIGN KEY (\"CountryCode\") REFERENCES \"country\" (\"Code\"))"
+      },
+      "structure": null,
+      "validation": [
+        {
+          "attempt": 1,
+          "passed": true
+        }
+      ],
+      "flow_raw": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"nodes\":[{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE\",\"params\":[],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}],\"strategies\":[],\"models\":[]}",
+      "registered_flow": {
+        "id": "@course/RUN_edc81abce4f94e478a620c812be06024",
+        "name": "DR_SPIDER_PLAN",
+        "type": "flow",
+        "params": [],
+        "results": [
+          {
+            "name": "result",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_edc81abce4f94e478a620c812be06024/execute"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "generate",
+            "type": "event",
+            "reference": "CD_GENERATE",
+            "params": [],
+            "results": [
+              {
+                "name": "sql",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_edc81abce4f94e478a620c812be06024/generate"
+              }
+            ]
+          },
+          {
+            "id": "execute",
+            "type": "event",
+            "reference": "CD_EXECUTE",
+            "params": [
+              {
+                "name": "sql",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_edc81abce4f94e478a620c812be06024/generate"
+              }
+            ],
+            "results": [
+              {
+                "name": "result",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_edc81abce4f94e478a620c812be06024/execute"
+              }
+            ]
+          }
+        ],
+        "routes": [
+          {
+            "source": "start",
+            "target": "generate",
+            "condition": "true"
+          },
+          {
+            "source": "generate",
+            "target": "execute",
+            "condition": "true"
+          },
+          {
+            "source": "execute",
+            "target": "end",
+            "condition": "true"
+          }
+        ],
+        "strategies": [],
+        "models": []
+      },
+      "registration": {
+        "passed": true,
+        "id": "@course/RUN_edc81abce4f94e478a620c812be06024"
+      },
+      "final": {
+        "status": "executed",
+        "sql": "SELECT \"Name\"\nFROM \"country\"\nORDER BY \"Population\" ASC, \"Name\" ASC\nLIMIT 8;",
+        "rows": [
+          [
+            "Antarctica"
+          ],
+          [
+            "Bouvet Island"
+          ],
+          [
+            "British Indian Ocean Territory"
+          ],
+          [
+            "French Southern territories"
+          ],
+          [
+            "Heard Island and McDonald Islands"
+          ],
+          [
+            "South Georgia and the South Sandwich Islands"
+          ],
+          [
+            "United States Minor Outlying Islands"
+          ],
+          [
+            "Pitcairn"
+          ]
+        ],
+        "columns": [
+          "Name"
+        ],
+        "evidence": []
+      },
+      "finished_utc": "2026-12-02T15:30:07.239714+00:00"
+    },
+    "retrieved": {
+      "started_utc": "2026-12-02T15:30:27.676723+00:00",
+      "calls": [
+        {
+          "stage": "planner",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Generate one course FlowEngine JSON object for the question. Copy the required flow id and name exactly.\nUse type flow, params [], results [{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}].\nUse a single unconditional serial chain from start to end with no branches. The supplied example shows the format.\nEach node is type event, has a distinct id, and uses a listed reference. Copy port name, type and notnull exactly and\nkeep the documented input order. Do not include the catalog's source annotation in a port. Omit scope fields.\nPredecessor inputs must bind directly to the preceding node's output with exactly the same name, type and nullability.\nLiteral ports table, column and term use notnull false and a String defaultValue. Only use current schema table/column\nnames and terms copied verbatim from the question. Do not put SQL or expected database values into the plan.\nDirect path: CD_GENERATE then CD_EXECUTE. Evidence path: CD_EVIDENCE, one or more evidence skills, then\nCD_GENERATE_EVIDENCE and CD_EXECUTE. Repeated probes append independent observations on their selected columns.\nUse CD_SEMANTICS for uncertain output shape, aggregation, duplicates, joins or sort direction. If useful, append\nCD_REVIEW then CD_FINALIZE after execution. Interpret the human workflow as guidance about dependencies and evidence.\nEvery route has source, target and condition \"true\". An optional strategies or models array must be empty."
+              },
+              {
+                "role": "user",
+                "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"question\":\"What are the names of the nations with the 8 lowest populations?\",\"schema\":\"CREATE TABLE \\\"city\\\" (\\\"ID\\\" integer NOT NULL PRIMARY KEY AUTOINCREMENT,\\\"Name\\\" char(35) NOT NULL DEFAULT '',\\\"CountryCode\\\" char(3) NOT NULL DEFAULT '',\\\"District\\\" char(20) NOT NULL DEFAULT '',\\\"Population\\\" integer NOT NULL DEFAULT '0',FOREIGN KEY (\\\"CountryCode\\\") REFERENCES \\\"country\\\" (\\\"Code\\\"))\\nCREATE TABLE \\\"country\\\" (\\\"Code\\\" char(3) NOT NULL DEFAULT '',\\\"Name\\\" char(52) NOT NULL DEFAULT '',\\\"Continent\\\" text NOT NULL DEFAULT 'Asia',\\\"Region\\\" char(26) NOT NULL DEFAULT '',\\\"SurfaceArea\\\" float(10,2) NOT NULL DEFAULT '0.00',\\\"IndepYear\\\" integer DEFAULT NULL,\\\"Population\\\" integer NOT NULL DEFAULT '0',\\\"LifeExpectancy\\\" float(3,1) DEFAULT NULL,\\\"GNP\\\" float(10,2) DEFAULT NULL,\\\"GNPOld\\\" float(10,2) DEFAULT NULL,\\\"LocalName\\\" char(45) NOT NULL DEFAULT '',\\\"GovernmentForm\\\" char(45) NOT NULL DEFAULT '',\\\"HeadOfState\\\" char(60) DEFAULT NULL,\\\"Capital\\\" integer DEFAULT NULL,\\\"Code2\\\" char(2) NOT NULL DEFAULT '',PRIMARY KEY (\\\"Code\\\"))\\nCREATE TABLE \\\"countrylanguage\\\" (\\\"CountryCode\\\" char(3) NOT NULL DEFAULT '',\\\"Language\\\" char(30) NOT NULL DEFAULT '',\\\"IsOfficial\\\" text NOT NULL DEFAULT 'F',\\\"Percentage\\\" float(4,1) NOT NULL DEFAULT '0.0',PRIMARY KEY (\\\"CountryCode\\\",\\\"Language\\\"),FOREIGN KEY (\\\"CountryCode\\\") REFERENCES \\\"country\\\" (\\\"Code\\\"))\"}\nRegistered example\n{\"id\": \"@course/DR_SPIDER_EXAMPLE\", \"models\": [], \"name\": \"DR_SPIDER_EXAMPLE\", \"nodes\": [{\"id\": \"generate\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}, {\"id\": \"execute\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}], \"params\": [], \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"routes\": [{\"condition\": \"true\", \"source\": \"start\", \"target\": \"generate\"}, {\"condition\": \"true\", \"source\": \"generate\", \"target\": \"execute\"}, {\"condition\": \"true\", \"source\": \"execute\", \"target\": \"end\"}], \"strategies\": [], \"type\": \"flow\"}\nSkill catalog\n[{\"description\": \"Start an empty serial evidence list.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_EVIDENCE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append common values, types and counts from one schema column.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_SAMPLE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append exact or normalized matches or bounded same-column candidates for a verbatim term.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"term\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_LOOKUP\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append a schema-grounded interpretation of requested output columns, count grain, joins and sorting.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_SEMANTICS\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a read-only SQLite query from the question and schema.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a SQLite query using all accumulated evidence.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_GENERATE_EVIDENCE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Execute the SQLite query and attach its actual rows to the result.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Review the SQL and execution evidence once. Propose keep, revise, or clarify.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"result\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_REVIEW\", \"results\": [{\"name\": \"decision\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Keep the original result or execute the single reviewed correction.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"decision\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_FINALIZE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}]\nHuman workflow structure\n{\"dependencies\": [{\"source\": \"intent\", \"target\": \"inspect\"}, {\"source\": \"inspect\", \"target\": \"policy\"}, {\"source\": \"policy\", \"target\": \"generate\"}, {\"source\": \"generate\", \"target\": \"execute\"}], \"nodes\": [{\"id\": \"intent\", \"kind\": \"top_n_intent_v4\"}, {\"id\": \"inspect\", \"kind\": \"top_n_inspect_v4\"}, {\"id\": \"policy\", \"kind\": \"top_n_policy_v4\"}, {\"id\": \"generate\", \"kind\": \"top_n_generate_v4\"}, {\"id\": \"execute\", \"kind\": \"top_n_execute_v4\"}], \"planning_note\": \"Check the ranking grain, repeated records, requested sort direction and the role of the limit.\", \"source_id\": \"case7\"}"
+              }
+            ]
+          },
+          "elapsed_s": 10.388,
+          "response": {
+            "id": "resp_0356bbc734f33759016b1039ae957c87d29eb5dbeb0bc1360b",
+            "object": "chat.completion",
+            "created": 1796225464,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"models\":[],\"strategies\":[],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"inspect_population\",\"type\":\"event\",\"reference\":\"CD_SAMPLE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"country\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Population\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"inspect_population\",\"condition\":\"true\"},{\"source\":\"inspect_population\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}]}",
+                  "reasoning_content": "**Sampling country population**"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 9148,
+              "completion_tokens": 696,
+              "total_tokens": 9844,
+              "completion_tokens_details": {
+                "reasoning_tokens": 283
+              }
+            },
+            "service_tier": "auto"
+          }
+        },
+        {
+          "stage": "semantics",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Infer the query contract from the question and schema. Return JSON with output, count_grain, joins, distinctness, sorting and uncertainties. Distinguish output columns from filter columns and do not invent stored values or SQL. Treat earlier evidence as observations."
+              },
+              {
+                "role": "user",
+                "content": "{\"query\":{\"question\":\"What are the names of the nations with the 8 lowest populations?\",\"schema\":\"CREATE TABLE \\\"city\\\" (\\\"ID\\\" integer NOT NULL PRIMARY KEY AUTOINCREMENT,\\\"Name\\\" char(35) NOT NULL DEFAULT '',\\\"CountryCode\\\" char(3) NOT NULL DEFAULT '',\\\"District\\\" char(20) NOT NULL DEFAULT '',\\\"Population\\\" integer NOT NULL DEFAULT '0',FOREIGN KEY (\\\"CountryCode\\\") REFERENCES \\\"country\\\" (\\\"Code\\\"))\\nCREATE TABLE \\\"country\\\" (\\\"Code\\\" char(3) NOT NULL DEFAULT '',\\\"Name\\\" char(52) NOT NULL DEFAULT '',\\\"Continent\\\" text NOT NULL DEFAULT 'Asia',\\\"Region\\\" char(26) NOT NULL DEFAULT '',\\\"SurfaceArea\\\" float(10,2) NOT NULL DEFAULT '0.00',\\\"IndepYear\\\" integer DEFAULT NULL,\\\"Population\\\" integer NOT NULL DEFAULT '0',\\\"LifeExpectancy\\\" float(3,1) DEFAULT NULL,\\\"GNP\\\" float(10,2) DEFAULT NULL,\\\"GNPOld\\\" float(10,2) DEFAULT NULL,\\\"LocalName\\\" char(45) NOT NULL DEFAULT '',\\\"GovernmentForm\\\" char(45) NOT NULL DEFAULT '',\\\"HeadOfState\\\" char(60) DEFAULT NULL,\\\"Capital\\\" integer DEFAULT NULL,\\\"Code2\\\" char(2) NOT NULL DEFAULT '',PRIMARY KEY (\\\"Code\\\"))\\nCREATE TABLE \\\"countrylanguage\\\" (\\\"CountryCode\\\" char(3) NOT NULL DEFAULT '',\\\"Language\\\" char(30) NOT NULL DEFAULT '',\\\"IsOfficial\\\" text NOT NULL DEFAULT 'F',\\\"Percentage\\\" float(4,1) NOT NULL DEFAULT '0.0',PRIMARY KEY (\\\"CountryCode\\\",\\\"Language\\\"),FOREIGN KEY (\\\"CountryCode\\\") REFERENCES \\\"country\\\" (\\\"Code\\\"))\"},\"evidence\":[{\"table\":\"country\",\"column\":\"Population\",\"status\":\"observed\",\"values\":[{\"value\":0,\"type\":\"integer\",\"count\":7},{\"value\":2000,\"type\":\"integer\",\"count\":4},{\"value\":12000,\"type\":\"integer\",\"count\":2},{\"value\":38000,\"type\":\"integer\",\"count\":2},{\"value\":68000,\"type\":\"integer\",\"count\":2},{\"value\":78000,\"type\":\"integer\",\"count\":2}]}]}"
+              }
+            ]
+          },
+          "elapsed_s": 8.244,
+          "response": {
+            "id": "resp_083ce8e3a331acf9016b1039b9055087d2b502c0b62c2d510e",
+            "object": "chat.completion",
+            "created": 1796225472,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "{\"output\":[{\"table\":\"country\",\"column\":\"Name\"}],\"count_grain\":{\"entity\":\"country\",\"rows\":8},\"joins\":[],\"distinctness\":\"One row per country (country.Code is the primary key); no deduplication needed.\",\"sorting\":{\"primary\":\"country.Population ascending\",\"limit\":8,\"tie_breaker\":\"Unspecified by the question\"},\"uncertainties\":[\"Population is a sorting column, not an output column or filter.\",\"Observed population values are not a complete list of countries or names; they do not establish the actual result.\",\"The observations show seven countries at population 0 and four at 2000, so the eighth position may require a tie-breaker. The question does not specify one.\"]}",
+                  "reasoning_content": "**Defining country-count output**"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 7615,
+              "completion_tokens": 497,
+              "total_tokens": 8112,
+              "completion_tokens_details": {
+                "reasoning_tokens": 350
+              }
+            },
+            "service_tier": "auto"
+          }
+        },
+        {
+          "stage": "generate",
+          "request": {
+            "model": "gpt-6-sol",
+            "stream": false,
+            "reasoning_effort": "high",
+            "messages": [
+              {
+                "role": "system",
+                "content": "Generate exactly one read-only SQLite SELECT or WITH query. Return SQL only. Respect the requested output columns, result grain, distinctness and sort order. Treat evidence as observations. Use matching values only when their meaning fits; an empty result can be valid."
+              },
+              {
+                "role": "user",
+                "content": "{\"query\":{\"question\":\"What are the names of the nations with the 8 lowest populations?\",\"schema\":\"CREATE TABLE \\\"city\\\" (\\\"ID\\\" integer NOT NULL PRIMARY KEY AUTOINCREMENT,\\\"Name\\\" char(35) NOT NULL DEFAULT '',\\\"CountryCode\\\" char(3) NOT NULL DEFAULT '',\\\"District\\\" char(20) NOT NULL DEFAULT '',\\\"Population\\\" integer NOT NULL DEFAULT '0',FOREIGN KEY (\\\"CountryCode\\\") REFERENCES \\\"country\\\" (\\\"Code\\\"))\\nCREATE TABLE \\\"country\\\" (\\\"Code\\\" char(3) NOT NULL DEFAULT '',\\\"Name\\\" char(52) NOT NULL DEFAULT '',\\\"Continent\\\" text NOT NULL DEFAULT 'Asia',\\\"Region\\\" char(26) NOT NULL DEFAULT '',\\\"SurfaceArea\\\" float(10,2) NOT NULL DEFAULT '0.00',\\\"IndepYear\\\" integer DEFAULT NULL,\\\"Population\\\" integer NOT NULL DEFAULT '0',\\\"LifeExpectancy\\\" float(3,1) DEFAULT NULL,\\\"GNP\\\" float(10,2) DEFAULT NULL,\\\"GNPOld\\\" float(10,2) DEFAULT NULL,\\\"LocalName\\\" char(45) NOT NULL DEFAULT '',\\\"GovernmentForm\\\" char(45) NOT NULL DEFAULT '',\\\"HeadOfState\\\" char(60) DEFAULT NULL,\\\"Capital\\\" integer DEFAULT NULL,\\\"Code2\\\" char(2) NOT NULL DEFAULT '',PRIMARY KEY (\\\"Code\\\"))\\nCREATE TABLE \\\"countrylanguage\\\" (\\\"CountryCode\\\" char(3) NOT NULL DEFAULT '',\\\"Language\\\" char(30) NOT NULL DEFAULT '',\\\"IsOfficial\\\" text NOT NULL DEFAULT 'F',\\\"Percentage\\\" float(4,1) NOT NULL DEFAULT '0.0',PRIMARY KEY (\\\"CountryCode\\\",\\\"Language\\\"),FOREIGN KEY (\\\"CountryCode\\\") REFERENCES \\\"country\\\" (\\\"Code\\\"))\"},\"evidence\":[{\"table\":\"country\",\"column\":\"Population\",\"status\":\"observed\",\"values\":[{\"value\":0,\"type\":\"integer\",\"count\":7},{\"value\":2000,\"type\":\"integer\",\"count\":4},{\"value\":12000,\"type\":\"integer\",\"count\":2},{\"value\":38000,\"type\":\"integer\",\"count\":2},{\"value\":68000,\"type\":\"integer\",\"count\":2},{\"value\":78000,\"type\":\"integer\",\"count\":2}]},{\"kind\":\"query_contract\",\"contract\":{\"output\":[{\"table\":\"country\",\"column\":\"Name\"}],\"count_grain\":{\"entity\":\"country\",\"rows\":8},\"joins\":[],\"distinctness\":\"One row per country (country.Code is the primary key); no deduplication needed.\",\"sorting\":{\"primary\":\"country.Population ascending\",\"limit\":8,\"tie_breaker\":\"Unspecified by the question\"},\"uncertainties\":[\"Population is a sorting column, not an output column or filter.\",\"Observed population values are not a complete list of countries or names; they do not establish the actual result.\",\"The observations show seven countries at population 0 and four at 2000, so the eighth position may require a tie-breaker. The question does not specify one.\"]}}]}"
+              }
+            ]
+          },
+          "elapsed_s": 5.077,
+          "response": {
+            "id": "resp_0bfaaf5176d8ac53016b1039c1890487d087177919afe3e91c",
+            "object": "chat.completion",
+            "created": 1796225477,
+            "model": "gpt-6-sol",
+            "choices": [
+              {
+                "index": 0,
+                "message": {
+                  "role": "assistant",
+                  "content": "SELECT Name\nFROM country\nORDER BY Population ASC\nLIMIT 8;"
+                },
+                "finish_reason": "stop"
+              }
+            ],
+            "usage": {
+              "prompt_tokens": 7826,
+              "completion_tokens": 259,
+              "total_tokens": 8085,
+              "completion_tokens_details": {
+                "reasoning_tokens": 244
+              }
+            },
+            "service_tier": "auto"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "node": "evidence",
+          "skill": "CD_EVIDENCE",
+          "inputs": {},
+          "output": [],
+          "elapsed_s": 0.0
+        },
+        {
+          "node": "inspect_population",
+          "skill": "CD_SAMPLE",
+          "inputs": {
+            "evidence": [],
+            "table": "country",
+            "column": "Population"
+          },
+          "output": [
+            {
+              "table": "country",
+              "column": "Population",
+              "status": "observed",
+              "values": [
+                {
+                  "value": 0,
+                  "type": "integer",
+                  "count": 7
+                },
+                {
+                  "value": 2000,
+                  "type": "integer",
+                  "count": 4
+                },
+                {
+                  "value": 12000,
+                  "type": "integer",
+                  "count": 2
+                },
+                {
+                  "value": 38000,
+                  "type": "integer",
+                  "count": 2
+                },
+                {
+                  "value": 68000,
+                  "type": "integer",
+                  "count": 2
+                },
+                {
+                  "value": 78000,
+                  "type": "integer",
+                  "count": 2
+                }
+              ]
+            }
+          ],
+          "elapsed_s": 0.001
+        },
+        {
+          "node": "semantics",
+          "skill": "CD_SEMANTICS",
+          "inputs": {
+            "evidence": [
+              {
+                "table": "country",
+                "column": "Population",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": 0,
+                    "type": "integer",
+                    "count": 7
+                  },
+                  {
+                    "value": 2000,
+                    "type": "integer",
+                    "count": 4
+                  },
+                  {
+                    "value": 12000,
+                    "type": "integer",
+                    "count": 2
+                  },
+                  {
+                    "value": 38000,
+                    "type": "integer",
+                    "count": 2
+                  },
+                  {
+                    "value": 68000,
+                    "type": "integer",
+                    "count": 2
+                  },
+                  {
+                    "value": 78000,
+                    "type": "integer",
+                    "count": 2
+                  }
+                ]
+              }
+            ]
+          },
+          "output": [
+            {
+              "table": "country",
+              "column": "Population",
+              "status": "observed",
+              "values": [
+                {
+                  "value": 0,
+                  "type": "integer",
+                  "count": 7
+                },
+                {
+                  "value": 2000,
+                  "type": "integer",
+                  "count": 4
+                },
+                {
+                  "value": 12000,
+                  "type": "integer",
+                  "count": 2
+                },
+                {
+                  "value": 38000,
+                  "type": "integer",
+                  "count": 2
+                },
+                {
+                  "value": 68000,
+                  "type": "integer",
+                  "count": 2
+                },
+                {
+                  "value": 78000,
+                  "type": "integer",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "kind": "query_contract",
+              "contract": {
+                "output": [
+                  {
+                    "table": "country",
+                    "column": "Name"
+                  }
+                ],
+                "count_grain": {
+                  "entity": "country",
+                  "rows": 8
+                },
+                "joins": [],
+                "distinctness": "One row per country (country.Code is the primary key); no deduplication needed.",
+                "sorting": {
+                  "primary": "country.Population ascending",
+                  "limit": 8,
+                  "tie_breaker": "Unspecified by the question"
+                },
+                "uncertainties": [
+                  "Population is a sorting column, not an output column or filter.",
+                  "Observed population values are not a complete list of countries or names; they do not establish the actual result.",
+                  "The observations show seven countries at population 0 and four at 2000, so the eighth position may require a tie-breaker. The question does not specify one."
+                ]
+              }
+            }
+          ],
+          "elapsed_s": 8.246
+        },
+        {
+          "node": "generate",
+          "skill": "CD_GENERATE_EVIDENCE",
+          "inputs": {
+            "evidence": [
+              {
+                "table": "country",
+                "column": "Population",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": 0,
+                    "type": "integer",
+                    "count": 7
+                  },
+                  {
+                    "value": 2000,
+                    "type": "integer",
+                    "count": 4
+                  },
+                  {
+                    "value": 12000,
+                    "type": "integer",
+                    "count": 2
+                  },
+                  {
+                    "value": 38000,
+                    "type": "integer",
+                    "count": 2
+                  },
+                  {
+                    "value": 68000,
+                    "type": "integer",
+                    "count": 2
+                  },
+                  {
+                    "value": 78000,
+                    "type": "integer",
+                    "count": 2
+                  }
+                ]
+              },
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": [
+                    {
+                      "table": "country",
+                      "column": "Name"
+                    }
+                  ],
+                  "count_grain": {
+                    "entity": "country",
+                    "rows": 8
+                  },
+                  "joins": [],
+                  "distinctness": "One row per country (country.Code is the primary key); no deduplication needed.",
+                  "sorting": {
+                    "primary": "country.Population ascending",
+                    "limit": 8,
+                    "tie_breaker": "Unspecified by the question"
+                  },
+                  "uncertainties": [
+                    "Population is a sorting column, not an output column or filter.",
+                    "Observed population values are not a complete list of countries or names; they do not establish the actual result.",
+                    "The observations show seven countries at population 0 and four at 2000, so the eighth position may require a tie-breaker. The question does not specify one."
+                  ]
+                }
+              }
+            ]
+          },
+          "output": {
+            "sql": "SELECT Name\nFROM country\nORDER BY Population ASC\nLIMIT 8;",
+            "evidence": [
+              {
+                "table": "country",
+                "column": "Population",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": 0,
+                    "type": "integer",
+                    "count": 7
+                  },
+                  {
+                    "value": 2000,
+                    "type": "integer",
+                    "count": 4
+                  },
+                  {
+                    "value": 12000,
+                    "type": "integer",
+                    "count": 2
+                  },
+                  {
+                    "value": 38000,
+                    "type": "integer",
+                    "count": 2
+                  },
+                  {
+                    "value": 68000,
+                    "type": "integer",
+                    "count": 2
+                  },
+                  {
+                    "value": 78000,
+                    "type": "integer",
+                    "count": 2
+                  }
+                ]
+              },
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": [
+                    {
+                      "table": "country",
+                      "column": "Name"
+                    }
+                  ],
+                  "count_grain": {
+                    "entity": "country",
+                    "rows": 8
+                  },
+                  "joins": [],
+                  "distinctness": "One row per country (country.Code is the primary key); no deduplication needed.",
+                  "sorting": {
+                    "primary": "country.Population ascending",
+                    "limit": 8,
+                    "tie_breaker": "Unspecified by the question"
+                  },
+                  "uncertainties": [
+                    "Population is a sorting column, not an output column or filter.",
+                    "Observed population values are not a complete list of countries or names; they do not establish the actual result.",
+                    "The observations show seven countries at population 0 and four at 2000, so the eighth position may require a tie-breaker. The question does not specify one."
+                  ]
+                }
+              }
+            ]
+          },
+          "elapsed_s": 5.079
+        },
+        {
+          "node": "execute",
+          "skill": "CD_EXECUTE",
+          "inputs": {
+            "sql": {
+              "sql": "SELECT Name\nFROM country\nORDER BY Population ASC\nLIMIT 8;",
+              "evidence": [
+                {
+                  "table": "country",
+                  "column": "Population",
+                  "status": "observed",
+                  "values": [
+                    {
+                      "value": 0,
+                      "type": "integer",
+                      "count": 7
+                    },
+                    {
+                      "value": 2000,
+                      "type": "integer",
+                      "count": 4
+                    },
+                    {
+                      "value": 12000,
+                      "type": "integer",
+                      "count": 2
+                    },
+                    {
+                      "value": 38000,
+                      "type": "integer",
+                      "count": 2
+                    },
+                    {
+                      "value": 68000,
+                      "type": "integer",
+                      "count": 2
+                    },
+                    {
+                      "value": 78000,
+                      "type": "integer",
+                      "count": 2
+                    }
+                  ]
+                },
+                {
+                  "kind": "query_contract",
+                  "contract": {
+                    "output": [
+                      {
+                        "table": "country",
+                        "column": "Name"
+                      }
+                    ],
+                    "count_grain": {
+                      "entity": "country",
+                      "rows": 8
+                    },
+                    "joins": [],
+                    "distinctness": "One row per country (country.Code is the primary key); no deduplication needed.",
+                    "sorting": {
+                      "primary": "country.Population ascending",
+                      "limit": 8,
+                      "tie_breaker": "Unspecified by the question"
+                    },
+                    "uncertainties": [
+                      "Population is a sorting column, not an output column or filter.",
+                      "Observed population values are not a complete list of countries or names; they do not establish the actual result.",
+                      "The observations show seven countries at population 0 and four at 2000, so the eighth position may require a tie-breaker. The question does not specify one."
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "output": {
+            "status": "executed",
+            "sql": "SELECT Name\nFROM country\nORDER BY Population ASC\nLIMIT 8;",
+            "rows": [
+              [
+                "Antarctica"
+              ],
+              [
+                "French Southern territories"
+              ],
+              [
+                "Bouvet Island"
+              ],
+              [
+                "Heard Island and McDonald Islands"
+              ],
+              [
+                "British Indian Ocean Territory"
+              ],
+              [
+                "South Georgia and the South Sandwich Islands"
+              ],
+              [
+                "United States Minor Outlying Islands"
+              ],
+              [
+                "Pitcairn"
+              ]
+            ],
+            "columns": [
+              "Name"
+            ],
+            "evidence": [
+              {
+                "table": "country",
+                "column": "Population",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": 0,
+                    "type": "integer",
+                    "count": 7
+                  },
+                  {
+                    "value": 2000,
+                    "type": "integer",
+                    "count": 4
+                  },
+                  {
+                    "value": 12000,
+                    "type": "integer",
+                    "count": 2
+                  },
+                  {
+                    "value": 38000,
+                    "type": "integer",
+                    "count": 2
+                  },
+                  {
+                    "value": 68000,
+                    "type": "integer",
+                    "count": 2
+                  },
+                  {
+                    "value": 78000,
+                    "type": "integer",
+                    "count": 2
+                  }
+                ]
+              },
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": [
+                    {
+                      "table": "country",
+                      "column": "Name"
+                    }
+                  ],
+                  "count_grain": {
+                    "entity": "country",
+                    "rows": 8
+                  },
+                  "joins": [],
+                  "distinctness": "One row per country (country.Code is the primary key); no deduplication needed.",
+                  "sorting": {
+                    "primary": "country.Population ascending",
+                    "limit": 8,
+                    "tie_breaker": "Unspecified by the question"
+                  },
+                  "uncertainties": [
+                    "Population is a sorting column, not an output column or filter.",
+                    "Observed population values are not a complete list of countries or names; they do not establish the actual result.",
+                    "The observations show seven countries at population 0 and four at 2000, so the eighth position may require a tie-breaker. The question does not specify one."
+                  ]
+                }
+              }
+            ]
+          },
+          "elapsed_s": 0.001
+        }
+      ],
+      "stage": "finished",
+      "run_id": "3e5da2a54326467d88853fbb90acc1dd",
+      "data": {
+        "question": "What are the names of the nations with the 8 lowest populations?",
+        "original_id": 804,
+        "side": "post",
+        "db_id": "world_1",
+        "database": "data\\Spider-dev\\databases\\world_1\\world_1.sqlite",
+        "sample_id": "SQL_NonDB_number-00106-post",
+        "database_sha256": "f21ac0e799f04194de10460bed3309c123239090b3ab25c39ebb13629d7ace79",
+        "schema": "CREATE TABLE \"city\" (\"ID\" integer NOT NULL PRIMARY KEY AUTOINCREMENT,\"Name\" char(35) NOT NULL DEFAULT '',\"CountryCode\" char(3) NOT NULL DEFAULT '',\"District\" char(20) NOT NULL DEFAULT '',\"Population\" integer NOT NULL DEFAULT '0',FOREIGN KEY (\"CountryCode\") REFERENCES \"country\" (\"Code\"))\nCREATE TABLE \"country\" (\"Code\" char(3) NOT NULL DEFAULT '',\"Name\" char(52) NOT NULL DEFAULT '',\"Continent\" text NOT NULL DEFAULT 'Asia',\"Region\" char(26) NOT NULL DEFAULT '',\"SurfaceArea\" float(10,2) NOT NULL DEFAULT '0.00',\"IndepYear\" integer DEFAULT NULL,\"Population\" integer NOT NULL DEFAULT '0',\"LifeExpectancy\" float(3,1) DEFAULT NULL,\"GNP\" float(10,2) DEFAULT NULL,\"GNPOld\" float(10,2) DEFAULT NULL,\"LocalName\" char(45) NOT NULL DEFAULT '',\"GovernmentForm\" char(45) NOT NULL DEFAULT '',\"HeadOfState\" char(60) DEFAULT NULL,\"Capital\" integer DEFAULT NULL,\"Code2\" char(2) NOT NULL DEFAULT '',PRIMARY KEY (\"Code\"))\nCREATE TABLE \"countrylanguage\" (\"CountryCode\" char(3) NOT NULL DEFAULT '',\"Language\" char(30) NOT NULL DEFAULT '',\"IsOfficial\" text NOT NULL DEFAULT 'F',\"Percentage\" float(4,1) NOT NULL DEFAULT '0.0',PRIMARY KEY (\"CountryCode\",\"Language\"),FOREIGN KEY (\"CountryCode\") REFERENCES \"country\" (\"Code\"))"
+      },
+      "structure": {
+        "source_id": "case7",
+        "nodes": [
+          {
+            "id": "intent",
+            "kind": "top_n_intent_v4"
+          },
+          {
+            "id": "inspect",
+            "kind": "top_n_inspect_v4"
+          },
+          {
+            "id": "policy",
+            "kind": "top_n_policy_v4"
+          },
+          {
+            "id": "generate",
+            "kind": "top_n_generate_v4"
+          },
+          {
+            "id": "execute",
+            "kind": "top_n_execute_v4"
+          }
+        ],
+        "dependencies": [
+          {
+            "source": "intent",
+            "target": "inspect"
+          },
+          {
+            "source": "inspect",
+            "target": "policy"
+          },
+          {
+            "source": "policy",
+            "target": "generate"
+          },
+          {
+            "source": "generate",
+            "target": "execute"
+          }
+        ],
+        "planning_note": "Check the ranking grain, repeated records, requested sort direction and the role of the limit."
+      },
+      "validation": [
+        {
+          "attempt": 1,
+          "passed": true
+        }
+      ],
+      "flow_raw": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"models\":[],\"strategies\":[],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"inspect_population\",\"type\":\"event\",\"reference\":\"CD_SAMPLE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"country\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Population\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"inspect_population\",\"condition\":\"true\"},{\"source\":\"inspect_population\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}]}",
+      "registered_flow": {
+        "id": "@course/RUN_3e5da2a54326467d88853fbb90acc1dd",
+        "name": "DR_SPIDER_PLAN",
+        "type": "flow",
+        "params": [],
+        "results": [
+          {
+            "name": "result",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_3e5da2a54326467d88853fbb90acc1dd/execute"
+          }
+        ],
+        "models": [],
+        "strategies": [],
+        "nodes": [
+          {
+            "id": "evidence",
+            "type": "event",
+            "reference": "CD_EVIDENCE",
+            "params": [],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_3e5da2a54326467d88853fbb90acc1dd/evidence"
+              }
+            ]
+          },
+          {
+            "id": "inspect_population",
+            "type": "event",
+            "reference": "CD_SAMPLE",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_3e5da2a54326467d88853fbb90acc1dd/evidence"
+              },
+              {
+                "name": "table",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_3e5da2a54326467d88853fbb90acc1dd/inspect_population"
+              },
+              {
+                "name": "column",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_3e5da2a54326467d88853fbb90acc1dd/inspect_population"
+              }
+            ],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_3e5da2a54326467d88853fbb90acc1dd/inspect_population"
+              }
+            ]
+          },
+          {
+            "id": "semantics",
+            "type": "event",
+            "reference": "CD_SEMANTICS",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_3e5da2a54326467d88853fbb90acc1dd/inspect_population"
+              }
+            ],
+            "results": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_3e5da2a54326467d88853fbb90acc1dd/semantics"
+              }
+            ]
+          },
+          {
+            "id": "generate",
+            "type": "event",
+            "reference": "CD_GENERATE_EVIDENCE",
+            "params": [
+              {
+                "name": "evidence",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_3e5da2a54326467d88853fbb90acc1dd/semantics"
+              }
+            ],
+            "results": [
+              {
+                "name": "sql",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_3e5da2a54326467d88853fbb90acc1dd/generate"
+              }
+            ]
+          },
+          {
+            "id": "execute",
+            "type": "event",
+            "reference": "CD_EXECUTE",
+            "params": [
+              {
+                "name": "sql",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_3e5da2a54326467d88853fbb90acc1dd/generate"
+              }
+            ],
+            "results": [
+              {
+                "name": "result",
+                "type": "String",
+                "notnull": true,
+                "scope": "@course/RUN_3e5da2a54326467d88853fbb90acc1dd/execute"
+              }
+            ]
+          }
+        ],
+        "routes": [
+          {
+            "source": "start",
+            "target": "evidence",
+            "condition": "true"
+          },
+          {
+            "source": "evidence",
+            "target": "inspect_population",
+            "condition": "true"
+          },
+          {
+            "source": "inspect_population",
+            "target": "semantics",
+            "condition": "true"
+          },
+          {
+            "source": "semantics",
+            "target": "generate",
+            "condition": "true"
+          },
+          {
+            "source": "generate",
+            "target": "execute",
+            "condition": "true"
+          },
+          {
+            "source": "execute",
+            "target": "end",
+            "condition": "true"
+          }
+        ]
+      },
+      "registration": {
+        "passed": true,
+        "id": "@course/RUN_3e5da2a54326467d88853fbb90acc1dd"
+      },
+      "final": {
+        "status": "executed",
+        "sql": "SELECT Name\nFROM country\nORDER BY Population ASC\nLIMIT 8;",
+        "rows": [
+          [
+            "Antarctica"
+          ],
+          [
+            "French Southern territories"
+          ],
+          [
+            "Bouvet Island"
+          ],
+          [
+            "Heard Island and McDonald Islands"
+          ],
+          [
+            "British Indian Ocean Territory"
+          ],
+          [
+            "South Georgia and the South Sandwich Islands"
+          ],
+          [
+            "United States Minor Outlying Islands"
+          ],
+          [
+            "Pitcairn"
+          ]
+        ],
+        "columns": [
+          "Name"
+        ],
+        "evidence": [
+          {
+            "table": "country",
+            "column": "Population",
+            "status": "observed",
+            "values": [
+              {
+                "value": 0,
+                "type": "integer",
+                "count": 7
+              },
+              {
+                "value": 2000,
+                "type": "integer",
+                "count": 4
+              },
+              {
+                "value": 12000,
+                "type": "integer",
+                "count": 2
+              },
+              {
+                "value": 38000,
+                "type": "integer",
+                "count": 2
+              },
+              {
+                "value": 68000,
+                "type": "integer",
+                "count": 2
+              },
+              {
+                "value": 78000,
+                "type": "integer",
+                "count": 2
+              }
+            ]
+          },
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": [
+                {
+                  "table": "country",
+                  "column": "Name"
+                }
+              ],
+              "count_grain": {
+                "entity": "country",
+                "rows": 8
+              },
+              "joins": [],
+              "distinctness": "One row per country (country.Code is the primary key); no deduplication needed.",
+              "sorting": {
+                "primary": "country.Population ascending",
+                "limit": 8,
+                "tie_breaker": "Unspecified by the question"
+              },
+              "uncertainties": [
+                "Population is a sorting column, not an output column or filter.",
+                "Observed population values are not a complete list of countries or names; they do not establish the actual result.",
+                "The observations show seven countries at population 0 and four at 2000, so the eighth position may require a tie-breaker. The question does not specify one."
+              ]
+            }
+          }
+        ]
+      },
+      "finished_utc": "2026-12-02T15:30:51.557417+00:00"
+    }
+  }
+}
