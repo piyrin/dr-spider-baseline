@@ -1,0 +1,64 @@
+{
+  "id": "@course/DR_SPIDER_EXAMPLE",
+  "name": "DR_SPIDER_EXAMPLE",
+  "type": "flow",
+  "params": [],
+  "results": [
+    {
+      "name": "result",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "generate",
+      "type": "event",
+      "reference": "CD_GENERATE",
+      "params": [],
+      "results": [
+        {
+          "name": "sql",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    },
+    {
+      "id": "execute",
+      "type": "event",
+      "reference": "CD_EXECUTE",
+      "params": [
+        {
+          "name": "sql",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "generate",
+      "condition": "true"
+    },
+    {
+      "source": "generate",
+      "target": "execute",
+      "condition": "true"
+    },
+    {
+      "source": "execute",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "@course/DR_SPIDER_DYNAMIC",
+  "name": "DR_SPIDER_DYNAMIC",
+  "type": "flow",
+  "params": [
+    {
+      "name": "structure",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "results": [
+    {
+      "name": "result",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "run",
+      "type": "event",
+      "reference": "CD_RUN",
+      "params": [
+        {
+          "name": "structure",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "name": "result",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "run",
+      "condition": "true"
+    },
+    {
+      "source": "run",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

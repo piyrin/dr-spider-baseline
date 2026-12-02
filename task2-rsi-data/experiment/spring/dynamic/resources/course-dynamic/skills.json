@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "reference": "CD_EVIDENCE",
+      "kind": "atomic",
+      "description": "Start an empty serial evidence list.",
+      "params": [],
+      "results": [{"name": "evidence", "type": "String", "notnull": true}]
+    },
+    {
+      "reference": "CD_SAMPLE",
+      "kind": "atomic",
+      "description": "Append common values, types and counts from one schema column.",
+      "params": [
+        {"name": "evidence", "type": "String", "notnull": true, "source": "predecessor"},
+        {"name": "table", "type": "String", "notnull": false, "source": "literal"},
+        {"name": "column", "type": "String", "notnull": false, "source": "literal"}
+      ],
+      "results": [{"name": "evidence", "type": "String", "notnull": true}]
+    },
+    {
+      "reference": "CD_LOOKUP",
+      "kind": "atomic",
+      "description": "Append exact or normalized matches or bounded same-column candidates for a verbatim term.",
+      "params": [
+        {"name": "evidence", "type": "String", "notnull": true, "source": "predecessor"},
+        {"name": "table", "type": "String", "notnull": false, "source": "literal"},
+        {"name": "column", "type": "String", "notnull": false, "source": "literal"},
+        {"name": "term", "type": "String", "notnull": false, "source": "literal"}
+      ],
+      "results": [{"name": "evidence", "type": "String", "notnull": true}]
+    },
+    {
+      "reference": "CD_SEMANTICS",
+      "kind": "atomic",
+      "description": "Append a schema-grounded interpretation of requested output columns, count grain, joins and sorting.",
+      "params": [
+        {"name": "evidence", "type": "String", "notnull": true, "source": "predecessor"}
+      ],
+      "results": [{"name": "evidence", "type": "String", "notnull": true}]
+    },
+    {
+      "reference": "CD_GENERATE",
+      "kind": "atomic",
+      "description": "Generate a read-only SQLite query from the question and schema.",
+      "params": [],
+      "results": [{"name": "sql", "type": "String", "notnull": true}]
+    },
+    {
+      "reference": "CD_GENERATE_EVIDENCE",
+      "kind": "atomic",
+      "description": "Generate a SQLite query using all accumulated evidence.",
+      "params": [
+        {"name": "evidence", "type": "String", "notnull": true, "source": "predecessor"}
+      ],
+      "results": [{"name": "sql", "type": "String", "notnull": true}]
+    },
+    {
+      "reference": "CD_EXECUTE",
+      "kind": "atomic",
+      "description": "Execute the SQLite query and attach its actual rows to the result.",
+      "params": [
+        {"name": "sql", "type": "String", "notnull": true, "source": "predecessor"}
+      ],
+      "results": [{"name": "result", "type": "String", "notnull": true}]
+    },
+    {
+      "reference": "CD_REVIEW",
+      "kind": "atomic",
+      "description": "Review the SQL and execution evidence once. Propose keep, revise, or clarify.",
+      "params": [
+        {"name": "result", "type": "String", "notnull": true, "source": "predecessor"}
+      ],
+      "results": [{"name": "decision", "type": "String", "notnull": true}]
+    },
+    {
+      "reference": "CD_FINALIZE",
+      "kind": "atomic",
+      "description": "Keep the original result or execute the single reviewed correction.",
+      "params": [
+        {"name": "decision", "type": "String", "notnull": true, "source": "predecessor"}
+      ],
+      "results": [{"name": "result", "type": "String", "notnull": true}]
+    }
+  ]
+}
