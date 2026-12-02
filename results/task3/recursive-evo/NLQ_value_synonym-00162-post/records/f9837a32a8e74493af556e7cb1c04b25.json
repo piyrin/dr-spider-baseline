@@ -1,0 +1,1436 @@
+{
+  "started_utc": "2026-12-02T14:39:35.562663+00:00",
+  "calls": [
+    {
+      "stage": "planner",
+      "request": {
+        "model": "gpt-6-sol",
+        "stream": false,
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Generate one recursive course FlowEngine JSON object. Copy context id/name exactly.\nUse type flow, params [], and a single result port matching context terminal (String, notnull true).\nConnect start, all nodes and end as one unconditional serial chain using condition \"true\".\nEach node has id, type \"flow\", reference equal to a listed Skill id, params and results.\nUse the registered example for JSON shape only. Copy every selected Skill's ports in order, without scope.\nMatch each predecessor's output to the next input by name, type and nullability. Table, column and term\nports use notnull false with a String defaultValue. Use real schema identifiers and copy term verbatim\nfrom the question. Never include raw SQL or expected database values in the plan.\nFor terminal sql: begin with SKILL_EVIDENCE, append at least one of SKILL_SAMPLE, SKILL_LOOKUP,\nSKILL_SEMANTICS, then end with SKILL_GENERATE_EVIDENCE. Do not execute the SQL in this stage.\nFor terminal result: start by calling seed_id with no params and a sql result, then call SKILL_EXECUTE.\nIf useful for the question or human structure, append both SKILL_REVIEW and SKILL_FINALIZE.\nHuman structure may guide the choice of evidence or optional review. Output only the JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"id\":\"@course/EVO_STAGE2_f9837a32a8e74493af556e7cb1c04b25\",\"name\":\"DR_SPIDER_PLAN\",\"terminal\":\"result\",\"seed_id\":\"@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4\",\"question\":\"Show the list of the airlines and their abbreviations used in the United States.\",\"schema\":\"CREATE TABLE \\\"airlines\\\" (\\\"uid\\\" INTEGER PRIMARY KEY,\\\"Airline\\\" TEXT,\\\"Abbreviation\\\" TEXT,\\\"Country\\\" TEXT)\\nCREATE TABLE \\\"airports\\\" (\\\"City\\\" TEXT,\\\"AirportCode\\\" TEXT PRIMARY KEY,\\\"AirportName\\\" TEXT,\\\"Country\\\" TEXT,\\\"CountryAbbrev\\\" TEXT)\\nCREATE TABLE \\\"flights\\\" (\\\"Airline\\\" INTEGER,\\\"FlightNo\\\" INTEGER,\\\"SourceAirport\\\" TEXT,\\\"DestAirport\\\" TEXT,PRIMARY KEY (\\\"Airline\\\", \\\"FlightNo\\\"),FOREIGN KEY (\\\"SourceAirport\\\") REFERENCES \\\"airports\\\" (\\\"AirportCode\\\"),FOREIGN KEY (\\\"DestAirport\\\") REFERENCES \\\"airports\\\" (\\\"AirportCode\\\"))\"}\nRegistered example\n{\"id\": \"@course/DR_SPIDER_EXAMPLE\", \"models\": [], \"name\": \"DR_SPIDER_EXAMPLE\", \"nodes\": [{\"id\": \"generate\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}, {\"id\": \"execute\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}], \"params\": [], \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"routes\": [{\"condition\": \"true\", \"source\": \"start\", \"target\": \"generate\"}, {\"condition\": \"true\", \"source\": \"generate\", \"target\": \"execute\"}, {\"condition\": \"true\", \"source\": \"execute\", \"target\": \"end\"}], \"strategies\": [], \"type\": \"flow\"}\nSkill catalog\n[{\"id\": \"@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4\", \"kind\": \"composite\", \"params\": [], \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Start an empty evidence list.\", \"id\": \"@course/SKILL_EVIDENCE\", \"kind\": \"atomic\", \"params\": [], \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Execute the draft in read-only SQLite.\", \"id\": \"@course/SKILL_EXECUTE\", \"kind\": \"atomic\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Keep the original or execute one reviewed correction.\", \"id\": \"@course/SKILL_FINALIZE\", \"kind\": \"atomic\", \"params\": [{\"name\": \"decision\", \"notnull\": true, \"type\": \"String\"}], \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate read-only SQLite SQL.\", \"id\": \"@course/SKILL_GENERATE\", \"kind\": \"atomic\", \"params\": [], \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate read-only SQLite SQL from evidence.\", \"id\": \"@course/SKILL_GENERATE_EVIDENCE\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}], \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Look up a verbatim question term in a schema column.\", \"id\": \"@course/SKILL_LOOKUP\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"type\": \"String\"}, {\"name\": \"term\", \"notnull\": false, \"type\": \"String\"}], \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Review the draft and its observed execution.\", \"id\": \"@course/SKILL_REVIEW\", \"kind\": \"atomic\", \"params\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"results\": [{\"name\": \"decision\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Sample common values and types in a schema column.\", \"id\": \"@course/SKILL_SAMPLE\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"type\": \"String\"}], \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Infer requested output, aggregation, joins and sorting.\", \"id\": \"@course/SKILL_SEMANTICS\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}], \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}]\nHuman workflow structure\n{\"dependencies\": [{\"source\": \"extract\", \"target\": \"exact\"}, {\"source\": \"exact\", \"target\": \"match\"}, {\"source\": \"exact\", \"target\": \"verify\"}, {\"source\": \"match\", \"target\": \"verify\"}, {\"source\": \"verify\", \"target\": \"generate\"}, {\"source\": \"generate\", \"target\": \"execute\"}], \"nodes\": [{\"id\": \"extract\", \"kind\": \"synonym_extract\"}, {\"id\": \"exact\", \"kind\": \"synonym_exact\"}, {\"id\": \"match\", \"kind\": \"synonym_match\"}, {\"id\": \"verify\", \"kind\": \"synonym_verify\"}, {\"id\": \"generate\", \"kind\": \"synonym_generate\"}, {\"id\": \"execute\", \"kind\": \"execute\"}], \"planning_note\": \"Look up the original term in its actual filter column and use verified same-column evidence.\", \"source_id\": \"case3\"}"
+          }
+        ]
+      },
+      "elapsed_s": 10.318,
+      "response": {
+        "id": "resp_04e8657ffe7c6b2d016b102dc2b12487d2807c67d95cac4dee",
+        "object": "chat.completion",
+        "created": 1796222411,
+        "model": "gpt-6-sol",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"id\":\"@course/EVO_STAGE2_f9837a32a8e74493af556e7cb1c04b25\",\"models\":[],\"name\":\"DR_SPIDER_PLAN\",\"nodes\":[{\"id\":\"seed\",\"type\":\"flow\",\"reference\":\"@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4\",\"params\":[],\"results\":[{\"name\":\"sql\",\"notnull\":true,\"type\":\"String\"}]},{\"id\":\"execute\",\"type\":\"flow\",\"reference\":\"@course/SKILL_EXECUTE\",\"params\":[{\"name\":\"sql\",\"notnull\":true,\"type\":\"String\"}],\"results\":[{\"name\":\"result\",\"notnull\":true,\"type\":\"String\"}]},{\"id\":\"review\",\"type\":\"flow\",\"reference\":\"@course/SKILL_REVIEW\",\"params\":[{\"name\":\"result\",\"notnull\":true,\"type\":\"String\"}],\"results\":[{\"name\":\"decision\",\"notnull\":true,\"type\":\"String\"}]},{\"id\":\"finalize\",\"type\":\"flow\",\"reference\":\"@course/SKILL_FINALIZE\",\"params\":[{\"name\":\"decision\",\"notnull\":true,\"type\":\"String\"}],\"results\":[{\"name\":\"result\",\"notnull\":true,\"type\":\"String\"}]}],\"params\":[],\"results\":[{\"name\":\"result\",\"notnull\":true,\"type\":\"String\"}],\"routes\":[{\"condition\":\"true\",\"source\":\"start\",\"target\":\"seed\"},{\"condition\":\"true\",\"source\":\"seed\",\"target\":\"execute\"},{\"condition\":\"true\",\"source\":\"execute\",\"target\":\"review\"},{\"condition\":\"true\",\"source\":\"review\",\"target\":\"finalize\"},{\"condition\":\"true\",\"source\":\"finalize\",\"target\":\"end\"}],\"strategies\":[],\"type\":\"flow\"}",
+              "reasoning_content": "**Preparing 220-item JSON**"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 8855,
+          "completion_tokens": 688,
+          "total_tokens": 9543,
+          "completion_tokens_details": {
+            "reasoning_tokens": 335
+          }
+        },
+        "service_tier": "auto"
+      }
+    },
+    {
+      "stage": "semantics",
+      "request": {
+        "model": "gpt-6-sol",
+        "stream": false,
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Infer the query contract from the question and schema. Return JSON with output, count_grain, joins, distinctness, sorting and uncertainties. Distinguish output columns from filter columns and do not invent stored values or SQL. Treat earlier evidence as observations."
+          },
+          {
+            "role": "user",
+            "content": "{\"query\":{\"question\":\"Show the list of the airlines and their abbreviations used in the United States.\",\"schema\":\"CREATE TABLE \\\"airlines\\\" (\\\"uid\\\" INTEGER PRIMARY KEY,\\\"Airline\\\" TEXT,\\\"Abbreviation\\\" TEXT,\\\"Country\\\" TEXT)\\nCREATE TABLE \\\"airports\\\" (\\\"City\\\" TEXT,\\\"AirportCode\\\" TEXT PRIMARY KEY,\\\"AirportName\\\" TEXT,\\\"Country\\\" TEXT,\\\"CountryAbbrev\\\" TEXT)\\nCREATE TABLE \\\"flights\\\" (\\\"Airline\\\" INTEGER,\\\"FlightNo\\\" INTEGER,\\\"SourceAirport\\\" TEXT,\\\"DestAirport\\\" TEXT,PRIMARY KEY (\\\"Airline\\\", \\\"FlightNo\\\"),FOREIGN KEY (\\\"SourceAirport\\\") REFERENCES \\\"airports\\\" (\\\"AirportCode\\\"),FOREIGN KEY (\\\"DestAirport\\\") REFERENCES \\\"airports\\\" (\\\"AirportCode\\\"))\"},\"evidence\":[{\"table\":\"airlines\",\"column\":\"Country\",\"term\":\"United States\",\"status\":\"miss\",\"values\":[],\"candidate_limit_exceeded\":false,\"candidates\":[\"USA\"]}]}"
+          }
+        ]
+      },
+      "elapsed_s": 7.873,
+      "response": {
+        "id": "resp_015eef16f179075e016b102dcce34c87d0836b9e01dfe70d19",
+        "object": "chat.completion",
+        "created": 1796222419,
+        "model": "gpt-6-sol",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"output\":{\"table\":\"airlines\",\"columns\":[\"Airline\",\"Abbreviation\"]},\"filter_columns\":[{\"table\":\"airlines\",\"column\":\"Country\",\"condition\":\"United States; exact stored representation unconfirmed\"}],\"count_grain\":\"One airline (airlines.uid).\",\"joins\":[],\"distinctness\":\"No DISTINCT required when selecting one row per airline; names or abbreviations need not be unique.\",\"sorting\":\"Not specified.\",\"uncertainties\":[\"The observation did not find 'United States' in airlines.Country and suggested 'USA' as a candidate; this does not verify the stored value.\",\"'Used in the United States' could instead mean airlines operating flights through US airports. That interpretation would require flights and airports joins and a definition of whether source, destination, or both qualify.\"]}",
+              "reasoning_content": "**Structuring airline count output**"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 7349,
+          "completion_tokens": 483,
+          "total_tokens": 7832,
+          "prompt_tokens_details": {
+            "cached_tokens": 6528
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 326
+          }
+        },
+        "service_tier": "auto"
+      }
+    },
+    {
+      "stage": "generate",
+      "request": {
+        "model": "gpt-6-sol",
+        "stream": false,
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Generate exactly one read-only SQLite SELECT or WITH query. Return SQL only. Respect the requested output columns, result grain, distinctness and sort order. Treat evidence as observations. Use matching values only when their meaning fits; an empty result can be valid."
+          },
+          {
+            "role": "user",
+            "content": "{\"query\":{\"question\":\"Show the list of the airlines and their abbreviations used in the United States.\",\"schema\":\"CREATE TABLE \\\"airlines\\\" (\\\"uid\\\" INTEGER PRIMARY KEY,\\\"Airline\\\" TEXT,\\\"Abbreviation\\\" TEXT,\\\"Country\\\" TEXT)\\nCREATE TABLE \\\"airports\\\" (\\\"City\\\" TEXT,\\\"AirportCode\\\" TEXT PRIMARY KEY,\\\"AirportName\\\" TEXT,\\\"Country\\\" TEXT,\\\"CountryAbbrev\\\" TEXT)\\nCREATE TABLE \\\"flights\\\" (\\\"Airline\\\" INTEGER,\\\"FlightNo\\\" INTEGER,\\\"SourceAirport\\\" TEXT,\\\"DestAirport\\\" TEXT,PRIMARY KEY (\\\"Airline\\\", \\\"FlightNo\\\"),FOREIGN KEY (\\\"SourceAirport\\\") REFERENCES \\\"airports\\\" (\\\"AirportCode\\\"),FOREIGN KEY (\\\"DestAirport\\\") REFERENCES \\\"airports\\\" (\\\"AirportCode\\\"))\"},\"evidence\":[{\"table\":\"airlines\",\"column\":\"Country\",\"term\":\"United States\",\"status\":\"miss\",\"values\":[],\"candidate_limit_exceeded\":false,\"candidates\":[\"USA\"]},{\"kind\":\"query_contract\",\"contract\":{\"output\":{\"table\":\"airlines\",\"columns\":[\"Airline\",\"Abbreviation\"]},\"filter_columns\":[{\"table\":\"airlines\",\"column\":\"Country\",\"condition\":\"United States; exact stored representation unconfirmed\"}],\"count_grain\":\"One airline (airlines.uid).\",\"joins\":[],\"distinctness\":\"No DISTINCT required when selecting one row per airline; names or abbreviations need not be unique.\",\"sorting\":\"Not specified.\",\"uncertainties\":[\"The observation did not find 'United States' in airlines.Country and suggested 'USA' as a candidate; this does not verify the stored value.\",\"'Used in the United States' could instead mean airlines operating flights through US airports. That interpretation would require flights and airports joins and a definition of whether source, destination, or both qualify.\"]}}]}"
+          }
+        ]
+      },
+      "elapsed_s": 6.006,
+      "response": {
+        "id": "resp_0673408c7bb13a41016b102dd4d95c87d08f31551663d4c212",
+        "object": "chat.completion",
+        "created": 1796222425,
+        "model": "gpt-6-sol",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "SELECT \"Airline\", \"Abbreviation\"\nFROM \"airlines\"\nWHERE \"Country\" = 'USA';",
+              "reasoning_content": "**Filtering USA candidates**"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 7593,
+          "completion_tokens": 366,
+          "total_tokens": 7959,
+          "completion_tokens_details": {
+            "reasoning_tokens": 344
+          }
+        },
+        "service_tier": "auto"
+      }
+    },
+    {
+      "stage": "review",
+      "request": {
+        "model": "gpt-6-sol",
+        "stream": false,
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Check the draft against the question, schema, evidence and execution. Return one JSON object with action keep, revise, or clarify, reason, and sql only for revise. Preserve valid empty results. Revise only a concrete execution or semantic error, and preserve unrelated clauses."
+          },
+          {
+            "role": "user",
+            "content": "{\"query\":{\"question\":\"Show the list of the airlines and their abbreviations used in the United States.\",\"schema\":\"CREATE TABLE \\\"airlines\\\" (\\\"uid\\\" INTEGER PRIMARY KEY,\\\"Airline\\\" TEXT,\\\"Abbreviation\\\" TEXT,\\\"Country\\\" TEXT)\\nCREATE TABLE \\\"airports\\\" (\\\"City\\\" TEXT,\\\"AirportCode\\\" TEXT PRIMARY KEY,\\\"AirportName\\\" TEXT,\\\"Country\\\" TEXT,\\\"CountryAbbrev\\\" TEXT)\\nCREATE TABLE \\\"flights\\\" (\\\"Airline\\\" INTEGER,\\\"FlightNo\\\" INTEGER,\\\"SourceAirport\\\" TEXT,\\\"DestAirport\\\" TEXT,PRIMARY KEY (\\\"Airline\\\", \\\"FlightNo\\\"),FOREIGN KEY (\\\"SourceAirport\\\") REFERENCES \\\"airports\\\" (\\\"AirportCode\\\"),FOREIGN KEY (\\\"DestAirport\\\") REFERENCES \\\"airports\\\" (\\\"AirportCode\\\"))\"},\"draft_execution\":{\"status\":\"executed\",\"sql\":\"SELECT \\\"Airline\\\", \\\"Abbreviation\\\"\\nFROM \\\"airlines\\\"\\nWHERE \\\"Country\\\" = 'USA';\",\"rows\":[[\"United Airlines\",\"UAL\"],[\"US Airways\",\"USAir\"],[\"Delta Airlines\",\"Delta\"],[\"Southwest Airlines\",\"Southwest\"],[\"American Airlines\",\"American\"]],\"columns\":[\"Airline\",\"Abbreviation\"],\"evidence\":[{\"table\":\"airlines\",\"column\":\"Country\",\"term\":\"United States\",\"status\":\"miss\",\"values\":[],\"candidate_limit_exceeded\":false,\"candidates\":[\"USA\"]},{\"kind\":\"query_contract\",\"contract\":{\"output\":{\"table\":\"airlines\",\"columns\":[\"Airline\",\"Abbreviation\"]},\"filter_columns\":[{\"table\":\"airlines\",\"column\":\"Country\",\"condition\":\"United States; exact stored representation unconfirmed\"}],\"count_grain\":\"One airline (airlines.uid).\",\"joins\":[],\"distinctness\":\"No DISTINCT required when selecting one row per airline; names or abbreviations need not be unique.\",\"sorting\":\"Not specified.\",\"uncertainties\":[\"The observation did not find 'United States' in airlines.Country and suggested 'USA' as a candidate; this does not verify the stored value.\",\"'Used in the United States' could instead mean airlines operating flights through US airports. That interpretation would require flights and airports joins and a definition of whether source, destination, or both qualify.\"]}}],\"row_count\":12}}"
+          }
+        ]
+      },
+      "elapsed_s": 4.954,
+      "response": {
+        "id": "resp_030edafb5b867537016b102ddae37887d0b8d488ba569738a3",
+        "object": "chat.completion",
+        "created": 1796222430,
+        "model": "gpt-6-sol",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"action\":\"keep\",\"reason\":\"The query executed successfully, returns the requested airline names and abbreviations, and uses the evidenced USA value for airlines.Country.\"}"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 7694,
+          "completion_tokens": 235,
+          "total_tokens": 7929,
+          "completion_tokens_details": {
+            "reasoning_tokens": 203
+          }
+        },
+        "service_tier": "auto"
+      }
+    }
+  ],
+  "trace": [
+    {
+      "node": "seed/evidence/event",
+      "skill": "CD_EVIDENCE",
+      "inputs": {},
+      "output": [],
+      "elapsed_s": 0.0
+    },
+    {
+      "node": "seed/lookup/event",
+      "skill": "CD_LOOKUP",
+      "inputs": {
+        "evidence": [],
+        "table": "airlines",
+        "column": "Country",
+        "term": "United States"
+      },
+      "output": [
+        {
+          "table": "airlines",
+          "column": "Country",
+          "term": "United States",
+          "status": "miss",
+          "values": [],
+          "candidate_limit_exceeded": false,
+          "candidates": [
+            "USA"
+          ]
+        }
+      ],
+      "elapsed_s": 0.002
+    },
+    {
+      "node": "seed/semantics/event",
+      "skill": "CD_SEMANTICS",
+      "inputs": {
+        "evidence": [
+          {
+            "table": "airlines",
+            "column": "Country",
+            "term": "United States",
+            "status": "miss",
+            "values": [],
+            "candidate_limit_exceeded": false,
+            "candidates": [
+              "USA"
+            ]
+          }
+        ]
+      },
+      "output": [
+        {
+          "table": "airlines",
+          "column": "Country",
+          "term": "United States",
+          "status": "miss",
+          "values": [],
+          "candidate_limit_exceeded": false,
+          "candidates": [
+            "USA"
+          ]
+        },
+        {
+          "kind": "query_contract",
+          "contract": {
+            "output": {
+              "table": "airlines",
+              "columns": [
+                "Airline",
+                "Abbreviation"
+              ]
+            },
+            "filter_columns": [
+              {
+                "table": "airlines",
+                "column": "Country",
+                "condition": "United States; exact stored representation unconfirmed"
+              }
+            ],
+            "count_grain": "One airline (airlines.uid).",
+            "joins": [],
+            "distinctness": "No DISTINCT required when selecting one row per airline; names or abbreviations need not be unique.",
+            "sorting": "Not specified.",
+            "uncertainties": [
+              "The observation did not find 'United States' in airlines.Country and suggested 'USA' as a candidate; this does not verify the stored value.",
+              "'Used in the United States' could instead mean airlines operating flights through US airports. That interpretation would require flights and airports joins and a definition of whether source, destination, or both qualify."
+            ]
+          }
+        }
+      ],
+      "elapsed_s": 7.876
+    },
+    {
+      "node": "seed/generate/event",
+      "skill": "CD_GENERATE_EVIDENCE",
+      "inputs": {
+        "evidence": [
+          {
+            "table": "airlines",
+            "column": "Country",
+            "term": "United States",
+            "status": "miss",
+            "values": [],
+            "candidate_limit_exceeded": false,
+            "candidates": [
+              "USA"
+            ]
+          },
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": {
+                "table": "airlines",
+                "columns": [
+                  "Airline",
+                  "Abbreviation"
+                ]
+              },
+              "filter_columns": [
+                {
+                  "table": "airlines",
+                  "column": "Country",
+                  "condition": "United States; exact stored representation unconfirmed"
+                }
+              ],
+              "count_grain": "One airline (airlines.uid).",
+              "joins": [],
+              "distinctness": "No DISTINCT required when selecting one row per airline; names or abbreviations need not be unique.",
+              "sorting": "Not specified.",
+              "uncertainties": [
+                "The observation did not find 'United States' in airlines.Country and suggested 'USA' as a candidate; this does not verify the stored value.",
+                "'Used in the United States' could instead mean airlines operating flights through US airports. That interpretation would require flights and airports joins and a definition of whether source, destination, or both qualify."
+              ]
+            }
+          }
+        ]
+      },
+      "output": {
+        "sql": "SELECT \"Airline\", \"Abbreviation\"\nFROM \"airlines\"\nWHERE \"Country\" = 'USA';",
+        "evidence": [
+          {
+            "table": "airlines",
+            "column": "Country",
+            "term": "United States",
+            "status": "miss",
+            "values": [],
+            "candidate_limit_exceeded": false,
+            "candidates": [
+              "USA"
+            ]
+          },
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": {
+                "table": "airlines",
+                "columns": [
+                  "Airline",
+                  "Abbreviation"
+                ]
+              },
+              "filter_columns": [
+                {
+                  "table": "airlines",
+                  "column": "Country",
+                  "condition": "United States; exact stored representation unconfirmed"
+                }
+              ],
+              "count_grain": "One airline (airlines.uid).",
+              "joins": [],
+              "distinctness": "No DISTINCT required when selecting one row per airline; names or abbreviations need not be unique.",
+              "sorting": "Not specified.",
+              "uncertainties": [
+                "The observation did not find 'United States' in airlines.Country and suggested 'USA' as a candidate; this does not verify the stored value.",
+                "'Used in the United States' could instead mean airlines operating flights through US airports. That interpretation would require flights and airports joins and a definition of whether source, destination, or both qualify."
+              ]
+            }
+          }
+        ]
+      },
+      "elapsed_s": 6.009
+    },
+    {
+      "node": "execute/event",
+      "skill": "CD_EXECUTE",
+      "inputs": {
+        "sql": {
+          "sql": "SELECT \"Airline\", \"Abbreviation\"\nFROM \"airlines\"\nWHERE \"Country\" = 'USA';",
+          "evidence": [
+            {
+              "table": "airlines",
+              "column": "Country",
+              "term": "United States",
+              "status": "miss",
+              "values": [],
+              "candidate_limit_exceeded": false,
+              "candidates": [
+                "USA"
+              ]
+            },
+            {
+              "kind": "query_contract",
+              "contract": {
+                "output": {
+                  "table": "airlines",
+                  "columns": [
+                    "Airline",
+                    "Abbreviation"
+                  ]
+                },
+                "filter_columns": [
+                  {
+                    "table": "airlines",
+                    "column": "Country",
+                    "condition": "United States; exact stored representation unconfirmed"
+                  }
+                ],
+                "count_grain": "One airline (airlines.uid).",
+                "joins": [],
+                "distinctness": "No DISTINCT required when selecting one row per airline; names or abbreviations need not be unique.",
+                "sorting": "Not specified.",
+                "uncertainties": [
+                  "The observation did not find 'United States' in airlines.Country and suggested 'USA' as a candidate; this does not verify the stored value.",
+                  "'Used in the United States' could instead mean airlines operating flights through US airports. That interpretation would require flights and airports joins and a definition of whether source, destination, or both qualify."
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "output": {
+        "status": "executed",
+        "sql": "SELECT \"Airline\", \"Abbreviation\"\nFROM \"airlines\"\nWHERE \"Country\" = 'USA';",
+        "rows": [
+          [
+            "United Airlines",
+            "UAL"
+          ],
+          [
+            "US Airways",
+            "USAir"
+          ],
+          [
+            "Delta Airlines",
+            "Delta"
+          ],
+          [
+            "Southwest Airlines",
+            "Southwest"
+          ],
+          [
+            "American Airlines",
+            "American"
+          ],
+          [
+            "Northwest Airlines",
+            "Northwest"
+          ],
+          [
+            "Continental Airlines",
+            "Continental"
+          ],
+          [
+            "JetBlue Airways",
+            "JetBlue"
+          ],
+          [
+            "Frontier Airlines",
+            "Frontier"
+          ],
+          [
+            "AirTran Airways",
+            "AirTran"
+          ],
+          [
+            "Allegiant Air",
+            "Allegiant"
+          ],
+          [
+            "Virgin America",
+            "Virgin"
+          ]
+        ],
+        "columns": [
+          "Airline",
+          "Abbreviation"
+        ],
+        "evidence": [
+          {
+            "table": "airlines",
+            "column": "Country",
+            "term": "United States",
+            "status": "miss",
+            "values": [],
+            "candidate_limit_exceeded": false,
+            "candidates": [
+              "USA"
+            ]
+          },
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": {
+                "table": "airlines",
+                "columns": [
+                  "Airline",
+                  "Abbreviation"
+                ]
+              },
+              "filter_columns": [
+                {
+                  "table": "airlines",
+                  "column": "Country",
+                  "condition": "United States; exact stored representation unconfirmed"
+                }
+              ],
+              "count_grain": "One airline (airlines.uid).",
+              "joins": [],
+              "distinctness": "No DISTINCT required when selecting one row per airline; names or abbreviations need not be unique.",
+              "sorting": "Not specified.",
+              "uncertainties": [
+                "The observation did not find 'United States' in airlines.Country and suggested 'USA' as a candidate; this does not verify the stored value.",
+                "'Used in the United States' could instead mean airlines operating flights through US airports. That interpretation would require flights and airports joins and a definition of whether source, destination, or both qualify."
+              ]
+            }
+          }
+        ]
+      },
+      "elapsed_s": 0.001
+    },
+    {
+      "node": "review/event",
+      "skill": "CD_REVIEW",
+      "inputs": {
+        "result": {
+          "status": "executed",
+          "sql": "SELECT \"Airline\", \"Abbreviation\"\nFROM \"airlines\"\nWHERE \"Country\" = 'USA';",
+          "rows": [
+            [
+              "United Airlines",
+              "UAL"
+            ],
+            [
+              "US Airways",
+              "USAir"
+            ],
+            [
+              "Delta Airlines",
+              "Delta"
+            ],
+            [
+              "Southwest Airlines",
+              "Southwest"
+            ],
+            [
+              "American Airlines",
+              "American"
+            ],
+            [
+              "Northwest Airlines",
+              "Northwest"
+            ],
+            [
+              "Continental Airlines",
+              "Continental"
+            ],
+            [
+              "JetBlue Airways",
+              "JetBlue"
+            ],
+            [
+              "Frontier Airlines",
+              "Frontier"
+            ],
+            [
+              "AirTran Airways",
+              "AirTran"
+            ],
+            [
+              "Allegiant Air",
+              "Allegiant"
+            ],
+            [
+              "Virgin America",
+              "Virgin"
+            ]
+          ],
+          "columns": [
+            "Airline",
+            "Abbreviation"
+          ],
+          "evidence": [
+            {
+              "table": "airlines",
+              "column": "Country",
+              "term": "United States",
+              "status": "miss",
+              "values": [],
+              "candidate_limit_exceeded": false,
+              "candidates": [
+                "USA"
+              ]
+            },
+            {
+              "kind": "query_contract",
+              "contract": {
+                "output": {
+                  "table": "airlines",
+                  "columns": [
+                    "Airline",
+                    "Abbreviation"
+                  ]
+                },
+                "filter_columns": [
+                  {
+                    "table": "airlines",
+                    "column": "Country",
+                    "condition": "United States; exact stored representation unconfirmed"
+                  }
+                ],
+                "count_grain": "One airline (airlines.uid).",
+                "joins": [],
+                "distinctness": "No DISTINCT required when selecting one row per airline; names or abbreviations need not be unique.",
+                "sorting": "Not specified.",
+                "uncertainties": [
+                  "The observation did not find 'United States' in airlines.Country and suggested 'USA' as a candidate; this does not verify the stored value.",
+                  "'Used in the United States' could instead mean airlines operating flights through US airports. That interpretation would require flights and airports joins and a definition of whether source, destination, or both qualify."
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "output": {
+        "action": "keep",
+        "reason": "The query executed successfully, returns the requested airline names and abbreviations, and uses the evidenced USA value for airlines.Country.",
+        "previous": {
+          "status": "executed",
+          "sql": "SELECT \"Airline\", \"Abbreviation\"\nFROM \"airlines\"\nWHERE \"Country\" = 'USA';",
+          "rows": [
+            [
+              "United Airlines",
+              "UAL"
+            ],
+            [
+              "US Airways",
+              "USAir"
+            ],
+            [
+              "Delta Airlines",
+              "Delta"
+            ],
+            [
+              "Southwest Airlines",
+              "Southwest"
+            ],
+            [
+              "American Airlines",
+              "American"
+            ],
+            [
+              "Northwest Airlines",
+              "Northwest"
+            ],
+            [
+              "Continental Airlines",
+              "Continental"
+            ],
+            [
+              "JetBlue Airways",
+              "JetBlue"
+            ],
+            [
+              "Frontier Airlines",
+              "Frontier"
+            ],
+            [
+              "AirTran Airways",
+              "AirTran"
+            ],
+            [
+              "Allegiant Air",
+              "Allegiant"
+            ],
+            [
+              "Virgin America",
+              "Virgin"
+            ]
+          ],
+          "columns": [
+            "Airline",
+            "Abbreviation"
+          ],
+          "evidence": [
+            {
+              "table": "airlines",
+              "column": "Country",
+              "term": "United States",
+              "status": "miss",
+              "values": [],
+              "candidate_limit_exceeded": false,
+              "candidates": [
+                "USA"
+              ]
+            },
+            {
+              "kind": "query_contract",
+              "contract": {
+                "output": {
+                  "table": "airlines",
+                  "columns": [
+                    "Airline",
+                    "Abbreviation"
+                  ]
+                },
+                "filter_columns": [
+                  {
+                    "table": "airlines",
+                    "column": "Country",
+                    "condition": "United States; exact stored representation unconfirmed"
+                  }
+                ],
+                "count_grain": "One airline (airlines.uid).",
+                "joins": [],
+                "distinctness": "No DISTINCT required when selecting one row per airline; names or abbreviations need not be unique.",
+                "sorting": "Not specified.",
+                "uncertainties": [
+                  "The observation did not find 'United States' in airlines.Country and suggested 'USA' as a candidate; this does not verify the stored value.",
+                  "'Used in the United States' could instead mean airlines operating flights through US airports. That interpretation would require flights and airports joins and a definition of whether source, destination, or both qualify."
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "elapsed_s": 4.957
+    },
+    {
+      "node": "finalize/event",
+      "skill": "CD_FINALIZE",
+      "inputs": {
+        "decision": {
+          "action": "keep",
+          "reason": "The query executed successfully, returns the requested airline names and abbreviations, and uses the evidenced USA value for airlines.Country.",
+          "previous": {
+            "status": "executed",
+            "sql": "SELECT \"Airline\", \"Abbreviation\"\nFROM \"airlines\"\nWHERE \"Country\" = 'USA';",
+            "rows": [
+              [
+                "United Airlines",
+                "UAL"
+              ],
+              [
+                "US Airways",
+                "USAir"
+              ],
+              [
+                "Delta Airlines",
+                "Delta"
+              ],
+              [
+                "Southwest Airlines",
+                "Southwest"
+              ],
+              [
+                "American Airlines",
+                "American"
+              ],
+              [
+                "Northwest Airlines",
+                "Northwest"
+              ],
+              [
+                "Continental Airlines",
+                "Continental"
+              ],
+              [
+                "JetBlue Airways",
+                "JetBlue"
+              ],
+              [
+                "Frontier Airlines",
+                "Frontier"
+              ],
+              [
+                "AirTran Airways",
+                "AirTran"
+              ],
+              [
+                "Allegiant Air",
+                "Allegiant"
+              ],
+              [
+                "Virgin America",
+                "Virgin"
+              ]
+            ],
+            "columns": [
+              "Airline",
+              "Abbreviation"
+            ],
+            "evidence": [
+              {
+                "table": "airlines",
+                "column": "Country",
+                "term": "United States",
+                "status": "miss",
+                "values": [],
+                "candidate_limit_exceeded": false,
+                "candidates": [
+                  "USA"
+                ]
+              },
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": {
+                    "table": "airlines",
+                    "columns": [
+                      "Airline",
+                      "Abbreviation"
+                    ]
+                  },
+                  "filter_columns": [
+                    {
+                      "table": "airlines",
+                      "column": "Country",
+                      "condition": "United States; exact stored representation unconfirmed"
+                    }
+                  ],
+                  "count_grain": "One airline (airlines.uid).",
+                  "joins": [],
+                  "distinctness": "No DISTINCT required when selecting one row per airline; names or abbreviations need not be unique.",
+                  "sorting": "Not specified.",
+                  "uncertainties": [
+                    "The observation did not find 'United States' in airlines.Country and suggested 'USA' as a candidate; this does not verify the stored value.",
+                    "'Used in the United States' could instead mean airlines operating flights through US airports. That interpretation would require flights and airports joins and a definition of whether source, destination, or both qualify."
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "output": {
+        "status": "executed",
+        "sql": "SELECT \"Airline\", \"Abbreviation\"\nFROM \"airlines\"\nWHERE \"Country\" = 'USA';",
+        "rows": [
+          [
+            "United Airlines",
+            "UAL"
+          ],
+          [
+            "US Airways",
+            "USAir"
+          ],
+          [
+            "Delta Airlines",
+            "Delta"
+          ],
+          [
+            "Southwest Airlines",
+            "Southwest"
+          ],
+          [
+            "American Airlines",
+            "American"
+          ],
+          [
+            "Northwest Airlines",
+            "Northwest"
+          ],
+          [
+            "Continental Airlines",
+            "Continental"
+          ],
+          [
+            "JetBlue Airways",
+            "JetBlue"
+          ],
+          [
+            "Frontier Airlines",
+            "Frontier"
+          ],
+          [
+            "AirTran Airways",
+            "AirTran"
+          ],
+          [
+            "Allegiant Air",
+            "Allegiant"
+          ],
+          [
+            "Virgin America",
+            "Virgin"
+          ]
+        ],
+        "columns": [
+          "Airline",
+          "Abbreviation"
+        ],
+        "evidence": [
+          {
+            "table": "airlines",
+            "column": "Country",
+            "term": "United States",
+            "status": "miss",
+            "values": [],
+            "candidate_limit_exceeded": false,
+            "candidates": [
+              "USA"
+            ]
+          },
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": {
+                "table": "airlines",
+                "columns": [
+                  "Airline",
+                  "Abbreviation"
+                ]
+              },
+              "filter_columns": [
+                {
+                  "table": "airlines",
+                  "column": "Country",
+                  "condition": "United States; exact stored representation unconfirmed"
+                }
+              ],
+              "count_grain": "One airline (airlines.uid).",
+              "joins": [],
+              "distinctness": "No DISTINCT required when selecting one row per airline; names or abbreviations need not be unique.",
+              "sorting": "Not specified.",
+              "uncertainties": [
+                "The observation did not find 'United States' in airlines.Country and suggested 'USA' as a candidate; this does not verify the stored value.",
+                "'Used in the United States' could instead mean airlines operating flights through US airports. That interpretation would require flights and airports joins and a definition of whether source, destination, or both qualify."
+              ]
+            }
+          }
+        ],
+        "review": "The query executed successfully, returns the requested airline names and abbreviations, and uses the evidenced USA value for airlines.Country."
+      },
+      "elapsed_s": 0.0
+    }
+  ],
+  "stage": "finished",
+  "run_id": "f9837a32a8e74493af556e7cb1c04b25",
+  "data": {
+    "question": "Show the list of the airlines and their abbreviations used in the United States.",
+    "original_id": 184,
+    "side": "post",
+    "db_id": "flight_2",
+    "database": "data\\Spider-dev\\databases\\flight_2\\flight_2.sqlite",
+    "sample_id": "NLQ_value_synonym-00162-post",
+    "database_sha256": "8ee4f3ad172de0cb0a1f889171f15d6682f7d7249b0c415e1dbefe9b50da2411",
+    "schema": "CREATE TABLE \"airlines\" (\"uid\" INTEGER PRIMARY KEY,\"Airline\" TEXT,\"Abbreviation\" TEXT,\"Country\" TEXT)\nCREATE TABLE \"airports\" (\"City\" TEXT,\"AirportCode\" TEXT PRIMARY KEY,\"AirportName\" TEXT,\"Country\" TEXT,\"CountryAbbrev\" TEXT)\nCREATE TABLE \"flights\" (\"Airline\" INTEGER,\"FlightNo\" INTEGER,\"SourceAirport\" TEXT,\"DestAirport\" TEXT,PRIMARY KEY (\"Airline\", \"FlightNo\"),FOREIGN KEY (\"SourceAirport\") REFERENCES \"airports\" (\"AirportCode\"),FOREIGN KEY (\"DestAirport\") REFERENCES \"airports\" (\"AirportCode\"))"
+  },
+  "structure": {
+    "source_id": "case3",
+    "nodes": [
+      {
+        "id": "extract",
+        "kind": "synonym_extract"
+      },
+      {
+        "id": "exact",
+        "kind": "synonym_exact"
+      },
+      {
+        "id": "match",
+        "kind": "synonym_match"
+      },
+      {
+        "id": "verify",
+        "kind": "synonym_verify"
+      },
+      {
+        "id": "generate",
+        "kind": "synonym_generate"
+      },
+      {
+        "id": "execute",
+        "kind": "execute"
+      }
+    ],
+    "dependencies": [
+      {
+        "source": "extract",
+        "target": "exact"
+      },
+      {
+        "source": "exact",
+        "target": "match"
+      },
+      {
+        "source": "exact",
+        "target": "verify"
+      },
+      {
+        "source": "match",
+        "target": "verify"
+      },
+      {
+        "source": "verify",
+        "target": "generate"
+      },
+      {
+        "source": "generate",
+        "target": "execute"
+      }
+    ],
+    "planning_note": "Look up the original term in its actual filter column and use verified same-column evidence."
+  },
+  "validation": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "evolution": {
+    "action": "evo_extend",
+    "seed_id": "@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4",
+    "planner_catalog": [
+      {
+        "kind": "composite",
+        "id": "@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4",
+        "params": [],
+        "results": [
+          {
+            "notnull": true,
+            "name": "sql",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Start an empty evidence list.",
+        "id": "@course/SKILL_EVIDENCE",
+        "params": [],
+        "results": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Execute the draft in read-only SQLite.",
+        "id": "@course/SKILL_EXECUTE",
+        "params": [
+          {
+            "notnull": true,
+            "name": "sql",
+            "type": "String"
+          }
+        ],
+        "results": [
+          {
+            "notnull": true,
+            "name": "result",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Keep the original or execute one reviewed correction.",
+        "id": "@course/SKILL_FINALIZE",
+        "params": [
+          {
+            "notnull": true,
+            "name": "decision",
+            "type": "String"
+          }
+        ],
+        "results": [
+          {
+            "notnull": true,
+            "name": "result",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Generate read-only SQLite SQL.",
+        "id": "@course/SKILL_GENERATE",
+        "params": [],
+        "results": [
+          {
+            "notnull": true,
+            "name": "sql",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Generate read-only SQLite SQL from evidence.",
+        "id": "@course/SKILL_GENERATE_EVIDENCE",
+        "params": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          }
+        ],
+        "results": [
+          {
+            "notnull": true,
+            "name": "sql",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Look up a verbatim question term in a schema column.",
+        "id": "@course/SKILL_LOOKUP",
+        "params": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          },
+          {
+            "notnull": false,
+            "name": "table",
+            "type": "String"
+          },
+          {
+            "notnull": false,
+            "name": "column",
+            "type": "String"
+          },
+          {
+            "notnull": false,
+            "name": "term",
+            "type": "String"
+          }
+        ],
+        "results": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Review the draft and its observed execution.",
+        "id": "@course/SKILL_REVIEW",
+        "params": [
+          {
+            "notnull": true,
+            "name": "result",
+            "type": "String"
+          }
+        ],
+        "results": [
+          {
+            "notnull": true,
+            "name": "decision",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Sample common values and types in a schema column.",
+        "id": "@course/SKILL_SAMPLE",
+        "params": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          },
+          {
+            "notnull": false,
+            "name": "table",
+            "type": "String"
+          },
+          {
+            "notnull": false,
+            "name": "column",
+            "type": "String"
+          }
+        ],
+        "results": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Infer requested output, aggregation, joins and sorting.",
+        "id": "@course/SKILL_SEMANTICS",
+        "params": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          }
+        ],
+        "results": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          }
+        ]
+      }
+    ]
+  },
+  "flow_raw": "{\"id\":\"@course/EVO_STAGE2_f9837a32a8e74493af556e7cb1c04b25\",\"models\":[],\"name\":\"DR_SPIDER_PLAN\",\"nodes\":[{\"id\":\"seed\",\"type\":\"flow\",\"reference\":\"@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4\",\"params\":[],\"results\":[{\"name\":\"sql\",\"notnull\":true,\"type\":\"String\"}]},{\"id\":\"execute\",\"type\":\"flow\",\"reference\":\"@course/SKILL_EXECUTE\",\"params\":[{\"name\":\"sql\",\"notnull\":true,\"type\":\"String\"}],\"results\":[{\"name\":\"result\",\"notnull\":true,\"type\":\"String\"}]},{\"id\":\"review\",\"type\":\"flow\",\"reference\":\"@course/SKILL_REVIEW\",\"params\":[{\"name\":\"result\",\"notnull\":true,\"type\":\"String\"}],\"results\":[{\"name\":\"decision\",\"notnull\":true,\"type\":\"String\"}]},{\"id\":\"finalize\",\"type\":\"flow\",\"reference\":\"@course/SKILL_FINALIZE\",\"params\":[{\"name\":\"decision\",\"notnull\":true,\"type\":\"String\"}],\"results\":[{\"name\":\"result\",\"notnull\":true,\"type\":\"String\"}]}],\"params\":[],\"results\":[{\"name\":\"result\",\"notnull\":true,\"type\":\"String\"}],\"routes\":[{\"condition\":\"true\",\"source\":\"start\",\"target\":\"seed\"},{\"condition\":\"true\",\"source\":\"seed\",\"target\":\"execute\"},{\"condition\":\"true\",\"source\":\"execute\",\"target\":\"review\"},{\"condition\":\"true\",\"source\":\"review\",\"target\":\"finalize\"},{\"condition\":\"true\",\"source\":\"finalize\",\"target\":\"end\"}],\"strategies\":[],\"type\":\"flow\"}",
+  "registered_flow": {
+    "id": "@course/EVO_STAGE2_f9837a32a8e74493af556e7cb1c04b25",
+    "models": [],
+    "name": "DR_SPIDER_PLAN",
+    "nodes": [
+      {
+        "id": "seed",
+        "type": "flow",
+        "reference": "@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4",
+        "params": [],
+        "results": [
+          {
+            "name": "sql",
+            "notnull": true,
+            "type": "String",
+            "scope": "@course/EVO_STAGE2_f9837a32a8e74493af556e7cb1c04b25/seed"
+          }
+        ]
+      },
+      {
+        "id": "execute",
+        "type": "flow",
+        "reference": "@course/SKILL_EXECUTE",
+        "params": [
+          {
+            "name": "sql",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/EVO_STAGE2_f9837a32a8e74493af556e7cb1c04b25/seed"
+          }
+        ],
+        "results": [
+          {
+            "name": "result",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/EVO_STAGE2_f9837a32a8e74493af556e7cb1c04b25/execute"
+          }
+        ]
+      },
+      {
+        "id": "review",
+        "type": "flow",
+        "reference": "@course/SKILL_REVIEW",
+        "params": [
+          {
+            "name": "result",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/EVO_STAGE2_f9837a32a8e74493af556e7cb1c04b25/execute"
+          }
+        ],
+        "results": [
+          {
+            "name": "decision",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/EVO_STAGE2_f9837a32a8e74493af556e7cb1c04b25/review"
+          }
+        ]
+      },
+      {
+        "id": "finalize",
+        "type": "flow",
+        "reference": "@course/SKILL_FINALIZE",
+        "params": [
+          {
+            "name": "decision",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/EVO_STAGE2_f9837a32a8e74493af556e7cb1c04b25/review"
+          }
+        ],
+        "results": [
+          {
+            "name": "result",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/EVO_STAGE2_f9837a32a8e74493af556e7cb1c04b25/finalize"
+          }
+        ]
+      }
+    ],
+    "params": [],
+    "results": [
+      {
+        "name": "result",
+        "type": "String",
+        "notnull": true,
+        "scope": "@course/EVO_STAGE2_f9837a32a8e74493af556e7cb1c04b25/finalize"
+      }
+    ],
+    "routes": [
+      {
+        "condition": "true",
+        "source": "start",
+        "target": "seed"
+      },
+      {
+        "condition": "true",
+        "source": "seed",
+        "target": "execute"
+      },
+      {
+        "condition": "true",
+        "source": "execute",
+        "target": "review"
+      },
+      {
+        "condition": "true",
+        "source": "review",
+        "target": "finalize"
+      },
+      {
+        "condition": "true",
+        "source": "finalize",
+        "target": "end"
+      }
+    ],
+    "strategies": [],
+    "type": "flow"
+  },
+  "registration": {
+    "passed": true,
+    "id": "@course/EVO_STAGE2_f9837a32a8e74493af556e7cb1c04b25"
+  },
+  "final": {
+    "status": "executed",
+    "sql": "SELECT \"Airline\", \"Abbreviation\"\nFROM \"airlines\"\nWHERE \"Country\" = 'USA';",
+    "rows": [
+      [
+        "United Airlines",
+        "UAL"
+      ],
+      [
+        "US Airways",
+        "USAir"
+      ],
+      [
+        "Delta Airlines",
+        "Delta"
+      ],
+      [
+        "Southwest Airlines",
+        "Southwest"
+      ],
+      [
+        "American Airlines",
+        "American"
+      ],
+      [
+        "Northwest Airlines",
+        "Northwest"
+      ],
+      [
+        "Continental Airlines",
+        "Continental"
+      ],
+      [
+        "JetBlue Airways",
+        "JetBlue"
+      ],
+      [
+        "Frontier Airlines",
+        "Frontier"
+      ],
+      [
+        "AirTran Airways",
+        "AirTran"
+      ],
+      [
+        "Allegiant Air",
+        "Allegiant"
+      ],
+      [
+        "Virgin America",
+        "Virgin"
+      ]
+    ],
+    "columns": [
+      "Airline",
+      "Abbreviation"
+    ],
+    "evidence": [
+      {
+        "table": "airlines",
+        "column": "Country",
+        "term": "United States",
+        "status": "miss",
+        "values": [],
+        "candidate_limit_exceeded": false,
+        "candidates": [
+          "USA"
+        ]
+      },
+      {
+        "kind": "query_contract",
+        "contract": {
+          "output": {
+            "table": "airlines",
+            "columns": [
+              "Airline",
+              "Abbreviation"
+            ]
+          },
+          "filter_columns": [
+            {
+              "table": "airlines",
+              "column": "Country",
+              "condition": "United States; exact stored representation unconfirmed"
+            }
+          ],
+          "count_grain": "One airline (airlines.uid).",
+          "joins": [],
+          "distinctness": "No DISTINCT required when selecting one row per airline; names or abbreviations need not be unique.",
+          "sorting": "Not specified.",
+          "uncertainties": [
+            "The observation did not find 'United States' in airlines.Country and suggested 'USA' as a candidate; this does not verify the stored value.",
+            "'Used in the United States' could instead mean airlines operating flights through US airports. That interpretation would require flights and airports joins and a definition of whether source, destination, or both qualify."
+          ]
+        }
+      }
+    ],
+    "review": "The query executed successfully, returns the requested airline names and abbreviations, and uses the evidenced USA value for airlines.Country."
+  },
+  "finished_utc": "2026-12-02T14:40:04.949172+00:00"
+}

@@ -1,0 +1,398 @@
+{
+  "rows": [
+    {
+      "sample_id": "NLQ_value_synonym-00198-post",
+      "inventory_sizes": {
+        "before_seed": 9,
+        "after_seed": 10,
+        "after_without": 11,
+        "after_with": 12
+      },
+      "seed": {
+        "id": "@course/EVO_STAGE1_3b18257d831c485db825bfe54954b5ff",
+        "status": "finished",
+        "registration": {
+          "passed": true,
+          "id": "@course/EVO_STAGE1_3b18257d831c485db825bfe54954b5ff"
+        },
+        "sql": "SELECT Document_ID, Template_ID, Document_Description\nFROM Documents\nWHERE Document_Name = 'Robbin CV';",
+        "skill_refs": [
+          "CD_EVIDENCE",
+          "CD_LOOKUP",
+          "CD_SEMANTICS",
+          "CD_GENERATE_EVIDENCE"
+        ],
+        "record": "records/3b18257d831c485db825bfe54954b5ff.json"
+      },
+      "arms": {
+        "without": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\7d2ad2ef81c54c4b93c5179ad39facc0.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_LOOKUP",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 1,
+          "prediction_rows": 1,
+          "columns": [
+            "Document_ID",
+            "Template_ID",
+            "Document_Description"
+          ],
+          "run_id": "7d2ad2ef81c54c4b93c5179ad39facc0",
+          "registered_id": "@course/EVO_STAGE2_7d2ad2ef81c54c4b93c5179ad39facc0",
+          "sql": "SELECT Document_ID, Template_ID, Document_Description\nFROM Documents\nWHERE Document_Name = 'Robbin CV';",
+          "sqlite_rows": [
+            [
+              76,
+              20,
+              "y"
+            ]
+          ]
+        },
+        "with": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\9cb204a6a57c4396a29c0f180d868579.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_LOOKUP",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 1,
+          "prediction_rows": 1,
+          "columns": [
+            "Document_ID",
+            "Template_ID",
+            "Document_Description"
+          ],
+          "run_id": "9cb204a6a57c4396a29c0f180d868579",
+          "registered_id": "@course/EVO_STAGE2_9cb204a6a57c4396a29c0f180d868579",
+          "sql": "SELECT Document_ID, Template_ID, Document_Description\nFROM Documents\nWHERE Document_Name = 'Robbin CV';",
+          "sqlite_rows": [
+            [
+              76,
+              20,
+              "y"
+            ]
+          ]
+        }
+      },
+      "same_planning_control": true
+    },
+    {
+      "sample_id": "NLQ_value_synonym-00162-post",
+      "inventory_sizes": {
+        "before_seed": 9,
+        "after_seed": 10,
+        "after_with": 11,
+        "after_without": 12
+      },
+      "seed": {
+        "id": "@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4",
+        "status": "finished",
+        "registration": {
+          "passed": true,
+          "id": "@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4"
+        },
+        "sql": "SELECT \"Airline\", \"Abbreviation\"\nFROM \"airlines\"\nWHERE \"Country\" = 'USA';",
+        "skill_refs": [
+          "CD_EVIDENCE",
+          "CD_LOOKUP",
+          "CD_SEMANTICS",
+          "CD_GENERATE_EVIDENCE"
+        ],
+        "record": "records/895da5c540194593b6a136456fc867e4.json"
+      },
+      "arms": {
+        "with": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\f9837a32a8e74493af556e7cb1c04b25.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_LOOKUP",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE",
+            "CD_REVIEW",
+            "CD_FINALIZE"
+          ],
+          "reference_rows": 12,
+          "prediction_rows": 12,
+          "columns": [
+            "Airline",
+            "Abbreviation"
+          ],
+          "run_id": "f9837a32a8e74493af556e7cb1c04b25",
+          "registered_id": "@course/EVO_STAGE2_f9837a32a8e74493af556e7cb1c04b25",
+          "sql": "SELECT \"Airline\", \"Abbreviation\"\nFROM \"airlines\"\nWHERE \"Country\" = 'USA';",
+          "sqlite_rows": [
+            [
+              "United Airlines",
+              "UAL"
+            ],
+            [
+              "US Airways",
+              "USAir"
+            ],
+            [
+              "Delta Airlines",
+              "Delta"
+            ],
+            [
+              "Southwest Airlines",
+              "Southwest"
+            ],
+            [
+              "American Airlines",
+              "American"
+            ],
+            [
+              "Northwest Airlines",
+              "Northwest"
+            ],
+            [
+              "Continental Airlines",
+              "Continental"
+            ],
+            [
+              "JetBlue Airways",
+              "JetBlue"
+            ],
+            [
+              "Frontier Airlines",
+              "Frontier"
+            ],
+            [
+              "AirTran Airways",
+              "AirTran"
+            ],
+            [
+              "Allegiant Air",
+              "Allegiant"
+            ],
+            [
+              "Virgin America",
+              "Virgin"
+            ]
+          ]
+        },
+        "without": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\c6c5b1e9ee3f4e9681b31927d3db9a74.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_LOOKUP",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 12,
+          "prediction_rows": 12,
+          "columns": [
+            "Airline",
+            "Abbreviation"
+          ],
+          "run_id": "c6c5b1e9ee3f4e9681b31927d3db9a74",
+          "registered_id": "@course/EVO_STAGE2_c6c5b1e9ee3f4e9681b31927d3db9a74",
+          "sql": "SELECT \"Airline\", \"Abbreviation\"\nFROM \"airlines\"\nWHERE \"Country\" = 'USA';",
+          "sqlite_rows": [
+            [
+              "United Airlines",
+              "UAL"
+            ],
+            [
+              "US Airways",
+              "USAir"
+            ],
+            [
+              "Delta Airlines",
+              "Delta"
+            ],
+            [
+              "Southwest Airlines",
+              "Southwest"
+            ],
+            [
+              "American Airlines",
+              "American"
+            ],
+            [
+              "Northwest Airlines",
+              "Northwest"
+            ],
+            [
+              "Continental Airlines",
+              "Continental"
+            ],
+            [
+              "JetBlue Airways",
+              "JetBlue"
+            ],
+            [
+              "Frontier Airlines",
+              "Frontier"
+            ],
+            [
+              "AirTran Airways",
+              "AirTran"
+            ],
+            [
+              "Allegiant Air",
+              "Allegiant"
+            ],
+            [
+              "Virgin America",
+              "Virgin"
+            ]
+          ]
+        }
+      },
+      "same_planning_control": true
+    },
+    {
+      "sample_id": "NLQ_column_carrier-00499-post",
+      "inventory_sizes": {
+        "before_seed": 9,
+        "after_seed": 10,
+        "after_without": 11,
+        "after_with": 12
+      },
+      "seed": {
+        "id": "@course/EVO_STAGE1_9cf328f74be947aca1d9cca9f38b87ae",
+        "status": "finished",
+        "registration": {
+          "passed": true,
+          "id": "@course/EVO_STAGE1_9cf328f74be947aca1d9cca9f38b87ae"
+        },
+        "sql": "SELECT \"ID\", \"name\"\nFROM \"Highschooler\"\nWHERE \"grade\" = 10;",
+        "skill_refs": [
+          "CD_EVIDENCE",
+          "CD_SAMPLE",
+          "CD_SEMANTICS",
+          "CD_GENERATE_EVIDENCE"
+        ],
+        "record": "records/9cf328f74be947aca1d9cca9f38b87ae.json"
+      },
+      "arms": {
+        "without": {
+          "correct": false,
+          "status": "mismatch",
+          "registered": true,
+          "finished": true,
+          "record": "records\\38dd2f9ac24e481e80b82679e9871017.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SAMPLE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 4,
+          "prediction_rows": 4,
+          "columns": [
+            "ID",
+            "name"
+          ],
+          "run_id": "38dd2f9ac24e481e80b82679e9871017",
+          "registered_id": "@course/EVO_STAGE2_38dd2f9ac24e481e80b82679e9871017",
+          "sql": "SELECT \"ID\", \"name\"\nFROM \"Highschooler\"\nWHERE \"grade\" = 10;",
+          "sqlite_rows": [
+            [
+              1101,
+              "Haley"
+            ],
+            [
+              1782,
+              "Andrew"
+            ],
+            [
+              1468,
+              "Kris"
+            ],
+            [
+              1641,
+              "Brittany"
+            ]
+          ]
+        },
+        "with": {
+          "correct": false,
+          "status": "mismatch",
+          "registered": true,
+          "finished": true,
+          "record": "records\\ac701b7efddb43d79222913d277b3f44.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SAMPLE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE",
+            "CD_REVIEW",
+            "CD_FINALIZE"
+          ],
+          "reference_rows": 4,
+          "prediction_rows": 4,
+          "columns": [
+            "ID",
+            "name"
+          ],
+          "run_id": "ac701b7efddb43d79222913d277b3f44",
+          "registered_id": "@course/EVO_STAGE2_ac701b7efddb43d79222913d277b3f44",
+          "sql": "SELECT \"ID\", \"name\" FROM \"Highschooler\" WHERE \"grade\" = 10;",
+          "sqlite_rows": [
+            [
+              1101,
+              "Haley"
+            ],
+            [
+              1782,
+              "Andrew"
+            ],
+            [
+              1468,
+              "Kris"
+            ],
+            [
+              1641,
+              "Brittany"
+            ]
+          ]
+        }
+      },
+      "same_planning_control": true
+    }
+  ],
+  "model_responses": {
+    "gpt-6-sol": 29
+  },
+  "fingerprints": {
+    "unavailable": 29
+  },
+  "ex": {
+    "without": {
+      "passed": 2,
+      "n": 3
+    },
+    "with": {
+      "passed": 2,
+      "n": 3
+    }
+  }
+}

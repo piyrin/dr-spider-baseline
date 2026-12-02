@@ -1,0 +1,997 @@
+{
+  "sample_id": "NLQ_column_carrier-00499-post",
+  "arms": {
+    "without": {
+      "request": {
+        "flowId": "@course/DR_SPIDER_DYNAMIC",
+        "params": {
+          "structure": "{\"action\": \"evo_extend\", \"sample_id\": \"NLQ_column_carrier-00499-post\", \"seed_id\": \"@course/EVO_STAGE1_9cf328f74be947aca1d9cca9f38b87ae\", \"structure\": null}"
+        }
+      },
+      "http": 200,
+      "service_status": 200,
+      "result": {
+        "status": "finished",
+        "run_id": "38dd2f9ac24e481e80b82679e9871017",
+        "sample_id": "NLQ_column_carrier-00499-post",
+        "result": {
+          "status": "executed",
+          "sql": "SELECT \"ID\", \"name\"\nFROM \"Highschooler\"\nWHERE \"grade\" = 10;",
+          "columns": [
+            "ID",
+            "name"
+          ],
+          "rows": [
+            [
+              1101,
+              "Haley"
+            ],
+            [
+              1782,
+              "Andrew"
+            ],
+            [
+              1468,
+              "Kris"
+            ],
+            [
+              1641,
+              "Brittany"
+            ]
+          ]
+        },
+        "registration": {
+          "passed": true,
+          "id": "@course/EVO_STAGE2_38dd2f9ac24e481e80b82679e9871017"
+        },
+        "skill_sequence": [
+          "CD_EVIDENCE",
+          "CD_SAMPLE",
+          "CD_SEMANTICS",
+          "CD_GENERATE_EVIDENCE",
+          "CD_EXECUTE"
+        ]
+      }
+    },
+    "with": {
+      "request": {
+        "flowId": "@course/DR_SPIDER_DYNAMIC",
+        "params": {
+          "structure": "{\"action\": \"evo_extend\", \"sample_id\": \"NLQ_column_carrier-00499-post\", \"seed_id\": \"@course/EVO_STAGE1_9cf328f74be947aca1d9cca9f38b87ae\", \"structure\": {\"version\": 1, \"id\": \"case1\", \"elements\": [{\"id\": \"match\", \"kind\": \"projection_match_v2\"}, {\"id\": \"normalize\", \"kind\": \"projection_normalize\"}, {\"id\": \"recheck\", \"kind\": \"projection_recheck\"}, {\"id\": \"constraint\", \"kind\": \"projection_constraint\"}, {\"id\": \"generate\", \"kind\": \"projection_generate\"}, {\"id\": \"execute\", \"kind\": \"execute\"}], \"links\": [{\"fromElementId\": \"match\", \"toElementId\": \"normalize\"}, {\"fromElementId\": \"normalize\", \"toElementId\": \"recheck\"}, {\"fromElementId\": \"match\", \"toElementId\": \"constraint\"}, {\"fromElementId\": \"recheck\", \"toElementId\": \"constraint\"}, {\"fromElementId\": \"constraint\", \"toElementId\": \"generate\"}, {\"fromElementId\": \"generate\", \"toElementId\": \"execute\"}], \"planning_note\": \"Use a schema-grounded output contract to separate requested person fields from filter-only fields.\"}}"
+        }
+      },
+      "http": 200,
+      "service_status": 200,
+      "result": {
+        "status": "finished",
+        "run_id": "ac701b7efddb43d79222913d277b3f44",
+        "sample_id": "NLQ_column_carrier-00499-post",
+        "result": {
+          "status": "executed",
+          "sql": "SELECT \"ID\", \"name\" FROM \"Highschooler\" WHERE \"grade\" = 10;",
+          "columns": [
+            "ID",
+            "name"
+          ],
+          "rows": [
+            [
+              1101,
+              "Haley"
+            ],
+            [
+              1782,
+              "Andrew"
+            ],
+            [
+              1468,
+              "Kris"
+            ],
+            [
+              1641,
+              "Brittany"
+            ]
+          ]
+        },
+        "registration": {
+          "passed": true,
+          "id": "@course/EVO_STAGE2_ac701b7efddb43d79222913d277b3f44"
+        },
+        "skill_sequence": [
+          "CD_EVIDENCE",
+          "CD_SAMPLE",
+          "CD_SEMANTICS",
+          "CD_GENERATE_EVIDENCE",
+          "CD_EXECUTE",
+          "CD_REVIEW",
+          "CD_FINALIZE"
+        ]
+      }
+    }
+  },
+  "snapshots": {
+    "before_seed": {
+      "request": {
+        "flowId": "@course/FLOW_RETRIEVE",
+        "params": {}
+      },
+      "http": 200,
+      "service_status": 200,
+      "result": {
+        "skills": [
+          {
+            "kind": "atomic",
+            "description": "Start an empty evidence list.",
+            "id": "@course/SKILL_EVIDENCE",
+            "params": [],
+            "results": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Execute the draft in read-only SQLite.",
+            "id": "@course/SKILL_EXECUTE",
+            "params": [
+              {
+                "notnull": true,
+                "name": "sql",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "result",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Keep the original or execute one reviewed correction.",
+            "id": "@course/SKILL_FINALIZE",
+            "params": [
+              {
+                "notnull": true,
+                "name": "decision",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "result",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Generate read-only SQLite SQL.",
+            "id": "@course/SKILL_GENERATE",
+            "params": [],
+            "results": [
+              {
+                "notnull": true,
+                "name": "sql",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Generate read-only SQLite SQL from evidence.",
+            "id": "@course/SKILL_GENERATE_EVIDENCE",
+            "params": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "sql",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Look up a verbatim question term in a schema column.",
+            "id": "@course/SKILL_LOOKUP",
+            "params": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              },
+              {
+                "notnull": false,
+                "name": "table",
+                "type": "String"
+              },
+              {
+                "notnull": false,
+                "name": "column",
+                "type": "String"
+              },
+              {
+                "notnull": false,
+                "name": "term",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Review the draft and its observed execution.",
+            "id": "@course/SKILL_REVIEW",
+            "params": [
+              {
+                "notnull": true,
+                "name": "result",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "decision",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Sample common values and types in a schema column.",
+            "id": "@course/SKILL_SAMPLE",
+            "params": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              },
+              {
+                "notnull": false,
+                "name": "table",
+                "type": "String"
+              },
+              {
+                "notnull": false,
+                "name": "column",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Infer requested output, aggregation, joins and sorting.",
+            "id": "@course/SKILL_SEMANTICS",
+            "params": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "after_seed": {
+      "request": {
+        "flowId": "@course/FLOW_RETRIEVE",
+        "params": {}
+      },
+      "http": 200,
+      "service_status": 200,
+      "result": {
+        "skills": [
+          {
+            "kind": "composite",
+            "id": "@course/EVO_STAGE1_9cf328f74be947aca1d9cca9f38b87ae",
+            "params": [],
+            "results": [
+              {
+                "notnull": true,
+                "name": "sql",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Start an empty evidence list.",
+            "id": "@course/SKILL_EVIDENCE",
+            "params": [],
+            "results": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Execute the draft in read-only SQLite.",
+            "id": "@course/SKILL_EXECUTE",
+            "params": [
+              {
+                "notnull": true,
+                "name": "sql",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "result",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Keep the original or execute one reviewed correction.",
+            "id": "@course/SKILL_FINALIZE",
+            "params": [
+              {
+                "notnull": true,
+                "name": "decision",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "result",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Generate read-only SQLite SQL.",
+            "id": "@course/SKILL_GENERATE",
+            "params": [],
+            "results": [
+              {
+                "notnull": true,
+                "name": "sql",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Generate read-only SQLite SQL from evidence.",
+            "id": "@course/SKILL_GENERATE_EVIDENCE",
+            "params": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "sql",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Look up a verbatim question term in a schema column.",
+            "id": "@course/SKILL_LOOKUP",
+            "params": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              },
+              {
+                "notnull": false,
+                "name": "table",
+                "type": "String"
+              },
+              {
+                "notnull": false,
+                "name": "column",
+                "type": "String"
+              },
+              {
+                "notnull": false,
+                "name": "term",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Review the draft and its observed execution.",
+            "id": "@course/SKILL_REVIEW",
+            "params": [
+              {
+                "notnull": true,
+                "name": "result",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "decision",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Sample common values and types in a schema column.",
+            "id": "@course/SKILL_SAMPLE",
+            "params": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              },
+              {
+                "notnull": false,
+                "name": "table",
+                "type": "String"
+              },
+              {
+                "notnull": false,
+                "name": "column",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Infer requested output, aggregation, joins and sorting.",
+            "id": "@course/SKILL_SEMANTICS",
+            "params": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "after_without": {
+      "request": {
+        "flowId": "@course/FLOW_RETRIEVE",
+        "params": {}
+      },
+      "http": 200,
+      "service_status": 200,
+      "result": {
+        "skills": [
+          {
+            "kind": "composite",
+            "id": "@course/EVO_STAGE1_9cf328f74be947aca1d9cca9f38b87ae",
+            "params": [],
+            "results": [
+              {
+                "notnull": true,
+                "name": "sql",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "composite",
+            "id": "@course/EVO_STAGE2_38dd2f9ac24e481e80b82679e9871017",
+            "params": [],
+            "results": [
+              {
+                "notnull": true,
+                "name": "result",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Start an empty evidence list.",
+            "id": "@course/SKILL_EVIDENCE",
+            "params": [],
+            "results": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Execute the draft in read-only SQLite.",
+            "id": "@course/SKILL_EXECUTE",
+            "params": [
+              {
+                "notnull": true,
+                "name": "sql",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "result",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Keep the original or execute one reviewed correction.",
+            "id": "@course/SKILL_FINALIZE",
+            "params": [
+              {
+                "notnull": true,
+                "name": "decision",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "result",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Generate read-only SQLite SQL.",
+            "id": "@course/SKILL_GENERATE",
+            "params": [],
+            "results": [
+              {
+                "notnull": true,
+                "name": "sql",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Generate read-only SQLite SQL from evidence.",
+            "id": "@course/SKILL_GENERATE_EVIDENCE",
+            "params": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "sql",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Look up a verbatim question term in a schema column.",
+            "id": "@course/SKILL_LOOKUP",
+            "params": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              },
+              {
+                "notnull": false,
+                "name": "table",
+                "type": "String"
+              },
+              {
+                "notnull": false,
+                "name": "column",
+                "type": "String"
+              },
+              {
+                "notnull": false,
+                "name": "term",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Review the draft and its observed execution.",
+            "id": "@course/SKILL_REVIEW",
+            "params": [
+              {
+                "notnull": true,
+                "name": "result",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "decision",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Sample common values and types in a schema column.",
+            "id": "@course/SKILL_SAMPLE",
+            "params": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              },
+              {
+                "notnull": false,
+                "name": "table",
+                "type": "String"
+              },
+              {
+                "notnull": false,
+                "name": "column",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Infer requested output, aggregation, joins and sorting.",
+            "id": "@course/SKILL_SEMANTICS",
+            "params": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "after_with": {
+      "request": {
+        "flowId": "@course/FLOW_RETRIEVE",
+        "params": {}
+      },
+      "http": 200,
+      "service_status": 200,
+      "result": {
+        "skills": [
+          {
+            "kind": "composite",
+            "id": "@course/EVO_STAGE1_9cf328f74be947aca1d9cca9f38b87ae",
+            "params": [],
+            "results": [
+              {
+                "notnull": true,
+                "name": "sql",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "composite",
+            "id": "@course/EVO_STAGE2_38dd2f9ac24e481e80b82679e9871017",
+            "params": [],
+            "results": [
+              {
+                "notnull": true,
+                "name": "result",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "composite",
+            "id": "@course/EVO_STAGE2_ac701b7efddb43d79222913d277b3f44",
+            "params": [],
+            "results": [
+              {
+                "notnull": true,
+                "name": "result",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Start an empty evidence list.",
+            "id": "@course/SKILL_EVIDENCE",
+            "params": [],
+            "results": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Execute the draft in read-only SQLite.",
+            "id": "@course/SKILL_EXECUTE",
+            "params": [
+              {
+                "notnull": true,
+                "name": "sql",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "result",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Keep the original or execute one reviewed correction.",
+            "id": "@course/SKILL_FINALIZE",
+            "params": [
+              {
+                "notnull": true,
+                "name": "decision",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "result",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Generate read-only SQLite SQL.",
+            "id": "@course/SKILL_GENERATE",
+            "params": [],
+            "results": [
+              {
+                "notnull": true,
+                "name": "sql",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Generate read-only SQLite SQL from evidence.",
+            "id": "@course/SKILL_GENERATE_EVIDENCE",
+            "params": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "sql",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Look up a verbatim question term in a schema column.",
+            "id": "@course/SKILL_LOOKUP",
+            "params": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              },
+              {
+                "notnull": false,
+                "name": "table",
+                "type": "String"
+              },
+              {
+                "notnull": false,
+                "name": "column",
+                "type": "String"
+              },
+              {
+                "notnull": false,
+                "name": "term",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Review the draft and its observed execution.",
+            "id": "@course/SKILL_REVIEW",
+            "params": [
+              {
+                "notnull": true,
+                "name": "result",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "decision",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Sample common values and types in a schema column.",
+            "id": "@course/SKILL_SAMPLE",
+            "params": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              },
+              {
+                "notnull": false,
+                "name": "table",
+                "type": "String"
+              },
+              {
+                "notnull": false,
+                "name": "column",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ]
+          },
+          {
+            "kind": "atomic",
+            "description": "Infer requested output, aggregation, joins and sorting.",
+            "id": "@course/SKILL_SEMANTICS",
+            "params": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ],
+            "results": [
+              {
+                "notnull": true,
+                "name": "evidence",
+                "type": "String"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "seed": {
+    "request": {
+      "flowId": "@course/DR_SPIDER_DYNAMIC",
+      "params": {
+        "structure": "{\"action\": \"evo_seed\", \"sample_id\": \"NLQ_column_carrier-00499-post\", \"structure\": {\"version\": 1, \"id\": \"case1\", \"elements\": [{\"id\": \"match\", \"kind\": \"projection_match_v2\"}, {\"id\": \"normalize\", \"kind\": \"projection_normalize\"}, {\"id\": \"recheck\", \"kind\": \"projection_recheck\"}, {\"id\": \"constraint\", \"kind\": \"projection_constraint\"}, {\"id\": \"generate\", \"kind\": \"projection_generate\"}, {\"id\": \"execute\", \"kind\": \"execute\"}], \"links\": [{\"fromElementId\": \"match\", \"toElementId\": \"normalize\"}, {\"fromElementId\": \"normalize\", \"toElementId\": \"recheck\"}, {\"fromElementId\": \"match\", \"toElementId\": \"constraint\"}, {\"fromElementId\": \"recheck\", \"toElementId\": \"constraint\"}, {\"fromElementId\": \"constraint\", \"toElementId\": \"generate\"}, {\"fromElementId\": \"generate\", \"toElementId\": \"execute\"}], \"planning_note\": \"Use a schema-grounded output contract to separate requested person fields from filter-only fields.\"}}"
+      }
+    },
+    "http": 200,
+    "service_status": 200,
+    "result": {
+      "status": "finished",
+      "run_id": "9cf328f74be947aca1d9cca9f38b87ae",
+      "sample_id": "NLQ_column_carrier-00499-post",
+      "result": {
+        "sql": "SELECT \"ID\", \"name\"\nFROM \"Highschooler\"\nWHERE \"grade\" = 10;"
+      },
+      "registration": {
+        "passed": true,
+        "id": "@course/EVO_STAGE1_9cf328f74be947aca1d9cca9f38b87ae"
+      },
+      "skill_sequence": [
+        "CD_EVIDENCE",
+        "CD_SAMPLE",
+        "CD_SEMANTICS",
+        "CD_GENERATE_EVIDENCE"
+      ]
+    }
+  }
+}

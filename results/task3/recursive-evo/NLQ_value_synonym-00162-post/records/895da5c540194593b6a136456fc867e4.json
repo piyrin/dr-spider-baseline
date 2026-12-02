@@ -1,0 +1,755 @@
+{
+  "started_utc": "2026-12-02T14:39:11.598492+00:00",
+  "calls": [
+    {
+      "stage": "planner",
+      "request": {
+        "model": "gpt-6-sol",
+        "stream": false,
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Generate one recursive course FlowEngine JSON object. Copy context id/name exactly.\nUse type flow, params [], and a single result port matching context terminal (String, notnull true).\nConnect start, all nodes and end as one unconditional serial chain using condition \"true\".\nEach node has id, type \"flow\", reference equal to a listed Skill id, params and results.\nUse the registered example for JSON shape only. Copy every selected Skill's ports in order, without scope.\nMatch each predecessor's output to the next input by name, type and nullability. Table, column and term\nports use notnull false with a String defaultValue. Use real schema identifiers and copy term verbatim\nfrom the question. Never include raw SQL or expected database values in the plan.\nFor terminal sql: begin with SKILL_EVIDENCE, append at least one of SKILL_SAMPLE, SKILL_LOOKUP,\nSKILL_SEMANTICS, then end with SKILL_GENERATE_EVIDENCE. Do not execute the SQL in this stage.\nFor terminal result: start by calling seed_id with no params and a sql result, then call SKILL_EXECUTE.\nIf useful for the question or human structure, append both SKILL_REVIEW and SKILL_FINALIZE.\nHuman structure may guide the choice of evidence or optional review. Output only the JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"id\":\"@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4\",\"name\":\"DR_SPIDER_PLAN\",\"terminal\":\"sql\",\"question\":\"Show the list of the airlines and their abbreviations used in the United States.\",\"schema\":\"CREATE TABLE \\\"airlines\\\" (\\\"uid\\\" INTEGER PRIMARY KEY,\\\"Airline\\\" TEXT,\\\"Abbreviation\\\" TEXT,\\\"Country\\\" TEXT)\\nCREATE TABLE \\\"airports\\\" (\\\"City\\\" TEXT,\\\"AirportCode\\\" TEXT PRIMARY KEY,\\\"AirportName\\\" TEXT,\\\"Country\\\" TEXT,\\\"CountryAbbrev\\\" TEXT)\\nCREATE TABLE \\\"flights\\\" (\\\"Airline\\\" INTEGER,\\\"FlightNo\\\" INTEGER,\\\"SourceAirport\\\" TEXT,\\\"DestAirport\\\" TEXT,PRIMARY KEY (\\\"Airline\\\", \\\"FlightNo\\\"),FOREIGN KEY (\\\"SourceAirport\\\") REFERENCES \\\"airports\\\" (\\\"AirportCode\\\"),FOREIGN KEY (\\\"DestAirport\\\") REFERENCES \\\"airports\\\" (\\\"AirportCode\\\"))\"}\nRegistered example\n{\"id\": \"@course/DR_SPIDER_EXAMPLE\", \"models\": [], \"name\": \"DR_SPIDER_EXAMPLE\", \"nodes\": [{\"id\": \"generate\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}, {\"id\": \"execute\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}], \"params\": [], \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"routes\": [{\"condition\": \"true\", \"source\": \"start\", \"target\": \"generate\"}, {\"condition\": \"true\", \"source\": \"generate\", \"target\": \"execute\"}, {\"condition\": \"true\", \"source\": \"execute\", \"target\": \"end\"}], \"strategies\": [], \"type\": \"flow\"}\nSkill catalog\n[{\"description\": \"Start an empty evidence list.\", \"id\": \"@course/SKILL_EVIDENCE\", \"kind\": \"atomic\", \"params\": [], \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Execute the draft in read-only SQLite.\", \"id\": \"@course/SKILL_EXECUTE\", \"kind\": \"atomic\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Keep the original or execute one reviewed correction.\", \"id\": \"@course/SKILL_FINALIZE\", \"kind\": \"atomic\", \"params\": [{\"name\": \"decision\", \"notnull\": true, \"type\": \"String\"}], \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate read-only SQLite SQL.\", \"id\": \"@course/SKILL_GENERATE\", \"kind\": \"atomic\", \"params\": [], \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate read-only SQLite SQL from evidence.\", \"id\": \"@course/SKILL_GENERATE_EVIDENCE\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}], \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Look up a verbatim question term in a schema column.\", \"id\": \"@course/SKILL_LOOKUP\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"type\": \"String\"}, {\"name\": \"term\", \"notnull\": false, \"type\": \"String\"}], \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Review the draft and its observed execution.\", \"id\": \"@course/SKILL_REVIEW\", \"kind\": \"atomic\", \"params\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"results\": [{\"name\": \"decision\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Sample common values and types in a schema column.\", \"id\": \"@course/SKILL_SAMPLE\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"type\": \"String\"}], \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Infer requested output, aggregation, joins and sorting.\", \"id\": \"@course/SKILL_SEMANTICS\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}], \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}]\nHuman workflow structure\n{\"dependencies\": [{\"source\": \"extract\", \"target\": \"exact\"}, {\"source\": \"exact\", \"target\": \"match\"}, {\"source\": \"exact\", \"target\": \"verify\"}, {\"source\": \"match\", \"target\": \"verify\"}, {\"source\": \"verify\", \"target\": \"generate\"}, {\"source\": \"generate\", \"target\": \"execute\"}], \"nodes\": [{\"id\": \"extract\", \"kind\": \"synonym_extract\"}, {\"id\": \"exact\", \"kind\": \"synonym_exact\"}, {\"id\": \"match\", \"kind\": \"synonym_match\"}, {\"id\": \"verify\", \"kind\": \"synonym_verify\"}, {\"id\": \"generate\", \"kind\": \"synonym_generate\"}, {\"id\": \"execute\", \"kind\": \"execute\"}], \"planning_note\": \"Look up the original term in its actual filter column and use verified same-column evidence.\", \"source_id\": \"case3\"}"
+          }
+        ]
+      },
+      "elapsed_s": 9.122,
+      "response": {
+        "id": "resp_058827055c0c2350016b102dab610887d18c585bf7f6039707",
+        "object": "chat.completion",
+        "created": 1796222386,
+        "model": "gpt-6-sol",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"id\":\"@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4\",\"models\":[],\"name\":\"DR_SPIDER_PLAN\",\"nodes\":[{\"id\":\"evidence\",\"type\":\"flow\",\"reference\":\"@course/SKILL_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"notnull\":true,\"type\":\"String\"}]},{\"id\":\"lookup\",\"type\":\"flow\",\"reference\":\"@course/SKILL_LOOKUP\",\"params\":[{\"name\":\"evidence\",\"notnull\":true,\"type\":\"String\"},{\"name\":\"table\",\"notnull\":false,\"type\":\"String\",\"defaultValue\":\"airlines\"},{\"name\":\"column\",\"notnull\":false,\"type\":\"String\",\"defaultValue\":\"Country\"},{\"name\":\"term\",\"notnull\":false,\"type\":\"String\",\"defaultValue\":\"United States\"}],\"results\":[{\"name\":\"evidence\",\"notnull\":true,\"type\":\"String\"}]},{\"id\":\"semantics\",\"type\":\"flow\",\"reference\":\"@course/SKILL_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"notnull\":true,\"type\":\"String\"}],\"results\":[{\"name\":\"evidence\",\"notnull\":true,\"type\":\"String\"}]},{\"id\":\"generate\",\"type\":\"flow\",\"reference\":\"@course/SKILL_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"notnull\":true,\"type\":\"String\"}],\"results\":[{\"name\":\"sql\",\"notnull\":true,\"type\":\"String\"}]}],\"params\":[],\"results\":[{\"name\":\"sql\",\"notnull\":true,\"type\":\"String\"}],\"routes\":[{\"condition\":\"true\",\"source\":\"start\",\"target\":\"evidence\"},{\"condition\":\"true\",\"source\":\"evidence\",\"target\":\"lookup\"},{\"condition\":\"true\",\"source\":\"lookup\",\"target\":\"semantics\"},{\"condition\":\"true\",\"source\":\"semantics\",\"target\":\"generate\"},{\"condition\":\"true\",\"source\":\"generate\",\"target\":\"end\"}],\"strategies\":[],\"type\":\"flow\"}",
+              "reasoning_content": "**Building airline lookup evidence**"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 8786,
+          "completion_tokens": 540,
+          "total_tokens": 9326,
+          "completion_tokens_details": {
+            "reasoning_tokens": 135
+          }
+        },
+        "service_tier": "auto"
+      }
+    },
+    {
+      "stage": "semantics",
+      "request": {
+        "model": "gpt-6-sol",
+        "stream": false,
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Infer the query contract from the question and schema. Return JSON with output, count_grain, joins, distinctness, sorting and uncertainties. Distinguish output columns from filter columns and do not invent stored values or SQL. Treat earlier evidence as observations."
+          },
+          {
+            "role": "user",
+            "content": "{\"query\":{\"question\":\"Show the list of the airlines and their abbreviations used in the United States.\",\"schema\":\"CREATE TABLE \\\"airlines\\\" (\\\"uid\\\" INTEGER PRIMARY KEY,\\\"Airline\\\" TEXT,\\\"Abbreviation\\\" TEXT,\\\"Country\\\" TEXT)\\nCREATE TABLE \\\"airports\\\" (\\\"City\\\" TEXT,\\\"AirportCode\\\" TEXT PRIMARY KEY,\\\"AirportName\\\" TEXT,\\\"Country\\\" TEXT,\\\"CountryAbbrev\\\" TEXT)\\nCREATE TABLE \\\"flights\\\" (\\\"Airline\\\" INTEGER,\\\"FlightNo\\\" INTEGER,\\\"SourceAirport\\\" TEXT,\\\"DestAirport\\\" TEXT,PRIMARY KEY (\\\"Airline\\\", \\\"FlightNo\\\"),FOREIGN KEY (\\\"SourceAirport\\\") REFERENCES \\\"airports\\\" (\\\"AirportCode\\\"),FOREIGN KEY (\\\"DestAirport\\\") REFERENCES \\\"airports\\\" (\\\"AirportCode\\\"))\"},\"evidence\":[{\"table\":\"airlines\",\"column\":\"Country\",\"term\":\"United States\",\"status\":\"miss\",\"values\":[],\"candidate_limit_exceeded\":false,\"candidates\":[\"USA\"]}]}"
+          }
+        ]
+      },
+      "elapsed_s": 8.672,
+      "response": {
+        "id": "resp_0b9343968a78e5c7016b102db3df3087d294cf91efdc77e178",
+        "object": "chat.completion",
+        "created": 1796222393,
+        "model": "gpt-6-sol",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"output\":{\"columns\":[\"airlines.Airline\",\"airlines.Abbreviation\"],\"filter_columns\":[\"airlines.Country\"]},\"count_grain\":\"One row per airline (airlines.uid); no aggregate count requested.\",\"joins\":\"None for the airline-country interpretation.\",\"distinctness\":\"No DISTINCT required at the airline row grain; identical displayed name/abbreviation pairs could occur across different uids.\",\"sorting\":\"No order specified.\",\"uncertainties\":[\"'Used in the United States' could mean airlines whose Country is the United States, or airlines with flights involving a United States airport. The latter requires flights and airports joins and a definition of whether source, destination, or either qualifies.\",\"Earlier evidence observed no exact 'United States' match in airlines.Country and suggested 'USA' as a candidate. Confirm the stored country value before choosing a filter; do not treat the candidate as verified.\"]}"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 7349,
+          "completion_tokens": 435,
+          "total_tokens": 7784,
+          "completion_tokens_details": {
+            "reasoning_tokens": 258
+          }
+        },
+        "service_tier": "auto"
+      }
+    },
+    {
+      "stage": "generate",
+      "request": {
+        "model": "gpt-6-sol",
+        "stream": false,
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Generate exactly one read-only SQLite SELECT or WITH query. Return SQL only. Respect the requested output columns, result grain, distinctness and sort order. Treat evidence as observations. Use matching values only when their meaning fits; an empty result can be valid."
+          },
+          {
+            "role": "user",
+            "content": "{\"query\":{\"question\":\"Show the list of the airlines and their abbreviations used in the United States.\",\"schema\":\"CREATE TABLE \\\"airlines\\\" (\\\"uid\\\" INTEGER PRIMARY KEY,\\\"Airline\\\" TEXT,\\\"Abbreviation\\\" TEXT,\\\"Country\\\" TEXT)\\nCREATE TABLE \\\"airports\\\" (\\\"City\\\" TEXT,\\\"AirportCode\\\" TEXT PRIMARY KEY,\\\"AirportName\\\" TEXT,\\\"Country\\\" TEXT,\\\"CountryAbbrev\\\" TEXT)\\nCREATE TABLE \\\"flights\\\" (\\\"Airline\\\" INTEGER,\\\"FlightNo\\\" INTEGER,\\\"SourceAirport\\\" TEXT,\\\"DestAirport\\\" TEXT,PRIMARY KEY (\\\"Airline\\\", \\\"FlightNo\\\"),FOREIGN KEY (\\\"SourceAirport\\\") REFERENCES \\\"airports\\\" (\\\"AirportCode\\\"),FOREIGN KEY (\\\"DestAirport\\\") REFERENCES \\\"airports\\\" (\\\"AirportCode\\\"))\"},\"evidence\":[{\"table\":\"airlines\",\"column\":\"Country\",\"term\":\"United States\",\"status\":\"miss\",\"values\":[],\"candidate_limit_exceeded\":false,\"candidates\":[\"USA\"]},{\"kind\":\"query_contract\",\"contract\":{\"output\":{\"columns\":[\"airlines.Airline\",\"airlines.Abbreviation\"],\"filter_columns\":[\"airlines.Country\"]},\"count_grain\":\"One row per airline (airlines.uid); no aggregate count requested.\",\"joins\":\"None for the airline-country interpretation.\",\"distinctness\":\"No DISTINCT required at the airline row grain; identical displayed name/abbreviation pairs could occur across different uids.\",\"sorting\":\"No order specified.\",\"uncertainties\":[\"'Used in the United States' could mean airlines whose Country is the United States, or airlines with flights involving a United States airport. The latter requires flights and airports joins and a definition of whether source, destination, or either qualifies.\",\"Earlier evidence observed no exact 'United States' match in airlines.Country and suggested 'USA' as a candidate. Confirm the stored country value before choosing a filter; do not treat the candidate as verified.\"]}}]}"
+          }
+        ]
+      },
+      "elapsed_s": 5.617,
+      "response": {
+        "id": "resp_03e2cc2929d2edb4016b102dbcb52087d2857f68dd72022e1b",
+        "object": "chat.completion",
+        "created": 1796222401,
+        "model": "gpt-6-sol",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "SELECT \"Airline\", \"Abbreviation\"\nFROM \"airlines\"\nWHERE \"Country\" = 'USA';",
+              "reasoning_content": "**Preparing the SQL filter**"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 7632,
+          "completion_tokens": 299,
+          "total_tokens": 7931,
+          "completion_tokens_details": {
+            "reasoning_tokens": 277
+          }
+        },
+        "service_tier": "auto"
+      }
+    }
+  ],
+  "trace": [
+    {
+      "node": "evidence/event",
+      "skill": "CD_EVIDENCE",
+      "inputs": {},
+      "output": [],
+      "elapsed_s": 0.0
+    },
+    {
+      "node": "lookup/event",
+      "skill": "CD_LOOKUP",
+      "inputs": {
+        "evidence": [],
+        "table": "airlines",
+        "column": "Country",
+        "term": "United States"
+      },
+      "output": [
+        {
+          "table": "airlines",
+          "column": "Country",
+          "term": "United States",
+          "status": "miss",
+          "values": [],
+          "candidate_limit_exceeded": false,
+          "candidates": [
+            "USA"
+          ]
+        }
+      ],
+      "elapsed_s": 0.002
+    },
+    {
+      "node": "semantics/event",
+      "skill": "CD_SEMANTICS",
+      "inputs": {
+        "evidence": [
+          {
+            "table": "airlines",
+            "column": "Country",
+            "term": "United States",
+            "status": "miss",
+            "values": [],
+            "candidate_limit_exceeded": false,
+            "candidates": [
+              "USA"
+            ]
+          }
+        ]
+      },
+      "output": [
+        {
+          "table": "airlines",
+          "column": "Country",
+          "term": "United States",
+          "status": "miss",
+          "values": [],
+          "candidate_limit_exceeded": false,
+          "candidates": [
+            "USA"
+          ]
+        },
+        {
+          "kind": "query_contract",
+          "contract": {
+            "output": {
+              "columns": [
+                "airlines.Airline",
+                "airlines.Abbreviation"
+              ],
+              "filter_columns": [
+                "airlines.Country"
+              ]
+            },
+            "count_grain": "One row per airline (airlines.uid); no aggregate count requested.",
+            "joins": "None for the airline-country interpretation.",
+            "distinctness": "No DISTINCT required at the airline row grain; identical displayed name/abbreviation pairs could occur across different uids.",
+            "sorting": "No order specified.",
+            "uncertainties": [
+              "'Used in the United States' could mean airlines whose Country is the United States, or airlines with flights involving a United States airport. The latter requires flights and airports joins and a definition of whether source, destination, or either qualifies.",
+              "Earlier evidence observed no exact 'United States' match in airlines.Country and suggested 'USA' as a candidate. Confirm the stored country value before choosing a filter; do not treat the candidate as verified."
+            ]
+          }
+        }
+      ],
+      "elapsed_s": 8.674
+    },
+    {
+      "node": "generate/event",
+      "skill": "CD_GENERATE_EVIDENCE",
+      "inputs": {
+        "evidence": [
+          {
+            "table": "airlines",
+            "column": "Country",
+            "term": "United States",
+            "status": "miss",
+            "values": [],
+            "candidate_limit_exceeded": false,
+            "candidates": [
+              "USA"
+            ]
+          },
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": {
+                "columns": [
+                  "airlines.Airline",
+                  "airlines.Abbreviation"
+                ],
+                "filter_columns": [
+                  "airlines.Country"
+                ]
+              },
+              "count_grain": "One row per airline (airlines.uid); no aggregate count requested.",
+              "joins": "None for the airline-country interpretation.",
+              "distinctness": "No DISTINCT required at the airline row grain; identical displayed name/abbreviation pairs could occur across different uids.",
+              "sorting": "No order specified.",
+              "uncertainties": [
+                "'Used in the United States' could mean airlines whose Country is the United States, or airlines with flights involving a United States airport. The latter requires flights and airports joins and a definition of whether source, destination, or either qualifies.",
+                "Earlier evidence observed no exact 'United States' match in airlines.Country and suggested 'USA' as a candidate. Confirm the stored country value before choosing a filter; do not treat the candidate as verified."
+              ]
+            }
+          }
+        ]
+      },
+      "output": {
+        "sql": "SELECT \"Airline\", \"Abbreviation\"\nFROM \"airlines\"\nWHERE \"Country\" = 'USA';",
+        "evidence": [
+          {
+            "table": "airlines",
+            "column": "Country",
+            "term": "United States",
+            "status": "miss",
+            "values": [],
+            "candidate_limit_exceeded": false,
+            "candidates": [
+              "USA"
+            ]
+          },
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": {
+                "columns": [
+                  "airlines.Airline",
+                  "airlines.Abbreviation"
+                ],
+                "filter_columns": [
+                  "airlines.Country"
+                ]
+              },
+              "count_grain": "One row per airline (airlines.uid); no aggregate count requested.",
+              "joins": "None for the airline-country interpretation.",
+              "distinctness": "No DISTINCT required at the airline row grain; identical displayed name/abbreviation pairs could occur across different uids.",
+              "sorting": "No order specified.",
+              "uncertainties": [
+                "'Used in the United States' could mean airlines whose Country is the United States, or airlines with flights involving a United States airport. The latter requires flights and airports joins and a definition of whether source, destination, or either qualifies.",
+                "Earlier evidence observed no exact 'United States' match in airlines.Country and suggested 'USA' as a candidate. Confirm the stored country value before choosing a filter; do not treat the candidate as verified."
+              ]
+            }
+          }
+        ]
+      },
+      "elapsed_s": 5.619
+    }
+  ],
+  "stage": "finished",
+  "run_id": "895da5c540194593b6a136456fc867e4",
+  "data": {
+    "question": "Show the list of the airlines and their abbreviations used in the United States.",
+    "original_id": 184,
+    "side": "post",
+    "db_id": "flight_2",
+    "database": "data\\Spider-dev\\databases\\flight_2\\flight_2.sqlite",
+    "sample_id": "NLQ_value_synonym-00162-post",
+    "database_sha256": "8ee4f3ad172de0cb0a1f889171f15d6682f7d7249b0c415e1dbefe9b50da2411",
+    "schema": "CREATE TABLE \"airlines\" (\"uid\" INTEGER PRIMARY KEY,\"Airline\" TEXT,\"Abbreviation\" TEXT,\"Country\" TEXT)\nCREATE TABLE \"airports\" (\"City\" TEXT,\"AirportCode\" TEXT PRIMARY KEY,\"AirportName\" TEXT,\"Country\" TEXT,\"CountryAbbrev\" TEXT)\nCREATE TABLE \"flights\" (\"Airline\" INTEGER,\"FlightNo\" INTEGER,\"SourceAirport\" TEXT,\"DestAirport\" TEXT,PRIMARY KEY (\"Airline\", \"FlightNo\"),FOREIGN KEY (\"SourceAirport\") REFERENCES \"airports\" (\"AirportCode\"),FOREIGN KEY (\"DestAirport\") REFERENCES \"airports\" (\"AirportCode\"))"
+  },
+  "structure": {
+    "source_id": "case3",
+    "nodes": [
+      {
+        "id": "extract",
+        "kind": "synonym_extract"
+      },
+      {
+        "id": "exact",
+        "kind": "synonym_exact"
+      },
+      {
+        "id": "match",
+        "kind": "synonym_match"
+      },
+      {
+        "id": "verify",
+        "kind": "synonym_verify"
+      },
+      {
+        "id": "generate",
+        "kind": "synonym_generate"
+      },
+      {
+        "id": "execute",
+        "kind": "execute"
+      }
+    ],
+    "dependencies": [
+      {
+        "source": "extract",
+        "target": "exact"
+      },
+      {
+        "source": "exact",
+        "target": "match"
+      },
+      {
+        "source": "exact",
+        "target": "verify"
+      },
+      {
+        "source": "match",
+        "target": "verify"
+      },
+      {
+        "source": "verify",
+        "target": "generate"
+      },
+      {
+        "source": "generate",
+        "target": "execute"
+      }
+    ],
+    "planning_note": "Look up the original term in its actual filter column and use verified same-column evidence."
+  },
+  "validation": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "evolution": {
+    "action": "evo_seed",
+    "seed_id": null,
+    "planner_catalog": [
+      {
+        "kind": "atomic",
+        "description": "Start an empty evidence list.",
+        "id": "@course/SKILL_EVIDENCE",
+        "params": [],
+        "results": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Execute the draft in read-only SQLite.",
+        "id": "@course/SKILL_EXECUTE",
+        "params": [
+          {
+            "notnull": true,
+            "name": "sql",
+            "type": "String"
+          }
+        ],
+        "results": [
+          {
+            "notnull": true,
+            "name": "result",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Keep the original or execute one reviewed correction.",
+        "id": "@course/SKILL_FINALIZE",
+        "params": [
+          {
+            "notnull": true,
+            "name": "decision",
+            "type": "String"
+          }
+        ],
+        "results": [
+          {
+            "notnull": true,
+            "name": "result",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Generate read-only SQLite SQL.",
+        "id": "@course/SKILL_GENERATE",
+        "params": [],
+        "results": [
+          {
+            "notnull": true,
+            "name": "sql",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Generate read-only SQLite SQL from evidence.",
+        "id": "@course/SKILL_GENERATE_EVIDENCE",
+        "params": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          }
+        ],
+        "results": [
+          {
+            "notnull": true,
+            "name": "sql",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Look up a verbatim question term in a schema column.",
+        "id": "@course/SKILL_LOOKUP",
+        "params": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          },
+          {
+            "notnull": false,
+            "name": "table",
+            "type": "String"
+          },
+          {
+            "notnull": false,
+            "name": "column",
+            "type": "String"
+          },
+          {
+            "notnull": false,
+            "name": "term",
+            "type": "String"
+          }
+        ],
+        "results": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Review the draft and its observed execution.",
+        "id": "@course/SKILL_REVIEW",
+        "params": [
+          {
+            "notnull": true,
+            "name": "result",
+            "type": "String"
+          }
+        ],
+        "results": [
+          {
+            "notnull": true,
+            "name": "decision",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Sample common values and types in a schema column.",
+        "id": "@course/SKILL_SAMPLE",
+        "params": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          },
+          {
+            "notnull": false,
+            "name": "table",
+            "type": "String"
+          },
+          {
+            "notnull": false,
+            "name": "column",
+            "type": "String"
+          }
+        ],
+        "results": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Infer requested output, aggregation, joins and sorting.",
+        "id": "@course/SKILL_SEMANTICS",
+        "params": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          }
+        ],
+        "results": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          }
+        ]
+      }
+    ]
+  },
+  "flow_raw": "{\"id\":\"@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4\",\"models\":[],\"name\":\"DR_SPIDER_PLAN\",\"nodes\":[{\"id\":\"evidence\",\"type\":\"flow\",\"reference\":\"@course/SKILL_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"notnull\":true,\"type\":\"String\"}]},{\"id\":\"lookup\",\"type\":\"flow\",\"reference\":\"@course/SKILL_LOOKUP\",\"params\":[{\"name\":\"evidence\",\"notnull\":true,\"type\":\"String\"},{\"name\":\"table\",\"notnull\":false,\"type\":\"String\",\"defaultValue\":\"airlines\"},{\"name\":\"column\",\"notnull\":false,\"type\":\"String\",\"defaultValue\":\"Country\"},{\"name\":\"term\",\"notnull\":false,\"type\":\"String\",\"defaultValue\":\"United States\"}],\"results\":[{\"name\":\"evidence\",\"notnull\":true,\"type\":\"String\"}]},{\"id\":\"semantics\",\"type\":\"flow\",\"reference\":\"@course/SKILL_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"notnull\":true,\"type\":\"String\"}],\"results\":[{\"name\":\"evidence\",\"notnull\":true,\"type\":\"String\"}]},{\"id\":\"generate\",\"type\":\"flow\",\"reference\":\"@course/SKILL_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"notnull\":true,\"type\":\"String\"}],\"results\":[{\"name\":\"sql\",\"notnull\":true,\"type\":\"String\"}]}],\"params\":[],\"results\":[{\"name\":\"sql\",\"notnull\":true,\"type\":\"String\"}],\"routes\":[{\"condition\":\"true\",\"source\":\"start\",\"target\":\"evidence\"},{\"condition\":\"true\",\"source\":\"evidence\",\"target\":\"lookup\"},{\"condition\":\"true\",\"source\":\"lookup\",\"target\":\"semantics\"},{\"condition\":\"true\",\"source\":\"semantics\",\"target\":\"generate\"},{\"condition\":\"true\",\"source\":\"generate\",\"target\":\"end\"}],\"strategies\":[],\"type\":\"flow\"}",
+  "registered_flow": {
+    "id": "@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4",
+    "models": [],
+    "name": "DR_SPIDER_PLAN",
+    "nodes": [
+      {
+        "id": "evidence",
+        "type": "flow",
+        "reference": "@course/SKILL_EVIDENCE",
+        "params": [],
+        "results": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4/evidence"
+          }
+        ]
+      },
+      {
+        "id": "lookup",
+        "type": "flow",
+        "reference": "@course/SKILL_LOOKUP",
+        "params": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4/evidence"
+          },
+          {
+            "name": "table",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4/lookup"
+          },
+          {
+            "name": "column",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4/lookup"
+          },
+          {
+            "name": "term",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4/lookup"
+          }
+        ],
+        "results": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4/lookup"
+          }
+        ]
+      },
+      {
+        "id": "semantics",
+        "type": "flow",
+        "reference": "@course/SKILL_SEMANTICS",
+        "params": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4/lookup"
+          }
+        ],
+        "results": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4/semantics"
+          }
+        ]
+      },
+      {
+        "id": "generate",
+        "type": "flow",
+        "reference": "@course/SKILL_GENERATE_EVIDENCE",
+        "params": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4/semantics"
+          }
+        ],
+        "results": [
+          {
+            "name": "sql",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4/generate"
+          }
+        ]
+      }
+    ],
+    "params": [],
+    "results": [
+      {
+        "name": "sql",
+        "type": "String",
+        "notnull": true,
+        "scope": "@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4/generate"
+      }
+    ],
+    "routes": [
+      {
+        "condition": "true",
+        "source": "start",
+        "target": "evidence"
+      },
+      {
+        "condition": "true",
+        "source": "evidence",
+        "target": "lookup"
+      },
+      {
+        "condition": "true",
+        "source": "lookup",
+        "target": "semantics"
+      },
+      {
+        "condition": "true",
+        "source": "semantics",
+        "target": "generate"
+      },
+      {
+        "condition": "true",
+        "source": "generate",
+        "target": "end"
+      }
+    ],
+    "strategies": [],
+    "type": "flow"
+  },
+  "registration": {
+    "passed": true,
+    "id": "@course/EVO_STAGE1_895da5c540194593b6a136456fc867e4"
+  },
+  "final": {
+    "sql": "SELECT \"Airline\", \"Abbreviation\"\nFROM \"airlines\"\nWHERE \"Country\" = 'USA';",
+    "evidence": [
+      {
+        "table": "airlines",
+        "column": "Country",
+        "term": "United States",
+        "status": "miss",
+        "values": [],
+        "candidate_limit_exceeded": false,
+        "candidates": [
+          "USA"
+        ]
+      },
+      {
+        "kind": "query_contract",
+        "contract": {
+          "output": {
+            "columns": [
+              "airlines.Airline",
+              "airlines.Abbreviation"
+            ],
+            "filter_columns": [
+              "airlines.Country"
+            ]
+          },
+          "count_grain": "One row per airline (airlines.uid); no aggregate count requested.",
+          "joins": "None for the airline-country interpretation.",
+          "distinctness": "No DISTINCT required at the airline row grain; identical displayed name/abbreviation pairs could occur across different uids.",
+          "sorting": "No order specified.",
+          "uncertainties": [
+            "'Used in the United States' could mean airlines whose Country is the United States, or airlines with flights involving a United States airport. The latter requires flights and airports joins and a definition of whether source, destination, or either qualifies.",
+            "Earlier evidence observed no exact 'United States' match in airlines.Country and suggested 'USA' as a candidate. Confirm the stored country value before choosing a filter; do not treat the candidate as verified."
+          ]
+        }
+      }
+    ]
+  },
+  "finished_utc": "2026-12-02T14:39:35.361933+00:00"
+}

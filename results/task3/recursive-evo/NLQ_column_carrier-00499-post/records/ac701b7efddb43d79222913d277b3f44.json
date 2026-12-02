@@ -1,0 +1,1433 @@
+{
+  "started_utc": "2026-12-02T14:40:06.564500+00:00",
+  "calls": [
+    {
+      "stage": "planner",
+      "request": {
+        "model": "gpt-6-sol",
+        "stream": false,
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Generate one recursive course FlowEngine JSON object. Copy context id/name exactly.\nUse type flow, params [], and a single result port matching context terminal (String, notnull true).\nConnect start, all nodes and end as one unconditional serial chain using condition \"true\".\nEach node has id, type \"flow\", reference equal to a listed Skill id, params and results.\nUse the registered example for JSON shape only. Copy every selected Skill's ports in order, without scope.\nMatch each predecessor's output to the next input by name, type and nullability. Table, column and term\nports use notnull false with a String defaultValue. Use real schema identifiers and copy term verbatim\nfrom the question. Never include raw SQL or expected database values in the plan.\nFor terminal sql: begin with SKILL_EVIDENCE, append at least one of SKILL_SAMPLE, SKILL_LOOKUP,\nSKILL_SEMANTICS, then end with SKILL_GENERATE_EVIDENCE. Do not execute the SQL in this stage.\nFor terminal result: start by calling seed_id with no params and a sql result, then call SKILL_EXECUTE.\nIf useful for the question or human structure, append both SKILL_REVIEW and SKILL_FINALIZE.\nHuman structure may guide the choice of evidence or optional review. Output only the JSON object."
+          },
+          {
+            "role": "user",
+            "content": "{\"id\":\"@course/EVO_STAGE2_ac701b7efddb43d79222913d277b3f44\",\"name\":\"DR_SPIDER_PLAN\",\"terminal\":\"result\",\"seed_id\":\"@course/EVO_STAGE1_9cf328f74be947aca1d9cca9f38b87ae\",\"question\":\"Who are all students currently in grade ten?\",\"schema\":\"CREATE TABLE \\\"Friend\\\" (\\\"student_id\\\" int,\\\"friend_id\\\" int,primary key (\\\"student_id\\\",\\\"friend_id\\\"),foreign key (\\\"student_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"),foreign key (\\\"friend_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"))\\nCREATE TABLE \\\"Highschooler\\\" (\\\"ID\\\" int primary key,\\\"name\\\" text,\\\"grade\\\" int)\\nCREATE TABLE \\\"Likes\\\" (\\\"student_id\\\" int,\\\"liked_id\\\" int,primary key (\\\"student_id\\\", \\\"liked_id\\\"),foreign key (\\\"liked_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"),foreign key (\\\"student_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"))\"}\nRegistered example\n{\"id\": \"@course/DR_SPIDER_EXAMPLE\", \"models\": [], \"name\": \"DR_SPIDER_EXAMPLE\", \"nodes\": [{\"id\": \"generate\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}, {\"id\": \"execute\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}], \"params\": [], \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"routes\": [{\"condition\": \"true\", \"source\": \"start\", \"target\": \"generate\"}, {\"condition\": \"true\", \"source\": \"generate\", \"target\": \"execute\"}, {\"condition\": \"true\", \"source\": \"execute\", \"target\": \"end\"}], \"strategies\": [], \"type\": \"flow\"}\nSkill catalog\n[{\"id\": \"@course/EVO_STAGE1_9cf328f74be947aca1d9cca9f38b87ae\", \"kind\": \"composite\", \"params\": [], \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Start an empty evidence list.\", \"id\": \"@course/SKILL_EVIDENCE\", \"kind\": \"atomic\", \"params\": [], \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Execute the draft in read-only SQLite.\", \"id\": \"@course/SKILL_EXECUTE\", \"kind\": \"atomic\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Keep the original or execute one reviewed correction.\", \"id\": \"@course/SKILL_FINALIZE\", \"kind\": \"atomic\", \"params\": [{\"name\": \"decision\", \"notnull\": true, \"type\": \"String\"}], \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate read-only SQLite SQL.\", \"id\": \"@course/SKILL_GENERATE\", \"kind\": \"atomic\", \"params\": [], \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate read-only SQLite SQL from evidence.\", \"id\": \"@course/SKILL_GENERATE_EVIDENCE\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}], \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Look up a verbatim question term in a schema column.\", \"id\": \"@course/SKILL_LOOKUP\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"type\": \"String\"}, {\"name\": \"term\", \"notnull\": false, \"type\": \"String\"}], \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Review the draft and its observed execution.\", \"id\": \"@course/SKILL_REVIEW\", \"kind\": \"atomic\", \"params\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"results\": [{\"name\": \"decision\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Sample common values and types in a schema column.\", \"id\": \"@course/SKILL_SAMPLE\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"type\": \"String\"}], \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Infer requested output, aggregation, joins and sorting.\", \"id\": \"@course/SKILL_SEMANTICS\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}], \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}]\nHuman workflow structure\n{\"dependencies\": [{\"source\": \"match\", \"target\": \"normalize\"}, {\"source\": \"normalize\", \"target\": \"recheck\"}, {\"source\": \"match\", \"target\": \"constraint\"}, {\"source\": \"recheck\", \"target\": \"constraint\"}, {\"source\": \"constraint\", \"target\": \"generate\"}, {\"source\": \"generate\", \"target\": \"execute\"}], \"nodes\": [{\"id\": \"match\", \"kind\": \"projection_match_v2\"}, {\"id\": \"normalize\", \"kind\": \"projection_normalize\"}, {\"id\": \"recheck\", \"kind\": \"projection_recheck\"}, {\"id\": \"constraint\", \"kind\": \"projection_constraint\"}, {\"id\": \"generate\", \"kind\": \"projection_generate\"}, {\"id\": \"execute\", \"kind\": \"execute\"}], \"planning_note\": \"Use a schema-grounded output contract to separate requested person fields from filter-only fields.\", \"source_id\": \"case1\"}"
+          }
+        ]
+      },
+      "elapsed_s": 8.409,
+      "response": {
+        "id": "resp_06f963903c078925016b102de1e12487d08f90e1d78d1145d2",
+        "object": "chat.completion",
+        "created": 1796222440,
+        "model": "gpt-6-sol",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"id\":\"@course/EVO_STAGE2_ac701b7efddb43d79222913d277b3f44\",\"models\":[],\"name\":\"DR_SPIDER_PLAN\",\"nodes\":[{\"id\":\"generate\",\"type\":\"flow\",\"reference\":\"@course/EVO_STAGE1_9cf328f74be947aca1d9cca9f38b87ae\",\"params\":[],\"results\":[{\"name\":\"sql\",\"notnull\":true,\"type\":\"String\"}]},{\"id\":\"execute\",\"type\":\"flow\",\"reference\":\"@course/SKILL_EXECUTE\",\"params\":[{\"name\":\"sql\",\"notnull\":true,\"type\":\"String\"}],\"results\":[{\"name\":\"result\",\"notnull\":true,\"type\":\"String\"}]},{\"id\":\"review\",\"type\":\"flow\",\"reference\":\"@course/SKILL_REVIEW\",\"params\":[{\"name\":\"result\",\"notnull\":true,\"type\":\"String\"}],\"results\":[{\"name\":\"decision\",\"notnull\":true,\"type\":\"String\"}]},{\"id\":\"finalize\",\"type\":\"flow\",\"reference\":\"@course/SKILL_FINALIZE\",\"params\":[{\"name\":\"decision\",\"notnull\":true,\"type\":\"String\"}],\"results\":[{\"name\":\"result\",\"notnull\":true,\"type\":\"String\"}]}],\"params\":[],\"results\":[{\"name\":\"result\",\"notnull\":true,\"type\":\"String\"}],\"routes\":[{\"condition\":\"true\",\"source\":\"start\",\"target\":\"generate\"},{\"condition\":\"true\",\"source\":\"generate\",\"target\":\"execute\"},{\"condition\":\"true\",\"source\":\"execute\",\"target\":\"review\"},{\"condition\":\"true\",\"source\":\"review\",\"target\":\"finalize\"},{\"condition\":\"true\",\"source\":\"finalize\",\"target\":\"end\"}],\"strategies\":[],\"type\":\"flow\"}"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 8865,
+          "completion_tokens": 524,
+          "total_tokens": 9389,
+          "completion_tokens_details": {
+            "reasoning_tokens": 172
+          }
+        },
+        "service_tier": "auto"
+      }
+    },
+    {
+      "stage": "semantics",
+      "request": {
+        "model": "gpt-6-sol",
+        "stream": false,
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Infer the query contract from the question and schema. Return JSON with output, count_grain, joins, distinctness, sorting and uncertainties. Distinguish output columns from filter columns and do not invent stored values or SQL. Treat earlier evidence as observations."
+          },
+          {
+            "role": "user",
+            "content": "{\"query\":{\"question\":\"Who are all students currently in grade ten?\",\"schema\":\"CREATE TABLE \\\"Friend\\\" (\\\"student_id\\\" int,\\\"friend_id\\\" int,primary key (\\\"student_id\\\",\\\"friend_id\\\"),foreign key (\\\"student_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"),foreign key (\\\"friend_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"))\\nCREATE TABLE \\\"Highschooler\\\" (\\\"ID\\\" int primary key,\\\"name\\\" text,\\\"grade\\\" int)\\nCREATE TABLE \\\"Likes\\\" (\\\"student_id\\\" int,\\\"liked_id\\\" int,primary key (\\\"student_id\\\", \\\"liked_id\\\"),foreign key (\\\"liked_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"),foreign key (\\\"student_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"))\"},\"evidence\":[{\"table\":\"Highschooler\",\"column\":\"grade\",\"status\":\"observed\",\"values\":[{\"value\":9,\"type\":\"integer\",\"count\":4},{\"value\":10,\"type\":\"integer\",\"count\":4},{\"value\":11,\"type\":\"integer\",\"count\":4},{\"value\":12,\"type\":\"integer\",\"count\":4}]}]}"
+          }
+        ]
+      },
+      "elapsed_s": 10.157,
+      "response": {
+        "id": "resp_07b11b677526bee3016b102dea021887d0a405813ea6274d32",
+        "object": "chat.completion",
+        "created": 1796222450,
+        "model": "gpt-6-sol",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"output\":{\"table\":\"Highschooler\",\"columns\":[\"ID\",\"name\"],\"filters\":[{\"column\":\"grade\",\"operator\":\"=\",\"value\":10}]},\"count_grain\":\"One row per Highschooler.ID matching the grade filter.\",\"joins\":[],\"distinctness\":\"No explicit deduplication needed; ID is the primary key.\",\"sorting\":\"Unspecified.\",\"uncertainties\":[\"'Currently' has no temporal column to evaluate; grade is the available current-state attribute.\",\"Observed grade values confirm 10 occurs but do not establish the current result rows or count.\"]}",
+              "reasoning_content": "**Selecting output columns**"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 7366,
+          "completion_tokens": 465,
+          "total_tokens": 7831,
+          "prompt_tokens_details": {
+            "cached_tokens": 6784
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 350
+          }
+        },
+        "service_tier": "auto"
+      }
+    },
+    {
+      "stage": "generate",
+      "request": {
+        "model": "gpt-6-sol",
+        "stream": false,
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Generate exactly one read-only SQLite SELECT or WITH query. Return SQL only. Respect the requested output columns, result grain, distinctness and sort order. Treat evidence as observations. Use matching values only when their meaning fits; an empty result can be valid."
+          },
+          {
+            "role": "user",
+            "content": "{\"query\":{\"question\":\"Who are all students currently in grade ten?\",\"schema\":\"CREATE TABLE \\\"Friend\\\" (\\\"student_id\\\" int,\\\"friend_id\\\" int,primary key (\\\"student_id\\\",\\\"friend_id\\\"),foreign key (\\\"student_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"),foreign key (\\\"friend_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"))\\nCREATE TABLE \\\"Highschooler\\\" (\\\"ID\\\" int primary key,\\\"name\\\" text,\\\"grade\\\" int)\\nCREATE TABLE \\\"Likes\\\" (\\\"student_id\\\" int,\\\"liked_id\\\" int,primary key (\\\"student_id\\\", \\\"liked_id\\\"),foreign key (\\\"liked_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"),foreign key (\\\"student_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"))\"},\"evidence\":[{\"table\":\"Highschooler\",\"column\":\"grade\",\"status\":\"observed\",\"values\":[{\"value\":9,\"type\":\"integer\",\"count\":4},{\"value\":10,\"type\":\"integer\",\"count\":4},{\"value\":11,\"type\":\"integer\",\"count\":4},{\"value\":12,\"type\":\"integer\",\"count\":4}]},{\"kind\":\"query_contract\",\"contract\":{\"output\":{\"table\":\"Highschooler\",\"columns\":[\"ID\",\"name\"],\"filters\":[{\"column\":\"grade\",\"operator\":\"=\",\"value\":10}]},\"count_grain\":\"One row per Highschooler.ID matching the grade filter.\",\"joins\":[],\"distinctness\":\"No explicit deduplication needed; ID is the primary key.\",\"sorting\":\"Unspecified.\",\"uncertainties\":[\"'Currently' has no temporal column to evaluate; grade is the available current-state attribute.\",\"Observed grade values confirm 10 occurs but do not establish the current result rows or count.\"]}}]}"
+          }
+        ]
+      },
+      "elapsed_s": 5.809,
+      "response": {
+        "id": "resp_0b2276017b201380016b102df46c5487d2b39df82d095e1f13",
+        "object": "chat.completion",
+        "created": 1796222456,
+        "model": "gpt-6-sol",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "SELECT \"ID\", \"name\" FROM \"Highschooler\" WHERE \"grade\" = 10;"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 7531,
+          "completion_tokens": 232,
+          "total_tokens": 7763,
+          "completion_tokens_details": {
+            "reasoning_tokens": 211
+          }
+        },
+        "service_tier": "auto"
+      }
+    },
+    {
+      "stage": "review",
+      "request": {
+        "model": "gpt-6-sol",
+        "stream": false,
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Check the draft against the question, schema, evidence and execution. Return one JSON object with action keep, revise, or clarify, reason, and sql only for revise. Preserve valid empty results. Revise only a concrete execution or semantic error, and preserve unrelated clauses."
+          },
+          {
+            "role": "user",
+            "content": "{\"query\":{\"question\":\"Who are all students currently in grade ten?\",\"schema\":\"CREATE TABLE \\\"Friend\\\" (\\\"student_id\\\" int,\\\"friend_id\\\" int,primary key (\\\"student_id\\\",\\\"friend_id\\\"),foreign key (\\\"student_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"),foreign key (\\\"friend_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"))\\nCREATE TABLE \\\"Highschooler\\\" (\\\"ID\\\" int primary key,\\\"name\\\" text,\\\"grade\\\" int)\\nCREATE TABLE \\\"Likes\\\" (\\\"student_id\\\" int,\\\"liked_id\\\" int,primary key (\\\"student_id\\\", \\\"liked_id\\\"),foreign key (\\\"liked_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"),foreign key (\\\"student_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"))\"},\"draft_execution\":{\"status\":\"executed\",\"sql\":\"SELECT \\\"ID\\\", \\\"name\\\" FROM \\\"Highschooler\\\" WHERE \\\"grade\\\" = 10;\",\"rows\":[[1101,\"Haley\"],[1782,\"Andrew\"],[1468,\"Kris\"],[1641,\"Brittany\"]],\"columns\":[\"ID\",\"name\"],\"evidence\":[{\"table\":\"Highschooler\",\"column\":\"grade\",\"status\":\"observed\",\"values\":[{\"value\":9,\"type\":\"integer\",\"count\":4},{\"value\":10,\"type\":\"integer\",\"count\":4},{\"value\":11,\"type\":\"integer\",\"count\":4},{\"value\":12,\"type\":\"integer\",\"count\":4}]},{\"kind\":\"query_contract\",\"contract\":{\"output\":{\"table\":\"Highschooler\",\"columns\":[\"ID\",\"name\"],\"filters\":[{\"column\":\"grade\",\"operator\":\"=\",\"value\":10}]},\"count_grain\":\"One row per Highschooler.ID matching the grade filter.\",\"joins\":[],\"distinctness\":\"No explicit deduplication needed; ID is the primary key.\",\"sorting\":\"Unspecified.\",\"uncertainties\":[\"'Currently' has no temporal column to evaluate; grade is the available current-state attribute.\",\"Observed grade values confirm 10 occurs but do not establish the current result rows or count.\"]}}],\"row_count\":4}}"
+          }
+        ]
+      },
+      "elapsed_s": 10.749,
+      "response": {
+        "id": "resp_06b81e23e106c8bf016b102dfa1e1887d0a01934231baffd4b",
+        "object": "chat.completion",
+        "created": 1796222467,
+        "model": "gpt-6-sol",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"action\":\"keep\",\"reason\":\"The executed query returns each Highschooler whose grade is 10, with the requested student identifiers and names. The four returned rows match the observed grade-ten count; no temporal column is available to interpret 'currently' differently.\"}"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 7599,
+          "completion_tokens": 403,
+          "total_tokens": 8002,
+          "completion_tokens_details": {
+            "reasoning_tokens": 350
+          }
+        },
+        "service_tier": "auto"
+      }
+    }
+  ],
+  "trace": [
+    {
+      "node": "generate/evidence/event",
+      "skill": "CD_EVIDENCE",
+      "inputs": {},
+      "output": [],
+      "elapsed_s": 0.0
+    },
+    {
+      "node": "generate/sample/event",
+      "skill": "CD_SAMPLE",
+      "inputs": {
+        "evidence": [],
+        "table": "Highschooler",
+        "column": "grade"
+      },
+      "output": [
+        {
+          "table": "Highschooler",
+          "column": "grade",
+          "status": "observed",
+          "values": [
+            {
+              "value": 9,
+              "type": "integer",
+              "count": 4
+            },
+            {
+              "value": 10,
+              "type": "integer",
+              "count": 4
+            },
+            {
+              "value": 11,
+              "type": "integer",
+              "count": 4
+            },
+            {
+              "value": 12,
+              "type": "integer",
+              "count": 4
+            }
+          ]
+        }
+      ],
+      "elapsed_s": 0.001
+    },
+    {
+      "node": "generate/semantics/event",
+      "skill": "CD_SEMANTICS",
+      "inputs": {
+        "evidence": [
+          {
+            "table": "Highschooler",
+            "column": "grade",
+            "status": "observed",
+            "values": [
+              {
+                "value": 9,
+                "type": "integer",
+                "count": 4
+              },
+              {
+                "value": 10,
+                "type": "integer",
+                "count": 4
+              },
+              {
+                "value": 11,
+                "type": "integer",
+                "count": 4
+              },
+              {
+                "value": 12,
+                "type": "integer",
+                "count": 4
+              }
+            ]
+          }
+        ]
+      },
+      "output": [
+        {
+          "table": "Highschooler",
+          "column": "grade",
+          "status": "observed",
+          "values": [
+            {
+              "value": 9,
+              "type": "integer",
+              "count": 4
+            },
+            {
+              "value": 10,
+              "type": "integer",
+              "count": 4
+            },
+            {
+              "value": 11,
+              "type": "integer",
+              "count": 4
+            },
+            {
+              "value": 12,
+              "type": "integer",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "kind": "query_contract",
+          "contract": {
+            "output": {
+              "table": "Highschooler",
+              "columns": [
+                "ID",
+                "name"
+              ],
+              "filters": [
+                {
+                  "column": "grade",
+                  "operator": "=",
+                  "value": 10
+                }
+              ]
+            },
+            "count_grain": "One row per Highschooler.ID matching the grade filter.",
+            "joins": [],
+            "distinctness": "No explicit deduplication needed; ID is the primary key.",
+            "sorting": "Unspecified.",
+            "uncertainties": [
+              "'Currently' has no temporal column to evaluate; grade is the available current-state attribute.",
+              "Observed grade values confirm 10 occurs but do not establish the current result rows or count."
+            ]
+          }
+        }
+      ],
+      "elapsed_s": 10.159
+    },
+    {
+      "node": "generate/generate/event",
+      "skill": "CD_GENERATE_EVIDENCE",
+      "inputs": {
+        "evidence": [
+          {
+            "table": "Highschooler",
+            "column": "grade",
+            "status": "observed",
+            "values": [
+              {
+                "value": 9,
+                "type": "integer",
+                "count": 4
+              },
+              {
+                "value": 10,
+                "type": "integer",
+                "count": 4
+              },
+              {
+                "value": 11,
+                "type": "integer",
+                "count": 4
+              },
+              {
+                "value": 12,
+                "type": "integer",
+                "count": 4
+              }
+            ]
+          },
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": {
+                "table": "Highschooler",
+                "columns": [
+                  "ID",
+                  "name"
+                ],
+                "filters": [
+                  {
+                    "column": "grade",
+                    "operator": "=",
+                    "value": 10
+                  }
+                ]
+              },
+              "count_grain": "One row per Highschooler.ID matching the grade filter.",
+              "joins": [],
+              "distinctness": "No explicit deduplication needed; ID is the primary key.",
+              "sorting": "Unspecified.",
+              "uncertainties": [
+                "'Currently' has no temporal column to evaluate; grade is the available current-state attribute.",
+                "Observed grade values confirm 10 occurs but do not establish the current result rows or count."
+              ]
+            }
+          }
+        ]
+      },
+      "output": {
+        "sql": "SELECT \"ID\", \"name\" FROM \"Highschooler\" WHERE \"grade\" = 10;",
+        "evidence": [
+          {
+            "table": "Highschooler",
+            "column": "grade",
+            "status": "observed",
+            "values": [
+              {
+                "value": 9,
+                "type": "integer",
+                "count": 4
+              },
+              {
+                "value": 10,
+                "type": "integer",
+                "count": 4
+              },
+              {
+                "value": 11,
+                "type": "integer",
+                "count": 4
+              },
+              {
+                "value": 12,
+                "type": "integer",
+                "count": 4
+              }
+            ]
+          },
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": {
+                "table": "Highschooler",
+                "columns": [
+                  "ID",
+                  "name"
+                ],
+                "filters": [
+                  {
+                    "column": "grade",
+                    "operator": "=",
+                    "value": 10
+                  }
+                ]
+              },
+              "count_grain": "One row per Highschooler.ID matching the grade filter.",
+              "joins": [],
+              "distinctness": "No explicit deduplication needed; ID is the primary key.",
+              "sorting": "Unspecified.",
+              "uncertainties": [
+                "'Currently' has no temporal column to evaluate; grade is the available current-state attribute.",
+                "Observed grade values confirm 10 occurs but do not establish the current result rows or count."
+              ]
+            }
+          }
+        ]
+      },
+      "elapsed_s": 5.812
+    },
+    {
+      "node": "execute/event",
+      "skill": "CD_EXECUTE",
+      "inputs": {
+        "sql": {
+          "sql": "SELECT \"ID\", \"name\" FROM \"Highschooler\" WHERE \"grade\" = 10;",
+          "evidence": [
+            {
+              "table": "Highschooler",
+              "column": "grade",
+              "status": "observed",
+              "values": [
+                {
+                  "value": 9,
+                  "type": "integer",
+                  "count": 4
+                },
+                {
+                  "value": 10,
+                  "type": "integer",
+                  "count": 4
+                },
+                {
+                  "value": 11,
+                  "type": "integer",
+                  "count": 4
+                },
+                {
+                  "value": 12,
+                  "type": "integer",
+                  "count": 4
+                }
+              ]
+            },
+            {
+              "kind": "query_contract",
+              "contract": {
+                "output": {
+                  "table": "Highschooler",
+                  "columns": [
+                    "ID",
+                    "name"
+                  ],
+                  "filters": [
+                    {
+                      "column": "grade",
+                      "operator": "=",
+                      "value": 10
+                    }
+                  ]
+                },
+                "count_grain": "One row per Highschooler.ID matching the grade filter.",
+                "joins": [],
+                "distinctness": "No explicit deduplication needed; ID is the primary key.",
+                "sorting": "Unspecified.",
+                "uncertainties": [
+                  "'Currently' has no temporal column to evaluate; grade is the available current-state attribute.",
+                  "Observed grade values confirm 10 occurs but do not establish the current result rows or count."
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "output": {
+        "status": "executed",
+        "sql": "SELECT \"ID\", \"name\" FROM \"Highschooler\" WHERE \"grade\" = 10;",
+        "rows": [
+          [
+            1101,
+            "Haley"
+          ],
+          [
+            1782,
+            "Andrew"
+          ],
+          [
+            1468,
+            "Kris"
+          ],
+          [
+            1641,
+            "Brittany"
+          ]
+        ],
+        "columns": [
+          "ID",
+          "name"
+        ],
+        "evidence": [
+          {
+            "table": "Highschooler",
+            "column": "grade",
+            "status": "observed",
+            "values": [
+              {
+                "value": 9,
+                "type": "integer",
+                "count": 4
+              },
+              {
+                "value": 10,
+                "type": "integer",
+                "count": 4
+              },
+              {
+                "value": 11,
+                "type": "integer",
+                "count": 4
+              },
+              {
+                "value": 12,
+                "type": "integer",
+                "count": 4
+              }
+            ]
+          },
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": {
+                "table": "Highschooler",
+                "columns": [
+                  "ID",
+                  "name"
+                ],
+                "filters": [
+                  {
+                    "column": "grade",
+                    "operator": "=",
+                    "value": 10
+                  }
+                ]
+              },
+              "count_grain": "One row per Highschooler.ID matching the grade filter.",
+              "joins": [],
+              "distinctness": "No explicit deduplication needed; ID is the primary key.",
+              "sorting": "Unspecified.",
+              "uncertainties": [
+                "'Currently' has no temporal column to evaluate; grade is the available current-state attribute.",
+                "Observed grade values confirm 10 occurs but do not establish the current result rows or count."
+              ]
+            }
+          }
+        ]
+      },
+      "elapsed_s": 0.001
+    },
+    {
+      "node": "review/event",
+      "skill": "CD_REVIEW",
+      "inputs": {
+        "result": {
+          "status": "executed",
+          "sql": "SELECT \"ID\", \"name\" FROM \"Highschooler\" WHERE \"grade\" = 10;",
+          "rows": [
+            [
+              1101,
+              "Haley"
+            ],
+            [
+              1782,
+              "Andrew"
+            ],
+            [
+              1468,
+              "Kris"
+            ],
+            [
+              1641,
+              "Brittany"
+            ]
+          ],
+          "columns": [
+            "ID",
+            "name"
+          ],
+          "evidence": [
+            {
+              "table": "Highschooler",
+              "column": "grade",
+              "status": "observed",
+              "values": [
+                {
+                  "value": 9,
+                  "type": "integer",
+                  "count": 4
+                },
+                {
+                  "value": 10,
+                  "type": "integer",
+                  "count": 4
+                },
+                {
+                  "value": 11,
+                  "type": "integer",
+                  "count": 4
+                },
+                {
+                  "value": 12,
+                  "type": "integer",
+                  "count": 4
+                }
+              ]
+            },
+            {
+              "kind": "query_contract",
+              "contract": {
+                "output": {
+                  "table": "Highschooler",
+                  "columns": [
+                    "ID",
+                    "name"
+                  ],
+                  "filters": [
+                    {
+                      "column": "grade",
+                      "operator": "=",
+                      "value": 10
+                    }
+                  ]
+                },
+                "count_grain": "One row per Highschooler.ID matching the grade filter.",
+                "joins": [],
+                "distinctness": "No explicit deduplication needed; ID is the primary key.",
+                "sorting": "Unspecified.",
+                "uncertainties": [
+                  "'Currently' has no temporal column to evaluate; grade is the available current-state attribute.",
+                  "Observed grade values confirm 10 occurs but do not establish the current result rows or count."
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "output": {
+        "action": "keep",
+        "reason": "The executed query returns each Highschooler whose grade is 10, with the requested student identifiers and names. The four returned rows match the observed grade-ten count; no temporal column is available to interpret 'currently' differently.",
+        "previous": {
+          "status": "executed",
+          "sql": "SELECT \"ID\", \"name\" FROM \"Highschooler\" WHERE \"grade\" = 10;",
+          "rows": [
+            [
+              1101,
+              "Haley"
+            ],
+            [
+              1782,
+              "Andrew"
+            ],
+            [
+              1468,
+              "Kris"
+            ],
+            [
+              1641,
+              "Brittany"
+            ]
+          ],
+          "columns": [
+            "ID",
+            "name"
+          ],
+          "evidence": [
+            {
+              "table": "Highschooler",
+              "column": "grade",
+              "status": "observed",
+              "values": [
+                {
+                  "value": 9,
+                  "type": "integer",
+                  "count": 4
+                },
+                {
+                  "value": 10,
+                  "type": "integer",
+                  "count": 4
+                },
+                {
+                  "value": 11,
+                  "type": "integer",
+                  "count": 4
+                },
+                {
+                  "value": 12,
+                  "type": "integer",
+                  "count": 4
+                }
+              ]
+            },
+            {
+              "kind": "query_contract",
+              "contract": {
+                "output": {
+                  "table": "Highschooler",
+                  "columns": [
+                    "ID",
+                    "name"
+                  ],
+                  "filters": [
+                    {
+                      "column": "grade",
+                      "operator": "=",
+                      "value": 10
+                    }
+                  ]
+                },
+                "count_grain": "One row per Highschooler.ID matching the grade filter.",
+                "joins": [],
+                "distinctness": "No explicit deduplication needed; ID is the primary key.",
+                "sorting": "Unspecified.",
+                "uncertainties": [
+                  "'Currently' has no temporal column to evaluate; grade is the available current-state attribute.",
+                  "Observed grade values confirm 10 occurs but do not establish the current result rows or count."
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "elapsed_s": 10.751
+    },
+    {
+      "node": "finalize/event",
+      "skill": "CD_FINALIZE",
+      "inputs": {
+        "decision": {
+          "action": "keep",
+          "reason": "The executed query returns each Highschooler whose grade is 10, with the requested student identifiers and names. The four returned rows match the observed grade-ten count; no temporal column is available to interpret 'currently' differently.",
+          "previous": {
+            "status": "executed",
+            "sql": "SELECT \"ID\", \"name\" FROM \"Highschooler\" WHERE \"grade\" = 10;",
+            "rows": [
+              [
+                1101,
+                "Haley"
+              ],
+              [
+                1782,
+                "Andrew"
+              ],
+              [
+                1468,
+                "Kris"
+              ],
+              [
+                1641,
+                "Brittany"
+              ]
+            ],
+            "columns": [
+              "ID",
+              "name"
+            ],
+            "evidence": [
+              {
+                "table": "Highschooler",
+                "column": "grade",
+                "status": "observed",
+                "values": [
+                  {
+                    "value": 9,
+                    "type": "integer",
+                    "count": 4
+                  },
+                  {
+                    "value": 10,
+                    "type": "integer",
+                    "count": 4
+                  },
+                  {
+                    "value": 11,
+                    "type": "integer",
+                    "count": 4
+                  },
+                  {
+                    "value": 12,
+                    "type": "integer",
+                    "count": 4
+                  }
+                ]
+              },
+              {
+                "kind": "query_contract",
+                "contract": {
+                  "output": {
+                    "table": "Highschooler",
+                    "columns": [
+                      "ID",
+                      "name"
+                    ],
+                    "filters": [
+                      {
+                        "column": "grade",
+                        "operator": "=",
+                        "value": 10
+                      }
+                    ]
+                  },
+                  "count_grain": "One row per Highschooler.ID matching the grade filter.",
+                  "joins": [],
+                  "distinctness": "No explicit deduplication needed; ID is the primary key.",
+                  "sorting": "Unspecified.",
+                  "uncertainties": [
+                    "'Currently' has no temporal column to evaluate; grade is the available current-state attribute.",
+                    "Observed grade values confirm 10 occurs but do not establish the current result rows or count."
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "output": {
+        "status": "executed",
+        "sql": "SELECT \"ID\", \"name\" FROM \"Highschooler\" WHERE \"grade\" = 10;",
+        "rows": [
+          [
+            1101,
+            "Haley"
+          ],
+          [
+            1782,
+            "Andrew"
+          ],
+          [
+            1468,
+            "Kris"
+          ],
+          [
+            1641,
+            "Brittany"
+          ]
+        ],
+        "columns": [
+          "ID",
+          "name"
+        ],
+        "evidence": [
+          {
+            "table": "Highschooler",
+            "column": "grade",
+            "status": "observed",
+            "values": [
+              {
+                "value": 9,
+                "type": "integer",
+                "count": 4
+              },
+              {
+                "value": 10,
+                "type": "integer",
+                "count": 4
+              },
+              {
+                "value": 11,
+                "type": "integer",
+                "count": 4
+              },
+              {
+                "value": 12,
+                "type": "integer",
+                "count": 4
+              }
+            ]
+          },
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": {
+                "table": "Highschooler",
+                "columns": [
+                  "ID",
+                  "name"
+                ],
+                "filters": [
+                  {
+                    "column": "grade",
+                    "operator": "=",
+                    "value": 10
+                  }
+                ]
+              },
+              "count_grain": "One row per Highschooler.ID matching the grade filter.",
+              "joins": [],
+              "distinctness": "No explicit deduplication needed; ID is the primary key.",
+              "sorting": "Unspecified.",
+              "uncertainties": [
+                "'Currently' has no temporal column to evaluate; grade is the available current-state attribute.",
+                "Observed grade values confirm 10 occurs but do not establish the current result rows or count."
+              ]
+            }
+          }
+        ],
+        "review": "The executed query returns each Highschooler whose grade is 10, with the requested student identifiers and names. The four returned rows match the observed grade-ten count; no temporal column is available to interpret 'currently' differently."
+      },
+      "elapsed_s": 0.0
+    }
+  ],
+  "stage": "finished",
+  "run_id": "ac701b7efddb43d79222913d277b3f44",
+  "data": {
+    "question": "Who are all students currently in grade ten?",
+    "original_id": 871,
+    "side": "post",
+    "db_id": "network_1",
+    "database": "data\\Spider-dev\\databases\\network_1\\network_1.sqlite",
+    "sample_id": "NLQ_column_carrier-00499-post",
+    "database_sha256": "262dc8da550346eb2c289ad8d22fd0d3b8b327576963e80deccb5059726c25e0",
+    "schema": "CREATE TABLE \"Friend\" (\"student_id\" int,\"friend_id\" int,primary key (\"student_id\",\"friend_id\"),foreign key (\"student_id\") references \"Highschooler\" (\"ID\"),foreign key (\"friend_id\") references \"Highschooler\" (\"ID\"))\nCREATE TABLE \"Highschooler\" (\"ID\" int primary key,\"name\" text,\"grade\" int)\nCREATE TABLE \"Likes\" (\"student_id\" int,\"liked_id\" int,primary key (\"student_id\", \"liked_id\"),foreign key (\"liked_id\") references \"Highschooler\" (\"ID\"),foreign key (\"student_id\") references \"Highschooler\" (\"ID\"))"
+  },
+  "structure": {
+    "source_id": "case1",
+    "nodes": [
+      {
+        "id": "match",
+        "kind": "projection_match_v2"
+      },
+      {
+        "id": "normalize",
+        "kind": "projection_normalize"
+      },
+      {
+        "id": "recheck",
+        "kind": "projection_recheck"
+      },
+      {
+        "id": "constraint",
+        "kind": "projection_constraint"
+      },
+      {
+        "id": "generate",
+        "kind": "projection_generate"
+      },
+      {
+        "id": "execute",
+        "kind": "execute"
+      }
+    ],
+    "dependencies": [
+      {
+        "source": "match",
+        "target": "normalize"
+      },
+      {
+        "source": "normalize",
+        "target": "recheck"
+      },
+      {
+        "source": "match",
+        "target": "constraint"
+      },
+      {
+        "source": "recheck",
+        "target": "constraint"
+      },
+      {
+        "source": "constraint",
+        "target": "generate"
+      },
+      {
+        "source": "generate",
+        "target": "execute"
+      }
+    ],
+    "planning_note": "Use a schema-grounded output contract to separate requested person fields from filter-only fields."
+  },
+  "validation": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "evolution": {
+    "action": "evo_extend",
+    "seed_id": "@course/EVO_STAGE1_9cf328f74be947aca1d9cca9f38b87ae",
+    "planner_catalog": [
+      {
+        "kind": "composite",
+        "id": "@course/EVO_STAGE1_9cf328f74be947aca1d9cca9f38b87ae",
+        "params": [],
+        "results": [
+          {
+            "notnull": true,
+            "name": "sql",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Start an empty evidence list.",
+        "id": "@course/SKILL_EVIDENCE",
+        "params": [],
+        "results": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Execute the draft in read-only SQLite.",
+        "id": "@course/SKILL_EXECUTE",
+        "params": [
+          {
+            "notnull": true,
+            "name": "sql",
+            "type": "String"
+          }
+        ],
+        "results": [
+          {
+            "notnull": true,
+            "name": "result",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Keep the original or execute one reviewed correction.",
+        "id": "@course/SKILL_FINALIZE",
+        "params": [
+          {
+            "notnull": true,
+            "name": "decision",
+            "type": "String"
+          }
+        ],
+        "results": [
+          {
+            "notnull": true,
+            "name": "result",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Generate read-only SQLite SQL.",
+        "id": "@course/SKILL_GENERATE",
+        "params": [],
+        "results": [
+          {
+            "notnull": true,
+            "name": "sql",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Generate read-only SQLite SQL from evidence.",
+        "id": "@course/SKILL_GENERATE_EVIDENCE",
+        "params": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          }
+        ],
+        "results": [
+          {
+            "notnull": true,
+            "name": "sql",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Look up a verbatim question term in a schema column.",
+        "id": "@course/SKILL_LOOKUP",
+        "params": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          },
+          {
+            "notnull": false,
+            "name": "table",
+            "type": "String"
+          },
+          {
+            "notnull": false,
+            "name": "column",
+            "type": "String"
+          },
+          {
+            "notnull": false,
+            "name": "term",
+            "type": "String"
+          }
+        ],
+        "results": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Review the draft and its observed execution.",
+        "id": "@course/SKILL_REVIEW",
+        "params": [
+          {
+            "notnull": true,
+            "name": "result",
+            "type": "String"
+          }
+        ],
+        "results": [
+          {
+            "notnull": true,
+            "name": "decision",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Sample common values and types in a schema column.",
+        "id": "@course/SKILL_SAMPLE",
+        "params": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          },
+          {
+            "notnull": false,
+            "name": "table",
+            "type": "String"
+          },
+          {
+            "notnull": false,
+            "name": "column",
+            "type": "String"
+          }
+        ],
+        "results": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          }
+        ]
+      },
+      {
+        "kind": "atomic",
+        "description": "Infer requested output, aggregation, joins and sorting.",
+        "id": "@course/SKILL_SEMANTICS",
+        "params": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          }
+        ],
+        "results": [
+          {
+            "notnull": true,
+            "name": "evidence",
+            "type": "String"
+          }
+        ]
+      }
+    ]
+  },
+  "flow_raw": "{\"id\":\"@course/EVO_STAGE2_ac701b7efddb43d79222913d277b3f44\",\"models\":[],\"name\":\"DR_SPIDER_PLAN\",\"nodes\":[{\"id\":\"generate\",\"type\":\"flow\",\"reference\":\"@course/EVO_STAGE1_9cf328f74be947aca1d9cca9f38b87ae\",\"params\":[],\"results\":[{\"name\":\"sql\",\"notnull\":true,\"type\":\"String\"}]},{\"id\":\"execute\",\"type\":\"flow\",\"reference\":\"@course/SKILL_EXECUTE\",\"params\":[{\"name\":\"sql\",\"notnull\":true,\"type\":\"String\"}],\"results\":[{\"name\":\"result\",\"notnull\":true,\"type\":\"String\"}]},{\"id\":\"review\",\"type\":\"flow\",\"reference\":\"@course/SKILL_REVIEW\",\"params\":[{\"name\":\"result\",\"notnull\":true,\"type\":\"String\"}],\"results\":[{\"name\":\"decision\",\"notnull\":true,\"type\":\"String\"}]},{\"id\":\"finalize\",\"type\":\"flow\",\"reference\":\"@course/SKILL_FINALIZE\",\"params\":[{\"name\":\"decision\",\"notnull\":true,\"type\":\"String\"}],\"results\":[{\"name\":\"result\",\"notnull\":true,\"type\":\"String\"}]}],\"params\":[],\"results\":[{\"name\":\"result\",\"notnull\":true,\"type\":\"String\"}],\"routes\":[{\"condition\":\"true\",\"source\":\"start\",\"target\":\"generate\"},{\"condition\":\"true\",\"source\":\"generate\",\"target\":\"execute\"},{\"condition\":\"true\",\"source\":\"execute\",\"target\":\"review\"},{\"condition\":\"true\",\"source\":\"review\",\"target\":\"finalize\"},{\"condition\":\"true\",\"source\":\"finalize\",\"target\":\"end\"}],\"strategies\":[],\"type\":\"flow\"}",
+  "registered_flow": {
+    "id": "@course/EVO_STAGE2_ac701b7efddb43d79222913d277b3f44",
+    "models": [],
+    "name": "DR_SPIDER_PLAN",
+    "nodes": [
+      {
+        "id": "generate",
+        "type": "flow",
+        "reference": "@course/EVO_STAGE1_9cf328f74be947aca1d9cca9f38b87ae",
+        "params": [],
+        "results": [
+          {
+            "name": "sql",
+            "notnull": true,
+            "type": "String",
+            "scope": "@course/EVO_STAGE2_ac701b7efddb43d79222913d277b3f44/generate"
+          }
+        ]
+      },
+      {
+        "id": "execute",
+        "type": "flow",
+        "reference": "@course/SKILL_EXECUTE",
+        "params": [
+          {
+            "name": "sql",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/EVO_STAGE2_ac701b7efddb43d79222913d277b3f44/generate"
+          }
+        ],
+        "results": [
+          {
+            "name": "result",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/EVO_STAGE2_ac701b7efddb43d79222913d277b3f44/execute"
+          }
+        ]
+      },
+      {
+        "id": "review",
+        "type": "flow",
+        "reference": "@course/SKILL_REVIEW",
+        "params": [
+          {
+            "name": "result",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/EVO_STAGE2_ac701b7efddb43d79222913d277b3f44/execute"
+          }
+        ],
+        "results": [
+          {
+            "name": "decision",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/EVO_STAGE2_ac701b7efddb43d79222913d277b3f44/review"
+          }
+        ]
+      },
+      {
+        "id": "finalize",
+        "type": "flow",
+        "reference": "@course/SKILL_FINALIZE",
+        "params": [
+          {
+            "name": "decision",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/EVO_STAGE2_ac701b7efddb43d79222913d277b3f44/review"
+          }
+        ],
+        "results": [
+          {
+            "name": "result",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/EVO_STAGE2_ac701b7efddb43d79222913d277b3f44/finalize"
+          }
+        ]
+      }
+    ],
+    "params": [],
+    "results": [
+      {
+        "name": "result",
+        "type": "String",
+        "notnull": true,
+        "scope": "@course/EVO_STAGE2_ac701b7efddb43d79222913d277b3f44/finalize"
+      }
+    ],
+    "routes": [
+      {
+        "condition": "true",
+        "source": "start",
+        "target": "generate"
+      },
+      {
+        "condition": "true",
+        "source": "generate",
+        "target": "execute"
+      },
+      {
+        "condition": "true",
+        "source": "execute",
+        "target": "review"
+      },
+      {
+        "condition": "true",
+        "source": "review",
+        "target": "finalize"
+      },
+      {
+        "condition": "true",
+        "source": "finalize",
+        "target": "end"
+      }
+    ],
+    "strategies": [],
+    "type": "flow"
+  },
+  "registration": {
+    "passed": true,
+    "id": "@course/EVO_STAGE2_ac701b7efddb43d79222913d277b3f44"
+  },
+  "final": {
+    "status": "executed",
+    "sql": "SELECT \"ID\", \"name\" FROM \"Highschooler\" WHERE \"grade\" = 10;",
+    "rows": [
+      [
+        1101,
+        "Haley"
+      ],
+      [
+        1782,
+        "Andrew"
+      ],
+      [
+        1468,
+        "Kris"
+      ],
+      [
+        1641,
+        "Brittany"
+      ]
+    ],
+    "columns": [
+      "ID",
+      "name"
+    ],
+    "evidence": [
+      {
+        "table": "Highschooler",
+        "column": "grade",
+        "status": "observed",
+        "values": [
+          {
+            "value": 9,
+            "type": "integer",
+            "count": 4
+          },
+          {
+            "value": 10,
+            "type": "integer",
+            "count": 4
+          },
+          {
+            "value": 11,
+            "type": "integer",
+            "count": 4
+          },
+          {
+            "value": 12,
+            "type": "integer",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "kind": "query_contract",
+        "contract": {
+          "output": {
+            "table": "Highschooler",
+            "columns": [
+              "ID",
+              "name"
+            ],
+            "filters": [
+              {
+                "column": "grade",
+                "operator": "=",
+                "value": 10
+              }
+            ]
+          },
+          "count_grain": "One row per Highschooler.ID matching the grade filter.",
+          "joins": [],
+          "distinctness": "No explicit deduplication needed; ID is the primary key.",
+          "sorting": "Unspecified.",
+          "uncertainties": [
+            "'Currently' has no temporal column to evaluate; grade is the available current-state attribute.",
+            "Observed grade values confirm 10 occurs but do not establish the current result rows or count."
+          ]
+        }
+      }
+    ],
+    "review": "The executed query returns each Highschooler whose grade is 10, with the requested student identifiers and names. The four returned rows match the observed grade-ten count; no temporal column is available to interpret 'currently' differently."
+  },
+  "finished_utc": "2026-12-02T14:40:41.885240+00:00"
+}
