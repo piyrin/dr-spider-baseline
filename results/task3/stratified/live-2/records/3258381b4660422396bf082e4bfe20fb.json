@@ -1,0 +1,482 @@
+{
+  "started_utc": "2026-12-02T03:45:49.008148+00:00",
+  "calls": [
+    {
+      "stage": "planner",
+      "request": {
+        "model": "gpt-6-sol",
+        "stream": false,
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Generate one course FlowEngine JSON object for the question. Copy the required flow id and name exactly.\nUse type flow, params [], results [{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}].\nUse a single unconditional serial chain from start to end with no branches. The supplied example shows the format.\nEach node is type event, has a distinct id, and uses a listed reference. Copy port name, type and notnull exactly and\nkeep the documented input order. Do not include the catalog's source annotation in a port. Omit scope fields.\nPredecessor inputs must bind directly to the preceding node's output with exactly the same name, type and nullability.\nLiteral ports table, column and term use notnull false and a String defaultValue. Only use current schema table/column\nnames and terms copied verbatim from the question. Do not put SQL or expected database values into the plan.\nDirect path: CD_GENERATE then CD_EXECUTE. Evidence path: CD_EVIDENCE, one or more evidence skills, then\nCD_GENERATE_EVIDENCE and CD_EXECUTE. Repeated probes append independent observations on their selected columns.\nUse CD_SEMANTICS for uncertain output shape, aggregation, duplicates, joins or sort direction. If useful, append\nCD_REVIEW then CD_FINALIZE after execution. Interpret the human workflow as guidance about dependencies and evidence.\nEvery route has source, target and condition \"true\". An optional strategies or models array must be empty."
+          },
+          {
+            "role": "user",
+            "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"question\":\"Document ID, Template ID, and Document Description for the document named \\\"RobbinCV\\\"\",\"schema\":\"CREATE TABLE \\\"Documents\\\" (\\\"Document_ID\\\" INTEGER NOT NULL,\\\"Template_ID\\\" INTEGER,\\\"Document_Name\\\" VARCHAR(255),\\\"Document_Description\\\" VARCHAR(255),\\\"Other_Details\\\" VARCHAR(255),PRIMARY KEY (\\\"Document_ID\\\"),FOREIGN KEY (\\\"Template_ID\\\") REFERENCES \\\"Templates\\\" (\\\"Template_ID\\\"))\\nCREATE TABLE \\\"Paragraphs\\\" (\\\"Paragraph_ID\\\" INTEGER NOT NULL,\\\"Document_ID\\\" INTEGER NOT NULL,\\\"Paragraph_Text\\\" VARCHAR(255),\\\"Other_Details\\\" VARCHAR(255),PRIMARY KEY (\\\"Paragraph_ID\\\"),FOREIGN KEY (\\\"Document_ID\\\") REFERENCES \\\"Documents\\\" (\\\"Document_ID\\\"))\\nCREATE TABLE \\\"Ref_Template_Types\\\" (\\\"Template_Type_Code\\\" CHAR(15) NOT NULL,\\\"Template_Type_Description\\\" VARCHAR(255) NOT NULL,PRIMARY KEY (\\\"Template_Type_Code\\\"))\\nCREATE TABLE \\\"Templates\\\" (\\\"Template_ID\\\" INTEGER NOT NULL,\\\"Version_Number\\\" INTEGER NOT NULL,\\\"Template_Type_Code\\\" CHAR(15) NOT NULL,\\\"Date_Effective_From\\\" DATETIME,\\\"Date_Effective_To\\\" DATETIME,\\\"Template_Details\\\" VARCHAR(255) NOT NULL,PRIMARY KEY (\\\"Template_ID\\\"),FOREIGN KEY (\\\"Template_Type_Code\\\") REFERENCES \\\"Ref_Template_Types\\\" (\\\"Template_Type_Code\\\"))\"}\nRegistered example\n{\"id\": \"@course/DR_SPIDER_EXAMPLE\", \"models\": [], \"name\": \"DR_SPIDER_EXAMPLE\", \"nodes\": [{\"id\": \"generate\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}, {\"id\": \"execute\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}], \"params\": [], \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"routes\": [{\"condition\": \"true\", \"source\": \"start\", \"target\": \"generate\"}, {\"condition\": \"true\", \"source\": \"generate\", \"target\": \"execute\"}, {\"condition\": \"true\", \"source\": \"execute\", \"target\": \"end\"}], \"strategies\": [], \"type\": \"flow\"}\nSkill catalog\n[{\"description\": \"Start an empty serial evidence list.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_EVIDENCE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append common values, types and counts from one schema column.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_SAMPLE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append exact or normalized matches or bounded same-column candidates for a verbatim term.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"term\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_LOOKUP\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append a schema-grounded interpretation of requested output columns, count grain, joins and sorting.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_SEMANTICS\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a read-only SQLite query from the question and schema.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a SQLite query using all accumulated evidence.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_GENERATE_EVIDENCE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Execute the SQLite query and attach its actual rows to the result.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Review the SQL and execution evidence once. Propose keep, revise, or clarify.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"result\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_REVIEW\", \"results\": [{\"name\": \"decision\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Keep the original result or execute the single reviewed correction.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"decision\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_FINALIZE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}]\nHuman workflow structure\n{\"dependencies\": [{\"source\": \"extract\", \"target\": \"exact\"}, {\"source\": \"exact\", \"target\": \"match\"}, {\"source\": \"exact\", \"target\": \"verify\"}, {\"source\": \"match\", \"target\": \"verify\"}, {\"source\": \"verify\", \"target\": \"generate\"}, {\"source\": \"generate\", \"target\": \"execute\"}], \"nodes\": [{\"id\": \"extract\", \"kind\": \"synonym_extract\"}, {\"id\": \"exact\", \"kind\": \"synonym_exact\"}, {\"id\": \"match\", \"kind\": \"synonym_match\"}, {\"id\": \"verify\", \"kind\": \"synonym_verify\"}, {\"id\": \"generate\", \"kind\": \"synonym_generate\"}, {\"id\": \"execute\", \"kind\": \"execute\"}], \"planning_note\": \"Look up the original term in its actual filter column and use verified same-column evidence.\", \"source_id\": \"case3\"}"
+          }
+        ]
+      },
+      "elapsed_s": 7.692,
+      "response": {
+        "id": "resp_01871b63ec71a564016b0f9486013c87d2af1b9765810a3c33",
+        "object": "chat.completion",
+        "created": 1796183180,
+        "model": "gpt-6-sol",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"lookup\",\"type\":\"event\",\"reference\":\"CD_LOOKUP\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Documents\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Document_Name\"},{\"name\":\"term\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"RobbinCV\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"lookup\",\"condition\":\"true\"},{\"source\":\"lookup\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}],\"models\":[],\"strategies\":[]}",
+              "reasoning_content": "**Locating the CV document**"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 9131,
+          "completion_tokens": 509,
+          "total_tokens": 9640,
+          "prompt_tokens_details": {
+            "cached_tokens": 8320
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 144
+          }
+        },
+        "service_tier": "auto"
+      }
+    },
+    {
+      "stage": "generate",
+      "request": {
+        "model": "gpt-6-sol",
+        "stream": false,
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Generate exactly one read-only SQLite SELECT or WITH query. Return SQL only. Respect the requested output columns, result grain, distinctness and sort order. Treat evidence as observations. Use matching values only when their meaning fits; an empty result can be valid."
+          },
+          {
+            "role": "user",
+            "content": "{\"query\":{\"question\":\"Document ID, Template ID, and Document Description for the document named \\\"RobbinCV\\\"\",\"schema\":\"CREATE TABLE \\\"Documents\\\" (\\\"Document_ID\\\" INTEGER NOT NULL,\\\"Template_ID\\\" INTEGER,\\\"Document_Name\\\" VARCHAR(255),\\\"Document_Description\\\" VARCHAR(255),\\\"Other_Details\\\" VARCHAR(255),PRIMARY KEY (\\\"Document_ID\\\"),FOREIGN KEY (\\\"Template_ID\\\") REFERENCES \\\"Templates\\\" (\\\"Template_ID\\\"))\\nCREATE TABLE \\\"Paragraphs\\\" (\\\"Paragraph_ID\\\" INTEGER NOT NULL,\\\"Document_ID\\\" INTEGER NOT NULL,\\\"Paragraph_Text\\\" VARCHAR(255),\\\"Other_Details\\\" VARCHAR(255),PRIMARY KEY (\\\"Paragraph_ID\\\"),FOREIGN KEY (\\\"Document_ID\\\") REFERENCES \\\"Documents\\\" (\\\"Document_ID\\\"))\\nCREATE TABLE \\\"Ref_Template_Types\\\" (\\\"Template_Type_Code\\\" CHAR(15) NOT NULL,\\\"Template_Type_Description\\\" VARCHAR(255) NOT NULL,PRIMARY KEY (\\\"Template_Type_Code\\\"))\\nCREATE TABLE \\\"Templates\\\" (\\\"Template_ID\\\" INTEGER NOT NULL,\\\"Version_Number\\\" INTEGER NOT NULL,\\\"Template_Type_Code\\\" CHAR(15) NOT NULL,\\\"Date_Effective_From\\\" DATETIME,\\\"Date_Effective_To\\\" DATETIME,\\\"Template_Details\\\" VARCHAR(255) NOT NULL,PRIMARY KEY (\\\"Template_ID\\\"),FOREIGN KEY (\\\"Template_Type_Code\\\") REFERENCES \\\"Ref_Template_Types\\\" (\\\"Template_Type_Code\\\"))\"},\"evidence\":[{\"table\":\"Documents\",\"column\":\"Document_Name\",\"term\":\"RobbinCV\",\"status\":\"match\",\"match_type\":\"normalized\",\"values\":[{\"value\":\"Robbin CV\",\"type\":\"text\"}]}]}"
+          }
+        ]
+      },
+      "elapsed_s": 4.507,
+      "response": {
+        "id": "resp_0d05c4dccb713283016b0f948dca0c87d2b9c506b071b7dcd3",
+        "object": "chat.completion",
+        "created": 1796183185,
+        "model": "gpt-6-sol",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "SELECT Document_ID, Template_ID, Document_Description\nFROM Documents\nWHERE Document_Name = 'Robbin CV';"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 7517,
+          "completion_tokens": 260,
+          "total_tokens": 7777,
+          "prompt_tokens_details": {
+            "cached_tokens": 6784
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 237
+          }
+        },
+        "service_tier": "auto"
+      }
+    }
+  ],
+  "trace": [
+    {
+      "node": "evidence",
+      "skill": "CD_EVIDENCE",
+      "inputs": {},
+      "output": [],
+      "elapsed_s": 0.0
+    },
+    {
+      "node": "lookup",
+      "skill": "CD_LOOKUP",
+      "inputs": {
+        "evidence": [],
+        "table": "Documents",
+        "column": "Document_Name",
+        "term": "RobbinCV"
+      },
+      "output": [
+        {
+          "table": "Documents",
+          "column": "Document_Name",
+          "term": "RobbinCV",
+          "status": "match",
+          "match_type": "normalized",
+          "values": [
+            {
+              "value": "Robbin CV",
+              "type": "text"
+            }
+          ]
+        }
+      ],
+      "elapsed_s": 0.001
+    },
+    {
+      "node": "generate",
+      "skill": "CD_GENERATE_EVIDENCE",
+      "inputs": {
+        "evidence": [
+          {
+            "table": "Documents",
+            "column": "Document_Name",
+            "term": "RobbinCV",
+            "status": "match",
+            "match_type": "normalized",
+            "values": [
+              {
+                "value": "Robbin CV",
+                "type": "text"
+              }
+            ]
+          }
+        ]
+      },
+      "output": {
+        "sql": "SELECT Document_ID, Template_ID, Document_Description\nFROM Documents\nWHERE Document_Name = 'Robbin CV';",
+        "evidence": [
+          {
+            "table": "Documents",
+            "column": "Document_Name",
+            "term": "RobbinCV",
+            "status": "match",
+            "match_type": "normalized",
+            "values": [
+              {
+                "value": "Robbin CV",
+                "type": "text"
+              }
+            ]
+          }
+        ]
+      },
+      "elapsed_s": 4.51
+    },
+    {
+      "node": "execute",
+      "skill": "CD_EXECUTE",
+      "inputs": {
+        "sql": {
+          "sql": "SELECT Document_ID, Template_ID, Document_Description\nFROM Documents\nWHERE Document_Name = 'Robbin CV';",
+          "evidence": [
+            {
+              "table": "Documents",
+              "column": "Document_Name",
+              "term": "RobbinCV",
+              "status": "match",
+              "match_type": "normalized",
+              "values": [
+                {
+                  "value": "Robbin CV",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "output": {
+        "status": "executed",
+        "sql": "SELECT Document_ID, Template_ID, Document_Description\nFROM Documents\nWHERE Document_Name = 'Robbin CV';",
+        "rows": [
+          [
+            76,
+            20,
+            "y"
+          ]
+        ],
+        "columns": [
+          "Document_ID",
+          "Template_ID",
+          "Document_Description"
+        ],
+        "evidence": [
+          {
+            "table": "Documents",
+            "column": "Document_Name",
+            "term": "RobbinCV",
+            "status": "match",
+            "match_type": "normalized",
+            "values": [
+              {
+                "value": "Robbin CV",
+                "type": "text"
+              }
+            ]
+          }
+        ]
+      },
+      "elapsed_s": 0.001
+    }
+  ],
+  "stage": "finished",
+  "run_id": "3258381b4660422396bf082e4bfe20fb",
+  "data": {
+    "question": "Document ID, Template ID, and Document Description for the document named \"RobbinCV\"",
+    "original_id": 303,
+    "side": "post",
+    "db_id": "cre_Doc_Template_Mgt",
+    "database": "data\\Spider-dev\\databases\\cre_Doc_Template_Mgt\\cre_Doc_Template_Mgt.sqlite",
+    "sample_id": "NLQ_value_synonym-00198-post",
+    "database_sha256": "f21211fbe0dc1d492282a513b8c7c6afd83e3d07c41b0924044c2c5a1ec15bf8",
+    "schema": "CREATE TABLE \"Documents\" (\"Document_ID\" INTEGER NOT NULL,\"Template_ID\" INTEGER,\"Document_Name\" VARCHAR(255),\"Document_Description\" VARCHAR(255),\"Other_Details\" VARCHAR(255),PRIMARY KEY (\"Document_ID\"),FOREIGN KEY (\"Template_ID\") REFERENCES \"Templates\" (\"Template_ID\"))\nCREATE TABLE \"Paragraphs\" (\"Paragraph_ID\" INTEGER NOT NULL,\"Document_ID\" INTEGER NOT NULL,\"Paragraph_Text\" VARCHAR(255),\"Other_Details\" VARCHAR(255),PRIMARY KEY (\"Paragraph_ID\"),FOREIGN KEY (\"Document_ID\") REFERENCES \"Documents\" (\"Document_ID\"))\nCREATE TABLE \"Ref_Template_Types\" (\"Template_Type_Code\" CHAR(15) NOT NULL,\"Template_Type_Description\" VARCHAR(255) NOT NULL,PRIMARY KEY (\"Template_Type_Code\"))\nCREATE TABLE \"Templates\" (\"Template_ID\" INTEGER NOT NULL,\"Version_Number\" INTEGER NOT NULL,\"Template_Type_Code\" CHAR(15) NOT NULL,\"Date_Effective_From\" DATETIME,\"Date_Effective_To\" DATETIME,\"Template_Details\" VARCHAR(255) NOT NULL,PRIMARY KEY (\"Template_ID\"),FOREIGN KEY (\"Template_Type_Code\") REFERENCES \"Ref_Template_Types\" (\"Template_Type_Code\"))"
+  },
+  "structure": {
+    "source_id": "case3",
+    "nodes": [
+      {
+        "id": "extract",
+        "kind": "synonym_extract"
+      },
+      {
+        "id": "exact",
+        "kind": "synonym_exact"
+      },
+      {
+        "id": "match",
+        "kind": "synonym_match"
+      },
+      {
+        "id": "verify",
+        "kind": "synonym_verify"
+      },
+      {
+        "id": "generate",
+        "kind": "synonym_generate"
+      },
+      {
+        "id": "execute",
+        "kind": "execute"
+      }
+    ],
+    "dependencies": [
+      {
+        "source": "extract",
+        "target": "exact"
+      },
+      {
+        "source": "exact",
+        "target": "match"
+      },
+      {
+        "source": "exact",
+        "target": "verify"
+      },
+      {
+        "source": "match",
+        "target": "verify"
+      },
+      {
+        "source": "verify",
+        "target": "generate"
+      },
+      {
+        "source": "generate",
+        "target": "execute"
+      }
+    ],
+    "planning_note": "Look up the original term in its actual filter column and use verified same-column evidence."
+  },
+  "validation": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "flow_raw": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"lookup\",\"type\":\"event\",\"reference\":\"CD_LOOKUP\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Documents\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Document_Name\"},{\"name\":\"term\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"RobbinCV\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"lookup\",\"condition\":\"true\"},{\"source\":\"lookup\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}],\"models\":[],\"strategies\":[]}",
+  "registered_flow": {
+    "id": "@course/RUN_3258381b4660422396bf082e4bfe20fb",
+    "name": "DR_SPIDER_PLAN",
+    "type": "flow",
+    "params": [],
+    "results": [
+      {
+        "name": "result",
+        "type": "String",
+        "notnull": true,
+        "scope": "@course/RUN_3258381b4660422396bf082e4bfe20fb/execute"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "evidence",
+        "type": "event",
+        "reference": "CD_EVIDENCE",
+        "params": [],
+        "results": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_3258381b4660422396bf082e4bfe20fb/evidence"
+          }
+        ]
+      },
+      {
+        "id": "lookup",
+        "type": "event",
+        "reference": "CD_LOOKUP",
+        "params": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_3258381b4660422396bf082e4bfe20fb/evidence"
+          },
+          {
+            "name": "table",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_3258381b4660422396bf082e4bfe20fb/lookup"
+          },
+          {
+            "name": "column",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_3258381b4660422396bf082e4bfe20fb/lookup"
+          },
+          {
+            "name": "term",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_3258381b4660422396bf082e4bfe20fb/lookup"
+          }
+        ],
+        "results": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_3258381b4660422396bf082e4bfe20fb/lookup"
+          }
+        ]
+      },
+      {
+        "id": "generate",
+        "type": "event",
+        "reference": "CD_GENERATE_EVIDENCE",
+        "params": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_3258381b4660422396bf082e4bfe20fb/lookup"
+          }
+        ],
+        "results": [
+          {
+            "name": "sql",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_3258381b4660422396bf082e4bfe20fb/generate"
+          }
+        ]
+      },
+      {
+        "id": "execute",
+        "type": "event",
+        "reference": "CD_EXECUTE",
+        "params": [
+          {
+            "name": "sql",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_3258381b4660422396bf082e4bfe20fb/generate"
+          }
+        ],
+        "results": [
+          {
+            "name": "result",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_3258381b4660422396bf082e4bfe20fb/execute"
+          }
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "source": "start",
+        "target": "evidence",
+        "condition": "true"
+      },
+      {
+        "source": "evidence",
+        "target": "lookup",
+        "condition": "true"
+      },
+      {
+        "source": "lookup",
+        "target": "generate",
+        "condition": "true"
+      },
+      {
+        "source": "generate",
+        "target": "execute",
+        "condition": "true"
+      },
+      {
+        "source": "execute",
+        "target": "end",
+        "condition": "true"
+      }
+    ],
+    "models": [],
+    "strategies": []
+  },
+  "registration": {
+    "passed": true,
+    "id": "@course/RUN_3258381b4660422396bf082e4bfe20fb"
+  },
+  "final": {
+    "status": "executed",
+    "sql": "SELECT Document_ID, Template_ID, Document_Description\nFROM Documents\nWHERE Document_Name = 'Robbin CV';",
+    "rows": [
+      [
+        76,
+        20,
+        "y"
+      ]
+    ],
+    "columns": [
+      "Document_ID",
+      "Template_ID",
+      "Document_Description"
+    ],
+    "evidence": [
+      {
+        "table": "Documents",
+        "column": "Document_Name",
+        "term": "RobbinCV",
+        "status": "match",
+        "match_type": "normalized",
+        "values": [
+          {
+            "value": "Robbin CV",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "finished_utc": "2026-12-02T03:46:01.371341+00:00"
+}

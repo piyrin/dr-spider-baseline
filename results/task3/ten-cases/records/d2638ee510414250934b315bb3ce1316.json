@@ -1,0 +1,892 @@
+{
+  "started_utc": "2026-12-02T00:59:34.846107+00:00",
+  "calls": [
+    {
+      "stage": "planner",
+      "request": {
+        "model": "gpt-6-sol",
+        "stream": false,
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Generate one course FlowEngine JSON object for the question. Copy the required flow id and name exactly.\nUse type flow, params [], results [{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}].\nUse a single unconditional serial chain from start to end with no branches. The supplied example shows the format.\nEach node is type event, has a distinct id, and uses a listed reference. Copy port name, type and notnull exactly and\nkeep the documented input order. Do not include the catalog's source annotation in a port. Omit scope fields.\nPredecessor inputs must bind directly to the preceding node's output with exactly the same name, type and nullability.\nLiteral ports table, column and term use notnull false and a String defaultValue. Only use current schema table/column\nnames and terms copied verbatim from the question. Do not put SQL or expected database values into the plan.\nDirect path: CD_GENERATE then CD_EXECUTE. Evidence path: CD_EVIDENCE, one or more evidence skills, then\nCD_GENERATE_EVIDENCE and CD_EXECUTE. Repeated probes append independent observations on their selected columns.\nUse CD_SEMANTICS for uncertain output shape, aggregation, duplicates, joins or sort direction. If useful, append\nCD_REVIEW then CD_FINALIZE after execution. Interpret the human workflow as guidance about dependencies and evidence.\nEvery route has source, target and condition \"true\". An optional strategies or models array must be empty."
+          },
+          {
+            "role": "user",
+            "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"question\":\"What are the different models created by either the car maker General Motors or weighed more than 3500?\",\"schema\":\"CREATE TABLE \\\"car_makers\\\" (\\\"Id\\\" INTEGER PRIMARY KEY,\\\"Maker\\\" TEXT,\\\"FullName\\\" TEXT,\\\"Country\\\" TEXT,FOREIGN KEY (\\\"Country\\\") REFERENCES \\\"countries\\\" (\\\"CountryId\\\"))\\nCREATE TABLE \\\"car_names\\\" (\\\"MakeId\\\" INTEGER PRIMARY KEY,\\\"Model\\\" TEXT,\\\"Make\\\" TEXT,FOREIGN KEY (\\\"Model\\\") REFERENCES \\\"model_list\\\" (\\\"Model\\\"))\\nCREATE TABLE \\\"cars_data\\\" (\\\"Id\\\" INTEGER PRIMARY KEY,\\\"MPG\\\" TEXT,\\\"Cylinders\\\" INTEGER,\\\"Edispl\\\" REAL,\\\"Horsepower\\\" TEXT,\\\"Weight\\\" INTEGER,\\\"Accelerate\\\" REAL,\\\"Year\\\" INTEGER,FOREIGN KEY (\\\"Id\\\") REFERENCES \\\"car_names\\\" (\\\"MakeId\\\"))\\nCREATE TABLE \\\"continents\\\" (\\\"ContId\\\" INTEGER PRIMARY KEY,\\\"Continent\\\" TEXT)\\nCREATE TABLE \\\"countries\\\" (\\\"CountryId\\\" INTEGER PRIMARY KEY,\\\"CountryName\\\" TEXT,\\\"Continent\\\" INTEGER,FOREIGN KEY (\\\"Continent\\\") REFERENCES \\\"continents\\\" (\\\"ContId\\\"))\\nCREATE TABLE \\\"model_list\\\" (\\\"ModelId\\\" INTEGER PRIMARY KEY,\\\"Maker\\\" INTEGER,\\\"Model\\\" TEXT UNIQUE,FOREIGN KEY (\\\"Maker\\\") REFERENCES \\\"car_makers\\\" (\\\"Id\\\"))\"}\nRegistered example\n{\"id\": \"@course/DR_SPIDER_EXAMPLE\", \"models\": [], \"name\": \"DR_SPIDER_EXAMPLE\", \"nodes\": [{\"id\": \"generate\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}, {\"id\": \"execute\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}], \"params\": [], \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"routes\": [{\"condition\": \"true\", \"source\": \"start\", \"target\": \"generate\"}, {\"condition\": \"true\", \"source\": \"generate\", \"target\": \"execute\"}, {\"condition\": \"true\", \"source\": \"execute\", \"target\": \"end\"}], \"strategies\": [], \"type\": \"flow\"}\nSkill catalog\n[{\"description\": \"Start an empty serial evidence list.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_EVIDENCE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append common values, types and counts from one schema column.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_SAMPLE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append exact or normalized matches or bounded same-column candidates for a verbatim term.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"term\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_LOOKUP\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append a schema-grounded interpretation of requested output columns, count grain, joins and sorting.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_SEMANTICS\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a read-only SQLite query from the question and schema.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a SQLite query using all accumulated evidence.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_GENERATE_EVIDENCE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Execute the SQLite query and attach its actual rows to the result.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Review the SQL and execution evidence once. Propose keep, revise, or clarify.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"result\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_REVIEW\", \"results\": [{\"name\": \"decision\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Keep the original result or execute the single reviewed correction.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"decision\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_FINALIZE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}]"
+          }
+        ]
+      },
+      "elapsed_s": 11.804,
+      "response": {
+        "id": "resp_07ba245a37c3537c016b0f6d907b5887d0b1b475dd83a1cd42",
+        "object": "chat.completion",
+        "created": 1796173211,
+        "model": "gpt-6-sol",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"lookup_maker\",\"type\":\"event\",\"reference\":\"CD_LOOKUP\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"car_makers\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"FullName\"},{\"name\":\"term\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"General Motors\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"lookup_maker\",\"condition\":\"true\"},{\"source\":\"lookup_maker\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}],\"strategies\":[],\"models\":[]}"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 8894,
+          "completion_tokens": 632,
+          "total_tokens": 9526,
+          "completion_tokens_details": {
+            "reasoning_tokens": 193
+          }
+        },
+        "service_tier": "auto"
+      }
+    },
+    {
+      "stage": "semantics",
+      "request": {
+        "model": "gpt-6-sol",
+        "stream": false,
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Infer the query contract from the question and schema. Return JSON with output, count_grain, joins, distinctness, sorting and uncertainties. Distinguish output columns from filter columns and do not invent stored values or SQL. Treat earlier evidence as observations."
+          },
+          {
+            "role": "user",
+            "content": "{\"query\":{\"question\":\"What are the different models created by either the car maker General Motors or weighed more than 3500?\",\"schema\":\"CREATE TABLE \\\"car_makers\\\" (\\\"Id\\\" INTEGER PRIMARY KEY,\\\"Maker\\\" TEXT,\\\"FullName\\\" TEXT,\\\"Country\\\" TEXT,FOREIGN KEY (\\\"Country\\\") REFERENCES \\\"countries\\\" (\\\"CountryId\\\"))\\nCREATE TABLE \\\"car_names\\\" (\\\"MakeId\\\" INTEGER PRIMARY KEY,\\\"Model\\\" TEXT,\\\"Make\\\" TEXT,FOREIGN KEY (\\\"Model\\\") REFERENCES \\\"model_list\\\" (\\\"Model\\\"))\\nCREATE TABLE \\\"cars_data\\\" (\\\"Id\\\" INTEGER PRIMARY KEY,\\\"MPG\\\" TEXT,\\\"Cylinders\\\" INTEGER,\\\"Edispl\\\" REAL,\\\"Horsepower\\\" TEXT,\\\"Weight\\\" INTEGER,\\\"Accelerate\\\" REAL,\\\"Year\\\" INTEGER,FOREIGN KEY (\\\"Id\\\") REFERENCES \\\"car_names\\\" (\\\"MakeId\\\"))\\nCREATE TABLE \\\"continents\\\" (\\\"ContId\\\" INTEGER PRIMARY KEY,\\\"Continent\\\" TEXT)\\nCREATE TABLE \\\"countries\\\" (\\\"CountryId\\\" INTEGER PRIMARY KEY,\\\"CountryName\\\" TEXT,\\\"Continent\\\" INTEGER,FOREIGN KEY (\\\"Continent\\\") REFERENCES \\\"continents\\\" (\\\"ContId\\\"))\\nCREATE TABLE \\\"model_list\\\" (\\\"ModelId\\\" INTEGER PRIMARY KEY,\\\"Maker\\\" INTEGER,\\\"Model\\\" TEXT UNIQUE,FOREIGN KEY (\\\"Maker\\\") REFERENCES \\\"car_makers\\\" (\\\"Id\\\"))\"},\"evidence\":[{\"table\":\"car_makers\",\"column\":\"FullName\",\"term\":\"General Motors\",\"status\":\"match\",\"match_type\":\"exact\",\"values\":[{\"value\":\"General Motors\",\"type\":\"text\"}]}]}"
+          }
+        ]
+      },
+      "elapsed_s": 9.853,
+      "response": {
+        "id": "resp_0eb006efbe55c4f8016b0f6d9cb2f487d082ecfeac2a9def92",
+        "object": "chat.completion",
+        "created": 1796173220,
+        "model": "gpt-6-sol",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"output\":{\"columns\":[\"model_list.Model\"],\"filter_columns\":[\"car_makers.FullName\",\"cars_data.Weight\"],\"filters\":{\"any_of\":[{\"car_makers.FullName\":\"General Motors\"},{\"cars_data.Weight\":{\"greater_than\":3500}}]}},\"count_grain\":\"One row per distinct model name.\",\"joins\":[{\"from\":\"model_list.Maker\",\"to\":\"car_makers.Id\",\"purpose\":\"Identify the model's maker.\"},{\"from\":\"model_list.Model\",\"to\":\"car_names.Model\",\"purpose\":\"Find cars associated with the model; preserve maker-matching models without a car record.\"},{\"from\":\"car_names.MakeId\",\"to\":\"cars_data.Id\",\"purpose\":\"Apply the weight condition; preserve maker-matching models without weight data.\"}],\"distinctness\":\"Return each qualifying model once, even if multiple cars of that model weigh more than 3500.\",\"sorting\":\"Unspecified; no order requested.\",\"uncertainties\":[\"General Motors in car_makers.FullName is an observed match, not an assumed exhaustive list of stored maker values.\",\"The question does not specify whether models without car records should be excluded; including them when their maker qualifies follows the maker condition independently of the weight condition.\"]}"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 7490,
+          "completion_tokens": 593,
+          "total_tokens": 8083,
+          "completion_tokens_details": {
+            "reasoning_tokens": 350
+          }
+        },
+        "service_tier": "auto"
+      }
+    },
+    {
+      "stage": "generate",
+      "request": {
+        "model": "gpt-6-sol",
+        "stream": false,
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Generate exactly one read-only SQLite SELECT or WITH query. Return SQL only. Respect the requested output columns, result grain, distinctness and sort order. Treat evidence as observations. Use matching values only when their meaning fits; an empty result can be valid."
+          },
+          {
+            "role": "user",
+            "content": "{\"query\":{\"question\":\"What are the different models created by either the car maker General Motors or weighed more than 3500?\",\"schema\":\"CREATE TABLE \\\"car_makers\\\" (\\\"Id\\\" INTEGER PRIMARY KEY,\\\"Maker\\\" TEXT,\\\"FullName\\\" TEXT,\\\"Country\\\" TEXT,FOREIGN KEY (\\\"Country\\\") REFERENCES \\\"countries\\\" (\\\"CountryId\\\"))\\nCREATE TABLE \\\"car_names\\\" (\\\"MakeId\\\" INTEGER PRIMARY KEY,\\\"Model\\\" TEXT,\\\"Make\\\" TEXT,FOREIGN KEY (\\\"Model\\\") REFERENCES \\\"model_list\\\" (\\\"Model\\\"))\\nCREATE TABLE \\\"cars_data\\\" (\\\"Id\\\" INTEGER PRIMARY KEY,\\\"MPG\\\" TEXT,\\\"Cylinders\\\" INTEGER,\\\"Edispl\\\" REAL,\\\"Horsepower\\\" TEXT,\\\"Weight\\\" INTEGER,\\\"Accelerate\\\" REAL,\\\"Year\\\" INTEGER,FOREIGN KEY (\\\"Id\\\") REFERENCES \\\"car_names\\\" (\\\"MakeId\\\"))\\nCREATE TABLE \\\"continents\\\" (\\\"ContId\\\" INTEGER PRIMARY KEY,\\\"Continent\\\" TEXT)\\nCREATE TABLE \\\"countries\\\" (\\\"CountryId\\\" INTEGER PRIMARY KEY,\\\"CountryName\\\" TEXT,\\\"Continent\\\" INTEGER,FOREIGN KEY (\\\"Continent\\\") REFERENCES \\\"continents\\\" (\\\"ContId\\\"))\\nCREATE TABLE \\\"model_list\\\" (\\\"ModelId\\\" INTEGER PRIMARY KEY,\\\"Maker\\\" INTEGER,\\\"Model\\\" TEXT UNIQUE,FOREIGN KEY (\\\"Maker\\\") REFERENCES \\\"car_makers\\\" (\\\"Id\\\"))\"},\"evidence\":[{\"table\":\"car_makers\",\"column\":\"FullName\",\"term\":\"General Motors\",\"status\":\"match\",\"match_type\":\"exact\",\"values\":[{\"value\":\"General Motors\",\"type\":\"text\"}]},{\"kind\":\"query_contract\",\"contract\":{\"output\":{\"columns\":[\"model_list.Model\"],\"filter_columns\":[\"car_makers.FullName\",\"cars_data.Weight\"],\"filters\":{\"any_of\":[{\"car_makers.FullName\":\"General Motors\"},{\"cars_data.Weight\":{\"greater_than\":3500}}]}},\"count_grain\":\"One row per distinct model name.\",\"joins\":[{\"from\":\"model_list.Maker\",\"to\":\"car_makers.Id\",\"purpose\":\"Identify the model's maker.\"},{\"from\":\"model_list.Model\",\"to\":\"car_names.Model\",\"purpose\":\"Find cars associated with the model; preserve maker-matching models without a car record.\"},{\"from\":\"car_names.MakeId\",\"to\":\"cars_data.Id\",\"purpose\":\"Apply the weight condition; preserve maker-matching models without weight data.\"}],\"distinctness\":\"Return each qualifying model once, even if multiple cars of that model weigh more than 3500.\",\"sorting\":\"Unspecified; no order requested.\",\"uncertainties\":[\"General Motors in car_makers.FullName is an observed match, not an assumed exhaustive list of stored maker values.\",\"The question does not specify whether models without car records should be excluded; including them when their maker qualifies follows the maker condition independently of the weight condition.\"]}}]}"
+          }
+        ]
+      },
+      "elapsed_s": 7.948,
+      "response": {
+        "id": "resp_0a17e5166ee58cb6016b0f6da6241c87d092b3e03ec715a8b7",
+        "object": "chat.completion",
+        "created": 1796173228,
+        "model": "gpt-6-sol",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "SELECT DISTINCT ml.Model\nFROM model_list AS ml\nJOIN car_makers AS cm ON cm.Id = ml.Maker\nLEFT JOIN car_names AS cn ON cn.Model = ml.Model\nLEFT JOIN cars_data AS cd ON cd.Id = cn.MakeId\nWHERE cm.FullName = 'General Motors' OR cd.Weight > 3500;",
+              "reasoning_content": "**Constructing SQL query****Counting query items**"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 7841,
+          "completion_tokens": 419,
+          "total_tokens": 8260,
+          "completion_tokens_details": {
+            "reasoning_tokens": 350
+          }
+        },
+        "service_tier": "auto"
+      }
+    }
+  ],
+  "trace": [
+    {
+      "node": "evidence",
+      "skill": "CD_EVIDENCE",
+      "inputs": {},
+      "output": [],
+      "elapsed_s": 0.0
+    },
+    {
+      "node": "lookup_maker",
+      "skill": "CD_LOOKUP",
+      "inputs": {
+        "evidence": [],
+        "table": "car_makers",
+        "column": "FullName",
+        "term": "General Motors"
+      },
+      "output": [
+        {
+          "table": "car_makers",
+          "column": "FullName",
+          "term": "General Motors",
+          "status": "match",
+          "match_type": "exact",
+          "values": [
+            {
+              "value": "General Motors",
+              "type": "text"
+            }
+          ]
+        }
+      ],
+      "elapsed_s": 0.001
+    },
+    {
+      "node": "semantics",
+      "skill": "CD_SEMANTICS",
+      "inputs": {
+        "evidence": [
+          {
+            "table": "car_makers",
+            "column": "FullName",
+            "term": "General Motors",
+            "status": "match",
+            "match_type": "exact",
+            "values": [
+              {
+                "value": "General Motors",
+                "type": "text"
+              }
+            ]
+          }
+        ]
+      },
+      "output": [
+        {
+          "table": "car_makers",
+          "column": "FullName",
+          "term": "General Motors",
+          "status": "match",
+          "match_type": "exact",
+          "values": [
+            {
+              "value": "General Motors",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "kind": "query_contract",
+          "contract": {
+            "output": {
+              "columns": [
+                "model_list.Model"
+              ],
+              "filter_columns": [
+                "car_makers.FullName",
+                "cars_data.Weight"
+              ],
+              "filters": {
+                "any_of": [
+                  {
+                    "car_makers.FullName": "General Motors"
+                  },
+                  {
+                    "cars_data.Weight": {
+                      "greater_than": 3500
+                    }
+                  }
+                ]
+              }
+            },
+            "count_grain": "One row per distinct model name.",
+            "joins": [
+              {
+                "from": "model_list.Maker",
+                "to": "car_makers.Id",
+                "purpose": "Identify the model's maker."
+              },
+              {
+                "from": "model_list.Model",
+                "to": "car_names.Model",
+                "purpose": "Find cars associated with the model; preserve maker-matching models without a car record."
+              },
+              {
+                "from": "car_names.MakeId",
+                "to": "cars_data.Id",
+                "purpose": "Apply the weight condition; preserve maker-matching models without weight data."
+              }
+            ],
+            "distinctness": "Return each qualifying model once, even if multiple cars of that model weigh more than 3500.",
+            "sorting": "Unspecified; no order requested.",
+            "uncertainties": [
+              "General Motors in car_makers.FullName is an observed match, not an assumed exhaustive list of stored maker values.",
+              "The question does not specify whether models without car records should be excluded; including them when their maker qualifies follows the maker condition independently of the weight condition."
+            ]
+          }
+        }
+      ],
+      "elapsed_s": 9.855
+    },
+    {
+      "node": "generate",
+      "skill": "CD_GENERATE_EVIDENCE",
+      "inputs": {
+        "evidence": [
+          {
+            "table": "car_makers",
+            "column": "FullName",
+            "term": "General Motors",
+            "status": "match",
+            "match_type": "exact",
+            "values": [
+              {
+                "value": "General Motors",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": {
+                "columns": [
+                  "model_list.Model"
+                ],
+                "filter_columns": [
+                  "car_makers.FullName",
+                  "cars_data.Weight"
+                ],
+                "filters": {
+                  "any_of": [
+                    {
+                      "car_makers.FullName": "General Motors"
+                    },
+                    {
+                      "cars_data.Weight": {
+                        "greater_than": 3500
+                      }
+                    }
+                  ]
+                }
+              },
+              "count_grain": "One row per distinct model name.",
+              "joins": [
+                {
+                  "from": "model_list.Maker",
+                  "to": "car_makers.Id",
+                  "purpose": "Identify the model's maker."
+                },
+                {
+                  "from": "model_list.Model",
+                  "to": "car_names.Model",
+                  "purpose": "Find cars associated with the model; preserve maker-matching models without a car record."
+                },
+                {
+                  "from": "car_names.MakeId",
+                  "to": "cars_data.Id",
+                  "purpose": "Apply the weight condition; preserve maker-matching models without weight data."
+                }
+              ],
+              "distinctness": "Return each qualifying model once, even if multiple cars of that model weigh more than 3500.",
+              "sorting": "Unspecified; no order requested.",
+              "uncertainties": [
+                "General Motors in car_makers.FullName is an observed match, not an assumed exhaustive list of stored maker values.",
+                "The question does not specify whether models without car records should be excluded; including them when their maker qualifies follows the maker condition independently of the weight condition."
+              ]
+            }
+          }
+        ]
+      },
+      "output": {
+        "sql": "SELECT DISTINCT ml.Model\nFROM model_list AS ml\nJOIN car_makers AS cm ON cm.Id = ml.Maker\nLEFT JOIN car_names AS cn ON cn.Model = ml.Model\nLEFT JOIN cars_data AS cd ON cd.Id = cn.MakeId\nWHERE cm.FullName = 'General Motors' OR cd.Weight > 3500;",
+        "evidence": [
+          {
+            "table": "car_makers",
+            "column": "FullName",
+            "term": "General Motors",
+            "status": "match",
+            "match_type": "exact",
+            "values": [
+              {
+                "value": "General Motors",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": {
+                "columns": [
+                  "model_list.Model"
+                ],
+                "filter_columns": [
+                  "car_makers.FullName",
+                  "cars_data.Weight"
+                ],
+                "filters": {
+                  "any_of": [
+                    {
+                      "car_makers.FullName": "General Motors"
+                    },
+                    {
+                      "cars_data.Weight": {
+                        "greater_than": 3500
+                      }
+                    }
+                  ]
+                }
+              },
+              "count_grain": "One row per distinct model name.",
+              "joins": [
+                {
+                  "from": "model_list.Maker",
+                  "to": "car_makers.Id",
+                  "purpose": "Identify the model's maker."
+                },
+                {
+                  "from": "model_list.Model",
+                  "to": "car_names.Model",
+                  "purpose": "Find cars associated with the model; preserve maker-matching models without a car record."
+                },
+                {
+                  "from": "car_names.MakeId",
+                  "to": "cars_data.Id",
+                  "purpose": "Apply the weight condition; preserve maker-matching models without weight data."
+                }
+              ],
+              "distinctness": "Return each qualifying model once, even if multiple cars of that model weigh more than 3500.",
+              "sorting": "Unspecified; no order requested.",
+              "uncertainties": [
+                "General Motors in car_makers.FullName is an observed match, not an assumed exhaustive list of stored maker values.",
+                "The question does not specify whether models without car records should be excluded; including them when their maker qualifies follows the maker condition independently of the weight condition."
+              ]
+            }
+          }
+        ]
+      },
+      "elapsed_s": 7.95
+    },
+    {
+      "node": "execute",
+      "skill": "CD_EXECUTE",
+      "inputs": {
+        "sql": {
+          "sql": "SELECT DISTINCT ml.Model\nFROM model_list AS ml\nJOIN car_makers AS cm ON cm.Id = ml.Maker\nLEFT JOIN car_names AS cn ON cn.Model = ml.Model\nLEFT JOIN cars_data AS cd ON cd.Id = cn.MakeId\nWHERE cm.FullName = 'General Motors' OR cd.Weight > 3500;",
+          "evidence": [
+            {
+              "table": "car_makers",
+              "column": "FullName",
+              "term": "General Motors",
+              "status": "match",
+              "match_type": "exact",
+              "values": [
+                {
+                  "value": "General Motors",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "kind": "query_contract",
+              "contract": {
+                "output": {
+                  "columns": [
+                    "model_list.Model"
+                  ],
+                  "filter_columns": [
+                    "car_makers.FullName",
+                    "cars_data.Weight"
+                  ],
+                  "filters": {
+                    "any_of": [
+                      {
+                        "car_makers.FullName": "General Motors"
+                      },
+                      {
+                        "cars_data.Weight": {
+                          "greater_than": 3500
+                        }
+                      }
+                    ]
+                  }
+                },
+                "count_grain": "One row per distinct model name.",
+                "joins": [
+                  {
+                    "from": "model_list.Maker",
+                    "to": "car_makers.Id",
+                    "purpose": "Identify the model's maker."
+                  },
+                  {
+                    "from": "model_list.Model",
+                    "to": "car_names.Model",
+                    "purpose": "Find cars associated with the model; preserve maker-matching models without a car record."
+                  },
+                  {
+                    "from": "car_names.MakeId",
+                    "to": "cars_data.Id",
+                    "purpose": "Apply the weight condition; preserve maker-matching models without weight data."
+                  }
+                ],
+                "distinctness": "Return each qualifying model once, even if multiple cars of that model weigh more than 3500.",
+                "sorting": "Unspecified; no order requested.",
+                "uncertainties": [
+                  "General Motors in car_makers.FullName is an observed match, not an assumed exhaustive list of stored maker values.",
+                  "The question does not specify whether models without car records should be excluded; including them when their maker qualifies follows the maker condition independently of the weight condition."
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "output": {
+        "status": "executed",
+        "sql": "SELECT DISTINCT ml.Model\nFROM model_list AS ml\nJOIN car_makers AS cm ON cm.Id = ml.Maker\nLEFT JOIN car_names AS cn ON cn.Model = ml.Model\nLEFT JOIN cars_data AS cd ON cd.Id = cn.MakeId\nWHERE cm.FullName = 'General Motors' OR cd.Weight > 3500;",
+        "rows": [
+          [
+            "amc"
+          ],
+          [
+            "buick"
+          ],
+          [
+            "cadillac"
+          ],
+          [
+            "chevrolet"
+          ],
+          [
+            "chrysler"
+          ],
+          [
+            "dodge"
+          ],
+          [
+            "ford"
+          ],
+          [
+            "mercedes"
+          ],
+          [
+            "mercedes-benz"
+          ],
+          [
+            "mercury"
+          ],
+          [
+            "oldsmobile"
+          ],
+          [
+            "plymouth"
+          ],
+          [
+            "pontiac"
+          ]
+        ],
+        "columns": [
+          "Model"
+        ],
+        "evidence": [
+          {
+            "table": "car_makers",
+            "column": "FullName",
+            "term": "General Motors",
+            "status": "match",
+            "match_type": "exact",
+            "values": [
+              {
+                "value": "General Motors",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": {
+                "columns": [
+                  "model_list.Model"
+                ],
+                "filter_columns": [
+                  "car_makers.FullName",
+                  "cars_data.Weight"
+                ],
+                "filters": {
+                  "any_of": [
+                    {
+                      "car_makers.FullName": "General Motors"
+                    },
+                    {
+                      "cars_data.Weight": {
+                        "greater_than": 3500
+                      }
+                    }
+                  ]
+                }
+              },
+              "count_grain": "One row per distinct model name.",
+              "joins": [
+                {
+                  "from": "model_list.Maker",
+                  "to": "car_makers.Id",
+                  "purpose": "Identify the model's maker."
+                },
+                {
+                  "from": "model_list.Model",
+                  "to": "car_names.Model",
+                  "purpose": "Find cars associated with the model; preserve maker-matching models without a car record."
+                },
+                {
+                  "from": "car_names.MakeId",
+                  "to": "cars_data.Id",
+                  "purpose": "Apply the weight condition; preserve maker-matching models without weight data."
+                }
+              ],
+              "distinctness": "Return each qualifying model once, even if multiple cars of that model weigh more than 3500.",
+              "sorting": "Unspecified; no order requested.",
+              "uncertainties": [
+                "General Motors in car_makers.FullName is an observed match, not an assumed exhaustive list of stored maker values.",
+                "The question does not specify whether models without car records should be excluded; including them when their maker qualifies follows the maker condition independently of the weight condition."
+              ]
+            }
+          }
+        ]
+      },
+      "elapsed_s": 0.001
+    }
+  ],
+  "stage": "finished",
+  "run_id": "d2638ee510414250934b315bb3ce1316",
+  "data": {
+    "question": "What are the different models created by either the car maker General Motors or weighed more than 3500?",
+    "original_id": 152,
+    "side": "pre",
+    "db_id": "car_1",
+    "database": "data\\Spider-dev\\databases\\car_1\\car_1.sqlite",
+    "sample_id": "SQL_DB_text-00048-pre",
+    "database_sha256": "378377f82d2c6f64439fdc2c728c8b3a78feb3592cb4689076e77940b7b59007",
+    "schema": "CREATE TABLE \"car_makers\" (\"Id\" INTEGER PRIMARY KEY,\"Maker\" TEXT,\"FullName\" TEXT,\"Country\" TEXT,FOREIGN KEY (\"Country\") REFERENCES \"countries\" (\"CountryId\"))\nCREATE TABLE \"car_names\" (\"MakeId\" INTEGER PRIMARY KEY,\"Model\" TEXT,\"Make\" TEXT,FOREIGN KEY (\"Model\") REFERENCES \"model_list\" (\"Model\"))\nCREATE TABLE \"cars_data\" (\"Id\" INTEGER PRIMARY KEY,\"MPG\" TEXT,\"Cylinders\" INTEGER,\"Edispl\" REAL,\"Horsepower\" TEXT,\"Weight\" INTEGER,\"Accelerate\" REAL,\"Year\" INTEGER,FOREIGN KEY (\"Id\") REFERENCES \"car_names\" (\"MakeId\"))\nCREATE TABLE \"continents\" (\"ContId\" INTEGER PRIMARY KEY,\"Continent\" TEXT)\nCREATE TABLE \"countries\" (\"CountryId\" INTEGER PRIMARY KEY,\"CountryName\" TEXT,\"Continent\" INTEGER,FOREIGN KEY (\"Continent\") REFERENCES \"continents\" (\"ContId\"))\nCREATE TABLE \"model_list\" (\"ModelId\" INTEGER PRIMARY KEY,\"Maker\" INTEGER,\"Model\" TEXT UNIQUE,FOREIGN KEY (\"Maker\") REFERENCES \"car_makers\" (\"Id\"))"
+  },
+  "structure": null,
+  "validation": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "flow_raw": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"lookup_maker\",\"type\":\"event\",\"reference\":\"CD_LOOKUP\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"car_makers\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"FullName\"},{\"name\":\"term\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"General Motors\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"lookup_maker\",\"condition\":\"true\"},{\"source\":\"lookup_maker\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}],\"strategies\":[],\"models\":[]}",
+  "registered_flow": {
+    "id": "@course/RUN_d2638ee510414250934b315bb3ce1316",
+    "name": "DR_SPIDER_PLAN",
+    "type": "flow",
+    "params": [],
+    "results": [
+      {
+        "name": "result",
+        "type": "String",
+        "notnull": true,
+        "scope": "@course/RUN_d2638ee510414250934b315bb3ce1316/execute"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "evidence",
+        "type": "event",
+        "reference": "CD_EVIDENCE",
+        "params": [],
+        "results": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_d2638ee510414250934b315bb3ce1316/evidence"
+          }
+        ]
+      },
+      {
+        "id": "lookup_maker",
+        "type": "event",
+        "reference": "CD_LOOKUP",
+        "params": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_d2638ee510414250934b315bb3ce1316/evidence"
+          },
+          {
+            "name": "table",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_d2638ee510414250934b315bb3ce1316/lookup_maker"
+          },
+          {
+            "name": "column",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_d2638ee510414250934b315bb3ce1316/lookup_maker"
+          },
+          {
+            "name": "term",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_d2638ee510414250934b315bb3ce1316/lookup_maker"
+          }
+        ],
+        "results": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_d2638ee510414250934b315bb3ce1316/lookup_maker"
+          }
+        ]
+      },
+      {
+        "id": "semantics",
+        "type": "event",
+        "reference": "CD_SEMANTICS",
+        "params": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_d2638ee510414250934b315bb3ce1316/lookup_maker"
+          }
+        ],
+        "results": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_d2638ee510414250934b315bb3ce1316/semantics"
+          }
+        ]
+      },
+      {
+        "id": "generate",
+        "type": "event",
+        "reference": "CD_GENERATE_EVIDENCE",
+        "params": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_d2638ee510414250934b315bb3ce1316/semantics"
+          }
+        ],
+        "results": [
+          {
+            "name": "sql",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_d2638ee510414250934b315bb3ce1316/generate"
+          }
+        ]
+      },
+      {
+        "id": "execute",
+        "type": "event",
+        "reference": "CD_EXECUTE",
+        "params": [
+          {
+            "name": "sql",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_d2638ee510414250934b315bb3ce1316/generate"
+          }
+        ],
+        "results": [
+          {
+            "name": "result",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_d2638ee510414250934b315bb3ce1316/execute"
+          }
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "source": "start",
+        "target": "evidence",
+        "condition": "true"
+      },
+      {
+        "source": "evidence",
+        "target": "lookup_maker",
+        "condition": "true"
+      },
+      {
+        "source": "lookup_maker",
+        "target": "semantics",
+        "condition": "true"
+      },
+      {
+        "source": "semantics",
+        "target": "generate",
+        "condition": "true"
+      },
+      {
+        "source": "generate",
+        "target": "execute",
+        "condition": "true"
+      },
+      {
+        "source": "execute",
+        "target": "end",
+        "condition": "true"
+      }
+    ],
+    "strategies": [],
+    "models": []
+  },
+  "registration": {
+    "passed": true,
+    "id": "@course/RUN_d2638ee510414250934b315bb3ce1316"
+  },
+  "final": {
+    "status": "executed",
+    "sql": "SELECT DISTINCT ml.Model\nFROM model_list AS ml\nJOIN car_makers AS cm ON cm.Id = ml.Maker\nLEFT JOIN car_names AS cn ON cn.Model = ml.Model\nLEFT JOIN cars_data AS cd ON cd.Id = cn.MakeId\nWHERE cm.FullName = 'General Motors' OR cd.Weight > 3500;",
+    "rows": [
+      [
+        "amc"
+      ],
+      [
+        "buick"
+      ],
+      [
+        "cadillac"
+      ],
+      [
+        "chevrolet"
+      ],
+      [
+        "chrysler"
+      ],
+      [
+        "dodge"
+      ],
+      [
+        "ford"
+      ],
+      [
+        "mercedes"
+      ],
+      [
+        "mercedes-benz"
+      ],
+      [
+        "mercury"
+      ],
+      [
+        "oldsmobile"
+      ],
+      [
+        "plymouth"
+      ],
+      [
+        "pontiac"
+      ]
+    ],
+    "columns": [
+      "Model"
+    ],
+    "evidence": [
+      {
+        "table": "car_makers",
+        "column": "FullName",
+        "term": "General Motors",
+        "status": "match",
+        "match_type": "exact",
+        "values": [
+          {
+            "value": "General Motors",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "kind": "query_contract",
+        "contract": {
+          "output": {
+            "columns": [
+              "model_list.Model"
+            ],
+            "filter_columns": [
+              "car_makers.FullName",
+              "cars_data.Weight"
+            ],
+            "filters": {
+              "any_of": [
+                {
+                  "car_makers.FullName": "General Motors"
+                },
+                {
+                  "cars_data.Weight": {
+                    "greater_than": 3500
+                  }
+                }
+              ]
+            }
+          },
+          "count_grain": "One row per distinct model name.",
+          "joins": [
+            {
+              "from": "model_list.Maker",
+              "to": "car_makers.Id",
+              "purpose": "Identify the model's maker."
+            },
+            {
+              "from": "model_list.Model",
+              "to": "car_names.Model",
+              "purpose": "Find cars associated with the model; preserve maker-matching models without a car record."
+            },
+            {
+              "from": "car_names.MakeId",
+              "to": "cars_data.Id",
+              "purpose": "Apply the weight condition; preserve maker-matching models without weight data."
+            }
+          ],
+          "distinctness": "Return each qualifying model once, even if multiple cars of that model weigh more than 3500.",
+          "sorting": "Unspecified; no order requested.",
+          "uncertainties": [
+            "General Motors in car_makers.FullName is an observed match, not an assumed exhaustive list of stored maker values.",
+            "The question does not specify whether models without car records should be excluded; including them when their maker qualifies follows the maker condition independently of the weight condition."
+          ]
+        }
+      }
+    ]
+  },
+  "finished_utc": "2026-12-02T01:00:04.780022+00:00"
+}

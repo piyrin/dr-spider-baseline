@@ -1,0 +1,806 @@
+{
+  "started_utc": "2026-12-02T00:55:01.835154+00:00",
+  "build": {
+    "backend_commit": "4b5ebe3b11aac128c4428ed4a9c63f6c9787f168",
+    "engine_commit": "58e38382e3a3a5f3a8047ce489e37f154966dc5b",
+    "engine_sha256": "89aa68f1624602f3cae61167e4b571d76fbc07b67a325dcb2ce210c40ef94fd8",
+    "backend_sha256": "7f05bcc4fff926391b9a32f7d78f1aad69a99f8dc6c64af6aee30b7949f31f4e"
+  },
+  "code_commit": "815c5686af9c5b699696215b9f6740eb5ad956bf",
+  "source_sha256": {
+    "task2-rsi-data\\experiment\\run_course_dynamic.py": "52719d927a91118a4a146e1f784740f7c864d8f174f8baea27ec7e4f009a6e67",
+    "task2-rsi-data\\experiment\\prepare_course_dynamic.py": "2171dd0d22e9f5e81c108802a7aee9a63741bb529fd8876a907f300b1f91fcd6",
+    "task2-rsi-data\\experiment\\score_course_dynamic.py": "674f9b5fa5f592fa0625bc40bd7b0059adfcf11cec16364e26955277d572452b",
+    "task2-rsi-data\\experiment\\build-dynamic-course.ps1": "a905b4e1986d34118ce740143535ebdc838d84ba50def2b6fa453489ed888a7a",
+    "task2-rsi-data\\experiment\\course_dynamic\\nodes.py": "a662ff9db1c33e358aa1bc507c77df5ea220341c28ab8aa2873382077b52ac1e",
+    "task2-rsi-data\\experiment\\course_dynamic\\plan.py": "554dc60c2d830326174f6ef3783d5f94eaedb803ae54db734b38242132f25a27",
+    "task2-rsi-data\\experiment\\course_dynamic\\sqlite_access.py": "d10a3d4743fb91de204c0787c90a0db7239a8374052313e3491ee2e7f32cde46",
+    "task2-rsi-data\\experiment\\course_dynamic\\structure.py": "02e0462b51b77087a02bc8205643ea527d10b21d85dbc8d63c0b7cd332976d5e",
+    "task2-rsi-data\\experiment\\course_dynamic\\worker.py": "a73d1e3a8132cae5c464f4338be104935bc40fa1a9af84b944ecc62b89fe708f",
+    "task2-rsi-data\\experiment\\spring\\dynamic\\CourseDynamicFlows.java": "ba9d7a5799ca80829e142299aaff2fbae8594306bfbcc0572652ced59c7480b4",
+    "task2-rsi-data\\experiment\\spring\\dynamic\\resources\\course-dynamic\\skills.json": "c84303bbdebb46598165bea5d59811627d2ff7d61cdec66643354a249c591489",
+    "task2-rsi-data\\experiment\\spring\\dynamic\\resources\\flow\\CourseDynamic\\flow-course-dynamic.json": "a83c61460b5a9ac618a26621034ed515e6919e64951a0db5a5dfbd8bc426cb08",
+    "task2-rsi-data\\experiment\\spring\\dynamic\\resources\\flow\\CourseDynamic\\flow-course-shadow.json": "313db5819a145780e48e245ff7ae71ead1b63edcbaee40640ac4293517b51327"
+  },
+  "dataset": {
+    "samples": 30538,
+    "sqlite_paths": 250,
+    "source": {
+      "repository": "https://github.com/awslabs/diagnostic-robustness-text-to-sql",
+      "commit": "c64694a4a278ab0faff08ce7a3501d46f458b431",
+      "url": "https://media.githubusercontent.com/media/awslabs/diagnostic-robustness-text-to-sql/c64694a4a278ab0faff08ce7a3501d46f458b431/data.tar.gz",
+      "sha256": "d0f47e4d2c9202f4fd2d956a34e9dd1ff8180c1c9e58cf5b530c13fefaaa3ba9",
+      "bytes": 168450638,
+      "retrieved_date": "2026-11-16"
+    }
+  },
+  "public_index_sha256": "1ad99f02cab0cc27ffce5b0e0157115627644bf25c7a82f860a6e6db3b2ba3da",
+  "model": "gpt-6-sol",
+  "reasoning_effort": "high",
+  "stream": false,
+  "metric": "Single SQLite execution equivalence. Preserve order for reference ORDER BY.",
+  "selection": [
+    {
+      "case": 1,
+      "side": "pre",
+      "id": "NLQ_column_carrier-00499-pre",
+      "structure": {
+        "version": 1,
+        "id": "case1",
+        "elements": [
+          {
+            "id": "match",
+            "kind": "projection_match_v2"
+          },
+          {
+            "id": "normalize",
+            "kind": "projection_normalize"
+          },
+          {
+            "id": "recheck",
+            "kind": "projection_recheck"
+          },
+          {
+            "id": "constraint",
+            "kind": "projection_constraint"
+          },
+          {
+            "id": "generate",
+            "kind": "projection_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "match",
+            "toElementId": "normalize"
+          },
+          {
+            "fromElementId": "normalize",
+            "toElementId": "recheck"
+          },
+          {
+            "fromElementId": "match",
+            "toElementId": "constraint"
+          },
+          {
+            "fromElementId": "recheck",
+            "toElementId": "constraint"
+          },
+          {
+            "fromElementId": "constraint",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Use a schema-grounded output contract to separate requested person fields from filter-only fields."
+      },
+      "expected_guidance_refs": [
+        "CD_SEMANTICS"
+      ]
+    },
+    {
+      "case": 1,
+      "side": "post",
+      "id": "NLQ_column_carrier-00499-post",
+      "structure": {
+        "version": 1,
+        "id": "case1",
+        "elements": [
+          {
+            "id": "match",
+            "kind": "projection_match_v2"
+          },
+          {
+            "id": "normalize",
+            "kind": "projection_normalize"
+          },
+          {
+            "id": "recheck",
+            "kind": "projection_recheck"
+          },
+          {
+            "id": "constraint",
+            "kind": "projection_constraint"
+          },
+          {
+            "id": "generate",
+            "kind": "projection_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "match",
+            "toElementId": "normalize"
+          },
+          {
+            "fromElementId": "normalize",
+            "toElementId": "recheck"
+          },
+          {
+            "fromElementId": "match",
+            "toElementId": "constraint"
+          },
+          {
+            "fromElementId": "recheck",
+            "toElementId": "constraint"
+          },
+          {
+            "fromElementId": "constraint",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Use a schema-grounded output contract to separate requested person fields from filter-only fields."
+      },
+      "expected_guidance_refs": [
+        "CD_SEMANTICS"
+      ]
+    },
+    {
+      "case": 3,
+      "side": "pre",
+      "id": "NLQ_value_synonym-00162-pre",
+      "structure": {
+        "version": 1,
+        "id": "case3",
+        "elements": [
+          {
+            "id": "extract",
+            "kind": "synonym_extract"
+          },
+          {
+            "id": "exact",
+            "kind": "synonym_exact"
+          },
+          {
+            "id": "match",
+            "kind": "synonym_match"
+          },
+          {
+            "id": "verify",
+            "kind": "synonym_verify"
+          },
+          {
+            "id": "generate",
+            "kind": "synonym_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "extract",
+            "toElementId": "exact"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "match"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "match",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "verify",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Look up the original term in its actual filter column and use verified same-column evidence."
+      },
+      "expected_guidance_refs": [
+        "CD_LOOKUP"
+      ]
+    },
+    {
+      "case": 3,
+      "side": "post",
+      "id": "NLQ_value_synonym-00162-post",
+      "structure": {
+        "version": 1,
+        "id": "case3",
+        "elements": [
+          {
+            "id": "extract",
+            "kind": "synonym_extract"
+          },
+          {
+            "id": "exact",
+            "kind": "synonym_exact"
+          },
+          {
+            "id": "match",
+            "kind": "synonym_match"
+          },
+          {
+            "id": "verify",
+            "kind": "synonym_verify"
+          },
+          {
+            "id": "generate",
+            "kind": "synonym_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "extract",
+            "toElementId": "exact"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "match"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "match",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "verify",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Look up the original term in its actual filter column and use verified same-column evidence."
+      },
+      "expected_guidance_refs": [
+        "CD_LOOKUP"
+      ]
+    },
+    {
+      "case": 4,
+      "side": "pre",
+      "id": "DB_DBcontent_equivalence-00143-pre",
+      "structure": {
+        "version": 1,
+        "id": "case4",
+        "elements": [
+          {
+            "id": "extract",
+            "kind": "evidence_extract"
+          },
+          {
+            "id": "lookup",
+            "kind": "evidence_lookup"
+          },
+          {
+            "id": "generate",
+            "kind": "evidence_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "extract",
+            "toElementId": "lookup"
+          },
+          {
+            "fromElementId": "lookup",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Verify the storage type and values of the status predicate. Choose sampling or literal lookup as appropriate to the schema."
+      },
+      "expected_guidance_refs": []
+    },
+    {
+      "case": 4,
+      "side": "post",
+      "id": "DB_DBcontent_equivalence-00143-post",
+      "structure": {
+        "version": 1,
+        "id": "case4",
+        "elements": [
+          {
+            "id": "extract",
+            "kind": "evidence_extract"
+          },
+          {
+            "id": "lookup",
+            "kind": "evidence_lookup"
+          },
+          {
+            "id": "generate",
+            "kind": "evidence_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "extract",
+            "toElementId": "lookup"
+          },
+          {
+            "fromElementId": "lookup",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Verify the storage type and values of the status predicate. Choose sampling or literal lookup as appropriate to the schema."
+      },
+      "expected_guidance_refs": []
+    },
+    {
+      "case": 5,
+      "side": "pre",
+      "id": "SQL_comparison-00133-pre",
+      "structure": {
+        "version": 1,
+        "id": "case5",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "count_intent"
+          },
+          {
+            "id": "policy",
+            "kind": "count_policy_v2"
+          },
+          {
+            "id": "generate",
+            "kind": "count_generate"
+          },
+          {
+            "id": "check",
+            "kind": "count_sql_check"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "policy"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "check"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "check"
+          },
+          {
+            "fromElementId": "check",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Check the count grain and how entities without matching detail rows enter the result."
+      },
+      "expected_guidance_refs": [
+        "CD_SEMANTICS"
+      ]
+    },
+    {
+      "case": 5,
+      "side": "post",
+      "id": "SQL_comparison-00133-post",
+      "structure": {
+        "version": 1,
+        "id": "case5",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "count_intent"
+          },
+          {
+            "id": "policy",
+            "kind": "count_policy_v2"
+          },
+          {
+            "id": "generate",
+            "kind": "count_generate"
+          },
+          {
+            "id": "check",
+            "kind": "count_sql_check"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "policy"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "check"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "check"
+          },
+          {
+            "fromElementId": "check",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Check the count grain and how entities without matching detail rows enter the result."
+      },
+      "expected_guidance_refs": [
+        "CD_SEMANTICS"
+      ]
+    },
+    {
+      "case": 7,
+      "side": "pre",
+      "id": "SQL_NonDB_number-00054-pre",
+      "structure": {
+        "version": 1,
+        "id": "case7",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "top_n_intent_v4"
+          },
+          {
+            "id": "inspect",
+            "kind": "top_n_inspect_v4"
+          },
+          {
+            "id": "policy",
+            "kind": "top_n_policy_v4"
+          },
+          {
+            "id": "generate",
+            "kind": "top_n_generate_v4"
+          },
+          {
+            "id": "execute",
+            "kind": "top_n_execute_v4"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "inspect"
+          },
+          {
+            "fromElementId": "inspect",
+            "toElementId": "policy"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Check the ranking grain, repeated records, requested sort direction and the role of the limit."
+      },
+      "expected_guidance_refs": [
+        "CD_SEMANTICS"
+      ]
+    },
+    {
+      "case": 7,
+      "side": "post",
+      "id": "SQL_NonDB_number-00054-post",
+      "structure": {
+        "version": 1,
+        "id": "case7",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "top_n_intent_v4"
+          },
+          {
+            "id": "inspect",
+            "kind": "top_n_inspect_v4"
+          },
+          {
+            "id": "policy",
+            "kind": "top_n_policy_v4"
+          },
+          {
+            "id": "generate",
+            "kind": "top_n_generate_v4"
+          },
+          {
+            "id": "execute",
+            "kind": "top_n_execute_v4"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "inspect"
+          },
+          {
+            "fromElementId": "inspect",
+            "toElementId": "policy"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Check the ranking grain, repeated records, requested sort direction and the role of the limit."
+      },
+      "expected_guidance_refs": [
+        "CD_SEMANTICS"
+      ]
+    },
+    {
+      "case": 8,
+      "side": "pre",
+      "id": "DB_DBcontent_equivalence-00304-pre",
+      "structure": {
+        "version": 1,
+        "id": "case8",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "sort_select_v3"
+          },
+          {
+            "id": "probe",
+            "kind": "sort_verify_v3"
+          },
+          {
+            "id": "direction",
+            "kind": "sort_finalize_v3"
+          },
+          {
+            "id": "generate",
+            "kind": "sort_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "sort_execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "probe"
+          },
+          {
+            "fromElementId": "probe",
+            "toElementId": "direction"
+          },
+          {
+            "fromElementId": "direction",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Bind the ordering to the field available in the current schema and check the sort direction against its meaning."
+      },
+      "expected_guidance_refs": [
+        "CD_SEMANTICS"
+      ]
+    },
+    {
+      "case": 8,
+      "side": "post",
+      "id": "DB_DBcontent_equivalence-00304-post",
+      "structure": {
+        "version": 1,
+        "id": "case8",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "sort_select_v3"
+          },
+          {
+            "id": "probe",
+            "kind": "sort_verify_v3"
+          },
+          {
+            "id": "direction",
+            "kind": "sort_finalize_v3"
+          },
+          {
+            "id": "generate",
+            "kind": "sort_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "sort_execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "probe"
+          },
+          {
+            "fromElementId": "probe",
+            "toElementId": "direction"
+          },
+          {
+            "fromElementId": "direction",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Bind the ordering to the field available in the current schema and check the sort direction against its meaning."
+      },
+      "expected_guidance_refs": [
+        "CD_SEMANTICS"
+      ]
+    },
+    {
+      "case": 10,
+      "side": "pre",
+      "id": "NLQ_keyword_carrier-00248-pre",
+      "structure": {
+        "version": 1,
+        "id": "case10",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "filter_count_intent"
+          },
+          {
+            "id": "verify",
+            "kind": "filter_count_verify"
+          },
+          {
+            "id": "generate",
+            "kind": "filter_count_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "filter_count_execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "verify",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Verify the filter encoding and determine whether the question counts people or event rows."
+      },
+      "expected_guidance_refs": [
+        "CD_SEMANTICS"
+      ]
+    },
+    {
+      "case": 10,
+      "side": "post",
+      "id": "NLQ_keyword_carrier-00248-post",
+      "structure": {
+        "version": 1,
+        "id": "case10",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "filter_count_intent"
+          },
+          {
+            "id": "verify",
+            "kind": "filter_count_verify"
+          },
+          {
+            "id": "generate",
+            "kind": "filter_count_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "filter_count_execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "verify",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Verify the filter encoding and determine whether the question counts people or event rows."
+      },
+      "expected_guidance_refs": [
+        "CD_SEMANTICS"
+      ]
+    }
+  ]
+}

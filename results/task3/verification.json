@@ -1,0 +1,120 @@
+{
+  "verified_utc": "2026-12-02T13:26:18.495874+00:00",
+  "python_test_results": {
+    "auto_sql": {
+      "command": [
+        "task2-rsi-data/experiment/test_auto_sql.py"
+      ],
+      "passed": 10,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "course_dynamic": {
+      "command": [
+        "task2-rsi-data/experiment/test_course_dynamic.py"
+      ],
+      "passed": 6,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "existing_tests": {
+      "command": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "passed": 6,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "experiment_tests": {
+      "command": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "task2-rsi-data/experiment/",
+        "-p",
+        "test_*.py"
+      ],
+      "passed": 102,
+      "failed": 0,
+      "exit_code": 0
+    }
+  },
+  "historical_course_acceptance": {
+    "exit_code": 0,
+    "pre": "10/10",
+    "post": "10/10",
+    "both": "10/10",
+    "acceptance_git_diff_empty": true,
+    "stdout": [
+      "case1: pre=pass (4 rows), post=pass (4 rows)",
+      "case2: pre=pass (1 rows), post=pass (1 rows)",
+      "case3: pre=pass (12 rows), post=pass (12 rows)",
+      "case4: pre=pass (1 rows), post=pass (1 rows)",
+      "case5: pre=pass (149 rows), post=pass (21 rows)",
+      "case6: pre=pass (1 rows), post=pass (1 rows)",
+      "case7: pre=pass (3 rows), post=pass (5 rows)",
+      "case8: pre=pass (12 rows), post=pass (12 rows)",
+      "case9: pre=pass (13 rows), post=pass (14 rows)",
+      "case10: pre=pass (1 rows), post=pass (1 rows)",
+      "Archived SQL verified: pre 10/10, post 10/10, both 10/10."
+    ]
+  },
+  "spring_http": {
+    "exit_code": 0,
+    "suites_passed": 1,
+    "requests": 7,
+    "checks": "catalog, invalid-then-retry, post-registration failure, concurrent literal isolation, accumulated evidence, review, native ViewState equivalence and sensitive field isolation"
+  },
+  "platform_build": {
+    "exit_code": 0,
+    "stdout": [
+      "$ next build",
+      "⚠ Specified \"rewrites\" will not automatically work with \"output: export\". See more info here: https://nextjs.org/docs/messages/export-no-custom-routes",
+      "▲ Next.js 16.2.6 (Turbopack)",
+      "- Experiments (use with caution):",
+      "  · proxyTimeout: 600000",
+      "",
+      "  Creating an optimized production build ...",
+      "⚠ Specified \"rewrites\" will not automatically work with \"output: export\". See more info here: https://nextjs.org/docs/messages/export-no-custom-routes",
+      "✓ Compiled successfully in 3.0s",
+      "  Skipping validation of types",
+      "  Finished TypeScript config validation in 10ms ...",
+      "  Collecting page data using 5 workers ...",
+      "  Generating static pages using 5 workers (0/4) ...",
+      "  Generating static pages using 5 workers (1/4) ",
+      "  Generating static pages using 5 workers (2/4) ",
+      "  Generating static pages using 5 workers (3/4) ",
+      "✓ Generating static pages using 5 workers (4/4) in 471ms",
+      "  Finalizing page optimization ...",
+      "⚠ rewrites, redirects, and headers are not applied when exporting your application, detected (rewrites). See more info here: https://nextjs.org/docs/messages/export-no-custom-routes",
+      "",
+      "Route (app)",
+      "┌ ○ /",
+      "└ ○ /_not-found",
+      "",
+      "",
+      "○  (Static)  prerendered as static content",
+      ""
+    ]
+  },
+  "platform_type_check": {
+    "command": "pnpm exec tsc --noEmit --incremental false",
+    "exit_code": 1,
+    "baseline": "bc92da4015efb6bb876a28e3ccfd6d30953f8327",
+    "baselineErrors": 87,
+    "currentErrors": 87,
+    "added": 0,
+    "removed": 0,
+    "changedFilesWithExistingDiagnostics": {
+      "next.config.ts": 0,
+      "src/flows/com.horsecoder.common.whuTalent.dataTesting.core/Run/index.ts": 0,
+      "src/xpages/Login/CourseCases.tsx": 2,
+      "src/xpages/Login/QueryResult.tsx": 0
+    }
+  }
+}

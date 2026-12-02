@@ -1,0 +1,149 @@
+{
+  "sample_id": "NLQ_value_synonym-00162-post",
+  "same_question_control": true,
+  "metric": "Single SQLite execution equivalence; preserve reference ORDER BY.",
+  "arms": {
+    "without": {
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "records/4c44d7dc829b4afa9a65d988de4daca1.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_LOOKUP",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 12,
+      "prediction_rows": 12,
+      "columns": [
+        "Airline",
+        "Abbreviation"
+      ],
+      "run_id": "4c44d7dc829b4afa9a65d988de4daca1",
+      "sql": "SELECT Airline, Abbreviation\nFROM airlines\nWHERE Country = 'USA'\nORDER BY Airline, Abbreviation;",
+      "rows": [
+        [
+          "AirTran Airways",
+          "AirTran"
+        ],
+        [
+          "Allegiant Air",
+          "Allegiant"
+        ],
+        [
+          "American Airlines",
+          "American"
+        ],
+        [
+          "Continental Airlines",
+          "Continental"
+        ],
+        [
+          "Delta Airlines",
+          "Delta"
+        ],
+        [
+          "Frontier Airlines",
+          "Frontier"
+        ],
+        [
+          "JetBlue Airways",
+          "JetBlue"
+        ],
+        [
+          "Northwest Airlines",
+          "Northwest"
+        ],
+        [
+          "Southwest Airlines",
+          "Southwest"
+        ],
+        [
+          "US Airways",
+          "USAir"
+        ],
+        [
+          "United Airlines",
+          "UAL"
+        ],
+        [
+          "Virgin America",
+          "Virgin"
+        ]
+      ]
+    },
+    "with": {
+      "correct": true,
+      "status": "match",
+      "registered": true,
+      "finished": true,
+      "record": "records/7924e341e3054fba846d8daf3073a963.json",
+      "skill_refs": [
+        "CD_EVIDENCE",
+        "CD_LOOKUP",
+        "CD_GENERATE_EVIDENCE",
+        "CD_EXECUTE"
+      ],
+      "reference_rows": 12,
+      "prediction_rows": 12,
+      "columns": [
+        "Airline",
+        "Abbreviation"
+      ],
+      "run_id": "7924e341e3054fba846d8daf3073a963",
+      "sql": "SELECT Airline, Abbreviation\nFROM airlines\nWHERE Country = 'USA'\nORDER BY Airline, Abbreviation;",
+      "rows": [
+        [
+          "AirTran Airways",
+          "AirTran"
+        ],
+        [
+          "Allegiant Air",
+          "Allegiant"
+        ],
+        [
+          "American Airlines",
+          "American"
+        ],
+        [
+          "Continental Airlines",
+          "Continental"
+        ],
+        [
+          "Delta Airlines",
+          "Delta"
+        ],
+        [
+          "Frontier Airlines",
+          "Frontier"
+        ],
+        [
+          "JetBlue Airways",
+          "JetBlue"
+        ],
+        [
+          "Northwest Airlines",
+          "Northwest"
+        ],
+        [
+          "Southwest Airlines",
+          "Southwest"
+        ],
+        [
+          "US Airways",
+          "USAir"
+        ],
+        [
+          "United Airlines",
+          "UAL"
+        ],
+        [
+          "Virgin America",
+          "Virgin"
+        ]
+      ]
+    }
+  }
+}

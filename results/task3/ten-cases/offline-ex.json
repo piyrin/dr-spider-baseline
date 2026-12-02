@@ -1,0 +1,1025 @@
+{
+  "dataset_loaded": 20,
+  "comparable_planner_pairs": 20,
+  "changed_workflow_sides": 12,
+  "totals": {
+    "without": {
+      "pre": {
+        "passed": 9,
+        "n": 10
+      },
+      "post": {
+        "passed": 6,
+        "n": 10
+      },
+      "both": {
+        "passed": 6,
+        "n": 10
+      },
+      "registered": 20,
+      "finished": 20,
+      "sqlite_executed": 19
+    },
+    "with": {
+      "pre": {
+        "passed": 8,
+        "n": 10
+      },
+      "post": {
+        "passed": 6,
+        "n": 10
+      },
+      "both": {
+        "passed": 5,
+        "n": 10
+      },
+      "registered": 20,
+      "finished": 20,
+      "sqlite_executed": 19
+    }
+  },
+  "rows": [
+    {
+      "case": 1,
+      "side": "pre",
+      "sample_id": "NLQ_column_carrier-00499-pre",
+      "dataset_loaded": true,
+      "arms": {
+        "without": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\3197ace4bb51475896c271facdb94503.json",
+          "skill_refs": [
+            "CD_GENERATE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 4,
+          "prediction_rows": 4,
+          "columns": [
+            "name"
+          ],
+          "adopted_expected_skills": false
+        },
+        "with": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\8bec927c728147e6944584b5bb10059f.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 4,
+          "prediction_rows": 4,
+          "columns": [
+            "name"
+          ],
+          "adopted_expected_skills": true
+        }
+      },
+      "same_question_control": true,
+      "changed_workflow": true
+    },
+    {
+      "case": 1,
+      "side": "post",
+      "sample_id": "NLQ_column_carrier-00499-post",
+      "dataset_loaded": true,
+      "arms": {
+        "without": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\15961aaa70414aadaab1cb5d2ddf6ce7.json",
+          "skill_refs": [
+            "CD_GENERATE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 4,
+          "prediction_rows": 4,
+          "columns": [
+            "name"
+          ],
+          "adopted_expected_skills": false
+        },
+        "with": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\47ab94120bcb4eeb83b9cc92675cf970.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 4,
+          "prediction_rows": 4,
+          "columns": [
+            "name"
+          ],
+          "adopted_expected_skills": true
+        }
+      },
+      "same_question_control": true,
+      "changed_workflow": true
+    },
+    {
+      "case": 2,
+      "side": "pre",
+      "sample_id": "NLQ_column_value-00205-pre",
+      "dataset_loaded": true,
+      "arms": {
+        "without": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\b6a43166d2e147288d5ebe78520105a3.json",
+          "skill_refs": [
+            "CD_GENERATE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 1,
+          "prediction_rows": 1,
+          "columns": [
+            "Package_Option"
+          ],
+          "adopted_expected_skills": false
+        },
+        "with": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\0a5bb675011f44d5b2e5e108665dbc08.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_LOOKUP",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 1,
+          "prediction_rows": 1,
+          "columns": [
+            "Package_Option"
+          ],
+          "adopted_expected_skills": true
+        }
+      },
+      "same_question_control": true,
+      "changed_workflow": true
+    },
+    {
+      "case": 2,
+      "side": "post",
+      "sample_id": "NLQ_column_value-00205-post",
+      "dataset_loaded": true,
+      "arms": {
+        "without": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\509c02531d1a430ea62cf6a76a917d65.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_LOOKUP",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 1,
+          "prediction_rows": 1,
+          "columns": [
+            "Package_Option"
+          ],
+          "adopted_expected_skills": true
+        },
+        "with": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\b739192b976541b0bcdff75f17db201b.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_LOOKUP",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 1,
+          "prediction_rows": 1,
+          "columns": [
+            "Package_Option"
+          ],
+          "adopted_expected_skills": true
+        }
+      },
+      "same_question_control": true,
+      "changed_workflow": false
+    },
+    {
+      "case": 3,
+      "side": "pre",
+      "sample_id": "NLQ_value_synonym-00162-pre",
+      "dataset_loaded": true,
+      "arms": {
+        "without": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\2f00232694b64faba9abc7a9d03098aa.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_LOOKUP",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 12,
+          "prediction_rows": 12,
+          "columns": [
+            "Airline",
+            "Abbreviation"
+          ],
+          "adopted_expected_skills": true
+        },
+        "with": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\15433388a8c94331b41a794fbf0e5fa5.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_LOOKUP",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 12,
+          "prediction_rows": 12,
+          "columns": [
+            "Airline",
+            "Abbreviation"
+          ],
+          "adopted_expected_skills": true
+        }
+      },
+      "same_question_control": true,
+      "changed_workflow": false
+    },
+    {
+      "case": 3,
+      "side": "post",
+      "sample_id": "NLQ_value_synonym-00162-post",
+      "dataset_loaded": true,
+      "arms": {
+        "without": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\889f17472c08417a8c52ee957fa61bee.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_LOOKUP",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 12,
+          "prediction_rows": 12,
+          "columns": [
+            "Airline",
+            "Abbreviation"
+          ],
+          "adopted_expected_skills": true
+        },
+        "with": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\21546f9726bc460ea1d25921c9fe6f0d.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_LOOKUP",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 12,
+          "prediction_rows": 12,
+          "columns": [
+            "Airline",
+            "Abbreviation"
+          ],
+          "adopted_expected_skills": true
+        }
+      },
+      "same_question_control": true,
+      "changed_workflow": false
+    },
+    {
+      "case": 4,
+      "side": "pre",
+      "sample_id": "DB_DBcontent_equivalence-00143-pre",
+      "dataset_loaded": true,
+      "arms": {
+        "without": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\436600b4fff44c3484263e37020b853d.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_LOOKUP",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 1,
+          "prediction_rows": 1,
+          "columns": [
+            "ship_count"
+          ],
+          "adopted_expected_skills": null
+        },
+        "with": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\8bdc8c893f524478a50f3bde52b55b49.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SAMPLE",
+            "CD_LOOKUP",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 1,
+          "prediction_rows": 1,
+          "columns": [
+            "captured_ships"
+          ],
+          "adopted_expected_skills": null
+        }
+      },
+      "same_question_control": true,
+      "changed_workflow": true
+    },
+    {
+      "case": 4,
+      "side": "post",
+      "sample_id": "DB_DBcontent_equivalence-00143-post",
+      "dataset_loaded": true,
+      "arms": {
+        "without": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\182bbe0c50a543eea6eab77b1dd53e1b.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SAMPLE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 1,
+          "prediction_rows": 1,
+          "columns": [
+            "ship_count"
+          ],
+          "adopted_expected_skills": null
+        },
+        "with": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\8472c4c960104fa4ba8bcd4775bb96b3.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SAMPLE",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 1,
+          "prediction_rows": 1,
+          "columns": [
+            "captured_ships"
+          ],
+          "adopted_expected_skills": null
+        }
+      },
+      "same_question_control": true,
+      "changed_workflow": true
+    },
+    {
+      "case": 5,
+      "side": "pre",
+      "sample_id": "SQL_comparison-00133-pre",
+      "dataset_loaded": true,
+      "arms": {
+        "without": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\89f35a6e63194abca5e71552ff5997f8.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 149,
+          "prediction_rows": 149,
+          "columns": [
+            "Name",
+            "language_count"
+          ],
+          "adopted_expected_skills": true
+        },
+        "with": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\a1ad801078a4447baaa5747bb9d0617e.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 149,
+          "prediction_rows": 149,
+          "columns": [
+            "Name",
+            "language_count"
+          ],
+          "adopted_expected_skills": true
+        }
+      },
+      "same_question_control": true,
+      "changed_workflow": false
+    },
+    {
+      "case": 5,
+      "side": "post",
+      "sample_id": "SQL_comparison-00133-post",
+      "dataset_loaded": true,
+      "arms": {
+        "without": {
+          "correct": false,
+          "status": "mismatch",
+          "registered": true,
+          "finished": true,
+          "record": "records\\7ccf56267c3b469d8c90554348cf64c5.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 21,
+          "prediction_rows": 27,
+          "columns": [
+            "Name",
+            "language_count"
+          ],
+          "adopted_expected_skills": true
+        },
+        "with": {
+          "correct": false,
+          "status": "mismatch",
+          "registered": true,
+          "finished": true,
+          "record": "records\\60da2caacf3e477f8a56b4eb9cfddcbc.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 21,
+          "prediction_rows": 27,
+          "columns": [
+            "Name",
+            "language_count"
+          ],
+          "adopted_expected_skills": true
+        }
+      },
+      "same_question_control": true,
+      "changed_workflow": false
+    },
+    {
+      "case": 6,
+      "side": "pre",
+      "sample_id": "DB_DBcontent_equivalence-00125-pre",
+      "dataset_loaded": true,
+      "arms": {
+        "without": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\b1802dc5cd7647028c1df632dad5c3cf.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SAMPLE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 1,
+          "prediction_rows": 1,
+          "columns": [
+            "Name"
+          ],
+          "adopted_expected_skills": true
+        },
+        "with": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\4925b00ac0054d34a9789552f308e506.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SAMPLE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE",
+            "CD_REVIEW",
+            "CD_FINALIZE"
+          ],
+          "reference_rows": 1,
+          "prediction_rows": 1,
+          "columns": [
+            "Name"
+          ],
+          "adopted_expected_skills": true
+        }
+      },
+      "same_question_control": true,
+      "changed_workflow": true
+    },
+    {
+      "case": 6,
+      "side": "post",
+      "sample_id": "DB_DBcontent_equivalence-00125-post",
+      "dataset_loaded": true,
+      "arms": {
+        "without": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\825ef312bf7f4474ba40c9bee90d0341.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 1,
+          "prediction_rows": 1,
+          "columns": [
+            "first_name",
+            "last_name"
+          ],
+          "adopted_expected_skills": true
+        },
+        "with": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\f60794f755cb45bea7be185838062423.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE",
+            "CD_REVIEW",
+            "CD_FINALIZE"
+          ],
+          "reference_rows": 1,
+          "prediction_rows": 1,
+          "columns": [
+            "first_name",
+            "last_name"
+          ],
+          "adopted_expected_skills": true
+        }
+      },
+      "same_question_control": true,
+      "changed_workflow": true
+    },
+    {
+      "case": 7,
+      "side": "pre",
+      "sample_id": "SQL_NonDB_number-00054-pre",
+      "dataset_loaded": true,
+      "arms": {
+        "without": {
+          "correct": false,
+          "status": "mismatch",
+          "registered": true,
+          "finished": true,
+          "record": "records\\fcbfab9adc074807b999781b69803198.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 3,
+          "prediction_rows": 3,
+          "columns": [
+            "winner_name",
+            "winner_rank"
+          ],
+          "adopted_expected_skills": true
+        },
+        "with": {
+          "correct": false,
+          "status": "mismatch",
+          "registered": true,
+          "finished": true,
+          "record": "records\\e792524c2cf645618e3b413b672004a4.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 3,
+          "prediction_rows": 3,
+          "columns": [
+            "winner_name",
+            "winner_rank"
+          ],
+          "adopted_expected_skills": true
+        }
+      },
+      "same_question_control": true,
+      "changed_workflow": false
+    },
+    {
+      "case": 7,
+      "side": "post",
+      "sample_id": "SQL_NonDB_number-00054-post",
+      "dataset_loaded": true,
+      "arms": {
+        "without": {
+          "correct": false,
+          "status": "mismatch",
+          "registered": true,
+          "finished": true,
+          "record": "records\\eb6e0023a4614c7a9f08056ff8c1cae7.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 5,
+          "prediction_rows": 5,
+          "columns": [
+            "winner_name",
+            "winner_rank"
+          ],
+          "adopted_expected_skills": true
+        },
+        "with": {
+          "correct": false,
+          "status": "mismatch",
+          "registered": true,
+          "finished": true,
+          "record": "records\\ca455f36f1a840d8986abebe37cc7f4e.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 5,
+          "prediction_rows": 5,
+          "columns": [
+            "winner_name",
+            "winner_rank"
+          ],
+          "adopted_expected_skills": true
+        }
+      },
+      "same_question_control": true,
+      "changed_workflow": false
+    },
+    {
+      "case": 8,
+      "side": "pre",
+      "sample_id": "DB_DBcontent_equivalence-00304-pre",
+      "dataset_loaded": true,
+      "arms": {
+        "without": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\9d3588bc963742a5ba9df845aae73ebe.json",
+          "skill_refs": [
+            "CD_GENERATE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 12,
+          "prediction_rows": 12,
+          "columns": [
+            "Record_Company"
+          ],
+          "adopted_expected_skills": false
+        },
+        "with": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\11cdd554eb384fdf85c412f08d27b58c.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SAMPLE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 12,
+          "prediction_rows": 12,
+          "columns": [
+            "Record_Company"
+          ],
+          "adopted_expected_skills": true
+        }
+      },
+      "same_question_control": true,
+      "changed_workflow": true
+    },
+    {
+      "case": 8,
+      "side": "post",
+      "sample_id": "DB_DBcontent_equivalence-00304-post",
+      "dataset_loaded": true,
+      "arms": {
+        "without": {
+          "correct": false,
+          "status": "mismatch",
+          "registered": true,
+          "finished": true,
+          "record": "records\\416e87569f9f4410ab48686ec71aa33e.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 12,
+          "prediction_rows": 12,
+          "columns": [
+            "Record_Company"
+          ],
+          "adopted_expected_skills": true
+        },
+        "with": {
+          "correct": false,
+          "status": "mismatch",
+          "registered": true,
+          "finished": true,
+          "record": "records\\ed2b0e82bd1e4333ac6a0750710f8f09.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SAMPLE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 12,
+          "prediction_rows": 12,
+          "columns": [
+            "Record_Company"
+          ],
+          "adopted_expected_skills": true
+        }
+      },
+      "same_question_control": true,
+      "changed_workflow": true
+    },
+    {
+      "case": 9,
+      "side": "pre",
+      "sample_id": "SQL_DB_text-00048-pre",
+      "dataset_loaded": true,
+      "arms": {
+        "without": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\d2638ee510414250934b315bb3ce1316.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_LOOKUP",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 13,
+          "prediction_rows": 13,
+          "columns": [
+            "Model"
+          ],
+          "adopted_expected_skills": null
+        },
+        "with": {
+          "correct": false,
+          "status": "mismatch",
+          "registered": true,
+          "finished": true,
+          "record": "records\\2097472f7b30491782fd58c904710e7b.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_LOOKUP",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 13,
+          "prediction_rows": 14,
+          "columns": [
+            "Model"
+          ],
+          "adopted_expected_skills": null
+        }
+      },
+      "same_question_control": true,
+      "changed_workflow": false
+    },
+    {
+      "case": 9,
+      "side": "post",
+      "sample_id": "SQL_DB_text-00048-post",
+      "dataset_loaded": true,
+      "arms": {
+        "without": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\eb69294d99034aeab28ef0e4cc598dc1.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_LOOKUP",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 14,
+          "prediction_rows": 14,
+          "columns": [
+            "Model"
+          ],
+          "adopted_expected_skills": null
+        },
+        "with": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\4564d7066140450889f835f7b35dd4f0.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_LOOKUP",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE",
+            "CD_REVIEW",
+            "CD_FINALIZE"
+          ],
+          "reference_rows": 14,
+          "prediction_rows": 14,
+          "columns": [
+            "Model"
+          ],
+          "adopted_expected_skills": null
+        }
+      },
+      "same_question_control": true,
+      "changed_workflow": true
+    },
+    {
+      "case": 10,
+      "side": "pre",
+      "sample_id": "NLQ_keyword_carrier-00248-pre",
+      "dataset_loaded": true,
+      "arms": {
+        "without": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\ce9d5a56663f486a913a2b381c71f1f0.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_LOOKUP",
+            "CD_SAMPLE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 1,
+          "prediction_rows": 1,
+          "columns": [
+            "left_handed_winner_count"
+          ],
+          "adopted_expected_skills": true
+        },
+        "with": {
+          "correct": true,
+          "status": "match",
+          "registered": true,
+          "finished": true,
+          "record": "records\\8fc686aaef6f424d8deb88a8669bd633.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SAMPLE",
+            "CD_LOOKUP",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "reference_rows": 1,
+          "prediction_rows": 1,
+          "columns": [
+            "left_handed_winner_count"
+          ],
+          "adopted_expected_skills": true
+        }
+      },
+      "same_question_control": true,
+      "changed_workflow": true
+    },
+    {
+      "case": 10,
+      "side": "post",
+      "sample_id": "NLQ_keyword_carrier-00248-post",
+      "dataset_loaded": true,
+      "arms": {
+        "without": {
+          "correct": false,
+          "status": "clarification",
+          "registered": true,
+          "finished": true,
+          "record": "records\\1ae8b59a899d4990b225dda95bb5326b.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SAMPLE",
+            "CD_LOOKUP",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE",
+            "CD_REVIEW",
+            "CD_FINALIZE"
+          ],
+          "adopted_expected_skills": true
+        },
+        "with": {
+          "correct": false,
+          "status": "execution_error",
+          "registered": true,
+          "finished": true,
+          "record": "records\\d753d16e93d74b6eb3736259945a3ca6.json",
+          "skill_refs": [
+            "CD_EVIDENCE",
+            "CD_SAMPLE",
+            "CD_SEMANTICS",
+            "CD_GENERATE_EVIDENCE",
+            "CD_EXECUTE"
+          ],
+          "adopted_expected_skills": true
+        }
+      },
+      "same_question_control": true,
+      "changed_workflow": true
+    }
+  ]
+}

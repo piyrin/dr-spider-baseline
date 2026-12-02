@@ -1,0 +1,2514 @@
+{
+  "frozen_utc": "2026-12-02T03:39:30.825518+00:00",
+  "review_sha256": "33f7f15fd2982b2fa4ca85b36e2513e9399649145f1f929ed1756b49fa8f89f9",
+  "rounds": [
+    1,
+    2
+  ],
+  "selection": [
+    {
+      "case": 1,
+      "side": "pre",
+      "id": "NLQ_column_carrier-00499-pre",
+      "pair_id": "NLQ_column_carrier-00499",
+      "original_id": "871",
+      "category": "返回内容多选",
+      "perturbation": "题目用句式暗示字段",
+      "anchor": 1,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case1",
+        "elements": [
+          {
+            "id": "match",
+            "kind": "projection_match_v2"
+          },
+          {
+            "id": "normalize",
+            "kind": "projection_normalize"
+          },
+          {
+            "id": "recheck",
+            "kind": "projection_recheck"
+          },
+          {
+            "id": "constraint",
+            "kind": "projection_constraint"
+          },
+          {
+            "id": "generate",
+            "kind": "projection_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "match",
+            "toElementId": "normalize"
+          },
+          {
+            "fromElementId": "normalize",
+            "toElementId": "recheck"
+          },
+          {
+            "fromElementId": "match",
+            "toElementId": "constraint"
+          },
+          {
+            "fromElementId": "recheck",
+            "toElementId": "constraint"
+          },
+          {
+            "fromElementId": "constraint",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Use a schema-grounded output contract to separate requested person fields from filter-only fields."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 1,
+      "side": "post",
+      "id": "NLQ_column_carrier-00499-post",
+      "pair_id": "NLQ_column_carrier-00499",
+      "original_id": "871",
+      "category": "返回内容多选",
+      "perturbation": "题目用句式暗示字段",
+      "anchor": 1,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case1",
+        "elements": [
+          {
+            "id": "match",
+            "kind": "projection_match_v2"
+          },
+          {
+            "id": "normalize",
+            "kind": "projection_normalize"
+          },
+          {
+            "id": "recheck",
+            "kind": "projection_recheck"
+          },
+          {
+            "id": "constraint",
+            "kind": "projection_constraint"
+          },
+          {
+            "id": "generate",
+            "kind": "projection_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "match",
+            "toElementId": "normalize"
+          },
+          {
+            "fromElementId": "normalize",
+            "toElementId": "recheck"
+          },
+          {
+            "fromElementId": "match",
+            "toElementId": "constraint"
+          },
+          {
+            "fromElementId": "recheck",
+            "toElementId": "constraint"
+          },
+          {
+            "fromElementId": "constraint",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Use a schema-grounded output contract to separate requested person fields from filter-only fields."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 2,
+      "side": "pre",
+      "id": "NLQ_column_value-00205-pre",
+      "pair_id": "NLQ_column_value-00205",
+      "original_id": "602",
+      "category": "筛选值和库内存法对不上",
+      "perturbation": "题目用具体值暗示字段",
+      "anchor": 2,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case2",
+        "elements": [
+          {
+            "id": "extract",
+            "kind": "format_extract"
+          },
+          {
+            "id": "exact",
+            "kind": "format_exact"
+          },
+          {
+            "id": "normalize",
+            "kind": "format_normalize"
+          },
+          {
+            "id": "generate",
+            "kind": "format_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "extract",
+            "toElementId": "exact"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "normalize"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "normalize",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Use exact or normalized evidence from the column storing the named value."
+      },
+      "expected_skill_options": [
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "case": 2,
+      "side": "post",
+      "id": "NLQ_column_value-00205-post",
+      "pair_id": "NLQ_column_value-00205",
+      "original_id": "602",
+      "category": "筛选值和库内存法对不上",
+      "perturbation": "题目用具体值暗示字段",
+      "anchor": 2,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case2",
+        "elements": [
+          {
+            "id": "extract",
+            "kind": "format_extract"
+          },
+          {
+            "id": "exact",
+            "kind": "format_exact"
+          },
+          {
+            "id": "normalize",
+            "kind": "format_normalize"
+          },
+          {
+            "id": "generate",
+            "kind": "format_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "extract",
+            "toElementId": "exact"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "normalize"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "normalize",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Use exact or normalized evidence from the column storing the named value."
+      },
+      "expected_skill_options": [
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "case": 3,
+      "side": "pre",
+      "id": "NLQ_value_synonym-00162-pre",
+      "pair_id": "NLQ_value_synonym-00162",
+      "original_id": "184",
+      "category": "筛选值和库内存法对不上",
+      "perturbation": "题目中同一筛选值换说法",
+      "anchor": 3,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case3",
+        "elements": [
+          {
+            "id": "extract",
+            "kind": "synonym_extract"
+          },
+          {
+            "id": "exact",
+            "kind": "synonym_exact"
+          },
+          {
+            "id": "match",
+            "kind": "synonym_match"
+          },
+          {
+            "id": "verify",
+            "kind": "synonym_verify"
+          },
+          {
+            "id": "generate",
+            "kind": "synonym_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "extract",
+            "toElementId": "exact"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "match"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "match",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "verify",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Look up the original term in its actual filter column and use verified same-column evidence."
+      },
+      "expected_skill_options": [
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "case": 3,
+      "side": "post",
+      "id": "NLQ_value_synonym-00162-post",
+      "pair_id": "NLQ_value_synonym-00162",
+      "original_id": "184",
+      "category": "筛选值和库内存法对不上",
+      "perturbation": "题目中同一筛选值换说法",
+      "anchor": 3,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case3",
+        "elements": [
+          {
+            "id": "extract",
+            "kind": "synonym_extract"
+          },
+          {
+            "id": "exact",
+            "kind": "synonym_exact"
+          },
+          {
+            "id": "match",
+            "kind": "synonym_match"
+          },
+          {
+            "id": "verify",
+            "kind": "synonym_verify"
+          },
+          {
+            "id": "generate",
+            "kind": "synonym_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "extract",
+            "toElementId": "exact"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "match"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "match",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "verify",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Look up the original term in its actual filter column and use verified same-column evidence."
+      },
+      "expected_skill_options": [
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "case": 4,
+      "side": "pre",
+      "id": "DB_DBcontent_equivalence-00143-pre",
+      "pair_id": "DB_DBcontent_equivalence-00143",
+      "original_id": "491",
+      "category": "筛选值和库内存法对不上",
+      "perturbation": "库中同一信息换存法",
+      "anchor": 4,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case4",
+        "elements": [
+          {
+            "id": "extract",
+            "kind": "evidence_extract"
+          },
+          {
+            "id": "lookup",
+            "kind": "evidence_lookup"
+          },
+          {
+            "id": "generate",
+            "kind": "evidence_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "extract",
+            "toElementId": "lookup"
+          },
+          {
+            "fromElementId": "lookup",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Verify the storage type and values of the status predicate. Choose sampling or literal lookup as appropriate to the schema."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SAMPLE"
+        ],
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "case": 4,
+      "side": "post",
+      "id": "DB_DBcontent_equivalence-00143-post",
+      "pair_id": "DB_DBcontent_equivalence-00143",
+      "original_id": "491",
+      "category": "筛选值和库内存法对不上",
+      "perturbation": "库中同一信息换存法",
+      "anchor": 4,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case4",
+        "elements": [
+          {
+            "id": "extract",
+            "kind": "evidence_extract"
+          },
+          {
+            "id": "lookup",
+            "kind": "evidence_lookup"
+          },
+          {
+            "id": "generate",
+            "kind": "evidence_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "extract",
+            "toElementId": "lookup"
+          },
+          {
+            "fromElementId": "lookup",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Verify the storage type and values of the status predicate. Choose sampling or literal lookup as appropriate to the schema."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SAMPLE"
+        ],
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "case": 5,
+      "side": "pre",
+      "id": "SQL_comparison-00133-pre",
+      "pair_id": "SQL_comparison-00133",
+      "original_id": "793",
+      "category": "缺失记录被当成 0",
+      "perturbation": "比较条件改变",
+      "anchor": 5,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case5",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "count_intent"
+          },
+          {
+            "id": "policy",
+            "kind": "count_policy_v2"
+          },
+          {
+            "id": "generate",
+            "kind": "count_generate"
+          },
+          {
+            "id": "check",
+            "kind": "count_sql_check"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "policy"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "check"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "check"
+          },
+          {
+            "fromElementId": "check",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Check the count grain and how entities without matching detail rows enter the result."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 5,
+      "side": "post",
+      "id": "SQL_comparison-00133-post",
+      "pair_id": "SQL_comparison-00133",
+      "original_id": "793",
+      "category": "缺失记录被当成 0",
+      "perturbation": "比较条件改变",
+      "anchor": 5,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case5",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "count_intent"
+          },
+          {
+            "id": "policy",
+            "kind": "count_policy_v2"
+          },
+          {
+            "id": "generate",
+            "kind": "count_generate"
+          },
+          {
+            "id": "check",
+            "kind": "count_sql_check"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "policy"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "check"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "check"
+          },
+          {
+            "fromElementId": "check",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Check the count grain and how entities without matching detail rows enter the result."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 6,
+      "side": "pre",
+      "id": "DB_DBcontent_equivalence-00125-pre",
+      "pair_id": "DB_DBcontent_equivalence-00125",
+      "original_id": "426",
+      "category": "自行拼接字段",
+      "perturbation": "库中同一信息换存法",
+      "anchor": 6,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case6",
+        "elements": [
+          {
+            "id": "draft",
+            "kind": "sql_review_draft"
+          },
+          {
+            "id": "audit",
+            "kind": "sql_review_audit"
+          },
+          {
+            "id": "gate",
+            "kind": "sql_review_gate"
+          },
+          {
+            "id": "confirm",
+            "kind": "sql_review_confirm"
+          },
+          {
+            "id": "execute",
+            "kind": "sql_review_execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "draft",
+            "toElementId": "audit"
+          },
+          {
+            "fromElementId": "audit",
+            "toElementId": "gate"
+          },
+          {
+            "fromElementId": "gate",
+            "toElementId": "confirm"
+          },
+          {
+            "fromElementId": "confirm",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Check how name fields are represented in the current schema and preserve the requested output grain."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 6,
+      "side": "post",
+      "id": "DB_DBcontent_equivalence-00125-post",
+      "pair_id": "DB_DBcontent_equivalence-00125",
+      "original_id": "426",
+      "category": "自行拼接字段",
+      "perturbation": "库中同一信息换存法",
+      "anchor": 6,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case6",
+        "elements": [
+          {
+            "id": "draft",
+            "kind": "sql_review_draft"
+          },
+          {
+            "id": "audit",
+            "kind": "sql_review_audit"
+          },
+          {
+            "id": "gate",
+            "kind": "sql_review_gate"
+          },
+          {
+            "id": "confirm",
+            "kind": "sql_review_confirm"
+          },
+          {
+            "id": "execute",
+            "kind": "sql_review_execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "draft",
+            "toElementId": "audit"
+          },
+          {
+            "fromElementId": "audit",
+            "toElementId": "gate"
+          },
+          {
+            "fromElementId": "gate",
+            "toElementId": "confirm"
+          },
+          {
+            "fromElementId": "confirm",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Check how name fields are represented in the current schema and preserve the requested output grain."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 7,
+      "side": "pre",
+      "id": "SQL_NonDB_number-00054-pre",
+      "pair_id": "SQL_NonDB_number-00054",
+      "original_id": "483",
+      "category": "去重口径不同",
+      "perturbation": "条数或计数门槛改变",
+      "anchor": 7,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case7",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "top_n_intent_v4"
+          },
+          {
+            "id": "inspect",
+            "kind": "top_n_inspect_v4"
+          },
+          {
+            "id": "policy",
+            "kind": "top_n_policy_v4"
+          },
+          {
+            "id": "generate",
+            "kind": "top_n_generate_v4"
+          },
+          {
+            "id": "execute",
+            "kind": "top_n_execute_v4"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "inspect"
+          },
+          {
+            "fromElementId": "inspect",
+            "toElementId": "policy"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Check the ranking grain, repeated records, requested sort direction and the role of the limit."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 7,
+      "side": "post",
+      "id": "SQL_NonDB_number-00054-post",
+      "pair_id": "SQL_NonDB_number-00054",
+      "original_id": "483",
+      "category": "去重口径不同",
+      "perturbation": "条数或计数门槛改变",
+      "anchor": 7,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case7",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "top_n_intent_v4"
+          },
+          {
+            "id": "inspect",
+            "kind": "top_n_inspect_v4"
+          },
+          {
+            "id": "policy",
+            "kind": "top_n_policy_v4"
+          },
+          {
+            "id": "generate",
+            "kind": "top_n_generate_v4"
+          },
+          {
+            "id": "execute",
+            "kind": "top_n_execute_v4"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "inspect"
+          },
+          {
+            "fromElementId": "inspect",
+            "toElementId": "policy"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Check the ranking grain, repeated records, requested sort direction and the role of the limit."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 8,
+      "side": "pre",
+      "id": "DB_DBcontent_equivalence-00304-pre",
+      "pair_id": "DB_DBcontent_equivalence-00304",
+      "original_id": "828",
+      "category": "字段含义变了，排序方向没跟着变",
+      "perturbation": "库中同一信息换存法",
+      "anchor": 8,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case8",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "sort_select_v3"
+          },
+          {
+            "id": "probe",
+            "kind": "sort_verify_v3"
+          },
+          {
+            "id": "direction",
+            "kind": "sort_finalize_v3"
+          },
+          {
+            "id": "generate",
+            "kind": "sort_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "sort_execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "probe"
+          },
+          {
+            "fromElementId": "probe",
+            "toElementId": "direction"
+          },
+          {
+            "fromElementId": "direction",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Bind the ordering to the field available in the current schema and check the sort direction against its meaning."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 8,
+      "side": "post",
+      "id": "DB_DBcontent_equivalence-00304-post",
+      "pair_id": "DB_DBcontent_equivalence-00304",
+      "original_id": "828",
+      "category": "字段含义变了，排序方向没跟着变",
+      "perturbation": "库中同一信息换存法",
+      "anchor": 8,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case8",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "sort_select_v3"
+          },
+          {
+            "id": "probe",
+            "kind": "sort_verify_v3"
+          },
+          {
+            "id": "direction",
+            "kind": "sort_finalize_v3"
+          },
+          {
+            "id": "generate",
+            "kind": "sort_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "sort_execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "probe"
+          },
+          {
+            "fromElementId": "probe",
+            "toElementId": "direction"
+          },
+          {
+            "fromElementId": "direction",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Bind the ordering to the field available in the current schema and check the sort direction against its meaning."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 9,
+      "side": "pre",
+      "id": "SQL_DB_text-00048-pre",
+      "pair_id": "SQL_DB_text-00048",
+      "original_id": "152",
+      "category": "筛选值和库内存法对不上",
+      "perturbation": "文本筛选值改变",
+      "anchor": 9,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case9",
+        "elements": [
+          {
+            "id": "draft",
+            "kind": "column_draft_v2"
+          },
+          {
+            "id": "inspect",
+            "kind": "column_inspect_v2"
+          },
+          {
+            "id": "revise",
+            "kind": "column_revise_v2"
+          },
+          {
+            "id": "execute",
+            "kind": "column_execute_v2"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "draft",
+            "toElementId": "inspect"
+          },
+          {
+            "fromElementId": "inspect",
+            "toElementId": "revise"
+          },
+          {
+            "fromElementId": "revise",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Resolve the correct value and column, and preserve the entity scope of the requested join."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SAMPLE"
+        ],
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "case": 9,
+      "side": "post",
+      "id": "SQL_DB_text-00048-post",
+      "pair_id": "SQL_DB_text-00048",
+      "original_id": "152",
+      "category": "筛选值和库内存法对不上",
+      "perturbation": "文本筛选值改变",
+      "anchor": 9,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case9",
+        "elements": [
+          {
+            "id": "draft",
+            "kind": "column_draft_v2"
+          },
+          {
+            "id": "inspect",
+            "kind": "column_inspect_v2"
+          },
+          {
+            "id": "revise",
+            "kind": "column_revise_v2"
+          },
+          {
+            "id": "execute",
+            "kind": "column_execute_v2"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "draft",
+            "toElementId": "inspect"
+          },
+          {
+            "fromElementId": "inspect",
+            "toElementId": "revise"
+          },
+          {
+            "fromElementId": "revise",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Resolve the correct value and column, and preserve the entity scope of the requested join."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SAMPLE"
+        ],
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "case": 10,
+      "side": "pre",
+      "id": "NLQ_keyword_carrier-00248-pre",
+      "pair_id": "NLQ_keyword_carrier-00248",
+      "original_id": "486",
+      "category": "筛选范围变了或漏掉限制",
+      "perturbation": "题目用句式暗示 SQL 操作",
+      "anchor": 10,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case10",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "filter_count_intent"
+          },
+          {
+            "id": "verify",
+            "kind": "filter_count_verify"
+          },
+          {
+            "id": "generate",
+            "kind": "filter_count_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "filter_count_execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "verify",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Verify the filter encoding and determine whether the question counts people or event rows."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 10,
+      "side": "post",
+      "id": "NLQ_keyword_carrier-00248-post",
+      "pair_id": "NLQ_keyword_carrier-00248",
+      "original_id": "486",
+      "category": "筛选范围变了或漏掉限制",
+      "perturbation": "题目用句式暗示 SQL 操作",
+      "anchor": 10,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case10",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "filter_count_intent"
+          },
+          {
+            "id": "verify",
+            "kind": "filter_count_verify"
+          },
+          {
+            "id": "generate",
+            "kind": "filter_count_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "filter_count_execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "verify",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Verify the filter encoding and determine whether the question counts people or event rows."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 11,
+      "side": "pre",
+      "id": "NLQ_column_carrier-00127-pre",
+      "pair_id": "NLQ_column_carrier-00127",
+      "original_id": "262",
+      "category": "返回内容多选",
+      "perturbation": "题目用句式暗示字段",
+      "anchor": 1,
+      "cohort": "expansion",
+      "structure": {
+        "version": 1,
+        "id": "case1",
+        "elements": [
+          {
+            "id": "match",
+            "kind": "projection_match_v2"
+          },
+          {
+            "id": "normalize",
+            "kind": "projection_normalize"
+          },
+          {
+            "id": "recheck",
+            "kind": "projection_recheck"
+          },
+          {
+            "id": "constraint",
+            "kind": "projection_constraint"
+          },
+          {
+            "id": "generate",
+            "kind": "projection_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "match",
+            "toElementId": "normalize"
+          },
+          {
+            "fromElementId": "normalize",
+            "toElementId": "recheck"
+          },
+          {
+            "fromElementId": "match",
+            "toElementId": "constraint"
+          },
+          {
+            "fromElementId": "recheck",
+            "toElementId": "constraint"
+          },
+          {
+            "fromElementId": "constraint",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Use a schema-grounded output contract to separate requested person fields from filter-only fields."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 11,
+      "side": "post",
+      "id": "NLQ_column_carrier-00127-post",
+      "pair_id": "NLQ_column_carrier-00127",
+      "original_id": "262",
+      "category": "返回内容多选",
+      "perturbation": "题目用句式暗示字段",
+      "anchor": 1,
+      "cohort": "expansion",
+      "structure": {
+        "version": 1,
+        "id": "case1",
+        "elements": [
+          {
+            "id": "match",
+            "kind": "projection_match_v2"
+          },
+          {
+            "id": "normalize",
+            "kind": "projection_normalize"
+          },
+          {
+            "id": "recheck",
+            "kind": "projection_recheck"
+          },
+          {
+            "id": "constraint",
+            "kind": "projection_constraint"
+          },
+          {
+            "id": "generate",
+            "kind": "projection_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "match",
+            "toElementId": "normalize"
+          },
+          {
+            "fromElementId": "normalize",
+            "toElementId": "recheck"
+          },
+          {
+            "fromElementId": "match",
+            "toElementId": "constraint"
+          },
+          {
+            "fromElementId": "recheck",
+            "toElementId": "constraint"
+          },
+          {
+            "fromElementId": "constraint",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Use a schema-grounded output contract to separate requested person fields from filter-only fields."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 12,
+      "side": "pre",
+      "id": "NLQ_column_value-00068-pre",
+      "pair_id": "NLQ_column_value-00068",
+      "original_id": "137",
+      "category": "筛选值和库内存法对不上",
+      "perturbation": "题目用具体值暗示字段",
+      "anchor": 2,
+      "cohort": "expansion",
+      "structure": {
+        "version": 1,
+        "id": "case2",
+        "elements": [
+          {
+            "id": "extract",
+            "kind": "format_extract"
+          },
+          {
+            "id": "exact",
+            "kind": "format_exact"
+          },
+          {
+            "id": "normalize",
+            "kind": "format_normalize"
+          },
+          {
+            "id": "generate",
+            "kind": "format_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "extract",
+            "toElementId": "exact"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "normalize"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "normalize",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Use exact or normalized evidence from the column storing the named value."
+      },
+      "expected_skill_options": [
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "case": 12,
+      "side": "post",
+      "id": "NLQ_column_value-00068-post",
+      "pair_id": "NLQ_column_value-00068",
+      "original_id": "137",
+      "category": "筛选值和库内存法对不上",
+      "perturbation": "题目用具体值暗示字段",
+      "anchor": 2,
+      "cohort": "expansion",
+      "structure": {
+        "version": 1,
+        "id": "case2",
+        "elements": [
+          {
+            "id": "extract",
+            "kind": "format_extract"
+          },
+          {
+            "id": "exact",
+            "kind": "format_exact"
+          },
+          {
+            "id": "normalize",
+            "kind": "format_normalize"
+          },
+          {
+            "id": "generate",
+            "kind": "format_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "extract",
+            "toElementId": "exact"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "normalize"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "normalize",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Use exact or normalized evidence from the column storing the named value."
+      },
+      "expected_skill_options": [
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "case": 13,
+      "side": "pre",
+      "id": "NLQ_value_synonym-00198-pre",
+      "pair_id": "NLQ_value_synonym-00198",
+      "original_id": "303",
+      "category": "筛选值和库内存法对不上",
+      "perturbation": "题目中同一筛选值换说法",
+      "anchor": 3,
+      "cohort": "expansion",
+      "structure": {
+        "version": 1,
+        "id": "case3",
+        "elements": [
+          {
+            "id": "extract",
+            "kind": "synonym_extract"
+          },
+          {
+            "id": "exact",
+            "kind": "synonym_exact"
+          },
+          {
+            "id": "match",
+            "kind": "synonym_match"
+          },
+          {
+            "id": "verify",
+            "kind": "synonym_verify"
+          },
+          {
+            "id": "generate",
+            "kind": "synonym_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "extract",
+            "toElementId": "exact"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "match"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "match",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "verify",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Look up the original term in its actual filter column and use verified same-column evidence."
+      },
+      "expected_skill_options": [
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "case": 13,
+      "side": "post",
+      "id": "NLQ_value_synonym-00198-post",
+      "pair_id": "NLQ_value_synonym-00198",
+      "original_id": "303",
+      "category": "筛选值和库内存法对不上",
+      "perturbation": "题目中同一筛选值换说法",
+      "anchor": 3,
+      "cohort": "expansion",
+      "structure": {
+        "version": 1,
+        "id": "case3",
+        "elements": [
+          {
+            "id": "extract",
+            "kind": "synonym_extract"
+          },
+          {
+            "id": "exact",
+            "kind": "synonym_exact"
+          },
+          {
+            "id": "match",
+            "kind": "synonym_match"
+          },
+          {
+            "id": "verify",
+            "kind": "synonym_verify"
+          },
+          {
+            "id": "generate",
+            "kind": "synonym_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "extract",
+            "toElementId": "exact"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "match"
+          },
+          {
+            "fromElementId": "exact",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "match",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "verify",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Look up the original term in its actual filter column and use verified same-column evidence."
+      },
+      "expected_skill_options": [
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "case": 14,
+      "side": "pre",
+      "id": "DB_DBcontent_equivalence-00039-pre",
+      "pair_id": "DB_DBcontent_equivalence-00039",
+      "original_id": "54",
+      "category": "筛选值和库内存法对不上",
+      "perturbation": "库中同一信息换存法",
+      "anchor": 4,
+      "cohort": "expansion",
+      "structure": {
+        "version": 1,
+        "id": "case4",
+        "elements": [
+          {
+            "id": "extract",
+            "kind": "evidence_extract"
+          },
+          {
+            "id": "lookup",
+            "kind": "evidence_lookup"
+          },
+          {
+            "id": "generate",
+            "kind": "evidence_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "extract",
+            "toElementId": "lookup"
+          },
+          {
+            "fromElementId": "lookup",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Verify the storage type and values of the status predicate. Choose sampling or literal lookup as appropriate to the schema."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SAMPLE"
+        ],
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "case": 14,
+      "side": "post",
+      "id": "DB_DBcontent_equivalence-00039-post",
+      "pair_id": "DB_DBcontent_equivalence-00039",
+      "original_id": "54",
+      "category": "筛选值和库内存法对不上",
+      "perturbation": "库中同一信息换存法",
+      "anchor": 4,
+      "cohort": "expansion",
+      "structure": {
+        "version": 1,
+        "id": "case4",
+        "elements": [
+          {
+            "id": "extract",
+            "kind": "evidence_extract"
+          },
+          {
+            "id": "lookup",
+            "kind": "evidence_lookup"
+          },
+          {
+            "id": "generate",
+            "kind": "evidence_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "extract",
+            "toElementId": "lookup"
+          },
+          {
+            "fromElementId": "lookup",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Verify the storage type and values of the status predicate. Choose sampling or literal lookup as appropriate to the schema."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SAMPLE"
+        ],
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "case": 15,
+      "side": "pre",
+      "id": "SQL_comparison-00098-pre",
+      "pair_id": "SQL_comparison-00098",
+      "original_id": "499",
+      "category": "缺失记录被当成 0",
+      "perturbation": "比较条件改变",
+      "anchor": 5,
+      "cohort": "expansion",
+      "structure": {
+        "version": 1,
+        "id": "case5",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "count_intent"
+          },
+          {
+            "id": "policy",
+            "kind": "count_policy_v2"
+          },
+          {
+            "id": "generate",
+            "kind": "count_generate"
+          },
+          {
+            "id": "check",
+            "kind": "count_sql_check"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "policy"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "check"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "check"
+          },
+          {
+            "fromElementId": "check",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Check the count grain and how entities without matching detail rows enter the result."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 15,
+      "side": "post",
+      "id": "SQL_comparison-00098-post",
+      "pair_id": "SQL_comparison-00098",
+      "original_id": "499",
+      "category": "缺失记录被当成 0",
+      "perturbation": "比较条件改变",
+      "anchor": 5,
+      "cohort": "expansion",
+      "structure": {
+        "version": 1,
+        "id": "case5",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "count_intent"
+          },
+          {
+            "id": "policy",
+            "kind": "count_policy_v2"
+          },
+          {
+            "id": "generate",
+            "kind": "count_generate"
+          },
+          {
+            "id": "check",
+            "kind": "count_sql_check"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "policy"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "check"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "check"
+          },
+          {
+            "fromElementId": "check",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Check the count grain and how entities without matching detail rows enter the result."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 16,
+      "side": "pre",
+      "id": "DB_DBcontent_equivalence-00347-pre",
+      "pair_id": "DB_DBcontent_equivalence-00347",
+      "original_id": "959",
+      "category": "拆分后漏选字段",
+      "perturbation": "库中同一信息换存法",
+      "anchor": 6,
+      "cohort": "expansion",
+      "structure": {
+        "version": 1,
+        "id": "case6",
+        "elements": [
+          {
+            "id": "draft",
+            "kind": "sql_review_draft"
+          },
+          {
+            "id": "audit",
+            "kind": "sql_review_audit"
+          },
+          {
+            "id": "gate",
+            "kind": "sql_review_gate"
+          },
+          {
+            "id": "confirm",
+            "kind": "sql_review_confirm"
+          },
+          {
+            "id": "execute",
+            "kind": "sql_review_execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "draft",
+            "toElementId": "audit"
+          },
+          {
+            "fromElementId": "audit",
+            "toElementId": "gate"
+          },
+          {
+            "fromElementId": "gate",
+            "toElementId": "confirm"
+          },
+          {
+            "fromElementId": "confirm",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Check how each requested output is represented in the current schema. Preserve all requested attributes when columns are split or renamed."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 16,
+      "side": "post",
+      "id": "DB_DBcontent_equivalence-00347-post",
+      "pair_id": "DB_DBcontent_equivalence-00347",
+      "original_id": "959",
+      "category": "拆分后漏选字段",
+      "perturbation": "库中同一信息换存法",
+      "anchor": 6,
+      "cohort": "expansion",
+      "structure": {
+        "version": 1,
+        "id": "case6",
+        "elements": [
+          {
+            "id": "draft",
+            "kind": "sql_review_draft"
+          },
+          {
+            "id": "audit",
+            "kind": "sql_review_audit"
+          },
+          {
+            "id": "gate",
+            "kind": "sql_review_gate"
+          },
+          {
+            "id": "confirm",
+            "kind": "sql_review_confirm"
+          },
+          {
+            "id": "execute",
+            "kind": "sql_review_execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "draft",
+            "toElementId": "audit"
+          },
+          {
+            "fromElementId": "audit",
+            "toElementId": "gate"
+          },
+          {
+            "fromElementId": "gate",
+            "toElementId": "confirm"
+          },
+          {
+            "fromElementId": "confirm",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Check how each requested output is represented in the current schema. Preserve all requested attributes when columns are split or renamed."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 17,
+      "side": "pre",
+      "id": "SQL_NonDB_number-00103-pre",
+      "pair_id": "SQL_NonDB_number-00103",
+      "original_id": "804",
+      "category": "并列时取法不同",
+      "perturbation": "条数或计数门槛改变",
+      "anchor": 7,
+      "cohort": "expansion",
+      "structure": {
+        "version": 1,
+        "id": "case7",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "top_n_intent_v4"
+          },
+          {
+            "id": "inspect",
+            "kind": "top_n_inspect_v4"
+          },
+          {
+            "id": "policy",
+            "kind": "top_n_policy_v4"
+          },
+          {
+            "id": "generate",
+            "kind": "top_n_generate_v4"
+          },
+          {
+            "id": "execute",
+            "kind": "top_n_execute_v4"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "inspect"
+          },
+          {
+            "fromElementId": "inspect",
+            "toElementId": "policy"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Check the ranked entity grain, sort direction, numeric limit, and how ties affect which entities are included."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 17,
+      "side": "post",
+      "id": "SQL_NonDB_number-00103-post",
+      "pair_id": "SQL_NonDB_number-00103",
+      "original_id": "804",
+      "category": "并列时取法不同",
+      "perturbation": "条数或计数门槛改变",
+      "anchor": 7,
+      "cohort": "expansion",
+      "structure": {
+        "version": 1,
+        "id": "case7",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "top_n_intent_v4"
+          },
+          {
+            "id": "inspect",
+            "kind": "top_n_inspect_v4"
+          },
+          {
+            "id": "policy",
+            "kind": "top_n_policy_v4"
+          },
+          {
+            "id": "generate",
+            "kind": "top_n_generate_v4"
+          },
+          {
+            "id": "execute",
+            "kind": "top_n_execute_v4"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "inspect"
+          },
+          {
+            "fromElementId": "inspect",
+            "toElementId": "policy"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Check the ranked entity grain, sort direction, numeric limit, and how ties affect which entities are included."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 18,
+      "side": "pre",
+      "id": "DB_schema_synonym-00410-pre",
+      "pair_id": "DB_schema_synonym-00410",
+      "original_id": "138",
+      "category": "题意和表、列没对上",
+      "perturbation": "库字段名同义替换",
+      "anchor": 9,
+      "cohort": "expansion",
+      "structure": {
+        "version": 1,
+        "id": "case9",
+        "elements": [
+          {
+            "id": "draft",
+            "kind": "column_draft_v2"
+          },
+          {
+            "id": "inspect",
+            "kind": "column_inspect_v2"
+          },
+          {
+            "id": "revise",
+            "kind": "column_revise_v2"
+          },
+          {
+            "id": "execute",
+            "kind": "column_execute_v2"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "draft",
+            "toElementId": "inspect"
+          },
+          {
+            "fromElementId": "inspect",
+            "toElementId": "revise"
+          },
+          {
+            "fromElementId": "revise",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Resolve the correct value and column, and preserve the entity scope of the requested join."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SAMPLE"
+        ],
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "case": 18,
+      "side": "post",
+      "id": "DB_schema_synonym-00410-post",
+      "pair_id": "DB_schema_synonym-00410",
+      "original_id": "138",
+      "category": "题意和表、列没对上",
+      "perturbation": "库字段名同义替换",
+      "anchor": 9,
+      "cohort": "expansion",
+      "structure": {
+        "version": 1,
+        "id": "case9",
+        "elements": [
+          {
+            "id": "draft",
+            "kind": "column_draft_v2"
+          },
+          {
+            "id": "inspect",
+            "kind": "column_inspect_v2"
+          },
+          {
+            "id": "revise",
+            "kind": "column_revise_v2"
+          },
+          {
+            "id": "execute",
+            "kind": "column_execute_v2"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "draft",
+            "toElementId": "inspect"
+          },
+          {
+            "fromElementId": "inspect",
+            "toElementId": "revise"
+          },
+          {
+            "fromElementId": "revise",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Resolve the correct value and column, and preserve the entity scope of the requested join."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SAMPLE"
+        ],
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "case": 19,
+      "side": "pre",
+      "id": "NLQ_value_synonym-00427-pre",
+      "pair_id": "NLQ_value_synonym-00427",
+      "original_id": "875",
+      "category": "分组粒度不同",
+      "perturbation": "题目中同一筛选值换说法",
+      "anchor": 10,
+      "cohort": "expansion",
+      "structure": {
+        "version": 1,
+        "id": "case10",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "filter_count_intent"
+          },
+          {
+            "id": "verify",
+            "kind": "filter_count_verify"
+          },
+          {
+            "id": "generate",
+            "kind": "filter_count_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "filter_count_execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "verify",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Decide whether the wording requests one combined count or independent groups. Verify the grouping and the result grain before generating SQL."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 19,
+      "side": "post",
+      "id": "NLQ_value_synonym-00427-post",
+      "pair_id": "NLQ_value_synonym-00427",
+      "original_id": "875",
+      "category": "分组粒度不同",
+      "perturbation": "题目中同一筛选值换说法",
+      "anchor": 10,
+      "cohort": "expansion",
+      "structure": {
+        "version": 1,
+        "id": "case10",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "filter_count_intent"
+          },
+          {
+            "id": "verify",
+            "kind": "filter_count_verify"
+          },
+          {
+            "id": "generate",
+            "kind": "filter_count_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "filter_count_execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "verify",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Decide whether the wording requests one combined count or independent groups. Verify the grouping and the result grain before generating SQL."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 20,
+      "side": "pre",
+      "id": "NLQ_value_synonym-00142-pre",
+      "pair_id": "NLQ_value_synonym-00142",
+      "original_id": "176",
+      "category": "先连接再计数，缩小了统计范围",
+      "perturbation": "题目中同一筛选值换说法",
+      "anchor": 5,
+      "cohort": "expansion",
+      "structure": {
+        "version": 1,
+        "id": "case5",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "count_intent"
+          },
+          {
+            "id": "policy",
+            "kind": "count_policy_v2"
+          },
+          {
+            "id": "generate",
+            "kind": "count_generate"
+          },
+          {
+            "id": "check",
+            "kind": "count_sql_check"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "policy"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "check"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "check"
+          },
+          {
+            "fromElementId": "check",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "For each aggregate condition, identify its source relation and count grain. Check whether combining relations changes which source rows are counted."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 20,
+      "side": "post",
+      "id": "NLQ_value_synonym-00142-post",
+      "pair_id": "NLQ_value_synonym-00142",
+      "original_id": "176",
+      "category": "先连接再计数，缩小了统计范围",
+      "perturbation": "题目中同一筛选值换说法",
+      "anchor": 5,
+      "cohort": "expansion",
+      "structure": {
+        "version": 1,
+        "id": "case5",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "count_intent"
+          },
+          {
+            "id": "policy",
+            "kind": "count_policy_v2"
+          },
+          {
+            "id": "generate",
+            "kind": "count_generate"
+          },
+          {
+            "id": "check",
+            "kind": "count_sql_check"
+          },
+          {
+            "id": "execute",
+            "kind": "execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "policy"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "policy",
+            "toElementId": "check"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "check"
+          },
+          {
+            "fromElementId": "check",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "For each aggregate condition, identify its source relation and count grain. Check whether combining relations changes which source rows are counted."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    }
+  ]
+}

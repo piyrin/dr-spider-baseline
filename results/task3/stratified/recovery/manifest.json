@@ -1,0 +1,264 @@
+{
+  "started_utc": "2026-12-02T03:47:54.770090+00:00",
+  "round": 2,
+  "suite_sha256": "f6737d2f50f9a46f13641044f1ab73d0d50ee596b26e2a089eef30b48c32031c",
+  "build": {
+    "backend_commit": "4b5ebe3b11aac128c4428ed4a9c63f6c9787f168",
+    "engine_commit": "58e38382e3a3a5f3a8047ce489e37f154966dc5b",
+    "engine_sha256": "89aa68f1624602f3cae61167e4b571d76fbc07b67a325dcb2ce210c40ef94fd8",
+    "backend_sha256": "7f05bcc4fff926391b9a32f7d78f1aad69a99f8dc6c64af6aee30b7949f31f4e"
+  },
+  "code_commit": "815c5686af9c5b699696215b9f6740eb5ad956bf",
+  "source_sha256": {
+    ".local\\task2-experiment\\run_stratified_dynamic.py": "16597374b2147f67efb664e7a471246871f61469ee303af8044aa58b6a0bcb8e",
+    "task2-rsi-data\\experiment\\run_course_dynamic.py": "52719d927a91118a4a146e1f784740f7c864d8f174f8baea27ec7e4f009a6e67",
+    "task2-rsi-data\\experiment\\score_course_dynamic.py": "674f9b5fa5f592fa0625bc40bd7b0059adfcf11cec16364e26955277d572452b",
+    "scripts\\run_full_evaluation.py": "058dc374bbd6f4c2742b3d53fd2f2248134eb5b8b5d3d2f1235e096a777baa04",
+    "task2-rsi-data\\experiment\\course_dynamic\\nodes.py": "a662ff9db1c33e358aa1bc507c77df5ea220341c28ab8aa2873382077b52ac1e",
+    "task2-rsi-data\\experiment\\course_dynamic\\plan.py": "554dc60c2d830326174f6ef3783d5f94eaedb803ae54db734b38242132f25a27",
+    "task2-rsi-data\\experiment\\course_dynamic\\sqlite_access.py": "d10a3d4743fb91de204c0787c90a0db7239a8374052313e3491ee2e7f32cde46",
+    "task2-rsi-data\\experiment\\course_dynamic\\structure.py": "02e0462b51b77087a02bc8205643ea527d10b21d85dbc8d63c0b7cd332976d5e",
+    "task2-rsi-data\\experiment\\course_dynamic\\worker.py": "a73d1e3a8132cae5c464f4338be104935bc40fa1a9af84b944ecc62b89fe708f",
+    "task2-rsi-data\\experiment\\spring\\dynamic\\CourseDynamicFlows.java": "ba9d7a5799ca80829e142299aaff2fbae8594306bfbcc0572652ced59c7480b4",
+    "task2-rsi-data\\experiment\\spring\\dynamic\\resources\\course-dynamic\\skills.json": "c84303bbdebb46598165bea5d59811627d2ff7d61cdec66643354a249c591489",
+    "task2-rsi-data\\experiment\\spring\\dynamic\\resources\\flow\\CourseDynamic\\flow-course-dynamic.json": "a83c61460b5a9ac618a26621034ed515e6919e64951a0db5a5dfbd8bc426cb08",
+    "task2-rsi-data\\experiment\\spring\\dynamic\\resources\\flow\\CourseDynamic\\flow-course-shadow.json": "313db5819a145780e48e245ff7ae71ead1b63edcbaee40640ac4293517b51327"
+  },
+  "dataset": {
+    "samples": 30538,
+    "sqlite_paths": 250,
+    "source": {
+      "repository": "https://github.com/awslabs/diagnostic-robustness-text-to-sql",
+      "commit": "c64694a4a278ab0faff08ce7a3501d46f458b431",
+      "url": "https://media.githubusercontent.com/media/awslabs/diagnostic-robustness-text-to-sql/c64694a4a278ab0faff08ce7a3501d46f458b431/data.tar.gz",
+      "sha256": "d0f47e4d2c9202f4fd2d956a34e9dd1ff8180c1c9e58cf5b530c13fefaaa3ba9",
+      "bytes": 168450638,
+      "retrieved_date": "2026-11-16"
+    }
+  },
+  "public_index_sha256": "1ad99f02cab0cc27ffce5b0e0157115627644bf25c7a82f860a6e6db3b2ba3da",
+  "model": "gpt-6-sol",
+  "reasoning_effort": "high",
+  "stream": false,
+  "metric": "SQLite execution equivalence. Preserve order for reference ORDER BY.",
+  "selection": [
+    {
+      "case": 9,
+      "side": "pre",
+      "id": "SQL_DB_text-00048-pre",
+      "pair_id": "SQL_DB_text-00048",
+      "original_id": "152",
+      "category": "筛选值和库内存法对不上",
+      "perturbation": "文本筛选值改变",
+      "anchor": 9,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case9",
+        "elements": [
+          {
+            "id": "draft",
+            "kind": "column_draft_v2"
+          },
+          {
+            "id": "inspect",
+            "kind": "column_inspect_v2"
+          },
+          {
+            "id": "revise",
+            "kind": "column_revise_v2"
+          },
+          {
+            "id": "execute",
+            "kind": "column_execute_v2"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "draft",
+            "toElementId": "inspect"
+          },
+          {
+            "fromElementId": "inspect",
+            "toElementId": "revise"
+          },
+          {
+            "fromElementId": "revise",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Resolve the correct value and column, and preserve the entity scope of the requested join."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SAMPLE"
+        ],
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "case": 9,
+      "side": "post",
+      "id": "SQL_DB_text-00048-post",
+      "pair_id": "SQL_DB_text-00048",
+      "original_id": "152",
+      "category": "筛选值和库内存法对不上",
+      "perturbation": "文本筛选值改变",
+      "anchor": 9,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case9",
+        "elements": [
+          {
+            "id": "draft",
+            "kind": "column_draft_v2"
+          },
+          {
+            "id": "inspect",
+            "kind": "column_inspect_v2"
+          },
+          {
+            "id": "revise",
+            "kind": "column_revise_v2"
+          },
+          {
+            "id": "execute",
+            "kind": "column_execute_v2"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "draft",
+            "toElementId": "inspect"
+          },
+          {
+            "fromElementId": "inspect",
+            "toElementId": "revise"
+          },
+          {
+            "fromElementId": "revise",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Resolve the correct value and column, and preserve the entity scope of the requested join."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SAMPLE"
+        ],
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "case": 10,
+      "side": "pre",
+      "id": "NLQ_keyword_carrier-00248-pre",
+      "pair_id": "NLQ_keyword_carrier-00248",
+      "original_id": "486",
+      "category": "筛选范围变了或漏掉限制",
+      "perturbation": "题目用句式暗示 SQL 操作",
+      "anchor": 10,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case10",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "filter_count_intent"
+          },
+          {
+            "id": "verify",
+            "kind": "filter_count_verify"
+          },
+          {
+            "id": "generate",
+            "kind": "filter_count_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "filter_count_execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "verify",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Verify the filter encoding and determine whether the question counts people or event rows."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 10,
+      "side": "post",
+      "id": "NLQ_keyword_carrier-00248-post",
+      "pair_id": "NLQ_keyword_carrier-00248",
+      "original_id": "486",
+      "category": "筛选范围变了或漏掉限制",
+      "perturbation": "题目用句式暗示 SQL 操作",
+      "anchor": 10,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case10",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "filter_count_intent"
+          },
+          {
+            "id": "verify",
+            "kind": "filter_count_verify"
+          },
+          {
+            "id": "generate",
+            "kind": "filter_count_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "filter_count_execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "verify",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Verify the filter encoding and determine whether the question counts people or event rows."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    }
+  ]
+}

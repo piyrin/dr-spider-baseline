@@ -1,0 +1,228 @@
+{
+  "frozen_utc": "2026-12-02T03:47:32.006819+00:00",
+  "review_sha256": "33f7f15fd2982b2fa4ca85b36e2513e9399649145f1f929ed1756b49fa8f89f9",
+  "rounds": [
+    2
+  ],
+  "selection": [
+    {
+      "case": 9,
+      "side": "pre",
+      "id": "SQL_DB_text-00048-pre",
+      "pair_id": "SQL_DB_text-00048",
+      "original_id": "152",
+      "category": "筛选值和库内存法对不上",
+      "perturbation": "文本筛选值改变",
+      "anchor": 9,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case9",
+        "elements": [
+          {
+            "id": "draft",
+            "kind": "column_draft_v2"
+          },
+          {
+            "id": "inspect",
+            "kind": "column_inspect_v2"
+          },
+          {
+            "id": "revise",
+            "kind": "column_revise_v2"
+          },
+          {
+            "id": "execute",
+            "kind": "column_execute_v2"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "draft",
+            "toElementId": "inspect"
+          },
+          {
+            "fromElementId": "inspect",
+            "toElementId": "revise"
+          },
+          {
+            "fromElementId": "revise",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Resolve the correct value and column, and preserve the entity scope of the requested join."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SAMPLE"
+        ],
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "case": 9,
+      "side": "post",
+      "id": "SQL_DB_text-00048-post",
+      "pair_id": "SQL_DB_text-00048",
+      "original_id": "152",
+      "category": "筛选值和库内存法对不上",
+      "perturbation": "文本筛选值改变",
+      "anchor": 9,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case9",
+        "elements": [
+          {
+            "id": "draft",
+            "kind": "column_draft_v2"
+          },
+          {
+            "id": "inspect",
+            "kind": "column_inspect_v2"
+          },
+          {
+            "id": "revise",
+            "kind": "column_revise_v2"
+          },
+          {
+            "id": "execute",
+            "kind": "column_execute_v2"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "draft",
+            "toElementId": "inspect"
+          },
+          {
+            "fromElementId": "inspect",
+            "toElementId": "revise"
+          },
+          {
+            "fromElementId": "revise",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Resolve the correct value and column, and preserve the entity scope of the requested join."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SAMPLE"
+        ],
+        [
+          "CD_LOOKUP"
+        ]
+      ]
+    },
+    {
+      "case": 10,
+      "side": "pre",
+      "id": "NLQ_keyword_carrier-00248-pre",
+      "pair_id": "NLQ_keyword_carrier-00248",
+      "original_id": "486",
+      "category": "筛选范围变了或漏掉限制",
+      "perturbation": "题目用句式暗示 SQL 操作",
+      "anchor": 10,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case10",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "filter_count_intent"
+          },
+          {
+            "id": "verify",
+            "kind": "filter_count_verify"
+          },
+          {
+            "id": "generate",
+            "kind": "filter_count_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "filter_count_execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "verify",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Verify the filter encoding and determine whether the question counts people or event rows."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    },
+    {
+      "case": 10,
+      "side": "post",
+      "id": "NLQ_keyword_carrier-00248-post",
+      "pair_id": "NLQ_keyword_carrier-00248",
+      "original_id": "486",
+      "category": "筛选范围变了或漏掉限制",
+      "perturbation": "题目用句式暗示 SQL 操作",
+      "anchor": 10,
+      "cohort": "course",
+      "structure": {
+        "version": 1,
+        "id": "case10",
+        "elements": [
+          {
+            "id": "intent",
+            "kind": "filter_count_intent"
+          },
+          {
+            "id": "verify",
+            "kind": "filter_count_verify"
+          },
+          {
+            "id": "generate",
+            "kind": "filter_count_generate"
+          },
+          {
+            "id": "execute",
+            "kind": "filter_count_execute"
+          }
+        ],
+        "links": [
+          {
+            "fromElementId": "intent",
+            "toElementId": "verify"
+          },
+          {
+            "fromElementId": "verify",
+            "toElementId": "generate"
+          },
+          {
+            "fromElementId": "generate",
+            "toElementId": "execute"
+          }
+        ],
+        "planning_note": "Verify the filter encoding and determine whether the question counts people or event rows."
+      },
+      "expected_skill_options": [
+        [
+          "CD_SEMANTICS"
+        ]
+      ]
+    }
+  ],
+  "source_frozen_utc": "2026-12-02T03:39:30.825518+00:00"
+}

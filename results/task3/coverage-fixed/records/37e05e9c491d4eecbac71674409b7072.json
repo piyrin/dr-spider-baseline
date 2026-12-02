@@ -1,0 +1,586 @@
+{
+  "started_utc": "2026-12-02T00:55:05.776965+00:00",
+  "calls": [
+    {
+      "stage": "planner",
+      "request": {
+        "model": "gpt-6-sol",
+        "stream": false,
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Generate one course FlowEngine JSON object for the question. Copy the required flow id and name exactly.\nUse type flow, params [], results [{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}].\nUse a single unconditional serial chain from start to end with no branches. The supplied example shows the format.\nEach node is type event, has a distinct id, and uses a listed reference. Copy port name, type and notnull exactly and\nkeep the documented input order. Do not include the catalog's source annotation in a port. Omit scope fields.\nPredecessor inputs must bind directly to the preceding node's output with exactly the same name, type and nullability.\nLiteral ports table, column and term use notnull false and a String defaultValue. Only use current schema table/column\nnames and terms copied verbatim from the question. Do not put SQL or expected database values into the plan.\nDirect path: CD_GENERATE then CD_EXECUTE. Evidence path: CD_EVIDENCE, one or more evidence skills, then\nCD_GENERATE_EVIDENCE and CD_EXECUTE. Repeated probes append independent observations on their selected columns.\nUse CD_SEMANTICS for uncertain output shape, aggregation, duplicates, joins or sort direction. If useful, append\nCD_REVIEW then CD_FINALIZE after execution. Interpret the human workflow as guidance about dependencies and evidence.\nEvery route has source, target and condition \"true\". An optional strategies or models array must be empty."
+          },
+          {
+            "role": "user",
+            "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"question\":\"Who are all students currently in grade ten?\",\"schema\":\"CREATE TABLE \\\"Friend\\\" (\\\"student_id\\\" int,\\\"friend_id\\\" int,primary key (\\\"student_id\\\",\\\"friend_id\\\"),foreign key (\\\"student_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"),foreign key (\\\"friend_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"))\\nCREATE TABLE \\\"Highschooler\\\" (\\\"ID\\\" int primary key,\\\"name\\\" text,\\\"grade\\\" int)\\nCREATE TABLE \\\"Likes\\\" (\\\"student_id\\\" int,\\\"liked_id\\\" int,primary key (\\\"student_id\\\", \\\"liked_id\\\"),foreign key (\\\"liked_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"),foreign key (\\\"student_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"))\"}\nRegistered example\n{\"id\": \"@course/DR_SPIDER_EXAMPLE\", \"models\": [], \"name\": \"DR_SPIDER_EXAMPLE\", \"nodes\": [{\"id\": \"generate\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}, {\"id\": \"execute\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}], \"params\": [], \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"routes\": [{\"condition\": \"true\", \"source\": \"start\", \"target\": \"generate\"}, {\"condition\": \"true\", \"source\": \"generate\", \"target\": \"execute\"}, {\"condition\": \"true\", \"source\": \"execute\", \"target\": \"end\"}], \"strategies\": [], \"type\": \"flow\"}\nSkill catalog\n[{\"description\": \"Start an empty serial evidence list.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_EVIDENCE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append common values, types and counts from one schema column.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_SAMPLE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append exact or normalized matches or bounded same-column candidates for a verbatim term.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"term\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_LOOKUP\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append a schema-grounded interpretation of requested output columns, count grain, joins and sorting.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_SEMANTICS\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a read-only SQLite query from the question and schema.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a SQLite query using all accumulated evidence.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_GENERATE_EVIDENCE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Execute the SQLite query and attach its actual rows to the result.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Review the SQL and execution evidence once. Propose keep, revise, or clarify.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"result\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_REVIEW\", \"results\": [{\"name\": \"decision\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Keep the original result or execute the single reviewed correction.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"decision\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_FINALIZE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}]\nHuman workflow structure\n{\"dependencies\": [{\"source\": \"match\", \"target\": \"normalize\"}, {\"source\": \"normalize\", \"target\": \"recheck\"}, {\"source\": \"match\", \"target\": \"constraint\"}, {\"source\": \"recheck\", \"target\": \"constraint\"}, {\"source\": \"constraint\", \"target\": \"generate\"}, {\"source\": \"generate\", \"target\": \"execute\"}], \"nodes\": [{\"id\": \"match\", \"kind\": \"projection_match_v2\"}, {\"id\": \"normalize\", \"kind\": \"projection_normalize\"}, {\"id\": \"recheck\", \"kind\": \"projection_recheck\"}, {\"id\": \"constraint\", \"kind\": \"projection_constraint\"}, {\"id\": \"generate\", \"kind\": \"projection_generate\"}, {\"id\": \"execute\", \"kind\": \"execute\"}], \"planning_note\": \"Use a schema-grounded output contract to separate requested person fields from filter-only fields.\", \"source_id\": \"case1\"}"
+          }
+        ]
+      },
+      "elapsed_s": 8.665,
+      "response": {
+        "id": "resp_00004701f16de98e016b0f6c834d8887d288cc26be69500eb4",
+        "object": "chat.completion",
+        "created": 1796172938,
+        "model": "gpt-6-sol",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}],\"strategies\":[],\"models\":[]}",
+              "reasoning_content": "**Clarifying output semantics**"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 8976,
+          "completion_tokens": 586,
+          "total_tokens": 9562,
+          "prompt_tokens_details": {
+            "cached_tokens": 8064
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 273
+          }
+        },
+        "service_tier": "auto"
+      }
+    },
+    {
+      "stage": "semantics",
+      "request": {
+        "model": "gpt-6-sol",
+        "stream": false,
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Infer the query contract from the question and schema. Return JSON with output, count_grain, joins, distinctness, sorting and uncertainties. Distinguish output columns from filter columns and do not invent stored values or SQL. Treat earlier evidence as observations."
+          },
+          {
+            "role": "user",
+            "content": "{\"query\":{\"question\":\"Who are all students currently in grade ten?\",\"schema\":\"CREATE TABLE \\\"Friend\\\" (\\\"student_id\\\" int,\\\"friend_id\\\" int,primary key (\\\"student_id\\\",\\\"friend_id\\\"),foreign key (\\\"student_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"),foreign key (\\\"friend_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"))\\nCREATE TABLE \\\"Highschooler\\\" (\\\"ID\\\" int primary key,\\\"name\\\" text,\\\"grade\\\" int)\\nCREATE TABLE \\\"Likes\\\" (\\\"student_id\\\" int,\\\"liked_id\\\" int,primary key (\\\"student_id\\\", \\\"liked_id\\\"),foreign key (\\\"liked_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"),foreign key (\\\"student_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"))\"},\"evidence\":[]}"
+          }
+        ]
+      },
+      "elapsed_s": 7.049,
+      "response": {
+        "id": "resp_02d5ce5e7c73c6b7016b0f6c8c548087d2b166df0d89544cde",
+        "object": "chat.completion",
+        "created": 1796172946,
+        "model": "gpt-6-sol",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"output\":{\"table\":\"Highschooler\",\"columns\":[\"ID\",\"name\"],\"filter_columns\":[\"grade\"],\"filter\":\"grade equals 10\"},\"count_grain\":\"One row per Highschooler.ID satisfying the grade filter.\",\"joins\":[],\"distinctness\":\"ID is unique by primary key; no deduplication is required. Names may repeat.\",\"sorting\":\"Unspecified; no ordering implied.\",\"uncertainties\":[\"The schema has no temporal fields, so 'currently' can only mean the grade stored in the available Highschooler row.\"]}",
+              "reasoning_content": "**Clarifying student output columns**"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 7297,
+          "completion_tokens": 436,
+          "total_tokens": 7733,
+          "prompt_tokens_details": {
+            "cached_tokens": 6656
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 326
+          }
+        },
+        "service_tier": "auto"
+      }
+    },
+    {
+      "stage": "generate",
+      "request": {
+        "model": "gpt-6-sol",
+        "stream": false,
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Generate exactly one read-only SQLite SELECT or WITH query. Return SQL only. Respect the requested output columns, result grain, distinctness and sort order. Treat evidence as observations. Use matching values only when their meaning fits; an empty result can be valid."
+          },
+          {
+            "role": "user",
+            "content": "{\"query\":{\"question\":\"Who are all students currently in grade ten?\",\"schema\":\"CREATE TABLE \\\"Friend\\\" (\\\"student_id\\\" int,\\\"friend_id\\\" int,primary key (\\\"student_id\\\",\\\"friend_id\\\"),foreign key (\\\"student_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"),foreign key (\\\"friend_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"))\\nCREATE TABLE \\\"Highschooler\\\" (\\\"ID\\\" int primary key,\\\"name\\\" text,\\\"grade\\\" int)\\nCREATE TABLE \\\"Likes\\\" (\\\"student_id\\\" int,\\\"liked_id\\\" int,primary key (\\\"student_id\\\", \\\"liked_id\\\"),foreign key (\\\"liked_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"),foreign key (\\\"student_id\\\") references \\\"Highschooler\\\" (\\\"ID\\\"))\"},\"evidence\":[{\"kind\":\"query_contract\",\"contract\":{\"output\":{\"table\":\"Highschooler\",\"columns\":[\"ID\",\"name\"],\"filter_columns\":[\"grade\"],\"filter\":\"grade equals 10\"},\"count_grain\":\"One row per Highschooler.ID satisfying the grade filter.\",\"joins\":[],\"distinctness\":\"ID is unique by primary key; no deduplication is required. Names may repeat.\",\"sorting\":\"Unspecified; no ordering implied.\",\"uncertainties\":[\"The schema has no temporal fields, so 'currently' can only mean the grade stored in the available Highschooler row.\"]}}]}"
+          }
+        ]
+      },
+      "elapsed_s": 3.253,
+      "response": {
+        "id": "resp_0e9fc894e2342f48016b0f6c9304a487d29b0e9f134eabdc84",
+        "object": "chat.completion",
+        "created": 1796172949,
+        "model": "gpt-6-sol",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "SELECT \"ID\", \"name\"\nFROM \"Highschooler\"\nWHERE \"grade\" = 10;"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 7451,
+          "completion_tokens": 158,
+          "total_tokens": 7609,
+          "completion_tokens_details": {
+            "reasoning_tokens": 137
+          }
+        },
+        "service_tier": "auto"
+      }
+    }
+  ],
+  "trace": [
+    {
+      "node": "evidence",
+      "skill": "CD_EVIDENCE",
+      "inputs": {},
+      "output": [],
+      "elapsed_s": 0.0
+    },
+    {
+      "node": "semantics",
+      "skill": "CD_SEMANTICS",
+      "inputs": {
+        "evidence": []
+      },
+      "output": [
+        {
+          "kind": "query_contract",
+          "contract": {
+            "output": {
+              "table": "Highschooler",
+              "columns": [
+                "ID",
+                "name"
+              ],
+              "filter_columns": [
+                "grade"
+              ],
+              "filter": "grade equals 10"
+            },
+            "count_grain": "One row per Highschooler.ID satisfying the grade filter.",
+            "joins": [],
+            "distinctness": "ID is unique by primary key; no deduplication is required. Names may repeat.",
+            "sorting": "Unspecified; no ordering implied.",
+            "uncertainties": [
+              "The schema has no temporal fields, so 'currently' can only mean the grade stored in the available Highschooler row."
+            ]
+          }
+        }
+      ],
+      "elapsed_s": 7.051
+    },
+    {
+      "node": "generate",
+      "skill": "CD_GENERATE_EVIDENCE",
+      "inputs": {
+        "evidence": [
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": {
+                "table": "Highschooler",
+                "columns": [
+                  "ID",
+                  "name"
+                ],
+                "filter_columns": [
+                  "grade"
+                ],
+                "filter": "grade equals 10"
+              },
+              "count_grain": "One row per Highschooler.ID satisfying the grade filter.",
+              "joins": [],
+              "distinctness": "ID is unique by primary key; no deduplication is required. Names may repeat.",
+              "sorting": "Unspecified; no ordering implied.",
+              "uncertainties": [
+                "The schema has no temporal fields, so 'currently' can only mean the grade stored in the available Highschooler row."
+              ]
+            }
+          }
+        ]
+      },
+      "output": {
+        "sql": "SELECT \"ID\", \"name\"\nFROM \"Highschooler\"\nWHERE \"grade\" = 10;",
+        "evidence": [
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": {
+                "table": "Highschooler",
+                "columns": [
+                  "ID",
+                  "name"
+                ],
+                "filter_columns": [
+                  "grade"
+                ],
+                "filter": "grade equals 10"
+              },
+              "count_grain": "One row per Highschooler.ID satisfying the grade filter.",
+              "joins": [],
+              "distinctness": "ID is unique by primary key; no deduplication is required. Names may repeat.",
+              "sorting": "Unspecified; no ordering implied.",
+              "uncertainties": [
+                "The schema has no temporal fields, so 'currently' can only mean the grade stored in the available Highschooler row."
+              ]
+            }
+          }
+        ]
+      },
+      "elapsed_s": 3.256
+    },
+    {
+      "node": "execute",
+      "skill": "CD_EXECUTE",
+      "inputs": {
+        "sql": {
+          "sql": "SELECT \"ID\", \"name\"\nFROM \"Highschooler\"\nWHERE \"grade\" = 10;",
+          "evidence": [
+            {
+              "kind": "query_contract",
+              "contract": {
+                "output": {
+                  "table": "Highschooler",
+                  "columns": [
+                    "ID",
+                    "name"
+                  ],
+                  "filter_columns": [
+                    "grade"
+                  ],
+                  "filter": "grade equals 10"
+                },
+                "count_grain": "One row per Highschooler.ID satisfying the grade filter.",
+                "joins": [],
+                "distinctness": "ID is unique by primary key; no deduplication is required. Names may repeat.",
+                "sorting": "Unspecified; no ordering implied.",
+                "uncertainties": [
+                  "The schema has no temporal fields, so 'currently' can only mean the grade stored in the available Highschooler row."
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "output": {
+        "status": "executed",
+        "sql": "SELECT \"ID\", \"name\"\nFROM \"Highschooler\"\nWHERE \"grade\" = 10;",
+        "rows": [
+          [
+            1101,
+            "Haley"
+          ],
+          [
+            1782,
+            "Andrew"
+          ],
+          [
+            1468,
+            "Kris"
+          ],
+          [
+            1641,
+            "Brittany"
+          ]
+        ],
+        "columns": [
+          "ID",
+          "name"
+        ],
+        "evidence": [
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": {
+                "table": "Highschooler",
+                "columns": [
+                  "ID",
+                  "name"
+                ],
+                "filter_columns": [
+                  "grade"
+                ],
+                "filter": "grade equals 10"
+              },
+              "count_grain": "One row per Highschooler.ID satisfying the grade filter.",
+              "joins": [],
+              "distinctness": "ID is unique by primary key; no deduplication is required. Names may repeat.",
+              "sorting": "Unspecified; no ordering implied.",
+              "uncertainties": [
+                "The schema has no temporal fields, so 'currently' can only mean the grade stored in the available Highschooler row."
+              ]
+            }
+          }
+        ]
+      },
+      "elapsed_s": 0.001
+    }
+  ],
+  "stage": "finished",
+  "run_id": "37e05e9c491d4eecbac71674409b7072",
+  "data": {
+    "question": "Who are all students currently in grade ten?",
+    "original_id": 871,
+    "side": "post",
+    "db_id": "network_1",
+    "database": "data\\Spider-dev\\databases\\network_1\\network_1.sqlite",
+    "sample_id": "NLQ_column_carrier-00499-post",
+    "database_sha256": "262dc8da550346eb2c289ad8d22fd0d3b8b327576963e80deccb5059726c25e0",
+    "schema": "CREATE TABLE \"Friend\" (\"student_id\" int,\"friend_id\" int,primary key (\"student_id\",\"friend_id\"),foreign key (\"student_id\") references \"Highschooler\" (\"ID\"),foreign key (\"friend_id\") references \"Highschooler\" (\"ID\"))\nCREATE TABLE \"Highschooler\" (\"ID\" int primary key,\"name\" text,\"grade\" int)\nCREATE TABLE \"Likes\" (\"student_id\" int,\"liked_id\" int,primary key (\"student_id\", \"liked_id\"),foreign key (\"liked_id\") references \"Highschooler\" (\"ID\"),foreign key (\"student_id\") references \"Highschooler\" (\"ID\"))"
+  },
+  "structure": {
+    "source_id": "case1",
+    "nodes": [
+      {
+        "id": "match",
+        "kind": "projection_match_v2"
+      },
+      {
+        "id": "normalize",
+        "kind": "projection_normalize"
+      },
+      {
+        "id": "recheck",
+        "kind": "projection_recheck"
+      },
+      {
+        "id": "constraint",
+        "kind": "projection_constraint"
+      },
+      {
+        "id": "generate",
+        "kind": "projection_generate"
+      },
+      {
+        "id": "execute",
+        "kind": "execute"
+      }
+    ],
+    "dependencies": [
+      {
+        "source": "match",
+        "target": "normalize"
+      },
+      {
+        "source": "normalize",
+        "target": "recheck"
+      },
+      {
+        "source": "match",
+        "target": "constraint"
+      },
+      {
+        "source": "recheck",
+        "target": "constraint"
+      },
+      {
+        "source": "constraint",
+        "target": "generate"
+      },
+      {
+        "source": "generate",
+        "target": "execute"
+      }
+    ],
+    "planning_note": "Use a schema-grounded output contract to separate requested person fields from filter-only fields."
+  },
+  "validation": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "flow_raw": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}],\"strategies\":[],\"models\":[]}",
+  "registered_flow": {
+    "id": "@course/RUN_37e05e9c491d4eecbac71674409b7072",
+    "name": "DR_SPIDER_PLAN",
+    "type": "flow",
+    "params": [],
+    "results": [
+      {
+        "name": "result",
+        "type": "String",
+        "notnull": true,
+        "scope": "@course/RUN_37e05e9c491d4eecbac71674409b7072/execute"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "evidence",
+        "type": "event",
+        "reference": "CD_EVIDENCE",
+        "params": [],
+        "results": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_37e05e9c491d4eecbac71674409b7072/evidence"
+          }
+        ]
+      },
+      {
+        "id": "semantics",
+        "type": "event",
+        "reference": "CD_SEMANTICS",
+        "params": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_37e05e9c491d4eecbac71674409b7072/evidence"
+          }
+        ],
+        "results": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_37e05e9c491d4eecbac71674409b7072/semantics"
+          }
+        ]
+      },
+      {
+        "id": "generate",
+        "type": "event",
+        "reference": "CD_GENERATE_EVIDENCE",
+        "params": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_37e05e9c491d4eecbac71674409b7072/semantics"
+          }
+        ],
+        "results": [
+          {
+            "name": "sql",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_37e05e9c491d4eecbac71674409b7072/generate"
+          }
+        ]
+      },
+      {
+        "id": "execute",
+        "type": "event",
+        "reference": "CD_EXECUTE",
+        "params": [
+          {
+            "name": "sql",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_37e05e9c491d4eecbac71674409b7072/generate"
+          }
+        ],
+        "results": [
+          {
+            "name": "result",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_37e05e9c491d4eecbac71674409b7072/execute"
+          }
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "source": "start",
+        "target": "evidence",
+        "condition": "true"
+      },
+      {
+        "source": "evidence",
+        "target": "semantics",
+        "condition": "true"
+      },
+      {
+        "source": "semantics",
+        "target": "generate",
+        "condition": "true"
+      },
+      {
+        "source": "generate",
+        "target": "execute",
+        "condition": "true"
+      },
+      {
+        "source": "execute",
+        "target": "end",
+        "condition": "true"
+      }
+    ],
+    "strategies": [],
+    "models": []
+  },
+  "registration": {
+    "passed": true,
+    "id": "@course/RUN_37e05e9c491d4eecbac71674409b7072"
+  },
+  "final": {
+    "status": "executed",
+    "sql": "SELECT \"ID\", \"name\"\nFROM \"Highschooler\"\nWHERE \"grade\" = 10;",
+    "rows": [
+      [
+        1101,
+        "Haley"
+      ],
+      [
+        1782,
+        "Andrew"
+      ],
+      [
+        1468,
+        "Kris"
+      ],
+      [
+        1641,
+        "Brittany"
+      ]
+    ],
+    "columns": [
+      "ID",
+      "name"
+    ],
+    "evidence": [
+      {
+        "kind": "query_contract",
+        "contract": {
+          "output": {
+            "table": "Highschooler",
+            "columns": [
+              "ID",
+              "name"
+            ],
+            "filter_columns": [
+              "grade"
+            ],
+            "filter": "grade equals 10"
+          },
+          "count_grain": "One row per Highschooler.ID satisfying the grade filter.",
+          "joins": [],
+          "distinctness": "ID is unique by primary key; no deduplication is required. Names may repeat.",
+          "sorting": "Unspecified; no ordering implied.",
+          "uncertainties": [
+            "The schema has no temporal fields, so 'currently' can only mean the grade stored in the available Highschooler row."
+          ]
+        }
+      }
+    ]
+  },
+  "finished_utc": "2026-12-02T00:55:25.032376+00:00"
+}

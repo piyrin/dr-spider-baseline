@@ -1,0 +1,906 @@
+{
+  "started_utc": "2026-12-02T03:47:58.697623+00:00",
+  "calls": [
+    {
+      "stage": "planner",
+      "request": {
+        "model": "gpt-6-sol",
+        "stream": false,
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Generate one course FlowEngine JSON object for the question. Copy the required flow id and name exactly.\nUse type flow, params [], results [{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}].\nUse a single unconditional serial chain from start to end with no branches. The supplied example shows the format.\nEach node is type event, has a distinct id, and uses a listed reference. Copy port name, type and notnull exactly and\nkeep the documented input order. Do not include the catalog's source annotation in a port. Omit scope fields.\nPredecessor inputs must bind directly to the preceding node's output with exactly the same name, type and nullability.\nLiteral ports table, column and term use notnull false and a String defaultValue. Only use current schema table/column\nnames and terms copied verbatim from the question. Do not put SQL or expected database values into the plan.\nDirect path: CD_GENERATE then CD_EXECUTE. Evidence path: CD_EVIDENCE, one or more evidence skills, then\nCD_GENERATE_EVIDENCE and CD_EXECUTE. Repeated probes append independent observations on their selected columns.\nUse CD_SEMANTICS for uncertain output shape, aggregation, duplicates, joins or sort direction. If useful, append\nCD_REVIEW then CD_FINALIZE after execution. Interpret the human workflow as guidance about dependencies and evidence.\nEvery route has source, target and condition \"true\". An optional strategies or models array must be empty."
+          },
+          {
+            "role": "user",
+            "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"question\":\"What are the different models created by either the car maker Honda or weighed more than 3500?\",\"schema\":\"CREATE TABLE \\\"car_makers\\\" (\\\"Id\\\" INTEGER PRIMARY KEY,\\\"Maker\\\" TEXT,\\\"FullName\\\" TEXT,\\\"Country\\\" TEXT,FOREIGN KEY (\\\"Country\\\") REFERENCES \\\"countries\\\" (\\\"CountryId\\\"))\\nCREATE TABLE \\\"car_names\\\" (\\\"MakeId\\\" INTEGER PRIMARY KEY,\\\"Model\\\" TEXT,\\\"Make\\\" TEXT,FOREIGN KEY (\\\"Model\\\") REFERENCES \\\"model_list\\\" (\\\"Model\\\"))\\nCREATE TABLE \\\"cars_data\\\" (\\\"Id\\\" INTEGER PRIMARY KEY,\\\"MPG\\\" TEXT,\\\"Cylinders\\\" INTEGER,\\\"Edispl\\\" REAL,\\\"Horsepower\\\" TEXT,\\\"Weight\\\" INTEGER,\\\"Accelerate\\\" REAL,\\\"Year\\\" INTEGER,FOREIGN KEY (\\\"Id\\\") REFERENCES \\\"car_names\\\" (\\\"MakeId\\\"))\\nCREATE TABLE \\\"continents\\\" (\\\"ContId\\\" INTEGER PRIMARY KEY,\\\"Continent\\\" TEXT)\\nCREATE TABLE \\\"countries\\\" (\\\"CountryId\\\" INTEGER PRIMARY KEY,\\\"CountryName\\\" TEXT,\\\"Continent\\\" INTEGER,FOREIGN KEY (\\\"Continent\\\") REFERENCES \\\"continents\\\" (\\\"ContId\\\"))\\nCREATE TABLE \\\"model_list\\\" (\\\"ModelId\\\" INTEGER PRIMARY KEY,\\\"Maker\\\" INTEGER,\\\"Model\\\" TEXT UNIQUE,FOREIGN KEY (\\\"Maker\\\") REFERENCES \\\"car_makers\\\" (\\\"Id\\\"))\"}\nRegistered example\n{\"id\": \"@course/DR_SPIDER_EXAMPLE\", \"models\": [], \"name\": \"DR_SPIDER_EXAMPLE\", \"nodes\": [{\"id\": \"generate\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}, {\"id\": \"execute\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"type\": \"event\"}], \"params\": [], \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}], \"routes\": [{\"condition\": \"true\", \"source\": \"start\", \"target\": \"generate\"}, {\"condition\": \"true\", \"source\": \"generate\", \"target\": \"execute\"}, {\"condition\": \"true\", \"source\": \"execute\", \"target\": \"end\"}], \"strategies\": [], \"type\": \"flow\"}\nSkill catalog\n[{\"description\": \"Start an empty serial evidence list.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_EVIDENCE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append common values, types and counts from one schema column.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_SAMPLE\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append exact or normalized matches or bounded same-column candidates for a verbatim term.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}, {\"name\": \"table\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"column\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}, {\"name\": \"term\", \"notnull\": false, \"source\": \"literal\", \"type\": \"String\"}], \"reference\": \"CD_LOOKUP\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Append a schema-grounded interpretation of requested output columns, count grain, joins and sorting.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_SEMANTICS\", \"results\": [{\"name\": \"evidence\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a read-only SQLite query from the question and schema.\", \"kind\": \"atomic\", \"params\": [], \"reference\": \"CD_GENERATE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Generate a SQLite query using all accumulated evidence.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"evidence\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_GENERATE_EVIDENCE\", \"results\": [{\"name\": \"sql\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Execute the SQLite query and attach its actual rows to the result.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"sql\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_EXECUTE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Review the SQL and execution evidence once. Propose keep, revise, or clarify.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"result\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_REVIEW\", \"results\": [{\"name\": \"decision\", \"notnull\": true, \"type\": \"String\"}]}, {\"description\": \"Keep the original result or execute the single reviewed correction.\", \"kind\": \"atomic\", \"params\": [{\"name\": \"decision\", \"notnull\": true, \"source\": \"predecessor\", \"type\": \"String\"}], \"reference\": \"CD_FINALIZE\", \"results\": [{\"name\": \"result\", \"notnull\": true, \"type\": \"String\"}]}]"
+          }
+        ]
+      },
+      "elapsed_s": 9.989,
+      "response": {
+        "id": "resp_0c07fbc1a15a1f64016b0f9507d68c87d09439b41ccda5b63c",
+        "object": "chat.completion",
+        "created": 1796183312,
+        "model": "gpt-6-sol",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"models\":[],\"strategies\":[],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"lookup_honda\",\"type\":\"event\",\"reference\":\"CD_LOOKUP\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"car_makers\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Maker\"},{\"name\":\"term\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Honda\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"lookup_honda\",\"condition\":\"true\"},{\"source\":\"lookup_honda\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}]}",
+              "reasoning_content": "**Preparing Honda maker lookup**"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 8892,
+          "completion_tokens": 677,
+          "total_tokens": 9569,
+          "prompt_tokens_details": {
+            "cached_tokens": 7936
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 240
+          }
+        },
+        "service_tier": "auto"
+      }
+    },
+    {
+      "stage": "semantics",
+      "request": {
+        "model": "gpt-6-sol",
+        "stream": false,
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Infer the query contract from the question and schema. Return JSON with output, count_grain, joins, distinctness, sorting and uncertainties. Distinguish output columns from filter columns and do not invent stored values or SQL. Treat earlier evidence as observations."
+          },
+          {
+            "role": "user",
+            "content": "{\"query\":{\"question\":\"What are the different models created by either the car maker Honda or weighed more than 3500?\",\"schema\":\"CREATE TABLE \\\"car_makers\\\" (\\\"Id\\\" INTEGER PRIMARY KEY,\\\"Maker\\\" TEXT,\\\"FullName\\\" TEXT,\\\"Country\\\" TEXT,FOREIGN KEY (\\\"Country\\\") REFERENCES \\\"countries\\\" (\\\"CountryId\\\"))\\nCREATE TABLE \\\"car_names\\\" (\\\"MakeId\\\" INTEGER PRIMARY KEY,\\\"Model\\\" TEXT,\\\"Make\\\" TEXT,FOREIGN KEY (\\\"Model\\\") REFERENCES \\\"model_list\\\" (\\\"Model\\\"))\\nCREATE TABLE \\\"cars_data\\\" (\\\"Id\\\" INTEGER PRIMARY KEY,\\\"MPG\\\" TEXT,\\\"Cylinders\\\" INTEGER,\\\"Edispl\\\" REAL,\\\"Horsepower\\\" TEXT,\\\"Weight\\\" INTEGER,\\\"Accelerate\\\" REAL,\\\"Year\\\" INTEGER,FOREIGN KEY (\\\"Id\\\") REFERENCES \\\"car_names\\\" (\\\"MakeId\\\"))\\nCREATE TABLE \\\"continents\\\" (\\\"ContId\\\" INTEGER PRIMARY KEY,\\\"Continent\\\" TEXT)\\nCREATE TABLE \\\"countries\\\" (\\\"CountryId\\\" INTEGER PRIMARY KEY,\\\"CountryName\\\" TEXT,\\\"Continent\\\" INTEGER,FOREIGN KEY (\\\"Continent\\\") REFERENCES \\\"continents\\\" (\\\"ContId\\\"))\\nCREATE TABLE \\\"model_list\\\" (\\\"ModelId\\\" INTEGER PRIMARY KEY,\\\"Maker\\\" INTEGER,\\\"Model\\\" TEXT UNIQUE,FOREIGN KEY (\\\"Maker\\\") REFERENCES \\\"car_makers\\\" (\\\"Id\\\"))\"},\"evidence\":[{\"table\":\"car_makers\",\"column\":\"Maker\",\"term\":\"Honda\",\"status\":\"match\",\"match_type\":\"normalized\",\"values\":[{\"value\":\"honda\",\"type\":\"text\"}]}]}"
+          }
+        ]
+      },
+      "elapsed_s": 10.318,
+      "response": {
+        "id": "resp_00590ab9b2d8d57b016b0f9511ea1087d0ac87ac7dbc303b67",
+        "object": "chat.completion",
+        "created": 1796183323,
+        "model": "gpt-6-sol",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"output\":[{\"column\":\"model_list.Model\",\"role\":\"output\"}],\"count_grain\":\"One row per distinct model name; no count requested.\",\"joins\":[{\"from\":\"model_list.Maker\",\"to\":\"car_makers.Id\",\"purpose\":\"Identify the model's maker.\"},{\"from\":\"model_list.Model\",\"to\":\"car_names.Model\",\"purpose\":\"Find cars associated with the model; preserve maker matches without a car record.\"},{\"from\":\"car_names.MakeId\",\"to\":\"cars_data.Id\",\"purpose\":\"Evaluate car weight when a car record exists; preserve maker matches without weight data.\"}],\"distinctness\":\"Return each qualifying model once, even if multiple cars of that model weigh more than 3500.\",\"sorting\":\"No ordering specified.\",\"filters\":{\"operator\":\"OR\",\"conditions\":[{\"column\":\"car_makers.Maker\",\"comparison\":\"Honda\",\"role\":\"filter\"},{\"column\":\"cars_data.Weight\",\"comparison\":\"greater than 3500\",\"role\":\"filter\"}]},\"uncertainties\":[\"The evidence reports a normalized match for Honda with observed value 'honda'; it does not establish a universally applicable stored spelling or comparison rule.\",\"The question does not specify whether a model with no associated car data should be included when its maker matches; preserving it follows the maker-or-weight wording.\"]}",
+              "reasoning_content": "**Defining the join structure**"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 7482,
+          "completion_tokens": 607,
+          "total_tokens": 8089,
+          "prompt_tokens_details": {
+            "cached_tokens": 6912
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 350
+          }
+        },
+        "service_tier": "auto"
+      }
+    },
+    {
+      "stage": "generate",
+      "request": {
+        "model": "gpt-6-sol",
+        "stream": false,
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Generate exactly one read-only SQLite SELECT or WITH query. Return SQL only. Respect the requested output columns, result grain, distinctness and sort order. Treat evidence as observations. Use matching values only when their meaning fits; an empty result can be valid."
+          },
+          {
+            "role": "user",
+            "content": "{\"query\":{\"question\":\"What are the different models created by either the car maker Honda or weighed more than 3500?\",\"schema\":\"CREATE TABLE \\\"car_makers\\\" (\\\"Id\\\" INTEGER PRIMARY KEY,\\\"Maker\\\" TEXT,\\\"FullName\\\" TEXT,\\\"Country\\\" TEXT,FOREIGN KEY (\\\"Country\\\") REFERENCES \\\"countries\\\" (\\\"CountryId\\\"))\\nCREATE TABLE \\\"car_names\\\" (\\\"MakeId\\\" INTEGER PRIMARY KEY,\\\"Model\\\" TEXT,\\\"Make\\\" TEXT,FOREIGN KEY (\\\"Model\\\") REFERENCES \\\"model_list\\\" (\\\"Model\\\"))\\nCREATE TABLE \\\"cars_data\\\" (\\\"Id\\\" INTEGER PRIMARY KEY,\\\"MPG\\\" TEXT,\\\"Cylinders\\\" INTEGER,\\\"Edispl\\\" REAL,\\\"Horsepower\\\" TEXT,\\\"Weight\\\" INTEGER,\\\"Accelerate\\\" REAL,\\\"Year\\\" INTEGER,FOREIGN KEY (\\\"Id\\\") REFERENCES \\\"car_names\\\" (\\\"MakeId\\\"))\\nCREATE TABLE \\\"continents\\\" (\\\"ContId\\\" INTEGER PRIMARY KEY,\\\"Continent\\\" TEXT)\\nCREATE TABLE \\\"countries\\\" (\\\"CountryId\\\" INTEGER PRIMARY KEY,\\\"CountryName\\\" TEXT,\\\"Continent\\\" INTEGER,FOREIGN KEY (\\\"Continent\\\") REFERENCES \\\"continents\\\" (\\\"ContId\\\"))\\nCREATE TABLE \\\"model_list\\\" (\\\"ModelId\\\" INTEGER PRIMARY KEY,\\\"Maker\\\" INTEGER,\\\"Model\\\" TEXT UNIQUE,FOREIGN KEY (\\\"Maker\\\") REFERENCES \\\"car_makers\\\" (\\\"Id\\\"))\"},\"evidence\":[{\"table\":\"car_makers\",\"column\":\"Maker\",\"term\":\"Honda\",\"status\":\"match\",\"match_type\":\"normalized\",\"values\":[{\"value\":\"honda\",\"type\":\"text\"}]},{\"kind\":\"query_contract\",\"contract\":{\"output\":[{\"column\":\"model_list.Model\",\"role\":\"output\"}],\"count_grain\":\"One row per distinct model name; no count requested.\",\"joins\":[{\"from\":\"model_list.Maker\",\"to\":\"car_makers.Id\",\"purpose\":\"Identify the model's maker.\"},{\"from\":\"model_list.Model\",\"to\":\"car_names.Model\",\"purpose\":\"Find cars associated with the model; preserve maker matches without a car record.\"},{\"from\":\"car_names.MakeId\",\"to\":\"cars_data.Id\",\"purpose\":\"Evaluate car weight when a car record exists; preserve maker matches without weight data.\"}],\"distinctness\":\"Return each qualifying model once, even if multiple cars of that model weigh more than 3500.\",\"sorting\":\"No ordering specified.\",\"filters\":{\"operator\":\"OR\",\"conditions\":[{\"column\":\"car_makers.Maker\",\"comparison\":\"Honda\",\"role\":\"filter\"},{\"column\":\"cars_data.Weight\",\"comparison\":\"greater than 3500\",\"role\":\"filter\"}]},\"uncertainties\":[\"The evidence reports a normalized match for Honda with observed value 'honda'; it does not establish a universally applicable stored spelling or comparison rule.\",\"The question does not specify whether a model with no associated car data should be included when its maker matches; preserving it follows the maker-or-weight wording.\"]}}]}"
+          }
+        ]
+      },
+      "elapsed_s": 5.326,
+      "response": {
+        "id": "resp_027b44c8ad188be0016b0f951c30b887d081c390b9982dcd54",
+        "object": "chat.completion",
+        "created": 1796183328,
+        "model": "gpt-6-sol",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "SELECT DISTINCT ml.Model\nFROM model_list AS ml\nJOIN car_makers AS cm ON cm.Id = ml.Maker\nLEFT JOIN car_names AS cn ON cn.Model = ml.Model\nLEFT JOIN cars_data AS cd ON cd.Id = cn.MakeId\nWHERE LOWER(cm.Maker) = 'honda' OR cd.Weight > 3500;",
+              "reasoning_content": "**Preparing the SQL query**"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 7853,
+          "completion_tokens": 304,
+          "total_tokens": 8157,
+          "completion_tokens_details": {
+            "reasoning_tokens": 233
+          }
+        },
+        "service_tier": "auto"
+      }
+    }
+  ],
+  "trace": [
+    {
+      "node": "evidence",
+      "skill": "CD_EVIDENCE",
+      "inputs": {},
+      "output": [],
+      "elapsed_s": 0.0
+    },
+    {
+      "node": "lookup_honda",
+      "skill": "CD_LOOKUP",
+      "inputs": {
+        "evidence": [],
+        "table": "car_makers",
+        "column": "Maker",
+        "term": "Honda"
+      },
+      "output": [
+        {
+          "table": "car_makers",
+          "column": "Maker",
+          "term": "Honda",
+          "status": "match",
+          "match_type": "normalized",
+          "values": [
+            {
+              "value": "honda",
+              "type": "text"
+            }
+          ]
+        }
+      ],
+      "elapsed_s": 0.001
+    },
+    {
+      "node": "semantics",
+      "skill": "CD_SEMANTICS",
+      "inputs": {
+        "evidence": [
+          {
+            "table": "car_makers",
+            "column": "Maker",
+            "term": "Honda",
+            "status": "match",
+            "match_type": "normalized",
+            "values": [
+              {
+                "value": "honda",
+                "type": "text"
+              }
+            ]
+          }
+        ]
+      },
+      "output": [
+        {
+          "table": "car_makers",
+          "column": "Maker",
+          "term": "Honda",
+          "status": "match",
+          "match_type": "normalized",
+          "values": [
+            {
+              "value": "honda",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "kind": "query_contract",
+          "contract": {
+            "output": [
+              {
+                "column": "model_list.Model",
+                "role": "output"
+              }
+            ],
+            "count_grain": "One row per distinct model name; no count requested.",
+            "joins": [
+              {
+                "from": "model_list.Maker",
+                "to": "car_makers.Id",
+                "purpose": "Identify the model's maker."
+              },
+              {
+                "from": "model_list.Model",
+                "to": "car_names.Model",
+                "purpose": "Find cars associated with the model; preserve maker matches without a car record."
+              },
+              {
+                "from": "car_names.MakeId",
+                "to": "cars_data.Id",
+                "purpose": "Evaluate car weight when a car record exists; preserve maker matches without weight data."
+              }
+            ],
+            "distinctness": "Return each qualifying model once, even if multiple cars of that model weigh more than 3500.",
+            "sorting": "No ordering specified.",
+            "filters": {
+              "operator": "OR",
+              "conditions": [
+                {
+                  "column": "car_makers.Maker",
+                  "comparison": "Honda",
+                  "role": "filter"
+                },
+                {
+                  "column": "cars_data.Weight",
+                  "comparison": "greater than 3500",
+                  "role": "filter"
+                }
+              ]
+            },
+            "uncertainties": [
+              "The evidence reports a normalized match for Honda with observed value 'honda'; it does not establish a universally applicable stored spelling or comparison rule.",
+              "The question does not specify whether a model with no associated car data should be included when its maker matches; preserving it follows the maker-or-weight wording."
+            ]
+          }
+        }
+      ],
+      "elapsed_s": 10.321
+    },
+    {
+      "node": "generate",
+      "skill": "CD_GENERATE_EVIDENCE",
+      "inputs": {
+        "evidence": [
+          {
+            "table": "car_makers",
+            "column": "Maker",
+            "term": "Honda",
+            "status": "match",
+            "match_type": "normalized",
+            "values": [
+              {
+                "value": "honda",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": [
+                {
+                  "column": "model_list.Model",
+                  "role": "output"
+                }
+              ],
+              "count_grain": "One row per distinct model name; no count requested.",
+              "joins": [
+                {
+                  "from": "model_list.Maker",
+                  "to": "car_makers.Id",
+                  "purpose": "Identify the model's maker."
+                },
+                {
+                  "from": "model_list.Model",
+                  "to": "car_names.Model",
+                  "purpose": "Find cars associated with the model; preserve maker matches without a car record."
+                },
+                {
+                  "from": "car_names.MakeId",
+                  "to": "cars_data.Id",
+                  "purpose": "Evaluate car weight when a car record exists; preserve maker matches without weight data."
+                }
+              ],
+              "distinctness": "Return each qualifying model once, even if multiple cars of that model weigh more than 3500.",
+              "sorting": "No ordering specified.",
+              "filters": {
+                "operator": "OR",
+                "conditions": [
+                  {
+                    "column": "car_makers.Maker",
+                    "comparison": "Honda",
+                    "role": "filter"
+                  },
+                  {
+                    "column": "cars_data.Weight",
+                    "comparison": "greater than 3500",
+                    "role": "filter"
+                  }
+                ]
+              },
+              "uncertainties": [
+                "The evidence reports a normalized match for Honda with observed value 'honda'; it does not establish a universally applicable stored spelling or comparison rule.",
+                "The question does not specify whether a model with no associated car data should be included when its maker matches; preserving it follows the maker-or-weight wording."
+              ]
+            }
+          }
+        ]
+      },
+      "output": {
+        "sql": "SELECT DISTINCT ml.Model\nFROM model_list AS ml\nJOIN car_makers AS cm ON cm.Id = ml.Maker\nLEFT JOIN car_names AS cn ON cn.Model = ml.Model\nLEFT JOIN cars_data AS cd ON cd.Id = cn.MakeId\nWHERE LOWER(cm.Maker) = 'honda' OR cd.Weight > 3500;",
+        "evidence": [
+          {
+            "table": "car_makers",
+            "column": "Maker",
+            "term": "Honda",
+            "status": "match",
+            "match_type": "normalized",
+            "values": [
+              {
+                "value": "honda",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": [
+                {
+                  "column": "model_list.Model",
+                  "role": "output"
+                }
+              ],
+              "count_grain": "One row per distinct model name; no count requested.",
+              "joins": [
+                {
+                  "from": "model_list.Maker",
+                  "to": "car_makers.Id",
+                  "purpose": "Identify the model's maker."
+                },
+                {
+                  "from": "model_list.Model",
+                  "to": "car_names.Model",
+                  "purpose": "Find cars associated with the model; preserve maker matches without a car record."
+                },
+                {
+                  "from": "car_names.MakeId",
+                  "to": "cars_data.Id",
+                  "purpose": "Evaluate car weight when a car record exists; preserve maker matches without weight data."
+                }
+              ],
+              "distinctness": "Return each qualifying model once, even if multiple cars of that model weigh more than 3500.",
+              "sorting": "No ordering specified.",
+              "filters": {
+                "operator": "OR",
+                "conditions": [
+                  {
+                    "column": "car_makers.Maker",
+                    "comparison": "Honda",
+                    "role": "filter"
+                  },
+                  {
+                    "column": "cars_data.Weight",
+                    "comparison": "greater than 3500",
+                    "role": "filter"
+                  }
+                ]
+              },
+              "uncertainties": [
+                "The evidence reports a normalized match for Honda with observed value 'honda'; it does not establish a universally applicable stored spelling or comparison rule.",
+                "The question does not specify whether a model with no associated car data should be included when its maker matches; preserving it follows the maker-or-weight wording."
+              ]
+            }
+          }
+        ]
+      },
+      "elapsed_s": 5.328
+    },
+    {
+      "node": "execute",
+      "skill": "CD_EXECUTE",
+      "inputs": {
+        "sql": {
+          "sql": "SELECT DISTINCT ml.Model\nFROM model_list AS ml\nJOIN car_makers AS cm ON cm.Id = ml.Maker\nLEFT JOIN car_names AS cn ON cn.Model = ml.Model\nLEFT JOIN cars_data AS cd ON cd.Id = cn.MakeId\nWHERE LOWER(cm.Maker) = 'honda' OR cd.Weight > 3500;",
+          "evidence": [
+            {
+              "table": "car_makers",
+              "column": "Maker",
+              "term": "Honda",
+              "status": "match",
+              "match_type": "normalized",
+              "values": [
+                {
+                  "value": "honda",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "kind": "query_contract",
+              "contract": {
+                "output": [
+                  {
+                    "column": "model_list.Model",
+                    "role": "output"
+                  }
+                ],
+                "count_grain": "One row per distinct model name; no count requested.",
+                "joins": [
+                  {
+                    "from": "model_list.Maker",
+                    "to": "car_makers.Id",
+                    "purpose": "Identify the model's maker."
+                  },
+                  {
+                    "from": "model_list.Model",
+                    "to": "car_names.Model",
+                    "purpose": "Find cars associated with the model; preserve maker matches without a car record."
+                  },
+                  {
+                    "from": "car_names.MakeId",
+                    "to": "cars_data.Id",
+                    "purpose": "Evaluate car weight when a car record exists; preserve maker matches without weight data."
+                  }
+                ],
+                "distinctness": "Return each qualifying model once, even if multiple cars of that model weigh more than 3500.",
+                "sorting": "No ordering specified.",
+                "filters": {
+                  "operator": "OR",
+                  "conditions": [
+                    {
+                      "column": "car_makers.Maker",
+                      "comparison": "Honda",
+                      "role": "filter"
+                    },
+                    {
+                      "column": "cars_data.Weight",
+                      "comparison": "greater than 3500",
+                      "role": "filter"
+                    }
+                  ]
+                },
+                "uncertainties": [
+                  "The evidence reports a normalized match for Honda with observed value 'honda'; it does not establish a universally applicable stored spelling or comparison rule.",
+                  "The question does not specify whether a model with no associated car data should be included when its maker matches; preserving it follows the maker-or-weight wording."
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "output": {
+        "status": "executed",
+        "sql": "SELECT DISTINCT ml.Model\nFROM model_list AS ml\nJOIN car_makers AS cm ON cm.Id = ml.Maker\nLEFT JOIN car_names AS cn ON cn.Model = ml.Model\nLEFT JOIN cars_data AS cd ON cd.Id = cn.MakeId\nWHERE LOWER(cm.Maker) = 'honda' OR cd.Weight > 3500;",
+        "rows": [
+          [
+            "amc"
+          ],
+          [
+            "buick"
+          ],
+          [
+            "cadillac"
+          ],
+          [
+            "chevrolet"
+          ],
+          [
+            "chrysler"
+          ],
+          [
+            "dodge"
+          ],
+          [
+            "ford"
+          ],
+          [
+            "honda"
+          ],
+          [
+            "mercedes"
+          ],
+          [
+            "mercedes-benz"
+          ],
+          [
+            "mercury"
+          ],
+          [
+            "oldsmobile"
+          ],
+          [
+            "plymouth"
+          ],
+          [
+            "pontiac"
+          ]
+        ],
+        "columns": [
+          "Model"
+        ],
+        "evidence": [
+          {
+            "table": "car_makers",
+            "column": "Maker",
+            "term": "Honda",
+            "status": "match",
+            "match_type": "normalized",
+            "values": [
+              {
+                "value": "honda",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "kind": "query_contract",
+            "contract": {
+              "output": [
+                {
+                  "column": "model_list.Model",
+                  "role": "output"
+                }
+              ],
+              "count_grain": "One row per distinct model name; no count requested.",
+              "joins": [
+                {
+                  "from": "model_list.Maker",
+                  "to": "car_makers.Id",
+                  "purpose": "Identify the model's maker."
+                },
+                {
+                  "from": "model_list.Model",
+                  "to": "car_names.Model",
+                  "purpose": "Find cars associated with the model; preserve maker matches without a car record."
+                },
+                {
+                  "from": "car_names.MakeId",
+                  "to": "cars_data.Id",
+                  "purpose": "Evaluate car weight when a car record exists; preserve maker matches without weight data."
+                }
+              ],
+              "distinctness": "Return each qualifying model once, even if multiple cars of that model weigh more than 3500.",
+              "sorting": "No ordering specified.",
+              "filters": {
+                "operator": "OR",
+                "conditions": [
+                  {
+                    "column": "car_makers.Maker",
+                    "comparison": "Honda",
+                    "role": "filter"
+                  },
+                  {
+                    "column": "cars_data.Weight",
+                    "comparison": "greater than 3500",
+                    "role": "filter"
+                  }
+                ]
+              },
+              "uncertainties": [
+                "The evidence reports a normalized match for Honda with observed value 'honda'; it does not establish a universally applicable stored spelling or comparison rule.",
+                "The question does not specify whether a model with no associated car data should be included when its maker matches; preserving it follows the maker-or-weight wording."
+              ]
+            }
+          }
+        ]
+      },
+      "elapsed_s": 0.001
+    }
+  ],
+  "stage": "finished",
+  "run_id": "316807a545c64e9a8c1ae01c2a13e63c",
+  "data": {
+    "question": "What are the different models created by either the car maker Honda or weighed more than 3500?",
+    "original_id": 152,
+    "side": "post",
+    "db_id": "car_1",
+    "database": "data\\Spider-dev\\databases\\car_1\\car_1.sqlite",
+    "sample_id": "SQL_DB_text-00048-post",
+    "database_sha256": "378377f82d2c6f64439fdc2c728c8b3a78feb3592cb4689076e77940b7b59007",
+    "schema": "CREATE TABLE \"car_makers\" (\"Id\" INTEGER PRIMARY KEY,\"Maker\" TEXT,\"FullName\" TEXT,\"Country\" TEXT,FOREIGN KEY (\"Country\") REFERENCES \"countries\" (\"CountryId\"))\nCREATE TABLE \"car_names\" (\"MakeId\" INTEGER PRIMARY KEY,\"Model\" TEXT,\"Make\" TEXT,FOREIGN KEY (\"Model\") REFERENCES \"model_list\" (\"Model\"))\nCREATE TABLE \"cars_data\" (\"Id\" INTEGER PRIMARY KEY,\"MPG\" TEXT,\"Cylinders\" INTEGER,\"Edispl\" REAL,\"Horsepower\" TEXT,\"Weight\" INTEGER,\"Accelerate\" REAL,\"Year\" INTEGER,FOREIGN KEY (\"Id\") REFERENCES \"car_names\" (\"MakeId\"))\nCREATE TABLE \"continents\" (\"ContId\" INTEGER PRIMARY KEY,\"Continent\" TEXT)\nCREATE TABLE \"countries\" (\"CountryId\" INTEGER PRIMARY KEY,\"CountryName\" TEXT,\"Continent\" INTEGER,FOREIGN KEY (\"Continent\") REFERENCES \"continents\" (\"ContId\"))\nCREATE TABLE \"model_list\" (\"ModelId\" INTEGER PRIMARY KEY,\"Maker\" INTEGER,\"Model\" TEXT UNIQUE,FOREIGN KEY (\"Maker\") REFERENCES \"car_makers\" (\"Id\"))"
+  },
+  "structure": null,
+  "validation": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "flow_raw": "{\"id\":\"@course/DR_SPIDER_PLAN\",\"name\":\"DR_SPIDER_PLAN\",\"type\":\"flow\",\"params\":[],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}],\"models\":[],\"strategies\":[],\"nodes\":[{\"id\":\"evidence\",\"type\":\"event\",\"reference\":\"CD_EVIDENCE\",\"params\":[],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"lookup_honda\",\"type\":\"event\",\"reference\":\"CD_LOOKUP\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true},{\"name\":\"table\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"car_makers\"},{\"name\":\"column\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Maker\"},{\"name\":\"term\",\"type\":\"String\",\"notnull\":false,\"defaultValue\":\"Honda\"}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"semantics\",\"type\":\"event\",\"reference\":\"CD_SEMANTICS\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"generate\",\"type\":\"event\",\"reference\":\"CD_GENERATE_EVIDENCE\",\"params\":[{\"name\":\"evidence\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}]},{\"id\":\"execute\",\"type\":\"event\",\"reference\":\"CD_EXECUTE\",\"params\":[{\"name\":\"sql\",\"type\":\"String\",\"notnull\":true}],\"results\":[{\"name\":\"result\",\"type\":\"String\",\"notnull\":true}]}],\"routes\":[{\"source\":\"start\",\"target\":\"evidence\",\"condition\":\"true\"},{\"source\":\"evidence\",\"target\":\"lookup_honda\",\"condition\":\"true\"},{\"source\":\"lookup_honda\",\"target\":\"semantics\",\"condition\":\"true\"},{\"source\":\"semantics\",\"target\":\"generate\",\"condition\":\"true\"},{\"source\":\"generate\",\"target\":\"execute\",\"condition\":\"true\"},{\"source\":\"execute\",\"target\":\"end\",\"condition\":\"true\"}]}",
+  "registered_flow": {
+    "id": "@course/RUN_316807a545c64e9a8c1ae01c2a13e63c",
+    "name": "DR_SPIDER_PLAN",
+    "type": "flow",
+    "params": [],
+    "results": [
+      {
+        "name": "result",
+        "type": "String",
+        "notnull": true,
+        "scope": "@course/RUN_316807a545c64e9a8c1ae01c2a13e63c/execute"
+      }
+    ],
+    "models": [],
+    "strategies": [],
+    "nodes": [
+      {
+        "id": "evidence",
+        "type": "event",
+        "reference": "CD_EVIDENCE",
+        "params": [],
+        "results": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_316807a545c64e9a8c1ae01c2a13e63c/evidence"
+          }
+        ]
+      },
+      {
+        "id": "lookup_honda",
+        "type": "event",
+        "reference": "CD_LOOKUP",
+        "params": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_316807a545c64e9a8c1ae01c2a13e63c/evidence"
+          },
+          {
+            "name": "table",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_316807a545c64e9a8c1ae01c2a13e63c/lookup_honda"
+          },
+          {
+            "name": "column",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_316807a545c64e9a8c1ae01c2a13e63c/lookup_honda"
+          },
+          {
+            "name": "term",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_316807a545c64e9a8c1ae01c2a13e63c/lookup_honda"
+          }
+        ],
+        "results": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_316807a545c64e9a8c1ae01c2a13e63c/lookup_honda"
+          }
+        ]
+      },
+      {
+        "id": "semantics",
+        "type": "event",
+        "reference": "CD_SEMANTICS",
+        "params": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_316807a545c64e9a8c1ae01c2a13e63c/lookup_honda"
+          }
+        ],
+        "results": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_316807a545c64e9a8c1ae01c2a13e63c/semantics"
+          }
+        ]
+      },
+      {
+        "id": "generate",
+        "type": "event",
+        "reference": "CD_GENERATE_EVIDENCE",
+        "params": [
+          {
+            "name": "evidence",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_316807a545c64e9a8c1ae01c2a13e63c/semantics"
+          }
+        ],
+        "results": [
+          {
+            "name": "sql",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_316807a545c64e9a8c1ae01c2a13e63c/generate"
+          }
+        ]
+      },
+      {
+        "id": "execute",
+        "type": "event",
+        "reference": "CD_EXECUTE",
+        "params": [
+          {
+            "name": "sql",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_316807a545c64e9a8c1ae01c2a13e63c/generate"
+          }
+        ],
+        "results": [
+          {
+            "name": "result",
+            "type": "String",
+            "notnull": true,
+            "scope": "@course/RUN_316807a545c64e9a8c1ae01c2a13e63c/execute"
+          }
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "source": "start",
+        "target": "evidence",
+        "condition": "true"
+      },
+      {
+        "source": "evidence",
+        "target": "lookup_honda",
+        "condition": "true"
+      },
+      {
+        "source": "lookup_honda",
+        "target": "semantics",
+        "condition": "true"
+      },
+      {
+        "source": "semantics",
+        "target": "generate",
+        "condition": "true"
+      },
+      {
+        "source": "generate",
+        "target": "execute",
+        "condition": "true"
+      },
+      {
+        "source": "execute",
+        "target": "end",
+        "condition": "true"
+      }
+    ]
+  },
+  "registration": {
+    "passed": true,
+    "id": "@course/RUN_316807a545c64e9a8c1ae01c2a13e63c"
+  },
+  "final": {
+    "status": "executed",
+    "sql": "SELECT DISTINCT ml.Model\nFROM model_list AS ml\nJOIN car_makers AS cm ON cm.Id = ml.Maker\nLEFT JOIN car_names AS cn ON cn.Model = ml.Model\nLEFT JOIN cars_data AS cd ON cd.Id = cn.MakeId\nWHERE LOWER(cm.Maker) = 'honda' OR cd.Weight > 3500;",
+    "rows": [
+      [
+        "amc"
+      ],
+      [
+        "buick"
+      ],
+      [
+        "cadillac"
+      ],
+      [
+        "chevrolet"
+      ],
+      [
+        "chrysler"
+      ],
+      [
+        "dodge"
+      ],
+      [
+        "ford"
+      ],
+      [
+        "honda"
+      ],
+      [
+        "mercedes"
+      ],
+      [
+        "mercedes-benz"
+      ],
+      [
+        "mercury"
+      ],
+      [
+        "oldsmobile"
+      ],
+      [
+        "plymouth"
+      ],
+      [
+        "pontiac"
+      ]
+    ],
+    "columns": [
+      "Model"
+    ],
+    "evidence": [
+      {
+        "table": "car_makers",
+        "column": "Maker",
+        "term": "Honda",
+        "status": "match",
+        "match_type": "normalized",
+        "values": [
+          {
+            "value": "honda",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "kind": "query_contract",
+        "contract": {
+          "output": [
+            {
+              "column": "model_list.Model",
+              "role": "output"
+            }
+          ],
+          "count_grain": "One row per distinct model name; no count requested.",
+          "joins": [
+            {
+              "from": "model_list.Maker",
+              "to": "car_makers.Id",
+              "purpose": "Identify the model's maker."
+            },
+            {
+              "from": "model_list.Model",
+              "to": "car_names.Model",
+              "purpose": "Find cars associated with the model; preserve maker matches without a car record."
+            },
+            {
+              "from": "car_names.MakeId",
+              "to": "cars_data.Id",
+              "purpose": "Evaluate car weight when a car record exists; preserve maker matches without weight data."
+            }
+          ],
+          "distinctness": "Return each qualifying model once, even if multiple cars of that model weigh more than 3500.",
+          "sorting": "No ordering specified.",
+          "filters": {
+            "operator": "OR",
+            "conditions": [
+              {
+                "column": "car_makers.Maker",
+                "comparison": "Honda",
+                "role": "filter"
+              },
+              {
+                "column": "cars_data.Weight",
+                "comparison": "greater than 3500",
+                "role": "filter"
+              }
+            ]
+          },
+          "uncertainties": [
+            "The evidence reports a normalized match for Honda with observed value 'honda'; it does not establish a universally applicable stored spelling or comparison rule.",
+            "The question does not specify whether a model with no associated car data should be included when its maker matches; preserving it follows the maker-or-weight wording."
+          ]
+        }
+      }
+    ]
+  },
+  "finished_utc": "2026-12-02T03:48:24.514277+00:00"
+}
