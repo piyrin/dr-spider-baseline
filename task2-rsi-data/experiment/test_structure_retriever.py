@@ -64,6 +64,7 @@ class StructureRetrieverTest(unittest.TestCase):
     def test_recovery_keeps_network_failures_distinct_from_sql_errors(self):
         self.assertEqual(failure_type({'response': {'error': 'execution: TLS connection reset'}}), 'transient')
         self.assertEqual(failure_type({'response': {'error': 'model: Remote end closed connection without response'}}), 'transient')
+        self.assertEqual(failure_type({'response': {'http': 200, 'error': 'execution: HTTP 524: openai_error'}}), 'transient')
         self.assertIsNone(failure_type({'response': {'result': {'status': 'finished', 'result': {'status': 'execution_error'}}}}))
 
     def test_quota_resume_preserves_rejected_receipt_and_retains_completed_arm(self):

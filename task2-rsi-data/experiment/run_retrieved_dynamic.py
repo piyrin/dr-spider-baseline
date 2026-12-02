@@ -16,7 +16,7 @@ ARMS = ('without', 'retrieved')
 SUITES = ('repair-87', 'stratified-85')
 TRANSIENT = re.compile(r'\b(?:TLS|SSL|EOF|timeout|timed out|broken pipe|reset|connection aborted|'
                        r'remote end closed connection without response|incompleteread|remotedisconnected|'
-                       r'winerror (?:5|32|10053|10054|10060)|HTTP (?:429|502|503|504)|worker exited)\b', re.I)
+                       r'winerror (?:5|32|10053|10054|10060)|HTTP (?:429|502|503|504|524)|worker exited)\b', re.I)
 
 
 def frozen_samples(suite_dir):
@@ -45,7 +45,7 @@ def failure_type(envelope):
     error = str(response.get('error', ''))
     if re.search(r'HTTP (?:402|403|429).*?(?:额度不足|insufficient quota|insufficient_quota)', error, re.I):
         return 'quota'
-    if status in (429, 502, 503, 504) or TRANSIENT.search(error):
+    if status in (429, 502, 503, 504, 524) or TRANSIENT.search(error):
         return 'transient'
     if response.get('result', {}).get('status') != 'finished':
         return 'failed'
