@@ -7,6 +7,7 @@ from threading import Lock
 import time
 from uuid import uuid4
 
+from auto_sql import AutoRun, Question
 from experiment import HERE, GRAPHS, SYSTEM, Scenario, execute_sql, score
 from iterations.v3.canvas_rules import GRAPHS_V3, canvas_digest
 from run import complete_at, model_client
@@ -143,6 +144,8 @@ class CanvasRuns:
         self.client = client
 
     def begin(self, body):
+        if body.get('mode') == 'auto':
+            return self.begin_auto(body)
         graph = body['graph']
         sample_id = body['sample_id']
         case_id = body.get('acceptance_case')
@@ -199,6 +202,27 @@ class CanvasRuns:
         state = {'created': time.time(), 'case': case, 'ordered': ordered, 'steps': {},
                  'runner': runner, 'acceptance_prior': prior,
                  'graph_sha256': canvas_digest(ordered), 'graph': body['graph'], 'lock': Lock()}
+        self.store(run_id, state)
+        return {'run_id': run_id, 'graph_sha256': state['graph_sha256'],
+                'sequence': [n['id'] for n in ordered], 'kinds': [n['kind'] for n in ordered]}
+
+    def begin_auto(self, body):
+        if set(body) - {'mode', 'sample_id', 'question'}:
+            raise ValueError('Auto mode accepts sample_id and an optional custom question.')
+        case = Scenario.from_id(body['sample_id'])
+        question = body.get('question', case.question)
+        if not isinstance(question, str) or not 1 <= len(question.strip()) <= 2000:
+            raise ValueError('Question must be between 1 and 2,000 characters.')
+        model, endpoint, key = self.client
+        run = AutoRun(Question(question, case.database), model,
+                      lambda _, payload: complete_at(endpoint, key, payload))
+        run_id = uuid4().hex
+        self.store(run_id, {'created': time.time(), 'case': case, 'auto': run,
+                            'custom_question': 'question' in body, 'lock': Lock()})
+        return {'run_id': run_id, **run.dispatch()}
+
+    @staticmethod
+    def store(run_id, state):
         with SESSION_LOCK:
             for key in list(LIVE):
                 if state['created'] - LIVE[key]['created'] > 900:
@@ -206,14 +230,17 @@ class CanvasRuns:
             if len(LIVE) >= 40:
                 raise ValueError('Too many active canvas runs')
             LIVE[run_id] = state
-        return {'run_id': run_id, 'graph_sha256': state['graph_sha256'],
-                'sequence': [n['id'] for n in ordered], 'kinds': [n['kind'] for n in ordered]}
 
     def step(self, body):
         run_id = body['run_id']
         with SESSION_LOCK:
             state = LIVE[run_id]
         with state['lock']:
+            if 'auto' in state:
+                run = state['auto']
+                position = len(run.steps)
+                step = run.step()
+                return {'node': step['id'], 'position': position, 'output': small(step)['output']}
             index = len(state['steps'])
             if index >= len(state['ordered']):
                 raise ValueError('Canvas flow has no remaining steps')
@@ -245,6 +272,18 @@ class CanvasRuns:
         with SESSION_LOCK:
             state = LIVE.pop(run_id)
         with state['lock']:
+            if 'auto' in state:
+                run = state['auto']
+                result = run.finish()
+                case = state['case']
+                evaluation = None if state['custom_question'] else score(case, result['final'])
+                record = {**result, 'run_id': run_id, 'sample_id': case.id,
+                          'question': run.question.text, 'database': case.database, 'score': evaluation,
+                          'dispatch': run.dispatch()}
+                save(OUTPUT / (run_id + '.json'), record)
+                return {**{key: value for key, value in record.items() if key != 'calls'},
+                        'final': small({'output': result['final']})['output'],
+                        'steps': [small(step) for step in result['steps']]}
             if len(state['steps']) != len(state['ordered']):
                 raise ValueError('Course engine did not execute all planned nodes')
             steps = list(state['steps'].values())

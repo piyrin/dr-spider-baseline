@@ -66,9 +66,12 @@ type Options = { hint?: string; probe?: boolean };
 type Graph = { nodes: ({ id: string; kind: Kind } & Options)[]; links: Link[] };
 type Saved = { name: string; view: ViewState; options: Record<string, Options> };
 type Catalog = { graphs: Record<string, Graph>; examples: { id: string; question: string }[] };
-type Step = { id: string; kind: Kind; from: string[]; output: unknown; elapsed_s: number };
-type Result = { run_id: string; course_flow_id: string; sample_id: string; steps: Step[];
-  score: QueryScore; graph_sha256: string;
+const probeLabels = { lookup_value: '筛选值核对', exact_value: '精确查值',
+  normalized_value: '归一化查值', sample_values: '字段值取样' };
+type AutoKind = Kind | keyof typeof probeLabels;
+type Step = { id: string; kind: AutoKind; from: string[]; output: unknown; elapsed_s: number };
+type Result = { run_id: string; course_flow_id?: string; sample_id: string; steps: Step[];
+  score: QueryScore | null; graph?: unknown; arm?: 'auto'; final?: { status: string };
   cost?: { model_calls: number; total_tokens: number | null } };
 type Ports = { pick: (id: string) => void; send: (id: string) => void;
   receive: (id: string, explicit?: string) => void; source: string; active: string };
@@ -137,7 +140,8 @@ const graphLabels: Record<string, string> = { baseline: '单 Agent 基线', valu
   filter_column_v2: '第 9 题 · 初稿筛选列核验与局部修正',
   filter_count: '第 10 题 · 筛选条件与计数对象' };
 const namedPresets = new Set(courseCases.flatMap(item => item.presets));
-const sampleCases = new Map(courseCases.flatMap(item => ['pre', 'post'].map(side => [`${item.pair}-${side}`, item] as const)));
+const sampleCases = new Map<string, typeof courseCases[number]>(
+  courseCases.flatMap(item => ['pre', 'post'].map(side => [`${item.pair}-${side}`, item] as const)));
 const caseLabel = (item: typeof courseCases[number]) => `${item.id} · ${item.title}`;
 const sampleLabel = (id: string) => `${id.endsWith('-pre') ? '扰动前（pre）' : '扰动后（post）'} · ${id}`;
 const splitPositions: Partial<Record<Kind, readonly [number, number]>> = {
@@ -303,6 +307,7 @@ export default function Task2Canvas() {
   const [saved, setSaved] = useState<Saved[]>([]);
   const [options, setOptions] = useState<Record<string, Options>>({});
   const [sample, setSample] = useState('');
+  const [customQuestion, setCustomQuestion] = useState('');
   const [preset, setPreset] = useState('');
   const [name, setName] = useState('实验流程');
   const [active, pick] = useState('');
@@ -383,21 +388,24 @@ export default function Task2Canvas() {
     setSaved(next); setNotice(`已保存「${snapshot.name}」`);
   }
 
-  async function run() {
+  async function run(automatic = false) {
     const current = diagram.current?.getView();
     if (!current || !sample) return;
     const graph: Graph = { nodes: current.elements.map(node => ({ id: node.id,
       kind: node.type as Kind, ...options[node.id] })), links: current.links.map(link => ({
       source: link.fromElementId, target: link.toElementId,
     })) };
+    const body = automatic ? { mode: 'auto', sample_id: sample,
+      ...(customQuestion.trim() ? { question: customQuestion.trim() } : {}) }
+      : { sample_id: sample, graph };
     setBusy(true); setError(''); setNotice(''); setResult(undefined);
     try {
       const response = await fetch('/api/task2-experiment/run', { method: 'POST',
-        headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sample_id: sample, graph }),
+        headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
       });
       const data = await response.json();
       if (!response.ok || !data.run_id) throw new Error(data.message ?? data.error ?? `HTTP ${response.status}`);
-      setResult(data); setNotice('课程引擎已完成运行');
+      setResult(data); setNotice(data.course_flow_id ? '课程引擎已完成运行' : '模型返回的结构未通过校验');
     } catch (failure) { setError(failure instanceof Error ? failure.message : '运行失败'); }
     finally { setBusy(false); }
   }
@@ -407,6 +415,7 @@ export default function Task2Canvas() {
   const sampleCase = sampleCases.get(sample);
   const presetCase = courseCases.find(item => item.presets.includes(preset));
   const otherSamples = (catalog?.examples ?? []).filter(item => !sampleCases.has(item.id));
+  const canRunAuto = /^[A-Za-z][A-Za-z0-9_]+-\d{5}-(pre|post)$/.test(sample);
   const currentKinds = [...new Set([...presetKinds, ...elementKinds(view.elements)])];
   const search = nodeSearch.trim().toLowerCase();
   const visibleKinds = showAllKinds
@@ -416,13 +425,16 @@ export default function Task2Canvas() {
   return <main className={styles.page}>
     <header className={styles.header}>
       <div><a href={`/?case=${sampleCase?.id ?? presetCase?.id ?? 'case1'}`}>前往课程十题验收</a><h1>Agent 编排实验</h1></div>
-      <button className={styles.primary} onClick={run} disabled={busy || !sample}>
-        {busy ? '课程引擎运行中…' : '运行当前流程'}
-      </button>
+      <div className={styles.runActions}>
+        <button onClick={() => run()} disabled={busy || !sample}>运行当前流程</button>
+        <button className={styles.primary} onClick={() => run(true)} disabled={busy || !canRunAuto}>
+          {busy ? '运行中…' : 'LLM 自主编排'}
+        </button>
+      </div>
     </header>
     <section className={styles.controls}>
       <label>开发样本<select value={sample} disabled={busy} onChange={e => {
-        setSample(e.target.value); setResult(undefined); setError(''); setNotice('');
+        setSample(e.target.value); setCustomQuestion(''); setResult(undefined); setError(''); setNotice('');
       }}>
         {courseCases.map(item => <optgroup key={item.id} label={caseLabel(item)}>
           {['pre', 'post'].map(side => `${item.pair}-${side}`).filter(id => catalog?.examples.some(entry => entry.id === id))
@@ -468,6 +480,12 @@ export default function Task2Canvas() {
       <button onClick={saveGraph} disabled={busy || !name.trim()}>保存为本机草稿</button>
     </section>
     <p className={styles.question}>{sampleCase && <strong>{caseLabel(sampleCase)} · {sample.endsWith('-pre') ? '扰动前' : '扰动后'}　</strong>}{example?.question}</p>
+    <details className={styles.autoQuestion}>
+      <summary>在当前样本的数据库上输入新题</summary>
+      <label>自定义题目<textarea value={customQuestion} onChange={e => setCustomQuestion(e.target.value)}
+        maxLength={2000} rows={3} disabled={busy || !canRunAuto}
+        placeholder="留空时，LLM 自主编排使用上面的开发样本题面。" /></label>
+    </details>
     {presetCase && presetCase !== sampleCase && <p className={styles.selectionNote}>当前题面与预设不属于同一案例，运行时会把它们作为交叉实验使用。</p>}
     <div className={styles.workspace}>
       <aside className={styles.palette} aria-label="可用节点">
@@ -532,12 +550,16 @@ export default function Task2Canvas() {
     {result && <section className={styles.results}>
       <h2>运行记录</h2>
       <p>样本 <code>{result.sample_id}</code> · 运行 ID <code>{result.run_id}</code></p>
-      <QueryResult score={result.score} output={result.steps.at(-1)?.output} />
+      <QueryResult score={result.score} output={result.final ?? result.steps.at(-1)?.output} />
       {result.cost && <p>模型调用 {result.cost.model_calls} 次 · {result.cost.total_tokens === null
         ? 'API 未返回 token 用量' : `${result.cost.total_tokens.toLocaleString()} token`}</p>}
       <code>{result.course_flow_id}</code>
+      {result.arm === 'auto' && result.graph != null && <details open>
+        <summary>模型生成的结构</summary>
+        <pre>{JSON.stringify(result.graph, null, 2)}</pre>
+      </details>}
       {result.steps.map(step => <details key={step.id}>
-        <summary>{labels[step.kind]} · {step.id} · {step.elapsed_s.toFixed(2)} 秒</summary>
+        <summary>{{ ...labels, ...probeLabels }[step.kind]} · {step.id} · {step.elapsed_s.toFixed(2)} 秒</summary>
         <div>上游节点 {step.from.join('、') || '题面和数据库结构'}</div>
         <pre>{JSON.stringify(step.output, null, 2)}</pre>
       </details>)}

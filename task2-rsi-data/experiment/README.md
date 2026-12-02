@@ -24,3 +24,23 @@
 课程 Visual 提交节点、连线和样本 ID。课程默认入口按案例 ID 执行注册的后端 JSON，再由 `rsi-flow` 调度各个原子流程。生成 SQL 与参考 SQL 在对应题面的同一个 SQLite 库上执行。[十题前后端 JSON 与运行结果](../../results/task2/submission/acceptance/README.md)
 
 各题的画布图、结构、浏览器响应、课程流程 ID、逐节点调用及执行评分见[验收证据目录](../../results/task2/submission/README.md)。Thinking 以请求中的 `reasoning_effort=none/high` 表示，各批结果以其冻结题单和原始运行配置为准。
+
+## LLM 自主编排
+
+规划器读取当前题面、SQLite schema 和可调用节点说明，输出 JSON 节点、参数和连线。运行器校验表列、原词、节点数量和依赖，然后执行至多三个只读查值节点，以及生成、执行和可选的一轮审查。`lookup_value` 在模型选定的同一列依次尝试精确值和大小写、空白归一化。仍未命中时，小值域会返回至多 24 个同列候选供模型核对语义。字段值取样同时返回 SQLite 存储类型。若审查是终点，该节点会执行修订 SQL 或返回已确认的查询结果。模型的请求、原始回答、流程、查库证据和 SQL 均保存在本地运行记录。Dr.Spider 参考 SQL 在流程结束后用于评测。
+
+课程实验页 `/task2-experiment` 提供「LLM 自主编排」。可使用开发题原题，或在同一 SQLite 库上输入新题。页面请求只提交题目和选库所需的样本标识，Java 控制器按通过校验的顺序注册 RSI flow 事件。页面显示生成的结构、节点轨迹、最终 SQL 和结果预览。无效结构显示校验错误。课程实验页使用开发模式代理和本地服务。
+
+命令行也支持单条样本、本地 SQLite 上的自定义题，以及三组配对比较。准备数据、评测器和 `.env` 后，在仓库根目录运行。
+
+~~~powershell
+& ./.venv/Scripts/python.exe -X utf8 task2-rsi-data/experiment/run_auto_sql.py --sample DB_DBcontent_equivalence-00143-post --output runs/auto-one
+& ./.venv/Scripts/python.exe -X utf8 task2-rsi-data/experiment/run_auto_sql.py --pilot --output runs/auto-pilot
+& ./.venv/Scripts/python.exe -X utf8 task2-rsi-data/experiment/run_auto_sql.py --question "How many ships were captured?" --database path/to/database.sqlite --output runs/auto-custom
+~~~
+
+配对比较包含直接生成 SQL、固定查证、自主编排三组。固定查证组让模型绑定一个筛选列，绑定成功时执行三个查值节点，每题执行一轮审查。自主编排组自己选择查值和审查节点。固定和自主组每题的上限均为三个查值节点和三次模型调用。五对内置试跑题为开发题。也可重复传入 `--pair` 指定另一份 Dr.Spider 配对题单。
+
+工作台的本地构建入口为 `build-course.ps1` 和 `install-preview.ps1`。启动 Spring Boot、运行 `serve_canvas.py`，再以开发模式运行已安装工作台的课程前端。控制器 `POST /api/task2-experiment/run` 支持 `{"mode":"auto","sample_id":"DB_DBcontent_equivalence-00143-post"}`，并可带 `question` 字段覆盖题面。每次运行对应的原始模型响应和查询行保存在 `experiment/runs/canvas` 下。
+
+逐题规划和工具执行的拆分参考 [LLMCompiler §3.1](https://arxiv.org/html/2312.04511#S3.SS1)，库值核验和保留合法空结果参考 [Tool-SQL §6](https://arxiv.org/html/2408.16991v1)。

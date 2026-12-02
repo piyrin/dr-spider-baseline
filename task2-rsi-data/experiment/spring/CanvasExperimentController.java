@@ -48,8 +48,14 @@ public class CanvasExperimentController {
     public JsonNode run(@RequestBody ObjectNode request) throws Exception {
         JsonNode initialized = worker.postForObject(WORKER + "/begin", request, JsonNode.class);
         String runId = initialized.path("run_id").asText();
-        String flowId = "TASK2_CANVAS_" + initialized.path("graph_sha256").asText();
-        ObjectNode flow = compile(flowId, initialized.path("sequence"));
+        JsonNode sequence = initialized.path("sequence");
+        boolean automatic = "auto".equals(request.path("mode").asText());
+        if (automatic && sequence.size() == 0) {
+            return finish(runId);
+        }
+        String digest = initialized.path(automatic ? "schedule_sha256" : "graph_sha256").asText();
+        String flowId = (automatic ? "TASK2_AUTO_" : "TASK2_CANVAS_") + digest;
+        ObjectNode flow = compile(flowId, sequence);
         return execute(runId, flow);
     }
 
@@ -102,11 +108,15 @@ public class CanvasExperimentController {
         } finally {
             engine.release();
         }
-        ObjectNode result = worker.postForObject(WORKER + "/finish",
-                mapper.createObjectNode().put("run_id", runId), ObjectNode.class);
+        ObjectNode result = finish(runId);
         result.put("course_flow_id", flowId);
         result.set("course_flow", flow);
         return result;
+    }
+
+    private ObjectNode finish(String runId) {
+        return worker.postForObject(WORKER + "/finish",
+                mapper.createObjectNode().put("run_id", runId), ObjectNode.class);
     }
 
     private synchronized void register(String id, ObjectNode flow) throws Exception {
