@@ -83,7 +83,13 @@ public class CourseDynamicFlows {
             FlowConfig config = item.getValue();
             JSONObject skill = new JSONObject();
             skill.put("id", id);
-            skill.put("description", config.getDescription());
+            String description = config.getDescription();
+            if (description == null || description.trim().isEmpty()) {
+                description = id.startsWith("@course/EVO_STAGE1_")
+                        ? "Build a read-only SQLite draft from question, schema and evidence."
+                        : "Execute an evolved SQLite workflow and return the final result.";
+            }
+            skill.put("description", description);
             skill.put("params", publicPorts(config.getParams()));
             skill.put("results", publicPorts(config.getResults()));
             skill.put("kind", atomic ? "atomic" : "composite");

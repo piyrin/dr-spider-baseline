@@ -152,6 +152,7 @@ def main():
                 seed_id = seed['registration']['id']
                 after = inventory()
                 assert set(after) - set(before) == {seed_id} and after[seed_id]['kind'] == 'composite'
+                assert all(skill['description'] for skill in after.values())
                 extend = {'action': 'evo_extend', 'sample_id': SAMPLE, 'seed_id': seed_id}
                 model.fail_semantics = True
                 nested_failure = request(url, extend)['result']
