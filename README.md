@@ -26,7 +26,6 @@
 | 1 · Dr.Spider 基线 | 使用 `gpt-6-sol` 完成 **850 对、1,700 条预测**。执行准确率从 **78.24%（665/850）降至 64.00%（544/850）**。 | [基线实验报告](reports/任务1实验报告.md) · [134 对人工复核 Excel](results/drspider-17x50/Dr.Spider-850对基线与鲁棒性问题复核（汇报版）.xlsx) |
 | 1 · 扩样与辅助对照 | 扩样和定向补测共 **344 对**。另完成三行样例对照与表数分层分析。 | [扩样结果](results/drspider-17x50/expansion/README.md) · [三行样例对照](results/drspider-17x50/select3/README.md) · [表数分层](results/drspider-17x50/diagnostics/table-count-summary.json) |
 | 2 · Dr.Spider 课程十题验收 | 通过课程默认「运行」入口，用 Thinking `high` 实测 **pre 10/10、post 10/10、双侧通过 10/10**。 | [正式十题结果](results/task2/submission/acceptance/README.md) · [编排源码](task2-rsi-data/experiment/README.md) |
-| 2 · RSI Data 启动验收 | 课程 Spring Boot 经流程引擎运行单表 Agent 和多 Agent 协作，在 Dr.Spider SQLite 上核对结果。 | [课程执行验收记录](results/task2/course-acceptance-20261120.json) |
 | 3 · 动态编排与人工结构对照 | 在课程引擎上以 `addFlow` 动态注册执行 9 个 `@Flow` Skill，完成十题对照、20 对 12 类分层扩测、前端画布联调，以及选做递归进化（`n=3`）与自动检索（87/85 对）对照。 | [动态编排报告](reports/任务3动态编排与人工结构对照实验.md) · [公开归档索引](results/task3/index.json) · [全量回归核验](results/task3/verification-optional.json) · [前端联调截图](results/task3/browser-e2e/with-structure.png) |
 
 ## 复现十题结果
