@@ -1,5 +1,16 @@
 # Dr.Spider 与 RSI Data
 
+本页记录已完成的 Dr.Spider 基线、错误分析、人工编排验收、课程引擎 LLM 动态编排与人工结构对照实验及复现入口。
+
+## 任务 3 · 课程引擎动态编排、递归进化与自动结构检索
+
+在课程引擎 `dev_rsi`（`FlowEngine.addFlow`、`FLOW_RETRIEVE` / `getFlows()`）与后端上注册 9 个 `@Flow` 原子 Skill 并接入 Dr.Spider 全部 30,538 个题面侧和 250 个 SQLite 路径，完成了三层递进本地实验（课程正式上传格式、前端 `structure` 协议与 PPTX 待确认）：
+- **人工结构受控对照与前端端到端**：完成七题、十题、**20 对 12 类两轮分层扩测**（按已知题类人工匹配结构的上界对照）及 `n=1` 浏览器画布链路联调。分层扩测中两组各 **80/80 成功注册**（79/80 走到终点、78/80 返回 SQLite 结果），预期 Skill 采纳（指令遵从）由 **60/80 升至 80/80（+25.0 pp）**，扰动后 EX 由 **18/40 升至 22/40**，双侧 EX 由 **17/40 升至 21/40**（探索性 95% 区间 −5.00 至 +27.50 pp，跨零，统计不显著；补跑敏感性双侧 18/40 → 21/40；原课程十题持平 9/20 → 9/20，增益均来自新增 10 对 8/20 → 12/20）。
+- **选做 2 · 递归进化演示（n=3）**：3 道扰动题均完成“第 1 轮在结构引导下动态注册复合 Skill（引擎目录 9 → 10）→ 第 2 轮以 `type: "flow"` 复用第 1 轮复合流程并做无/有结构对照”，2/3 题在第 2 轮附加结构引导下追加审校定稿节点，离线 EX 均为 2/3。
+- **选做 1 · 自动结构检索大批量扩测**：构建 15 套抽象结构库与纯公开特征检索器，在 **87 对修复候选**与 **17 类 85 对分层抽样**（去重 342 侧 × 2 组 = 684 次请求）上实测。命中后指令采纳率为 **96.1%–98.1%**，87 对已标注样本中词法检索类别对齐率为 **37.9%（39/103）**；受错配负迁移、模型随机波动及少数执行失败共同影响，整体 EX 与无结构基线基本持平或略降（原始主结果：87 对双侧 **33/87 → 33/87**、85 对双侧 **58/85 → 57/85**；补跑敏感性核对分别为 36/87 → 38/87、61/85 → 59/85）。
+
+[任务 3 实验汇报](reports/任务3动态编排与人工结构对照实验.md) · [主线结果索引](results/task3/index.json) · [选做递归进化](results/task3/recursive-evo/offline-ex.json) · [选做检索汇总](results/task3/retrieval-eval/summary.json) · [全量回归核验](results/task3/verification-optional.json) · [动态编排与复现说明](task2-rsi-data/experiment/course_dynamic/README.md)
+
 ## 课程十题验收
 
 课程验收使用 Dr.Spider 的十道原题。历史基线 `pre` 通过 10/10、`post` 通过 0/10。课程后端注册了 45 份原子流程和 10 份案例流程，`FlowCodeRun` 按案例 ID 调度。「运行」固定使用 Thinking `high`，实测 **pre 10/10、post 10/10、双侧通过 10/10**。[十题验收明细](results/task2/submission/acceptance/README.md) · [运行索引](results/task2/submission/acceptance/verification.json) · [十题提交包](results/task2/submission/课程十题验收.zip)
@@ -16,6 +27,7 @@
 | 1 · 扩样与辅助对照 | 扩样和定向补测共 **344 对**。另完成三行样例对照与表数分层分析。 | [扩样结果](results/drspider-17x50/expansion/README.md) · [三行样例对照](results/drspider-17x50/select3/README.md) · [表数分层](results/drspider-17x50/diagnostics/table-count-summary.json) |
 | 2 · Dr.Spider 课程十题验收 | 通过课程默认「运行」入口，用 Thinking `high` 实测 **pre 10/10、post 10/10、双侧通过 10/10**。 | [正式十题结果](results/task2/submission/acceptance/README.md) · [编排源码](task2-rsi-data/experiment/README.md) |
 | 2 · RSI Data 启动验收 | 课程 Spring Boot 经流程引擎运行单表 Agent 和多 Agent 协作，在 Dr.Spider SQLite 上核对结果。 | [课程执行验收记录](results/task2/course-acceptance-20261120.json) |
+| 3 · 动态编排与人工结构对照 | 在课程引擎上以 `addFlow` 动态注册执行 9 个 `@Flow` Skill，完成十题对照、20 对 12 类分层扩测、前端画布联调，以及选做递归进化（`n=3`）与自动检索（87/85 对）对照。 | [动态编排报告](reports/任务3动态编排与人工结构对照实验.md) · [公开归档索引](results/task3/index.json) · [全量回归核验](results/task3/verification-optional.json) · [前端联调截图](results/task3/browser-e2e/with-structure.png) |
 
 ## 复现十题结果
 
@@ -68,8 +80,9 @@ if (!(Test-Path .env)) { Copy-Item .env.example .env }
 │   ├── baseline/            两批样本标识、配置、预测 SQL、逐题评分与汇总
 │   ├── diagnostics/         SQL 单点复核与 JetBlue 问句对照
 │   ├── drspider-17x50/       17 类配对实验、参考检查及后续诊断
-│   └── task2/               课程流程复测、十题画布截图和验收证据
-├── task2-rsi-data/           任务 2 流程、Agent 节点、演示页面和启动脚本
+│   ├── task2/               课程流程复测、十题画布截图和验收证据
+│   └── task3/               动态编排公开清单、离线 EX、代表记录与浏览器联调证据
+├── task2-rsi-data/           任务 2/3 流程、Agent/Skill 节点、演示页面和启动脚本
 ├── manifests/               Dr.Spider 数据版本、SHA-256 与规模盘点
 ├── scripts/                 数据准备、评测依赖下载、单题入口和配对批测
 ├── src/                     共用提示词和只读 SQLite 执行逻辑
