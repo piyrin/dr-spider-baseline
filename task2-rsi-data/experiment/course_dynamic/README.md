@@ -1,10 +1,12 @@
-# Course-engine dynamic SQL workflows
+# 课程引擎动态 SQL 编排说明
 
-The course backend receives `flowId=@course/DR_SPIDER_DYNAMIC` and a JSON string in `params.structure`. `action=dataset` reads the public sample and schema by `sample_id`. `action=catalog` exports the contract and registered shadow flow. `action=run` lets the model choose a serial plan. The verified engine registers and executes the bound JSON. The runner sends both conditions to the same entry point.
+本文档说明任务 3 课程引擎动态编排的本地构建、复现命令与接口契约；完整实验数据、归因分析与存在问题总结见 [任务 3 动态编排与人工结构对照实验汇报](../../../reports/任务3动态编排与人工结构对照实验.md)。
 
-## Local reproduction
+课程后端接收 `flowId=@course/DR_SPIDER_DYNAMIC` 及 `params.structure` 中的 JSON 字符串。`action=dataset` 按 `sample_id` 读取公开样本与表结构；`action=catalog` 导出 Skill 契约与已注册的影子流程示例；`action=run` 让大模型选择串行执行计划，经校验后由引擎动态注册并执行绑定后的流程 JSON。批测运行器将无结构与有结构两组请求发往同一入口。
 
-Prepare the repository `.venv`, pinned Dr.Spider data and evaluator as in the root README. Build the course `dev_rsi` engine into an isolated Maven repository and use the official `dev_examples` backend checkout under `.local/upstream/checkouts`. The build defaults match the locally verified IntelliJ JDK, Maven settings, local Maven repository and H2 files. Pass `-JavaHome` and `-MavenRepository` if the paths differ. Model configuration comes from the existing `.env` or `THINGO_BASE_URL` and `THINGO_API_KEY` environment variables.
+## 本地复现
+
+按仓库根目录 [README.md](../../../README.md) 的步骤准备 `.venv`、固定版本的 Dr.Spider 数据集与评测脚本。将课程 `dev_rsi` 引擎构建到独立 Maven 仓库，并使用 `.local/upstream/checkouts` 下的官方 `dev_examples` 后端检出。默认构建参数与本地已验证的 IntelliJ JDK、Maven 设置、本地 Maven 仓库和 H2 文件路径一致；若本机路径不同，可通过 `-JavaHome` 和 `-MavenRepository` 覆盖。模型配置来自现有 `.env` 文件，或环境变量 `THINGO_BASE_URL` 与 `THINGO_API_KEY`。
 
 ```powershell
 & ./task2-rsi-data/experiment/build-dynamic-course.ps1
@@ -13,17 +15,17 @@ Prepare the repository `.venv`, pinned Dr.Spider data and evaluator as in the ro
 & ./.venv/Scripts/python.exe -B -X utf8 task2-rsi-data/experiment/score_course_dynamic.py runs/course-dynamic/repro
 ```
 
-The default suite covers course cases 1, 3, 4, 5, 7, 8 and 10 on both sides. Pass `--cases 1 2 3 4 5 6 7 8 9 10` for the ten-case suite. Each invocation uses a fresh result directory and starts a loopback-only backend. The HTTP integration test uses a deterministic local model fixture against the real engine. It checks failed validation followed by successful runs, concurrent requests with reversed probe order, evidence accumulation and review. The experiment runner uses the configured live model.
+默认测试集覆盖课程第 1、3、4、5、7、8、10 题的双侧样本；传入 `--cases 1 2 3 4 5 6 7 8 9 10` 可运行完整十题。每次运行都会使用新的结果目录，并启动仅监听本机回环地址（loopback）的后端。HTTP 集成测试使用本机确定性模型替身对接真实引擎，检验非法计划校验失败后的重试恢复、并发请求下反向探针顺序隔离、证据累计及审校流程；实验运行器则调用配置好的在线模型。
 
-## Course frontend
+## 课程前端联调
 
-After building, run `& ./task2-rsi-data/experiment/serve-dynamic-course.ps1` from the repository root. In the sibling `rsi-data-platform` checkout, run `pnpm dev` and open `http://127.0.0.1:3000/?case=case3`. The course page defaults to the historical fixed flow. Select one of the two dynamic modes and click 运行. The frontend proxies dynamic traffic to `127.0.0.1:30846`. The fixed flow uses its existing backend on port 30845. When changing the dynamic `-Port`, set `RSI_TASK3_BACKEND` in the frontend development environment to the corresponding loopback URL. A static deployment needs the same path routed by its web server.
+构建完成后，在仓库根目录运行 `& ./task2-rsi-data/experiment/serve-dynamic-course.ps1`。在同级目录的 `rsi-data-platform` 检出中运行 `pnpm dev`，打开 `http://127.0.0.1:3000/?case=case3`。课程页面默认仍为历史固定流程，切换到两种动态模式之一并点击「运行」即可。前端将动态编排流量代理至 `127.0.0.1:30846`，固定流程继续使用既有后端的 `30845` 端口。若通过 `-Port` 更改动态后端端口，需在前端开发环境中将 `RSI_TASK3_BACKEND` 设为对应的本机回环地址；静态部署时则需在 Web 服务器中配置相同的路径转发。
 
-The launcher prints the run-record directory. Pass `-OutputRoot` to name a fresh directory and `-BuildRoot` to use another build. Keep it running during integration and stop it with Ctrl+C. The dynamic response includes the run ID, registration status, actual Skill sequence and final SQLite output. The raw execution record is saved on the backend, and EX is computed offline.
+启动脚本会打印运行记录目录，可通过 `-OutputRoot` 指定新目录，或通过 `-BuildRoot` 指定其他构建产物。联调期间保持该进程运行，结束后按 `Ctrl+C` 停止。动态接口响应包含运行 ID、注册状态、实际执行的 Skill 序列及最终 SQLite 输出；完整原始执行记录保存在后端，EX 分数由离线脚本计算。
 
-## Stratified suite
+## 分层扩测题单
 
-The published frozen suite is `results/task3/stratified/suite.json`. Run each repetition into a separate directory, with the same suite copied to the parent directory as `suite.json`.
+公开的冻结题单为 `results/task3/stratified/suite.json`。每轮重复运行应写入各自独立的目录，并在父目录中放一份相同的 `suite.json`。
 
 ```powershell
 $python = './.venv/Scripts/python.exe'
@@ -37,15 +39,15 @@ Copy-Item results/task3/stratified/suite.json "$output/suite.json"
 & $python "$experiment/score_stratified_dynamic.py" --verify-archive
 ```
 
-For historical full runs, pass `--source-root` with the source snapshot matching the run manifest and `--build` with its original build. The read-only archive check recomputes the aggregates from all published per-side scores. The archive contains a selection of the raw execution records. Its index lists the retained files.
+复核历史完整运行记录时，可通过 `--source-root` 传入与运行清单匹配的源码快照，并用 `--build` 指定原始构建目录。只读归档校验会基于全部已公开的逐侧评分重新计算汇总指标；归档目录保留了代表性原始执行记录，完整留存清单见其索引文件。
 
-## Contracts and evaluation
+## 契约与评测机制
 
-- `spring/dynamic/resources/course-dynamic/skills.json` provides one versioned contract per event. Java checks registered inputs and the engine exports the registered shadow example. The planner sees the same example with engine-assigned scopes omitted.
-- The validator walks the single `start` to `end` chain and checks the immediate producer for every dependency. The binder assigns each node a private scope and pre-registers validated probe literals in that scope. The recorded model JSON and registered JSON are separate artifacts. Java and the worker check execution order, probe literals, the preceding value and the final receipt.
-- The public index contains only the question, identifiers and SQLite path. Planning and execution read this index and the selected read-only database, while the offline scoring command reads references after requests finish. Model prompts and HTTP results carry no reference SQL or EX score. Historical course archives serve as read-only inputs to the comparison runner.
-- `course_dynamic/structure.py` accepts the flat payload and the native visual-core `ViewState`. The planner receives only the structure ID, node IDs and kinds, link endpoints and optional planning note. Canvas probe, hint and UI metadata are dropped before constructing the planning prompt.
-- The catalog distinguishes `kind: atomic` from `kind: composite`. All 9 atomic Skills are also registered as standalone flows (`@course/SKILL_*`) and enumerated at runtime via `FLOW_RETRIEVE` (`FlowEngine.instance().getFlows()`). In recursive evolution (`run_recursive_evo.py`), Stage 1 registers a composite flow (`@course/EVO_STAGE1_*`) and Stage 2 references it via `type: "flow"` together with additional atomic Skills, verified by dedicated nested-execution and failure-recovery HTTP tests.
-- For explainable structure retrieval (`retriever.py`, `structure_library.json`), the batch runner (`run_retrieved_dynamic.py`) supports `--resume` recovery, offline scoring (`score_retrieved_dynamic.py`), flip attribution (`eval_retriever_offline.py`), and full offline + local Spring Boot HTTP verification (`verify_task3_optional.py`).
+- `spring/dynamic/resources/course-dynamic/skills.json` 为每个事件提供带版本的统一契约。Java 端校验已注册输入，引擎导出实际注册的影子示例；规划模型看到的是去除引擎分配作用域后的同一示例。
+- 校验器遍历从 `start` 到 `end` 的单一链路，逐项检查每个依赖是否由直接前驱产出。绑定器为每个节点分配私有作用域，并在该作用域内预注册经校验的探针字面量。模型生成的原始 JSON 与引擎注册 JSON 分开留存；Java 端与 Python worker 会核对执行顺序、探针字面量、前驱输出值及终态回执。
+- 公开索引仅包含题面、样本标识与 SQLite 路径。规划与执行阶段只读取该索引及对应只读数据库，离线评分命令在请求完成后再读取参考 SQL；模型提示词与 HTTP 响应均不含参考 SQL 或 EX 分数。历史课程归档仅作为对照运行器的只读输入。
+- `course_dynamic/structure.py` 同时兼容扁平结构载荷与原生 `visual-core` 画布 `ViewState`。规划器仅接收结构 ID、节点 ID 与类型、连线端点及可选规划说明，画布探针（`probe`）、提示（`hint`）及 UI 元数据在构造规划提示词前均会被剥离。
+- 目录区分 `kind: atomic` 与 `kind: composite`。全部 9 个原子 Skill 同时注册为独立流程（`@course/SKILL_*`），并在运行时通过 `FLOW_RETRIEVE`（`FlowEngine.instance().getFlows()`）动态枚举。在递归进化（`run_recursive_evo.py`）中，第 1 轮注册复合流程（`@course/EVO_STAGE1_*`），第 2 轮通过 `type: "flow"` 引用该复合流程并组合其他原子 Skill，相关嵌套执行与失败恢复均已通过专项 HTTP 测试验证。
+- 可解释结构检索（`retriever.py`、`structure_library.json`）对应的批量运行器（`run_retrieved_dynamic.py`）支持 `--resume` 断点续跑、离线评分（`score_retrieved_dynamic.py`）、翻转归因（`eval_retriever_offline.py`），以及完整的离线与本机 Spring Boot HTTP 核验（`verify_task3_optional.py`）。
 
-The scorer reports per-side EX, paired successes, registration and SQLite execution counts. It checks the first two planner requests for each sample differ only by structure. The manifest pins source and engine hashes. Attempt records preserve provider responses, any model fingerprint, raw plans, validation errors, execution traces and final rows.
+评分脚本汇报单侧 EX、双侧通过数、注册成功率与 SQLite 执行数，并校验同一题面的前两次规划请求是否仅在 `structure` 上存在差异。运行清单固定了源码与引擎哈希，单次尝试记录完整保留模型服务端响应、可用模型指纹、原始计划、校验报错、执行轨迹及最终返回行。
