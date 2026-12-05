@@ -18,6 +18,7 @@ import urllib.request
 from course_dynamic.worker import EXPERIMENT, ROOT, digest, save, stamp
 
 ENTRY = '@course/DR_SPIDER_DYNAMIC'
+FLOW_RUN_ENTRY = '@com.horsecoder.common.whuTalent.dataTesting.core/FLOW_RUN'
 ARCHIVE = ROOT / 'results/task2/submission/acceptance/frontend'
 COVERAGE = (1, 3, 4, 5, 7, 8, 10)
 NOTES = {
@@ -71,10 +72,10 @@ def backend_jar(build):
 
 
 @contextmanager
-def serve(build, output, java, model_env=None, port=0):
+def serve(build, output, java, model_env=None, port=0, jar=None):
     runtime = ROOT / '.local/task2-rsi-data/spring-boot/runtime'
     config = ROOT / 'task2-rsi-data/spring-boot/application-task2.yaml'
-    jar = backend_jar(build)
+    jar = Path(jar).resolve() if jar else backend_jar(build)
     public_index = build / 'dataset/public-samples.json'
     records = output / 'records'
     records.mkdir()
@@ -110,9 +111,9 @@ def serve(build, output, java, model_env=None, port=0):
                     backend.wait()
 
 
-def evaluate(url, output, item):
+def evaluate(url, output, item, entry=ENTRY):
     number, side, sample, hint, refs = item
-    dataset = request(url, {'action': 'dataset', 'sample_id': sample})
+    dataset = request(url, {'action': 'dataset', 'sample_id': sample}, entry=entry)
     outcome = {'case': number, 'side': side, 'sample_id': sample, 'dataset': dataset,
                'expected_guidance_refs': refs, 'arms': {}}
     arms = ('without', 'with') if (number + (side == 'post')) % 2 else ('with', 'without')
@@ -120,7 +121,7 @@ def evaluate(url, output, item):
         body = {'action': 'run', 'sample_id': sample}
         if arm == 'with':
             body['structure'] = hint
-        outcome['arms'][arm] = request(url, body)
+        outcome['arms'][arm] = request(url, body, entry=entry)
         save(output / f'{sample}.json', outcome)
     print(f"{sample}: " + ', '.join(f"{key}={v.get('result', {}).get('status', 'request_error')}"
                                     for key, v in outcome['arms'].items()), flush=True)
@@ -130,13 +131,19 @@ def evaluate(url, output, item):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--build', type=Path, default=ROOT / 'runs/course-dynamic/build')
+    parser.add_argument('--jar', type=Path, help='Packaged backend executable jar (defaults to overlay build jar)')
+    parser.add_argument('--url', help='Existing /api/engine/flow URL to send requests to without launching a backend')
+    parser.add_argument('--entry', help='Flow ID to invoke (defaults to FLOW_RUN when --jar or --url is set)')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--cases', nargs='+', type=int, choices=range(1, 11), default=COVERAGE)
     parser.add_argument('--workers', type=int, choices=range(1, 7), default=4)
     parser.add_argument('--java', default='D:/IntelliJ-IDEA/jbr/bin/java.exe')
     parser.add_argument('--serve-port', type=int, help='Serve the frontend on this loopback port without running a batch')
     args = parser.parse_args()
+    if args.url and (args.serve_port is not None or args.jar is not None):
+        parser.error('--url cannot be combined with --serve-port or --jar')
     build = args.build.resolve()
+    entry = args.entry or (FLOW_RUN_ENTRY if (args.jar or args.url) else ENTRY)
     output = (args.output or ROOT / 'runs/course-dynamic' / datetime.now().strftime('%Y%m%d-%H%M%S-%f')).resolve()
     if args.serve_port is not None and not 1 <= args.serve_port <= 65535:
         parser.error('--serve-port must be in 1..65535')
@@ -145,19 +152,27 @@ def main():
     sources = [Path(__file__), EXPERIMENT / 'prepare_course_dynamic.py', EXPERIMENT / 'score_course_dynamic.py',
                EXPERIMENT / 'build-dynamic-course.ps1', *(EXPERIMENT / 'course_dynamic').glob('*.py'),
                *(file for file in (EXPERIMENT / 'spring/dynamic').rglob('*') if file.is_file())]
-    metadata = load(build / 'build.json')
-    if digest(backend_jar(build)) != metadata['backend_sha256']:
-        raise ValueError('Built backend digest differs from its build receipt')
+    if args.jar:
+        jar_path = args.jar.resolve()
+        if not jar_path.is_file():
+            raise FileNotFoundError(f'Missing backend jar: {jar_path}')
+        metadata = {'jar': str(jar_path), 'backend_sha256': digest(jar_path)}
+    elif args.url:
+        metadata = {'url': args.url}
+    else:
+        metadata = load(build / 'build.json')
+        if digest(backend_jar(build)) != metadata['backend_sha256']:
+            raise ValueError('Built backend digest differs from its build receipt')
     if args.serve_port is not None:
         try:
-            with serve(build, output, args.java, port=args.serve_port) as url:
+            with serve(build, output, args.java, port=args.serve_port, jar=args.jar) as url:
                 print(f'Course backend listening at {url}; records in {output / "records"}', flush=True)
                 stop = Event()
                 while True:
                     stop.wait(1)
         except KeyboardInterrupt:
             return 0
-    save(output / 'manifest.json', {'started_utc': stamp(), 'build': metadata,
+    save(output / 'manifest.json', {'started_utc': stamp(), 'entry': entry, 'build': metadata,
          'code_commit': subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip(),
          'source_sha256': {str(file.relative_to(ROOT)): digest(file) for file in sources},
          'dataset': load(build / 'dataset/dataset-manifest.json'),
@@ -166,13 +181,21 @@ def main():
          'metric': 'Single SQLite execution equivalence. Preserve order for reference ORDER BY.',
          'selection': [{'case': n, 'side': side, 'id': sample, 'structure': hint, 'expected_guidance_refs': refs}
                        for n, side, sample, hint, refs in suite]})
-    with serve(build, output, args.java) as url:
-        catalog = request(url, {'action': 'catalog'})
+    if args.url:
+        catalog = request(args.url, {'action': 'catalog'}, entry=entry)
         save(output / 'catalog.json', catalog)
         if not catalog.get('result', {}).get('example'):
             raise RuntimeError(f'The course skill catalog or registered example is unavailable. See {output}')
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
-            results = list(pool.map(lambda item: evaluate(url, output, item), suite))
+            results = list(pool.map(lambda item: evaluate(args.url, output, item, entry=entry), suite))
+    else:
+        with serve(build, output, args.java, jar=args.jar) as url:
+            catalog = request(url, {'action': 'catalog'}, entry=entry)
+            save(output / 'catalog.json', catalog)
+            if not catalog.get('result', {}).get('example'):
+                raise RuntimeError(f'The course skill catalog or registered example is unavailable. See {output}')
+            with ThreadPoolExecutor(max_workers=args.workers) as pool:
+                results = list(pool.map(lambda item: evaluate(url, output, item, entry=entry), suite))
     save(output / 'requests.json', results)
     print(output, flush=True)
     return any(reply.get('result', {}).get('status') != 'finished' for row in results for reply in row['arms'].values())

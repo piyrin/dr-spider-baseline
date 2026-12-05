@@ -1,5 +1,6 @@
 """Real engine integration test with a local, deterministic model endpoint."""
 
+import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -8,7 +9,7 @@ from pathlib import Path
 import sys
 from threading import Thread
 
-from run_course_dynamic import ARCHIVE, ROOT, inputs, load, request, serve
+from run_course_dynamic import ARCHIVE, ENTRY, FLOW_RUN_ENTRY, ROOT, inputs, load, request, serve
 from test_course_dynamic import plan, port
 
 SAMPLE = 'DB_DBcontent_equivalence-00143-post'
@@ -83,7 +84,14 @@ def body(note=None):
 
 
 def main():
-    build = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / 'runs/course-dynamic/build'
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('build_pos', nargs='?', type=Path)
+    parser.add_argument('--build', type=Path)
+    parser.add_argument('--jar', type=Path)
+    parser.add_argument('--entry')
+    args = parser.parse_args()
+    build = (args.build or args.build_pos or ROOT / 'runs/course-dynamic/build').resolve()
+    entry = args.entry or (FLOW_RUN_ENTRY if args.jar else ENTRY)
     output = ROOT / 'runs/course-dynamic' / datetime.now().strftime('fixture-%Y%m%d-%H%M%S-%f')
     output.mkdir(parents=True)
     assert not list((build / 'dataset').glob('*gold*'))
@@ -93,21 +101,22 @@ def main():
         thread.start()
         env = {'THINGO_BASE_URL': f'http://127.0.0.1:{model.server_port}/v1', 'THINGO_API_KEY': 'fixture-only'}
         try:
-            with serve(build, output, 'D:/IntelliJ-IDEA/jbr/bin/java.exe', env) as url:
-                catalog = request(url, {'action': 'catalog'})['result']
+            with serve(build, output, 'D:/IntelliJ-IDEA/jbr/bin/java.exe', env, jar=args.jar) as url:
+                catalog = request(url, {'action': 'catalog'}, entry=entry)['result']
                 assert len(catalog['catalog']['skills']) == 9 and catalog['example']['nodes']
-                failed = request(url, body('invalid fixture plan'))['result']
+                failed = request(url, body('invalid fixture plan'), entry=entry)['result']
                 assert failed['status'] == 'failed' and 'validation' in failed['error'], failed
                 bad_trial = load(output / 'records' / f"{failed['run_id']}.json")
                 assert len(bad_trial['validation']) == 2 and 'registration' not in bad_trial
-                execution = request(url, body('fail after registration'))
+                execution = request(url, body('fail after registration'), entry=entry)
                 assert execution['http'] == 200 and execution['result']['status'] == 'failed', execution
                 interrupted = load(output / 'records' / f"{execution['result']['run_id']}.json")
                 assert interrupted['registration']['passed'] and interrupted['stage'] == 'execution'
                 assert execution['result']['registration'] == interrupted['registration']
                 assert execution['result']['skill_sequence'] == [step['skill'] for step in interrupted['trace']]
                 with ThreadPoolExecutor(max_workers=2) as pool:
-                    results = list(pool.map(lambda note: request(url, body(note)), (None, 'reverse fixture probe order')))
+                    results = list(pool.map(lambda note: request(url, body(note), entry=entry),
+                                            (None, 'reverse fixture probe order')))
                 controls = [('is_captured', 'name'), ('name', 'is_captured')]
                 for reply, columns in zip(results, controls):
                     value = reply['result']
@@ -126,7 +135,7 @@ def main():
                 native['elements'][0]['pendant']['data']['detail'].update(
                     probe={'sql': 'CANARY_PROBE_SQL', 'expected': 'CANARY_DB_VALUE'},
                     hint='CANARY_HINT', gold_sql='CANARY_GOLD_SQL')
-                replies = [request(url, {**body(), 'structure': view}) for view in (flat, native)]
+                replies = [request(url, {**body(), 'structure': view}, entry=entry) for view in (flat, native)]
                 trials = []
                 for reply in replies:
                     value = reply['result']
@@ -147,7 +156,7 @@ def main():
 
                 before = inventory()
                 assert len(before) == 9 and {x['kind'] for x in before.values()} == {'atomic'}
-                seed = request(url, {'action': 'evo_seed', 'sample_id': SAMPLE, 'structure': flat})['result']
+                seed = request(url, {'action': 'evo_seed', 'sample_id': SAMPLE, 'structure': flat}, entry=entry)['result']
                 assert seed['status'] == 'finished', seed
                 seed_id = seed['registration']['id']
                 after = inventory()
@@ -155,11 +164,11 @@ def main():
                 assert all(skill['description'] for skill in after.values())
                 extend = {'action': 'evo_extend', 'sample_id': SAMPLE, 'seed_id': seed_id}
                 model.fail_semantics = True
-                nested_failure = request(url, extend)['result']
+                nested_failure = request(url, extend, entry=entry)['result']
                 assert nested_failure['status'] == 'failed' and nested_failure['registration']['passed'], nested_failure
                 assert 'restore outer routes' not in nested_failure['error']
                 with ThreadPoolExecutor(max_workers=2) as pool:
-                    nested = list(pool.map(lambda note: request(url, {**extend, 'structure': note})['result'],
+                    nested = list(pool.map(lambda note: request(url, {**extend, 'structure': note}, entry=entry)['result'],
                                            (None, flat)))
                 for value in nested:
                     assert value['status'] == 'finished' and value['result']['rows'], value
