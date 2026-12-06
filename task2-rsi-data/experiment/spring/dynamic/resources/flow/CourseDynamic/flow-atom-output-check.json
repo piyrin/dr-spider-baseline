@@ -1,0 +1,63 @@
+{
+  "id": "@course/ATOM_OUTPUT_CHECK",
+  "name": "ATOM_OUTPUT_CHECK",
+  "type": "flow",
+  "description": "Audit executed SQL output columns, distinctness, sort direction, and empty consistency against the question contract, outputting bounded output_ok (1=ok or capped, 0=needs repair).",
+  "params": [
+    {
+      "name": "state",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "results": [
+    {
+      "name": "state",
+      "type": "String",
+      "notnull": true
+    },
+    {
+      "name": "output_ok",
+      "type": "Integer",
+      "notnull": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "type": "event",
+      "reference": "AT_OUTPUT_CHECK",
+      "params": [
+        {
+          "name": "state",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "name": "state",
+          "type": "String",
+          "notnull": true
+        },
+        {
+          "name": "output_ok",
+          "type": "Integer",
+          "notnull": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "invoke",
+      "condition": "true"
+    },
+    {
+      "source": "invoke",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

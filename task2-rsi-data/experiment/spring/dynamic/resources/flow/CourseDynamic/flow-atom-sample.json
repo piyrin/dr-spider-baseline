@@ -1,0 +1,53 @@
+{
+  "id": "@course/ATOM_SAMPLE",
+  "name": "ATOM_SAMPLE",
+  "type": "flow",
+  "description": "Select a schema column and sample frequent stored values and types into workflow evidence.",
+  "params": [
+    {
+      "name": "state",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "results": [
+    {
+      "name": "state",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "type": "event",
+      "reference": "AT_SAMPLE",
+      "params": [
+        {
+          "name": "state",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "name": "state",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "invoke",
+      "condition": "true"
+    },
+    {
+      "source": "invoke",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "@course/ATOM_INTENT",
+  "name": "ATOM_INTENT",
+  "type": "flow",
+  "description": "Extract requested output columns, filter terms, aggregation, distinctness and ordering from the question and schema.",
+  "params": [
+    {
+      "name": "state",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "results": [
+    {
+      "name": "state",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "type": "event",
+      "reference": "AT_INTENT",
+      "params": [
+        {
+          "name": "state",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "name": "state",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "invoke",
+      "condition": "true"
+    },
+    {
+      "source": "invoke",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

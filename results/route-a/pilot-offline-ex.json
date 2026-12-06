@@ -1,0 +1,57 @@
+{
+  "finished_utc": "2026-12-06T09:33:50.527574+00:00",
+  "mode": "live",
+  "best_flow_id": "@course/AUTO_FLOW_G1_P1",
+  "best_structure_metrics": {
+    "flow_id": "@course/AUTO_FLOW_G1_P1",
+    "top_level_node_count": 6,
+    "top_level_refs": [
+      "@course/ATOM_INIT",
+      "@course/ATOM_INTENT",
+      "@course/AUTO_SUB_G1_P1",
+      "@course/ATOM_GENERATE",
+      "@course/ATOM_EXECUTE",
+      "@course/ATOM_EMIT"
+    ],
+    "expanded_atom_refs": [
+      "@course/ATOM_INIT",
+      "@course/ATOM_INTENT",
+      "@course/ATOM_LOOKUP",
+      "@course/ATOM_SAMPLE",
+      "@course/ATOM_GENERATE",
+      "@course/ATOM_EXECUTE",
+      "@course/ATOM_EMIT"
+    ],
+    "unique_atoms": [
+      "@course/ATOM_EMIT",
+      "@course/ATOM_EXECUTE",
+      "@course/ATOM_GENERATE",
+      "@course/ATOM_INIT",
+      "@course/ATOM_INTENT",
+      "@course/ATOM_LOOKUP",
+      "@course/ATOM_SAMPLE"
+    ],
+    "reused_subflows": [
+      "@course/AUTO_SUB_G1_P1"
+    ],
+    "nesting_depth": 2,
+    "has_branching": true,
+    "has_loop": false,
+    "conditions": [
+      "probe_hit==1",
+      "probe_hit==0",
+      "default"
+    ]
+  },
+  "accepted_subflows": [
+    "@course/AUTO_SUB_G1_P1"
+  ],
+  "dev_g0_passed": 4,
+  "dev_best_passed": 5,
+  "dev_total": 8,
+  "test_baseline_passed": 3,
+  "test_evolved_passed": 8,
+  "test_total": 16,
+  "test_wrong_to_right": 5,
+  "test_right_to_wrong": 0
+}

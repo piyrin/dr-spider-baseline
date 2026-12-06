@@ -1,0 +1,41 @@
+{
+  "started_utc": "2026-12-06T09:24:55.836570+00:00",
+  "mode": "live",
+  "model": "gpt-6-sol",
+  "reasoning_effort": "high",
+  "stream": false,
+  "code_commit": "c6c203d8f44b769d083eafea157d9c7d1a122134",
+  "source_sha256": {
+    "task2-rsi-data/experiment/run_bottom_up_evo.py": "f1382afab37adecae1707c55799cd4e66a87f07b212e8aeec4ae610af5f945fe",
+    "task2-rsi-data/experiment/score_course_dynamic.py": "f6f58bbd9e9e9c90f1cb2dc66c3eda806f9bacb4565901cd37c5e4c9165b3a71",
+    "task2-rsi-data/experiment/run_course_dynamic.py": "34d6ec6b2bdaf76ed3e2877e4f7b99e131e868e8bccd1450ada0e838c22a334a",
+    "task2-rsi-data/experiment/course_dynamic/atomic_nodes.py": "9e8fc26a31b174ad4823c8bfd112079504268c46098d9dfc9fef13128eaaa1d6",
+    "task2-rsi-data/experiment/course_dynamic/evolver.py": "13b69185a0151fffdc0ffe53dadaee5a728b08cb7d4875fa07719067b3b70eea",
+    "task2-rsi-data/experiment/course_dynamic/graph_plan.py": "4f3411e468272babf113032a718e3477ada14291bda44ae5d2606c3e71f2fb77",
+    "task2-rsi-data/experiment/course_dynamic/nodes.py": "a662ff9db1c33e358aa1bc507c77df5ea220341c28ab8aa2873382077b52ac1e",
+    "task2-rsi-data/experiment/course_dynamic/plan.py": "cbc6157fce6c0f58232255c6b4a39e6aa92707b75f005b5982b1deb1a01db124",
+    "task2-rsi-data/experiment/course_dynamic/retriever.py": "570943ecb02d6a06a789dbd3c3821cbeccb6cd92d3c293f6e98efe18d0296cee",
+    "task2-rsi-data/experiment/course_dynamic/sqlite_access.py": "73fdd0f1827181dd36d9d9f866ef6113af41ea39124a670ab9a5a89a6ea3a9eb",
+    "task2-rsi-data/experiment/course_dynamic/structure.py": "a7105451b70a1bd62fa76af6ec06d248163bf95da1514ed4ad7d68ed99cde1f6",
+    "task2-rsi-data/experiment/course_dynamic/worker.py": "8421ec05667c764f5284fc086ab6e35835efb6c8f8f6bf5795942a7c35e12890"
+  },
+  "backend_sha256": "50948be490446bdd8d26f5989a1f37577e252d86f6ab5df36f7e2a70312c9896",
+  "dataset": {
+    "samples": 30538,
+    "sqlite_paths": 250,
+    "source": {
+      "repository": "https://github.com/awslabs/diagnostic-robustness-text-to-sql",
+      "commit": "c64694a4a278ab0faff08ce7a3501d46f458b431",
+      "url": "https://media.githubusercontent.com/media/awslabs/diagnostic-robustness-text-to-sql/c64694a4a278ab0faff08ce7a3501d46f458b431/data.tar.gz",
+      "sha256": "d0f47e4d2c9202f4fd2d956a34e9dd1ff8180c1c9e58cf5b530c13fefaaa3ba9",
+      "bytes": 168450638,
+      "retrieved_date": "2026-11-16"
+    }
+  },
+  "public_index_sha256": "1ad99f02cab0cc27ffce5b0e0157115627644bf25c7a82f860a6e6db3b2ba3da",
+  "generations": 3,
+  "proposals_per_gen": 2,
+  "dev_size": 8,
+  "test_size": 16,
+  "metric": "Single SQLite execution equivalence; preserve reference ORDER BY."
+}

@@ -1,0 +1,63 @@
+{
+  "id": "@course/ATOM_LOOKUP",
+  "name": "ATOM_LOOKUP",
+  "type": "flow",
+  "description": "Select a schema column and verbatim question term, run read-only lookup, append evidence, and output probe_hit (1=match, 0=miss or skipped).",
+  "params": [
+    {
+      "name": "state",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "results": [
+    {
+      "name": "state",
+      "type": "String",
+      "notnull": true
+    },
+    {
+      "name": "probe_hit",
+      "type": "Integer",
+      "notnull": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "type": "event",
+      "reference": "AT_LOOKUP",
+      "params": [
+        {
+          "name": "state",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "name": "state",
+          "type": "String",
+          "notnull": true
+        },
+        {
+          "name": "probe_hit",
+          "type": "Integer",
+          "notnull": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "invoke",
+      "condition": "true"
+    },
+    {
+      "source": "invoke",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

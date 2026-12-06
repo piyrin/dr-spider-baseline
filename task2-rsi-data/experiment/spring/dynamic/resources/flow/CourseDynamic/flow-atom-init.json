@@ -1,0 +1,41 @@
+{
+  "id": "@course/ATOM_INIT",
+  "name": "ATOM_INIT",
+  "type": "flow",
+  "description": "Initialize an empty workflow state JSON carrier.",
+  "params": [],
+  "results": [
+    {
+      "name": "state",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "type": "event",
+      "reference": "AT_INIT",
+      "params": [],
+      "results": [
+        {
+          "name": "state",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "invoke",
+      "condition": "true"
+    },
+    {
+      "source": "invoke",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

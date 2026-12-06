@@ -1,0 +1,32 @@
+{
+  "url": "http://localhost:3000/?case=case3",
+  "entry": "@com.horsecoder.common.whuTalent.dataTesting.core/FLOW_RUN",
+  "backend_port": 30845,
+  "run_id": "ed128327fccc4c4e99467006d5affdcb",
+  "flow_id": "@course/AUTO_FLOW_G3_P2",
+  "sample_id": "NLQ_value_synonym-00162-post",
+  "question": "Show the list of the airlines and their abbreviations used in the United States.",
+  "step_count": 9,
+  "skill_sequence": [
+    "AT_INIT",
+    "AT_INTENT",
+    "AT_SCHEMA_LINK",
+    "AT_LOOKUP",
+    "AT_SAMPLE",
+    "AT_GENERATE",
+    "AT_EXECUTE",
+    "AT_OUTPUT_CHECK",
+    "AT_EMIT"
+  ],
+  "sql": "SELECT \"Airline\", \"Abbreviation\"\nFROM \"airlines\"\nWHERE \"Country\" = 'USA';",
+  "columns": [
+    "Airline",
+    "Abbreviation"
+  ],
+  "row_count": 12,
+  "gold_match_ex": true,
+  "started_utc": "2026-12-06T12:09:50.374710+00:00",
+  "finished_utc": "2026-12-06T12:10:27.009779+00:00",
+  "screenshot": "results/route-a/browser-e2e/route-a-g3-e2e.png",
+  "note": "127.0.0.1:3000 blocked /_next/webpack-hmr in Next.js 16 dev mode without allowedDevOrigins; localhost:3000 hydrated and completed full E2E cleanly."
+}

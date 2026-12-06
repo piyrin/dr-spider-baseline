@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "id": "@course/ATOM_INIT",
+      "reference": "AT_INIT",
+      "kind": "atomic",
+      "description": "Initialize an empty workflow state JSON carrier.",
+      "params": [],
+      "results": [
+        {"name": "state", "type": "String", "notnull": true}
+      ]
+    },
+    {
+      "id": "@course/ATOM_INTENT",
+      "reference": "AT_INTENT",
+      "kind": "atomic",
+      "description": "Extract requested output columns, filter terms, aggregation, distinctness and ordering from the question and schema.",
+      "params": [
+        {"name": "state", "type": "String", "notnull": true}
+      ],
+      "results": [
+        {"name": "state", "type": "String", "notnull": true}
+      ]
+    },
+    {
+      "id": "@course/ATOM_SCHEMA_LINK",
+      "reference": "AT_SCHEMA_LINK",
+      "kind": "atomic",
+      "description": "Link the question to exact schema tables, join paths, output column candidates, and filter column candidates.",
+      "params": [
+        {"name": "state", "type": "String", "notnull": true}
+      ],
+      "results": [
+        {"name": "state", "type": "String", "notnull": true}
+      ]
+    },
+    {
+      "id": "@course/ATOM_LOOKUP",
+      "reference": "AT_LOOKUP",
+      "kind": "atomic",
+      "description": "Select a schema column and verbatim question term, run read-only lookup, append evidence, and output probe_hit (1=match, 0=miss or skipped).",
+      "params": [
+        {"name": "state", "type": "String", "notnull": true}
+      ],
+      "results": [
+        {"name": "state", "type": "String", "notnull": true},
+        {"name": "probe_hit", "type": "Integer", "notnull": true}
+      ]
+    },
+    {
+      "id": "@course/ATOM_SAMPLE",
+      "reference": "AT_SAMPLE",
+      "kind": "atomic",
+      "description": "Select a schema column and sample frequent stored values and types into workflow evidence.",
+      "params": [
+        {"name": "state", "type": "String", "notnull": true}
+      ],
+      "results": [
+        {"name": "state", "type": "String", "notnull": true}
+      ]
+    },
+    {
+      "id": "@course/ATOM_GENERATE",
+      "reference": "AT_GENERATE",
+      "kind": "atomic",
+      "description": "Synthesize one read-only SQLite SELECT or WITH query from question, schema, intent and accumulated evidence.",
+      "params": [
+        {"name": "state", "type": "String", "notnull": true}
+      ],
+      "results": [
+        {"name": "state", "type": "String", "notnull": true}
+      ]
+    },
+    {
+      "id": "@course/ATOM_EXECUTE",
+      "reference": "AT_EXECUTE",
+      "kind": "atomic",
+      "description": "Execute the current SQL in read-only SQLite and output exec_ok (1/0) and row_count.",
+      "params": [
+        {"name": "state", "type": "String", "notnull": true}
+      ],
+      "results": [
+        {"name": "state", "type": "String", "notnull": true},
+        {"name": "exec_ok", "type": "Integer", "notnull": true},
+        {"name": "row_count", "type": "Integer", "notnull": true}
+      ]
+    },
+    {
+      "id": "@course/ATOM_DIAGNOSE",
+      "reference": "AT_DIAGNOSE",
+      "kind": "atomic",
+      "description": "Inspect the SQL and execution outcome against the question and schema, outputting bounded needs_repair (1/0).",
+      "params": [
+        {"name": "state", "type": "String", "notnull": true}
+      ],
+      "results": [
+        {"name": "state", "type": "String", "notnull": true},
+        {"name": "needs_repair", "type": "Integer", "notnull": true}
+      ]
+    },
+    {
+      "id": "@course/ATOM_OUTPUT_CHECK",
+      "reference": "AT_OUTPUT_CHECK",
+      "kind": "atomic",
+      "description": "Audit executed SQL output columns, distinctness, sort direction, and empty consistency against the question contract, outputting bounded output_ok (1=ok or capped, 0=needs repair).",
+      "params": [
+        {"name": "state", "type": "String", "notnull": true}
+      ],
+      "results": [
+        {"name": "state", "type": "String", "notnull": true},
+        {"name": "output_ok", "type": "Integer", "notnull": true}
+      ]
+    },
+    {
+      "id": "@course/ATOM_REPAIR",
+      "reference": "AT_REPAIR",
+      "kind": "atomic",
+      "description": "Revise the current SQL query using diagnosis feedback and accumulated evidence.",
+      "params": [
+        {"name": "state", "type": "String", "notnull": true}
+      ],
+      "results": [
+        {"name": "state", "type": "String", "notnull": true}
+      ]
+    },
+    {
+      "id": "@course/ATOM_EMIT",
+      "reference": "AT_EMIT",
+      "kind": "atomic",
+      "description": "Emit the final public execution result JSON from the workflow state.",
+      "params": [
+        {"name": "state", "type": "String", "notnull": true}
+      ],
+      "results": [
+        {"name": "result", "type": "String", "notnull": true}
+      ]
+    }
+  ]
+}

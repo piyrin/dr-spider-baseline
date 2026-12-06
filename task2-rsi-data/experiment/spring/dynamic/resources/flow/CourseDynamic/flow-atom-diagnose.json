@@ -1,0 +1,63 @@
+{
+  "id": "@course/ATOM_DIAGNOSE",
+  "name": "ATOM_DIAGNOSE",
+  "type": "flow",
+  "description": "Inspect the SQL and execution outcome against the question and schema, outputting bounded needs_repair (1/0).",
+  "params": [
+    {
+      "name": "state",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "results": [
+    {
+      "name": "state",
+      "type": "String",
+      "notnull": true
+    },
+    {
+      "name": "needs_repair",
+      "type": "Integer",
+      "notnull": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "type": "event",
+      "reference": "AT_DIAGNOSE",
+      "params": [
+        {
+          "name": "state",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "name": "state",
+          "type": "String",
+          "notnull": true
+        },
+        {
+          "name": "needs_repair",
+          "type": "Integer",
+          "notnull": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "invoke",
+      "condition": "true"
+    },
+    {
+      "source": "invoke",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

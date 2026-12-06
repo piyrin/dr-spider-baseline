@@ -1,0 +1,52 @@
+{
+  "track": "Route A (Bottom-Up Compositional Workflow Evolution in FlowEngine)",
+  "policy": "No human workflow hints (structure / planning_note) or reference SQL leaked; strictly original_id-disjoint dev/test splits.",
+  "runs": {
+    "pilot": {
+      "offline_ex": "results/route-a/pilot-offline-ex.json",
+      "manifest": "results/route-a/pilot-manifest.json",
+      "model": "gpt-6-sol",
+      "reasoning_effort": "high",
+      "code_commit": "c6c203d8f44b769d083eafea157d9c7d1a122134",
+      "mode": "live",
+      "finished_utc": "2026-12-06T09:33:50.527574+00:00"
+    },
+    "scaled": {
+      "offline_ex": "results/route-a/scaled-offline-ex.json",
+      "manifest": "results/route-a/scaled-manifest.json",
+      "model": "gpt-6-sol",
+      "reasoning_effort": "high",
+      "code_commit": "c6c203d8f44b769d083eafea157d9c7d1a122134",
+      "mode": "live",
+      "finished_utc": "2026-12-06T10:26:19.834957+00:00"
+    },
+    "ablation": {
+      "offline_ex": "results/route-a/ablation-offline-ex.json",
+      "manifest": "results/route-a/ablation-manifest.json",
+      "model": "gpt-6-sol",
+      "reasoning_effort": "high",
+      "code_commit": "c6c203d8f44b769d083eafea157d9c7d1a122134",
+      "mode": "ablation",
+      "finished_utc": "2026-12-06T10:57:28.435868+00:00"
+    },
+    "full-disjoint": {
+      "offline_ex": "results/route-a/full-disjoint-offline-ex.json",
+      "manifest": "results/route-a/full-disjoint-manifest.json",
+      "model": "gpt-6-sol",
+      "reasoning_effort": "high",
+      "code_commit": "c6c203d8f44b769d083eafea157d9c7d1a122134",
+      "mode": "full-disjoint",
+      "finished_utc": "2026-12-06T11:34:07.329087+00:00"
+    },
+    "seed2": {
+      "offline_ex": "results/route-a/seed2-offline-ex.json",
+      "manifest": "results/route-a/seed2-manifest.json",
+      "model": "gpt-6-sol",
+      "reasoning_effort": "high",
+      "code_commit": "c6c203d8f44b769d083eafea157d9c7d1a122134",
+      "mode": "live",
+      "finished_utc": "2026-12-06T12:00:30.255490+00:00"
+    }
+  },
+  "browser_e2e": "results/route-a/browser-e2e/e2e-summary.json"
+}

@@ -10,8 +10,8 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $config = Join-Path $root '.local/task2-rsi-data/spring-boot'
 $checkout = Join-Path $root '.local/upstream/checkouts/rsi-data-spring-boot'
 $engine = Join-Path $root '.local/upstream/checkouts/rsi-flow'
-$build = [IO.Path]::GetFullPath($BuildRoot, $root)
-$repo = [IO.Path]::GetFullPath($MavenRepository, $root)
+$build = if ([IO.Path]::IsPathRooted($BuildRoot)) { [IO.Path]::GetFullPath($BuildRoot) } else { [IO.Path]::GetFullPath((Join-Path $root $BuildRoot)) }
+$repo = if ([IO.Path]::IsPathRooted($MavenRepository)) { [IO.Path]::GetFullPath($MavenRepository) } else { [IO.Path]::GetFullPath((Join-Path $root $MavenRepository)) }
 $backend = Join-Path $build 'backend'
 $backendCommit = git -C $checkout rev-parse HEAD
 if ($LASTEXITCODE -ne 0) { throw 'Missing the official dev_examples checkout' }

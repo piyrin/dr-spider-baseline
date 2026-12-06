@@ -12,9 +12,11 @@ import time
 EXPERIMENT = Path(__file__).resolve().parents[1]
 ROOT = EXPERIMENT.parents[1]
 sys.path[:0] = [str(EXPERIMENT), str(ROOT / 'scripts')]
+from course_dynamic.atomic_nodes import run_atom
+from course_dynamic.graph_plan import ATOM_SKILLS, validate_graph
 from course_dynamic.nodes import content_of, run_skill
 from course_dynamic.plan import SKILLS, strict_json, validate_and_bind, validate_recursive
-from course_dynamic.sqlite_access import columns_for, read_connection
+from course_dynamic.sqlite_access import columns_for, execute_sql, read_connection
 from course_dynamic.structure import parse_structure, planning_prompt
 from run_api_sample import api_json, read_settings, resolve_model
 from contextlib import closing
@@ -112,6 +114,10 @@ class Session:
         self.path = None
         self.bound = None
         self.last = None
+        self.graph_mode = False
+        self.flow_id = None
+        self.context = None
+        self.database = None
 
     def flush(self):
         if self.path:
@@ -137,15 +143,62 @@ class Session:
         self.flush()
         return content_of(response)
 
+    def _init_model(self):
+        settings = read_settings()
+        base = settings['THINGO_BASE_URL'].rstrip('/')
+        self.key = settings['THINGO_API_KEY']
+        self.model = resolve_model('gpt-6-sol', api_json(base + '/models', self.key))
+        self.endpoint = base + '/chat/completions'
+
     def begin(self, value):
         request = value['request']
         run_id = value['run_id']
-        if request['action'] == 'catalog':
+        action = request['action']
+        if action == 'catalog':
             return {'catalog': value['catalog'], 'example': value['example']}
+        if action in ('auto_catalog', 'auto_register', 'auto_exec'):
+            if request.get('structure') is not None:
+                raise ValueError('Route A forbids human structure hints')
+            supplied_atoms = {item['id']: item for item in value['atomic_catalog']['skills']}
+            if supplied_atoms != ATOM_SKILLS:
+                raise ValueError('Registered atomic skill catalog does not match runtime contract')
+            registry = {item['id']: item for item in value['registry']}
+            if action == 'auto_catalog':
+                return {'status': 'ok', 'registry': value['registry']}
+            if action == 'auto_register':
+                if set(request) - {'action', 'flow', 'kind', 'allow_existing'}:
+                    raise ValueError('Unknown auto_register request fields')
+                if not isinstance(request.get('allow_existing', False), bool):
+                    raise ValueError('allow_existing must be a boolean')
+                spec = request['flow']
+                kind = request.get('kind', 'flow')
+                validated = validate_graph(spec, spec['id'], registry, kind=kind)
+                return {'register': validated}
+            if set(request) - {'action', 'sample_id', 'flow_id', 'flow'}:
+                raise ValueError('Unknown auto_exec request fields')
+            public, self.database = public_sample(self.index, request['sample_id'])
+            self.path = self.records / f'{run_id}.json'
+            self.graph_mode = True
+            self.context = {'question': public['question'], 'schema': public['schema']}
+            inline_flow = request.get('flow')
+            if inline_flow is not None:
+                validated = validate_graph(inline_flow, inline_flow['id'], registry, kind='flow')
+                flow_id = validated['id']
+                exec_spec = {'flow_id': flow_id, 'flow': validated}
+            else:
+                flow_id = request.get('flow_id')
+                if not isinstance(flow_id, str) or not flow_id:
+                    raise ValueError('auto_exec requires flow_id or inline flow')
+                exec_spec = {'flow_id': flow_id}
+            self.flow_id = flow_id
+            self.record.update(run_id=run_id, mode='route_a', flow_id=flow_id, data=public,
+                               structure=None, stage='execution')
+            self.flush()
+            self._init_model()
+            return {'exec': exec_spec}
         public, self.database = public_sample(self.index, request['sample_id'])
         if request['action'] == 'dataset':
             return public
-        action = request['action']
         if action not in {'run', 'evo_seed', 'evo_extend'} or set(request) - (
                 {'action', 'sample_id', 'structure'} | ({'seed_id'} if action == 'evo_extend' else set())):
             raise ValueError('Unknown run request fields')
@@ -178,11 +231,7 @@ class Session:
                 raise ValueError('Missing registered evolution Skills')
             context_fields = {'terminal': terminal, **({'seed_id': seed_id} if seed_id else {})}
             self.record.update(evolution={'action': action, 'seed_id': seed_id, 'planner_catalog': skills})
-        settings = read_settings()
-        base = settings['THINGO_BASE_URL'].rstrip('/')
-        self.key = settings['THINGO_API_KEY']
-        self.model = resolve_model('gpt-6-sol', api_json(base + '/models', self.key))
-        self.endpoint = base + '/chat/completions'
+        self._init_model()
         context = encode({'id': model_id, 'name': 'DR_SPIDER_PLAN', **context_fields, **self.context})
         prompt = planning_prompt(context, planner_example(value['example']), skills, hint)
         issue = ''
@@ -237,8 +286,36 @@ class Session:
         self.flush()
         return result
 
+    def atom_step(self, value):
+        if not self.graph_mode:
+            raise ValueError('atom_step requires an active Route A graph execution')
+        reference = value['reference']
+        flow_scope = value['flow_scope']
+        arguments = value['arguments']
+        start = time.monotonic()
+        outputs = run_atom(reference, arguments, self.database, self.context,
+                           lambda stage, system, user: self.completion(stage, system, encode(user)))
+        self.last = strict_json(outputs['result']) if 'result' in outputs else None
+        trace = self.record['trace']
+        logged_outputs = {k: (v if isinstance(v, int) else '<state>') for k, v in outputs.items()}
+        if 'result' in outputs:
+            logged_outputs['result'] = self.last
+        trace.append({'step': len(trace) + 1, 'node': flow_scope, 'skill': reference,
+                      'outputs': logged_outputs, 'elapsed_s': round(time.monotonic() - start, 3)})
+        self.flush()
+        return outputs
+
     def finish(self, raw):
         final = strict_json(raw)
+        if self.graph_mode:
+            if not self.record['trace'] or final != self.last:
+                raise ValueError('Engine returned a result that differs from AT_EMIT output')
+            self.record.update(final=final, stage='finished', finished_utc=stamp())
+            self.flush()
+            return {'status': 'finished', 'run_id': self.record['run_id'],
+                    'sample_id': self.record['data']['sample_id'], 'flow_id': self.flow_id,
+                    'result': public_result(final),
+                    'skill_sequence': [step['node'] for step in self.record['trace']]}
         if len(self.record['trace']) != len(self.bound.steps) or final != self.last:
             raise ValueError('Engine returned a result that differs from the validated terminal output')
         self.record.update(final=final, stage='finished', finished_utc=stamp())
@@ -263,6 +340,8 @@ class Session:
             return True
         if action == 'step':
             return self.step(value)
+        if action == 'atom_step':
+            return self.atom_step(value)
         if action == 'finish':
             return self.finish(value)
         if action == 'fail':

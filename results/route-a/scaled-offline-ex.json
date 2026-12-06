@@ -1,0 +1,126 @@
+{
+  "finished_utc": "2026-12-06T10:26:19.834957+00:00",
+  "mode": "live",
+  "references": [
+    "AFlow",
+    "ADAS",
+    "Voyager",
+    "CHESS",
+    "DIN-SQL",
+    "Dr.Spider"
+  ],
+  "best_flow_id": "@course/AUTO_FLOW_G3_P2",
+  "best_structure_metrics": {
+    "flow_id": "@course/AUTO_FLOW_G3_P2",
+    "top_level_node_count": 8,
+    "top_level_refs": [
+      "@course/ATOM_INIT",
+      "@course/AUTO_SUB_G2_P1",
+      "@course/ATOM_GENERATE",
+      "@course/AUTO_SUB_G3_P2",
+      "@course/ATOM_OUTPUT_CHECK",
+      "@course/ATOM_REPAIR",
+      "@course/ATOM_EXECUTE",
+      "@course/ATOM_EMIT"
+    ],
+    "expanded_atom_refs": [
+      "@course/ATOM_INIT",
+      "@course/ATOM_INTENT",
+      "@course/ATOM_SCHEMA_LINK",
+      "@course/ATOM_LOOKUP",
+      "@course/ATOM_SAMPLE",
+      "@course/ATOM_GENERATE",
+      "@course/ATOM_EXECUTE",
+      "@course/ATOM_DIAGNOSE",
+      "@course/ATOM_REPAIR",
+      "@course/ATOM_OUTPUT_CHECK",
+      "@course/ATOM_REPAIR",
+      "@course/ATOM_EXECUTE",
+      "@course/ATOM_EMIT"
+    ],
+    "unique_atoms": [
+      "@course/ATOM_DIAGNOSE",
+      "@course/ATOM_EMIT",
+      "@course/ATOM_EXECUTE",
+      "@course/ATOM_GENERATE",
+      "@course/ATOM_INIT",
+      "@course/ATOM_INTENT",
+      "@course/ATOM_LOOKUP",
+      "@course/ATOM_OUTPUT_CHECK",
+      "@course/ATOM_REPAIR",
+      "@course/ATOM_SAMPLE",
+      "@course/ATOM_SCHEMA_LINK"
+    ],
+    "reused_subflows": [
+      "@course/AUTO_SUB_G2_P1",
+      "@course/AUTO_SUB_G3_P2"
+    ],
+    "nesting_depth": 2,
+    "has_branching": true,
+    "has_loop": true,
+    "conditions": [
+      "output_ok==0",
+      "output_ok==1",
+      "default",
+      "probe_hit==0",
+      "probe_hit==1",
+      "default",
+      "row_count==0",
+      "default",
+      "needs_repair==1",
+      "needs_repair==0",
+      "default"
+    ]
+  },
+  "accepted_subflows": [
+    "@course/AUTO_SUB_G1_P1",
+    "@course/AUTO_SUB_G2_P1",
+    "@course/AUTO_SUB_G3_P2"
+  ],
+  "archive_size": 4,
+  "dev_g0_passed": 6,
+  "dev_best_passed": 10,
+  "dev_total": 16,
+  "test_baseline_passed": 22,
+  "test_evolved_passed": 34,
+  "test_total": 48,
+  "test_delta_pp": 25.0,
+  "test_wrong_to_right": 13,
+  "test_right_to_wrong": 1,
+  "paired_bootstrap_95_ci_pp": [
+    12.5,
+    39.58
+  ],
+  "exact_mcnemar_p": 0.001831,
+  "suite_breakdown": {
+    "repair-87": {
+      "total": 24,
+      "baseline_passed": 6,
+      "evolved_passed": 14,
+      "baseline_ex": 0.25,
+      "evolved_ex": 0.5833,
+      "wrong_to_right": 9,
+      "right_to_wrong": 1
+    },
+    "stratified-85": {
+      "total": 24,
+      "baseline_passed": 16,
+      "evolved_passed": 20,
+      "baseline_ex": 0.6667,
+      "evolved_ex": 0.8333,
+      "wrong_to_right": 4,
+      "right_to_wrong": 0
+    }
+  },
+  "runtime_activations": {
+    "atom_schema_link": 48,
+    "atom_lookup": 48,
+    "atom_sample": 48,
+    "atom_output_check": 48,
+    "atom_diagnose": 2,
+    "atom_repair": 1,
+    "multi_iteration_repairs": 1,
+    "mean_baseline_steps": 4.0,
+    "mean_evolved_steps": 9.1
+  }
+}

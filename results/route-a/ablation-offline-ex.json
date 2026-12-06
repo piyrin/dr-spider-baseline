@@ -1,0 +1,628 @@
+{
+  "mode": "ablation",
+  "total": 48,
+  "arms": {
+    "G0": {
+      "flow_id": "@course/AUTO_FLOW_G0",
+      "passed": 22,
+      "total": 48,
+      "ex": 0.4583,
+      "suites": {
+        "repair-87": {
+          "passed": 5,
+          "total": 24,
+          "ex": 0.2083
+        },
+        "stratified-85": {
+          "passed": 17,
+          "total": 24,
+          "ex": 0.7083
+        }
+      },
+      "runtime_activations": {
+        "atom_intent": 0,
+        "atom_schema_link": 0,
+        "atom_lookup": 0,
+        "atom_sample": 0,
+        "atom_output_check": 0,
+        "atom_diagnose": 0,
+        "atom_repair": 0,
+        "multi_iteration_repairs": 0,
+        "mean_steps": 4.0
+      },
+      "structure_metrics": {
+        "flow_id": "@course/AUTO_FLOW_G0",
+        "top_level_node_count": 4,
+        "top_level_refs": [
+          "@course/ATOM_INIT",
+          "@course/ATOM_GENERATE",
+          "@course/ATOM_EXECUTE",
+          "@course/ATOM_EMIT"
+        ],
+        "expanded_atom_refs": [
+          "@course/ATOM_INIT",
+          "@course/ATOM_GENERATE",
+          "@course/ATOM_EXECUTE",
+          "@course/ATOM_EMIT"
+        ],
+        "unique_atoms": [
+          "@course/ATOM_EMIT",
+          "@course/ATOM_EXECUTE",
+          "@course/ATOM_GENERATE",
+          "@course/ATOM_INIT"
+        ],
+        "reused_subflows": [],
+        "nesting_depth": 1,
+        "has_branching": false,
+        "has_loop": false,
+        "conditions": []
+      }
+    },
+    "G_GROUND_ONLY": {
+      "flow_id": "@course/AUTO_FLOW_ABL_GROUND",
+      "passed": 34,
+      "total": 48,
+      "ex": 0.7083,
+      "suites": {
+        "repair-87": {
+          "passed": 14,
+          "total": 24,
+          "ex": 0.5833
+        },
+        "stratified-85": {
+          "passed": 20,
+          "total": 24,
+          "ex": 0.8333
+        }
+      },
+      "runtime_activations": {
+        "atom_intent": 48,
+        "atom_schema_link": 48,
+        "atom_lookup": 48,
+        "atom_sample": 48,
+        "atom_output_check": 0,
+        "atom_diagnose": 0,
+        "atom_repair": 0,
+        "multi_iteration_repairs": 0,
+        "mean_steps": 8.0
+      },
+      "structure_metrics": {
+        "flow_id": "@course/AUTO_FLOW_ABL_GROUND",
+        "top_level_node_count": 5,
+        "top_level_refs": [
+          "@course/ATOM_INIT",
+          "@course/AUTO_SUB_G2_P1",
+          "@course/ATOM_GENERATE",
+          "@course/ATOM_EXECUTE",
+          "@course/ATOM_EMIT"
+        ],
+        "expanded_atom_refs": [
+          "@course/ATOM_INIT",
+          "@course/ATOM_INTENT",
+          "@course/ATOM_SCHEMA_LINK",
+          "@course/ATOM_LOOKUP",
+          "@course/ATOM_SAMPLE",
+          "@course/ATOM_GENERATE",
+          "@course/ATOM_EXECUTE",
+          "@course/ATOM_EMIT"
+        ],
+        "unique_atoms": [
+          "@course/ATOM_EMIT",
+          "@course/ATOM_EXECUTE",
+          "@course/ATOM_GENERATE",
+          "@course/ATOM_INIT",
+          "@course/ATOM_INTENT",
+          "@course/ATOM_LOOKUP",
+          "@course/ATOM_SAMPLE",
+          "@course/ATOM_SCHEMA_LINK"
+        ],
+        "reused_subflows": [
+          "@course/AUTO_SUB_G2_P1"
+        ],
+        "nesting_depth": 2,
+        "has_branching": true,
+        "has_loop": false,
+        "conditions": [
+          "probe_hit==0",
+          "probe_hit==1",
+          "default"
+        ]
+      }
+    },
+    "G_VERIFY_ONLY": {
+      "flow_id": "@course/AUTO_FLOW_ABL_VERIFY",
+      "passed": 23,
+      "total": 48,
+      "ex": 0.4792,
+      "suites": {
+        "repair-87": {
+          "passed": 7,
+          "total": 24,
+          "ex": 0.2917
+        },
+        "stratified-85": {
+          "passed": 16,
+          "total": 24,
+          "ex": 0.6667
+        }
+      },
+      "runtime_activations": {
+        "atom_intent": 0,
+        "atom_schema_link": 0,
+        "atom_lookup": 0,
+        "atom_sample": 0,
+        "atom_output_check": 47,
+        "atom_diagnose": 6,
+        "atom_repair": 3,
+        "multi_iteration_repairs": 3,
+        "mean_steps": 5.33
+      },
+      "structure_metrics": {
+        "flow_id": "@course/AUTO_FLOW_ABL_VERIFY",
+        "top_level_node_count": 7,
+        "top_level_refs": [
+          "@course/ATOM_INIT",
+          "@course/ATOM_GENERATE",
+          "@course/AUTO_SUB_G3_P2",
+          "@course/ATOM_OUTPUT_CHECK",
+          "@course/ATOM_REPAIR",
+          "@course/ATOM_EXECUTE",
+          "@course/ATOM_EMIT"
+        ],
+        "expanded_atom_refs": [
+          "@course/ATOM_INIT",
+          "@course/ATOM_GENERATE",
+          "@course/ATOM_EXECUTE",
+          "@course/ATOM_DIAGNOSE",
+          "@course/ATOM_REPAIR",
+          "@course/ATOM_OUTPUT_CHECK",
+          "@course/ATOM_REPAIR",
+          "@course/ATOM_EXECUTE",
+          "@course/ATOM_EMIT"
+        ],
+        "unique_atoms": [
+          "@course/ATOM_DIAGNOSE",
+          "@course/ATOM_EMIT",
+          "@course/ATOM_EXECUTE",
+          "@course/ATOM_GENERATE",
+          "@course/ATOM_INIT",
+          "@course/ATOM_OUTPUT_CHECK",
+          "@course/ATOM_REPAIR"
+        ],
+        "reused_subflows": [
+          "@course/AUTO_SUB_G3_P2"
+        ],
+        "nesting_depth": 2,
+        "has_branching": true,
+        "has_loop": true,
+        "conditions": [
+          "output_ok==0",
+          "output_ok==1",
+          "default",
+          "row_count==0",
+          "default",
+          "needs_repair==1",
+          "needs_repair==0",
+          "default"
+        ]
+      }
+    },
+    "G1_P1": {
+      "flow_id": "@course/AUTO_FLOW_G1_P1",
+      "passed": 33,
+      "total": 48,
+      "ex": 0.6875,
+      "suites": {
+        "repair-87": {
+          "passed": 13,
+          "total": 24,
+          "ex": 0.5417
+        },
+        "stratified-85": {
+          "passed": 20,
+          "total": 24,
+          "ex": 0.8333
+        }
+      },
+      "runtime_activations": {
+        "atom_intent": 48,
+        "atom_schema_link": 48,
+        "atom_lookup": 48,
+        "atom_sample": 33,
+        "atom_output_check": 48,
+        "atom_diagnose": 0,
+        "atom_repair": 1,
+        "multi_iteration_repairs": 1,
+        "mean_steps": 8.75
+      },
+      "structure_metrics": {
+        "flow_id": "@course/AUTO_FLOW_G1_P1",
+        "top_level_node_count": 7,
+        "top_level_refs": [
+          "@course/ATOM_INIT",
+          "@course/AUTO_SUB_G1_P1",
+          "@course/ATOM_GENERATE",
+          "@course/ATOM_EXECUTE",
+          "@course/ATOM_OUTPUT_CHECK",
+          "@course/ATOM_REPAIR",
+          "@course/ATOM_EMIT"
+        ],
+        "expanded_atom_refs": [
+          "@course/ATOM_INIT",
+          "@course/ATOM_INTENT",
+          "@course/ATOM_SCHEMA_LINK",
+          "@course/ATOM_LOOKUP",
+          "@course/ATOM_SAMPLE",
+          "@course/ATOM_GENERATE",
+          "@course/ATOM_EXECUTE",
+          "@course/ATOM_OUTPUT_CHECK",
+          "@course/ATOM_REPAIR",
+          "@course/ATOM_EMIT"
+        ],
+        "unique_atoms": [
+          "@course/ATOM_EMIT",
+          "@course/ATOM_EXECUTE",
+          "@course/ATOM_GENERATE",
+          "@course/ATOM_INIT",
+          "@course/ATOM_INTENT",
+          "@course/ATOM_LOOKUP",
+          "@course/ATOM_OUTPUT_CHECK",
+          "@course/ATOM_REPAIR",
+          "@course/ATOM_SAMPLE",
+          "@course/ATOM_SCHEMA_LINK"
+        ],
+        "reused_subflows": [
+          "@course/AUTO_SUB_G1_P1"
+        ],
+        "nesting_depth": 2,
+        "has_branching": true,
+        "has_loop": true,
+        "conditions": [
+          "output_ok==0",
+          "output_ok==1",
+          "default",
+          "probe_hit==1",
+          "probe_hit==0",
+          "default"
+        ]
+      }
+    },
+    "G2_P1": {
+      "flow_id": "@course/AUTO_FLOW_G2_P1",
+      "passed": 33,
+      "total": 48,
+      "ex": 0.6875,
+      "suites": {
+        "repair-87": {
+          "passed": 14,
+          "total": 24,
+          "ex": 0.5833
+        },
+        "stratified-85": {
+          "passed": 19,
+          "total": 24,
+          "ex": 0.7917
+        }
+      },
+      "runtime_activations": {
+        "atom_intent": 47,
+        "atom_schema_link": 47,
+        "atom_lookup": 47,
+        "atom_sample": 47,
+        "atom_output_check": 47,
+        "atom_diagnose": 0,
+        "atom_repair": 1,
+        "multi_iteration_repairs": 1,
+        "mean_steps": 8.9
+      },
+      "structure_metrics": {
+        "flow_id": "@course/AUTO_FLOW_G2_P1",
+        "top_level_node_count": 7,
+        "top_level_refs": [
+          "@course/ATOM_INIT",
+          "@course/AUTO_SUB_G2_P1",
+          "@course/ATOM_GENERATE",
+          "@course/ATOM_EXECUTE",
+          "@course/ATOM_OUTPUT_CHECK",
+          "@course/ATOM_REPAIR",
+          "@course/ATOM_EMIT"
+        ],
+        "expanded_atom_refs": [
+          "@course/ATOM_INIT",
+          "@course/ATOM_INTENT",
+          "@course/ATOM_SCHEMA_LINK",
+          "@course/ATOM_LOOKUP",
+          "@course/ATOM_SAMPLE",
+          "@course/ATOM_GENERATE",
+          "@course/ATOM_EXECUTE",
+          "@course/ATOM_OUTPUT_CHECK",
+          "@course/ATOM_REPAIR",
+          "@course/ATOM_EMIT"
+        ],
+        "unique_atoms": [
+          "@course/ATOM_EMIT",
+          "@course/ATOM_EXECUTE",
+          "@course/ATOM_GENERATE",
+          "@course/ATOM_INIT",
+          "@course/ATOM_INTENT",
+          "@course/ATOM_LOOKUP",
+          "@course/ATOM_OUTPUT_CHECK",
+          "@course/ATOM_REPAIR",
+          "@course/ATOM_SAMPLE",
+          "@course/ATOM_SCHEMA_LINK"
+        ],
+        "reused_subflows": [
+          "@course/AUTO_SUB_G2_P1"
+        ],
+        "nesting_depth": 2,
+        "has_branching": true,
+        "has_loop": true,
+        "conditions": [
+          "output_ok==0",
+          "output_ok==1",
+          "default",
+          "probe_hit==0",
+          "probe_hit==1",
+          "default"
+        ]
+      }
+    },
+    "G3_P2": {
+      "flow_id": "@course/AUTO_FLOW_G3_P2",
+      "passed": 32,
+      "total": 48,
+      "ex": 0.6667,
+      "suites": {
+        "repair-87": {
+          "passed": 14,
+          "total": 24,
+          "ex": 0.5833
+        },
+        "stratified-85": {
+          "passed": 18,
+          "total": 24,
+          "ex": 0.75
+        }
+      },
+      "runtime_activations": {
+        "atom_intent": 46,
+        "atom_schema_link": 46,
+        "atom_lookup": 46,
+        "atom_sample": 46,
+        "atom_output_check": 46,
+        "atom_diagnose": 2,
+        "atom_repair": 1,
+        "multi_iteration_repairs": 1,
+        "mean_steps": 8.79
+      },
+      "structure_metrics": {
+        "flow_id": "@course/AUTO_FLOW_G3_P2",
+        "top_level_node_count": 8,
+        "top_level_refs": [
+          "@course/ATOM_INIT",
+          "@course/AUTO_SUB_G2_P1",
+          "@course/ATOM_GENERATE",
+          "@course/AUTO_SUB_G3_P2",
+          "@course/ATOM_OUTPUT_CHECK",
+          "@course/ATOM_REPAIR",
+          "@course/ATOM_EXECUTE",
+          "@course/ATOM_EMIT"
+        ],
+        "expanded_atom_refs": [
+          "@course/ATOM_INIT",
+          "@course/ATOM_INTENT",
+          "@course/ATOM_SCHEMA_LINK",
+          "@course/ATOM_LOOKUP",
+          "@course/ATOM_SAMPLE",
+          "@course/ATOM_GENERATE",
+          "@course/ATOM_EXECUTE",
+          "@course/ATOM_DIAGNOSE",
+          "@course/ATOM_REPAIR",
+          "@course/ATOM_OUTPUT_CHECK",
+          "@course/ATOM_REPAIR",
+          "@course/ATOM_EXECUTE",
+          "@course/ATOM_EMIT"
+        ],
+        "unique_atoms": [
+          "@course/ATOM_DIAGNOSE",
+          "@course/ATOM_EMIT",
+          "@course/ATOM_EXECUTE",
+          "@course/ATOM_GENERATE",
+          "@course/ATOM_INIT",
+          "@course/ATOM_INTENT",
+          "@course/ATOM_LOOKUP",
+          "@course/ATOM_OUTPUT_CHECK",
+          "@course/ATOM_REPAIR",
+          "@course/ATOM_SAMPLE",
+          "@course/ATOM_SCHEMA_LINK"
+        ],
+        "reused_subflows": [
+          "@course/AUTO_SUB_G2_P1",
+          "@course/AUTO_SUB_G3_P2"
+        ],
+        "nesting_depth": 2,
+        "has_branching": true,
+        "has_loop": true,
+        "conditions": [
+          "output_ok==0",
+          "output_ok==1",
+          "default",
+          "probe_hit==0",
+          "probe_hit==1",
+          "default",
+          "row_count==0",
+          "default",
+          "needs_repair==1",
+          "needs_repair==0",
+          "default"
+        ]
+      }
+    }
+  },
+  "paired_vs_g0": {
+    "G_GROUND_ONLY": {
+      "n": 48,
+      "base_passed": 22,
+      "cand_passed": 34,
+      "base_ex": 0.4583,
+      "cand_ex": 0.7083,
+      "delta_passed": 12,
+      "delta_pp": 25.0,
+      "wrong_to_right": 12,
+      "right_to_wrong": 0,
+      "paired_bootstrap_95_ci_pp": [
+        12.5,
+        37.5
+      ],
+      "exact_mcnemar_p": 0.000488
+    },
+    "G_VERIFY_ONLY": {
+      "n": 48,
+      "base_passed": 22,
+      "cand_passed": 23,
+      "base_ex": 0.4583,
+      "cand_ex": 0.4792,
+      "delta_passed": 1,
+      "delta_pp": 2.08,
+      "wrong_to_right": 2,
+      "right_to_wrong": 1,
+      "paired_bootstrap_95_ci_pp": [
+        -4.17,
+        10.42
+      ],
+      "exact_mcnemar_p": 1.0
+    },
+    "G1_P1": {
+      "n": 48,
+      "base_passed": 22,
+      "cand_passed": 33,
+      "base_ex": 0.4583,
+      "cand_ex": 0.6875,
+      "delta_passed": 11,
+      "delta_pp": 22.92,
+      "wrong_to_right": 11,
+      "right_to_wrong": 0,
+      "paired_bootstrap_95_ci_pp": [
+        12.5,
+        35.42
+      ],
+      "exact_mcnemar_p": 0.000977
+    },
+    "G2_P1": {
+      "n": 48,
+      "base_passed": 22,
+      "cand_passed": 33,
+      "base_ex": 0.4583,
+      "cand_ex": 0.6875,
+      "delta_passed": 11,
+      "delta_pp": 22.92,
+      "wrong_to_right": 12,
+      "right_to_wrong": 1,
+      "paired_bootstrap_95_ci_pp": [
+        10.42,
+        37.5
+      ],
+      "exact_mcnemar_p": 0.003418
+    },
+    "G3_P2": {
+      "n": 48,
+      "base_passed": 22,
+      "cand_passed": 32,
+      "base_ex": 0.4583,
+      "cand_ex": 0.6667,
+      "delta_passed": 10,
+      "delta_pp": 20.83,
+      "wrong_to_right": 13,
+      "right_to_wrong": 3,
+      "paired_bootstrap_95_ci_pp": [
+        6.25,
+        35.42
+      ],
+      "exact_mcnemar_p": 0.021271
+    }
+  },
+  "paired_g3_p2_vs_arms": {
+    "G0": {
+      "n": 48,
+      "base_passed": 22,
+      "cand_passed": 32,
+      "base_ex": 0.4583,
+      "cand_ex": 0.6667,
+      "delta_passed": 10,
+      "delta_pp": 20.83,
+      "wrong_to_right": 13,
+      "right_to_wrong": 3,
+      "paired_bootstrap_95_ci_pp": [
+        6.25,
+        35.42
+      ],
+      "exact_mcnemar_p": 0.021271
+    },
+    "G_GROUND_ONLY": {
+      "n": 48,
+      "base_passed": 34,
+      "cand_passed": 32,
+      "base_ex": 0.7083,
+      "cand_ex": 0.6667,
+      "delta_passed": -2,
+      "delta_pp": -4.17,
+      "wrong_to_right": 1,
+      "right_to_wrong": 3,
+      "paired_bootstrap_95_ci_pp": [
+        -12.5,
+        4.17
+      ],
+      "exact_mcnemar_p": 0.625
+    },
+    "G_VERIFY_ONLY": {
+      "n": 48,
+      "base_passed": 23,
+      "cand_passed": 32,
+      "base_ex": 0.4792,
+      "cand_ex": 0.6667,
+      "delta_passed": 9,
+      "delta_pp": 18.75,
+      "wrong_to_right": 12,
+      "right_to_wrong": 3,
+      "paired_bootstrap_95_ci_pp": [
+        4.17,
+        33.33
+      ],
+      "exact_mcnemar_p": 0.035156
+    },
+    "G1_P1": {
+      "n": 48,
+      "base_passed": 33,
+      "cand_passed": 32,
+      "base_ex": 0.6875,
+      "cand_ex": 0.6667,
+      "delta_passed": -1,
+      "delta_pp": -2.08,
+      "wrong_to_right": 2,
+      "right_to_wrong": 3,
+      "paired_bootstrap_95_ci_pp": [
+        -10.42,
+        6.25
+      ],
+      "exact_mcnemar_p": 1.0
+    },
+    "G2_P1": {
+      "n": 48,
+      "base_passed": 33,
+      "cand_passed": 32,
+      "base_ex": 0.6875,
+      "cand_ex": 0.6667,
+      "delta_passed": -1,
+      "delta_pp": -2.08,
+      "wrong_to_right": 2,
+      "right_to_wrong": 3,
+      "paired_bootstrap_95_ci_pp": [
+        -10.42,
+        6.25
+      ],
+      "exact_mcnemar_p": 1.0
+    }
+  },
+  "finished_utc": "2026-12-06T10:57:28.435868+00:00",
+  "llm_mode": "live"
+}

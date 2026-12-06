@@ -1,8 +1,37 @@
-# 课程引擎动态 SQL 编排说明
+# 课程引擎动态 SQL 编排与路线 A 自底向上演化说明
 
-本文档说明任务 3 课程引擎动态编排的本地构建、复现命令与接口契约；完整实验数据、归因分析与存在问题总结见 [任务 3 动态编排与人工结构对照实验汇报](../../../reports/任务3动态编排与人工结构对照实验.md)。
+本文档说明课程引擎动态编排与**路线 A（自底向上原子组合演化）**的本地构建、接口契约与复现命令。
 
-课程后端接收 `flowId=@course/DR_SPIDER_DYNAMIC` 及 `params.structure` 中的 JSON 字符串。`action=dataset` 按 `sample_id` 读取公开样本与表结构；`action=catalog` 导出 Skill 契约与已注册的影子流程示例；`action=run` 让大模型选择串行执行计划，经校验后由引擎动态注册并执行绑定后的流程 JSON。批测运行器将无结构与有结构两组请求发往同一入口。
+> 口径说明：按最新要求，人工编排经验（`structure` / `planning_note`）**不能作为解题方法输入模型**；早期带 `structure` 的对照实验（`ten-cases`、`coverage-fixed`、`stratified`）仅作为历史归档与引擎上界对照留存，不再代表当前主线方法。当前主线统一采用路线 A（`auto_catalog` / `auto_register` / `auto_exec`），严格禁止任何 `structure` 注入，全部探查、链接、生成、执行、校验与修复均在 `FlowEngine` 内完成。
+
+## 路线 A 复现与运行
+
+1. 构建隔离后端（包含路线 A 原子 Skill 与原有兼容入口）：
+
+```powershell
+& ./task2-rsi-data/experiment/build-dynamic-course.ps1 -BuildRoot runs/course-dynamic/build-route-a
+```
+
+2. 运行单元测试、原有 HTTP 回归与路线 A 真实 `FlowEngine` 分支/循环/嵌套 HTTP 测试：
+
+```powershell
+& ./.venv/Scripts/python.exe -m unittest discover -s tests
+& ./.venv/Scripts/python.exe -m unittest discover -s task2-rsi-data/experiment
+& ./.venv/Scripts/python.exe -B -X utf8 task2-rsi-data/experiment/test_course_dynamic_http.py --build runs/course-dynamic/build-route-a
+& ./.venv/Scripts/python.exe -B -X utf8 task2-rsi-data/experiment/test_route_a_http.py --build runs/course-dynamic/build-route-a
+```
+
+3. 运行自底向上演化实验（支持 `--mode fixture` 本地验证与 `--mode live` 在线运行，支持 `--resume` 断点续跑）：
+
+```powershell
+& ./.venv/Scripts/python.exe -B -X utf8 task2-rsi-data/experiment/run_bottom_up_evo.py --mode live --build runs/course-dynamic/build-route-a --output runs/course-dynamic/route-a-scaled-20261206 --generations 4 --proposals-per-gen 2 --dev-size 16 --test-size 48 --workers 4 --resume
+```
+
+---
+
+## 历史接口说明（兼容留存）
+
+课程后端接收 `flowId=@course/DR_SPIDER_DYNAMIC`（或外部 `FLOW_RUN`）及 `params.structure` 中的 JSON 字符串。`action=dataset` 按 `sample_id` 读取公开样本与表结构；`action=catalog` 导出历史 `SKILL_*` 契约；`action=run` 与 `evo_seed`/`evo_extend` 为历史回归接口。以下为早期任务 3 历史批测说明：
 
 ## 本地复现
 

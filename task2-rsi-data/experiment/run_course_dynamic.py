@@ -78,9 +78,9 @@ def serve(build, output, java, model_env=None, port=0, jar=None):
     jar = Path(jar).resolve() if jar else backend_jar(build)
     public_index = build / 'dataset/public-samples.json'
     records = output / 'records'
-    records.mkdir()
+    records.mkdir(exist_ok=True)
     temp = output / 'tmp'
-    temp.mkdir()
+    temp.mkdir(exist_ok=True)
     command = [java, '--add-opens=java.base/java.lang=ALL-UNNAMED', f'-Dloader.path={runtime / "h2-1.4.199.jar"}',
                f'-Djava.io.tmpdir={temp}', '-Dfile.encoding=UTF-8', f'-Dcourse.dynamic.root={ROOT}',
                f'-Dcourse.dynamic.python={sys.executable}', f'-Dcourse.dynamic.index={public_index}',
