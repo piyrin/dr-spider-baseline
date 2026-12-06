@@ -2,19 +2,29 @@
 
 from contextlib import closing
 from copy import deepcopy
+import io
 import json
 from pathlib import Path
 import sqlite3
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
+import urllib.error
 
 EXPERIMENT = Path(__file__).resolve().parent
 ROOT = EXPERIMENT.parents[1]
 sys.path[:0] = [str(EXPERIMENT), str(ROOT / 'scripts')]
 
 from course_dynamic.atomic_nodes import run_atom
-from course_dynamic.evolver import MINIMAL_SEED_FLOW, select_disjoint_splits, select_parent_uct, summarize_archive
+from course_dynamic.evolver import (
+    ARCHITECT_SYSTEM_UNBIASED,
+    MINIMAL_SEED_FLOW,
+    propose_next_generation,
+    select_disjoint_splits,
+    select_parent_uct,
+    summarize_archive,
+)
 from course_dynamic.graph_plan import ATOM_SKILLS, analyze_structure, validate_graph
 
 
@@ -295,6 +305,96 @@ class RouteASplitAndUCTTest(unittest.TestCase):
         dev_oids = set(dataset['dev_original_ids'])
         sample_oids = {s['original_id'] for s in dataset['samples']}
         self.assertTrue(dev_oids.isdisjoint(sample_oids))
+
+    def test_unbiased_prompt_and_incremental_node_growth_budget(self):
+        for forbidden in ('lookup->sample', 'schema linking + grounding', 'output_ok==0 -> @course/ATOM_REPAIR'):
+            self.assertNotIn(forbidden, ARCHITECT_SYSTEM_UNBIASED)
+
+        g0_metrics = analyze_structure(MINIMAL_SEED_FLOW, {})
+        parent_node = {
+            'node_id': 'G0',
+            'parent_id': None,
+            'flow_id': MINIMAL_SEED_FLOW['id'],
+            'flow': deepcopy(MINIMAL_SEED_FLOW),
+            'structure_metrics': g0_metrics,
+            'dev_eval': {'passed': 4, 'total': 16},
+            'visits': 1,
+            'children_log': [],
+        }
+
+        def build_flow(flow_id, extra_refs):
+            nodes = [_atom_node('init', '@course/ATOM_INIT')]
+            for idx, ref in enumerate(extra_refs):
+                nodes.append(_atom_node(f'extra_{idx}', ref))
+            nodes.extend([
+                _atom_node('generate', '@course/ATOM_GENERATE'),
+                _atom_node('execute', '@course/ATOM_EXECUTE'),
+                _atom_node('emit', '@course/ATOM_EMIT'),
+            ])
+            routes = [{'source': 'start', 'target': nodes[0]['id'], 'condition': 'true'}]
+            for a, b in zip(nodes, nodes[1:]):
+                routes.append({'source': a['id'], 'target': b['id'], 'condition': 'true'})
+            routes.append({'source': nodes[-1]['id'], 'target': 'end', 'condition': 'true'})
+            return {
+                'id': flow_id, 'name': 'INC_TEST', 'type': 'flow', 'params': [],
+                'results': [{'name': 'result', 'type': 'String', 'notnull': True}],
+                'nodes': nodes, 'routes': routes,
+            }
+
+        calls = []
+
+        def fake_ask(stage, system, user):
+            calls.append((stage, system, user))
+            if len(calls) == 1:
+                flow = build_flow('@course/AUTO_FLOW_G1_P1', ['@course/ATOM_INTENT', '@course/ATOM_SCHEMA_LINK', '@course/ATOM_LOOKUP'])
+                return json.dumps({'rationale': '3 extra atoms', 'sub_flow': None, 'flow': flow})
+            self.assertIn('exceeds incremental budget 6', user)
+            flow = build_flow('@course/AUTO_FLOW_G1_P1', ['@course/ATOM_INTENT', '@course/ATOM_SCHEMA_LINK'])
+            return json.dumps({'rationale': '2 extra atoms', 'sub_flow': None, 'flow': flow})
+
+        result = propose_next_generation(
+            fake_ask, parent_node, [parent_node], list(ATOM_SKILLS.values()), {}, [], 1, 1,
+            unbiased=True, max_node_growth=2,
+        )
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(calls[0][1], ARCHITECT_SYSTEM_UNBIASED)
+        self.assertEqual(len(result['structure_metrics']['expanded_atom_refs']), 6)
+
+    def test_api_json_retries_transient_urlerror_but_fails_fast_on_http_error(self):
+        import run_api_sample
+
+        class _OkResp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return b'{"ok": true}'
+
+        attempts = {'n': 0}
+
+        def fake_urlopen(req, timeout=180):
+            attempts['n'] += 1
+            if attempts['n'] == 1:
+                raise urllib.error.URLError('SSL: UNEXPECTED_EOF_WHILE_READING')
+            return _OkResp()
+
+        with patch('run_api_sample.time.sleep') as mock_sleep, patch('urllib.request.urlopen', side_effect=fake_urlopen):
+            out = run_api_sample.api_json('https://example.invalid/v1/chat/completions', 'secret-key', {'a': 1})
+        self.assertEqual(out, {'ok': True})
+        self.assertEqual(attempts['n'], 2)
+        mock_sleep.assert_called_once()
+
+        http_err = urllib.error.HTTPError('https://example.invalid', 429, 'Too Many Requests', {}, io.BytesIO(b'quota limit secret-key'))
+        with patch('run_api_sample.time.sleep') as mock_sleep2, patch('urllib.request.urlopen', side_effect=http_err) as mock_open:
+            with self.assertRaises(RuntimeError) as ctx:
+                run_api_sample.api_json('https://example.invalid/v1/chat/completions', 'secret-key', {'a': 1})
+        self.assertIn('HTTP 429', str(ctx.exception))
+        self.assertNotIn('secret-key', str(ctx.exception))
+        self.assertEqual(mock_open.call_count, 1)
+        mock_sleep2.assert_not_called()
 
 
 if __name__ == '__main__':

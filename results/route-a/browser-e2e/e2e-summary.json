@@ -28,5 +28,34 @@
   "started_utc": "2026-12-06T12:09:50.374710+00:00",
   "finished_utc": "2026-12-06T12:10:27.009779+00:00",
   "screenshot": "results/route-a/browser-e2e/route-a-g3-e2e.png",
-  "note": "127.0.0.1:3000 blocked /_next/webpack-hmr in Next.js 16 dev mode without allowedDevOrigins; localhost:3000 hydrated and completed full E2E cleanly."
+  "note": "127.0.0.1:3000 blocked /_next/webpack-hmr in Next.js 16 dev mode without allowedDevOrigins; localhost:3000 hydrated and completed full E2E cleanly.",
+  "v2_127_json_editor": {
+    "url": "http://127.0.0.1:3000/?case=case3",
+    "heading_after_apply": "AUTO_FLOW_G3_P2_EDITED (@course/AUTO_FLOW_G3_P2)",
+    "run_id": "8b016cb683aa4406938457f576ece44e",
+    "flow_id": "@course/AUTO_FLOW_G3_P2",
+    "sample_id": "NLQ_value_synonym-00162-post",
+    "step_count": 9,
+    "skill_sequence": [
+      "AT_INIT",
+      "AT_INTENT",
+      "AT_SCHEMA_LINK",
+      "AT_LOOKUP",
+      "AT_SAMPLE",
+      "AT_GENERATE",
+      "AT_EXECUTE",
+      "AT_OUTPUT_CHECK",
+      "AT_EMIT"
+    ],
+    "sql": "SELECT \"Airline\", \"Abbreviation\"\nFROM \"airlines\"\nWHERE \"Country\" = 'USA';",
+    "columns": [
+      "Airline",
+      "Abbreviation"
+    ],
+    "row_count": 12,
+    "gold_match_ex": true,
+    "started_utc": "2026-12-06T12:47:17.278449+00:00",
+    "finished_utc": "2026-12-06T12:47:49.709668+00:00",
+    "screenshot": "results/route-a/browser-e2e/route-a-127-json-editor.png"
+  }
 }

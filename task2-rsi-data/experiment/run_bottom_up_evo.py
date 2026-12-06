@@ -374,7 +374,7 @@ def _diff_samples(parent_eval, cand_eval):
     return gained, lost
 
 
-def run_evolution(*, mode, build, output, jar, java, generations, proposals_per_gen, dev_size, test_size, split_seed=0, workers, resume=False):
+def run_evolution(*, mode, build, output, jar, java, generations, proposals_per_gen, dev_size, test_size, split_seed=0, unbiased=False, max_node_growth=None, workers, resume=False):
     from score_course_dynamic import iter_samples
 
     output.mkdir(parents=True, exist_ok=True)
@@ -419,6 +419,8 @@ def run_evolution(*, mode, build, output, jar, java, generations, proposals_per_
         'dev_size': dev_size,
         'test_size': test_size,
         'split_seed': split_seed,
+        'unbiased': unbiased,
+        'max_node_growth': max_node_growth,
         'metric': 'Single SQLite execution equivalence; preserve reference ORDER BY.',
     })
 
@@ -517,7 +519,8 @@ def run_evolution(*, mode, build, output, jar, java, generations, proposals_per_
                     if not failures:
                         break
                     proposal = propose_next_generation(
-                        ask_architect, parent_node, archive, live_cat, accepted_subflows, failures, gen, attempt
+                        ask_architect, parent_node, archive, live_cat, accepted_subflows, failures, gen, attempt,
+                        unbiased=unbiased, max_node_growth=max_node_growth,
                     )
                     sub_flow = proposal['sub_flow']
                     cand_flow = proposal['flow']
@@ -654,6 +657,8 @@ def main():
     parser.add_argument('--dev-size', type=int, default=16)
     parser.add_argument('--test-size', type=int, default=48)
     parser.add_argument('--split-seed', type=int, default=0)
+    parser.add_argument('--unbiased', action='store_true')
+    parser.add_argument('--max-node-growth', type=int)
     parser.add_argument('--workers', type=int, default=4)
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--java', default='D:/IntelliJ-IDEA/jbr/bin/java.exe')
@@ -670,6 +675,8 @@ def main():
         dev_size=args.dev_size,
         test_size=args.test_size,
         split_seed=args.split_seed,
+        unbiased=args.unbiased,
+        max_node_growth=args.max_node_growth,
         workers=args.workers,
         resume=args.resume,
     )

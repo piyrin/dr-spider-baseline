@@ -10,9 +10,10 @@
 - **实验组 A · 全量开发集无关双侧基准（`152` 对 / `304` 唯一样本 × 2 组）**：覆盖全部与 `evo-dev` 严格 `original_id` 互斥的 `repair-87`（69 对）和 `stratified-85`（84 对）。合并全集上 `G3_P2` 将 `post` EX 从 `G0` 的 **76/152（50.00%）** 提升至 **`105/152（69.08%）`**（**+19.08 pp**，`35 W→R / 6 R→W`，`p = 5e-06`），`both` EX 从 **48.03%** 提升至 **`64.47%`**（**+16.45 pp**，`p = 0.000112`），扰动衰减由 `34.21 pp` 收窄至 `18.42 pp`；在完全相同的 152 对样本上，比历史任务 2 固定流程 `without`（`post 57.24%`）高 **+11.84 pp**（`p = 0.000912`）、比 `retrieved`（`post 55.26%`）高 **+13.82 pp**（`p = 0.000192`）。
 - **实验组 B · 6-Arm 消融对照（`evo-test=48`）**：`G0` **45.83%**、仅验证环 `G_VERIFY_ONLY` **47.92%**（+2.08 pp，p=1.0）、仅语义/值接地 `G_GROUND_ONLY` **`70.83%`**（**+25.00 pp**，`12 W→R / 0 R→W`，`p = 0.000488`）、`G1_P1` **68.75%**、`G2_P1` **68.75%**、`G3_P2` **66.67%**，清晰证明前置接地在结构演化增益中占主导作用。
 - **实验组 C · 独立划分种子 `split_seed=2` 复现（`dev=16`, `test=48`）**：更换互斥划分重新从零演化，首代再次长出分层分支+循环流 `@course/AUTO_FLOW_G1_P1`，测试 EX 从 **21/48（43.75%）** 升至 **`32/48（66.67%）`**（**+22.92 pp**，`12 W→R / 1 R→W`，`p = 0.003418`）。
-- **课程前后端端到端联调**：通过默认 `FLOW_RUN`（端口 `30845`）与前端工作台（`http://localhost:3000/?case=case3`）完成 `G3_P2` 实测运行（`run_id=ed128327fccc4c4e99467006d5affdcb`，9 步动态路径，12 行结果与参考查询一致 `gold_match_ex=True`）。
+- **实验组 D · 去结构示例 + 单步长增量受限（`--unbiased --max-node-growth 2`）纯渐进演化**：去掉提示词内一切组合模式举例并约束每代最多新增 2 个原子，在无暗示条件下仍自发经历 **`4 → 6 → 8 → 10` 原子渐进生长**（`evo-dev`: `3/16 → 6/16 → 9/16 → 11/16`），互斥 `evo-test=48` 从 **22/48（45.83%）** 升至 **`32/48（66.67%）`**（**+20.83 pp**，`11 W→R / 1 R→W`，`p = 0.006348`，零网络未完成）。
+- **课程前后端端到端联调**：通过默认 `FLOW_RUN`（端口 `30845`）与前端工作台（`http://127.0.0.1:3000/?case=case3` 与 `localhost:3000`）完成 `G3_P2` 与在线 JSON 编辑实时同步画布实测（`run_id=8b016cb683aa4406938457f576ece44e`，9 步动态路径，12 行结果与参考查询一致 `gold_match_ex=True`）。
 
-[路线 A 实验正式报告](reports/任务3路线A自底向上演化编排实验报告.md) · [路线 A 实测归档索引](results/route-a/index.json) · [端到端联调截图](results/route-a/browser-e2e/route-a-g3-e2e.png) · [演化脚本](task2-rsi-data/experiment/run_bottom_up_evo.py) · [全量与消融评测脚本](task2-rsi-data/experiment/run_route_a_eval.py)
+[路线 A 实验正式报告](reports/任务3路线A自底向上演化编排实验报告.md) · [路线 A 实测归档索引](results/route-a/index.json) · [端到端联调截图](results/route-a/browser-e2e/route-a-127-json-editor.png) · [演化脚本](task2-rsi-data/experiment/run_bottom_up_evo.py) · [全量与消融评测脚本](task2-rsi-data/experiment/run_route_a_eval.py)
 
 ---
 

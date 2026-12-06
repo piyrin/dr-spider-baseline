@@ -117,6 +117,25 @@ Rules for your output JSON:
 7. For bounded repair loops, route through @course/ATOM_OUTPUT_CHECK (output_ok==0 -> @course/ATOM_REPAIR -> @course/ATOM_EXECUTE -> @course/ATOM_OUTPUT_CHECK, output_ok==1 -> next node) or @course/ATOM_DIAGNOSE (needs_repair==1 -> @course/ATOM_REPAIR -> @course/ATOM_EXECUTE -> @course/ATOM_DIAGNOSE, needs_repair==0 -> next node), both of which enforce max_iterations.
 8. Do NOT hardcode database-specific table names, column names, or SQL in the workflow structure.'''
 
+ARCHITECT_SYSTEM_UNBIASED = '''You are a workflow architect evolving an executable FlowEngine SQLite query graph bottom-up from atomic skills.
+You are given:
+- parent_flow: the selected parent FlowEngine graph JSON from the UCT search archive.
+- archive_summary: previously explored workflow nodes, their structural metrics, and dev scores.
+- parent_experience: prior mutations attempted from this parent_flow and their gained/lost sample IDs. Avoid repeating failed mutations.
+- registry: currently registered atomic Skills (@course/ATOM_*) with their descriptions and typed ports, plus any accepted composite sub-flows (@course/AUTO_SUB_*).
+- failure_traces: up to 4 anonymized runtime failure traces on parent_flow (question, schema, executed_skills, sql, execution_status, row_count, columns, rows_preview, error).
+- max_node_growth (when provided): maximum number of additional expanded atomic nodes allowed relative to parent_flow.
+
+Rules for your output JSON:
+1. Return ONLY a JSON object with keys: "rationale" (string), "sub_flow" (null or a FlowEngine sub-flow JSON), and "flow" (a FlowEngine top-level flow JSON).
+2. You may encapsulate any multi-step subgraph as a reusable composite "sub_flow" (id = target_subflow_id, params = [{"name":"state","type":"String","notnull":true}], results = [{"name":"state","type":"String","notnull":true}], cannot use @course/ATOM_INIT or @course/ATOM_EMIT), and invoke it as a node (type: "flow", reference: target_subflow_id) inside "flow", or reuse existing @course/AUTO_SUB_* entries from registry.
+3. "flow" must have id = target_flow_id, name = a short name, type = "flow", params = [], results = [{"name":"result","type":"String","notnull":true}], 2 to 12 nodes, start -> @course/ATOM_INIT, and terminal node -> @course/ATOM_EMIT -> end.
+4. Every node must use type "flow", reference an ID in registry (or target_subflow_id if defined in sub_flow), and copy exact params/results from its contract with ONLY {name, type, notnull} (no scope, no defaultValue).
+5. Every route must have {source, target, condition}. Unconditional edges use condition "true".
+6. Conditional branches or bounded loops from a node with Integer output ports MUST branch on one Integer port using simple integer comparisons (e.g., "<port>==0", "<port>==1") or "default", covering all possible values. Any cycle MUST route through a node whose output port guarantees finite termination.
+7. Respect max_node_growth when present: expand incrementally from parent_flow rather than rewriting the whole pipeline in one step. Total expanded atomic nodes in "flow" (counting atoms inside any referenced sub-flows) must not exceed parent_expanded_atoms + max_node_growth.
+8. Do NOT hardcode database-specific table names, column names, or SQL in the workflow structure.'''
+
 
 def _encode(value):
     return json.dumps(value, ensure_ascii=False, separators=(',', ':'))
@@ -162,28 +181,45 @@ def summarize_archive(archive, parent_node):
     return summary, list(parent_node.get('children_log', []))
 
 
-def propose_next_generation(ask, parent_node, archive, registry_list, accepted_subflows, failure_traces, generation, attempt):
+def propose_next_generation(
+    ask,
+    parent_node,
+    archive,
+    registry_list,
+    accepted_subflows,
+    failure_traces,
+    generation,
+    attempt,
+    *,
+    unbiased=False,
+    max_node_growth=None,
+):
     """Ask the LLM Architect for an incremental structural upgrade conditioned on UCT parent + archive reflection."""
     target_subflow_id = f'@course/AUTO_SUB_G{generation}_P{attempt}'
     target_flow_id = f'@course/AUTO_FLOW_G{generation}_P{attempt}'
     base_registry = {item['id']: item for item in registry_list}
     archive_summary, parent_experience = summarize_archive(archive, parent_node)
+    parent_expanded = len(parent_node['structure_metrics']['expanded_atom_refs'])
     payload = {
         'generation': generation,
         'attempt': attempt,
         'target_subflow_id': target_subflow_id,
         'target_flow_id': target_flow_id,
         'parent_node_id': parent_node['node_id'],
+        'parent_expanded_atoms': parent_expanded,
         'parent_flow': parent_node['flow'],
         'archive_summary': archive_summary,
         'parent_experience': parent_experience,
         'registry': registry_list,
         'failure_traces': failure_traces[:4],
     }
+    if max_node_growth is not None:
+        payload['max_node_growth'] = max_node_growth
+    system_prompt = ARCHITECT_SYSTEM_UNBIASED if unbiased else ARCHITECT_SYSTEM
     issue = ''
-    for repair_try in range(3):
+    for repair_try in range(4):
         prompt = _encode(payload) if not issue else _encode(payload) + '\nValidation error from previous proposal (fix and return full JSON):\n' + issue
-        raw = ask(f'architect_g{generation}_p{attempt}_try{repair_try + 1}', ARCHITECT_SYSTEM, prompt)
+        raw = ask(f'architect_g{generation}_p{attempt}_try{repair_try + 1}', system_prompt, prompt)
         try:
             proposal = strict_json(unwrap(raw, 'json'))
             if not isinstance(proposal, dict) or not {'rationale', 'sub_flow', 'flow'} <= proposal.keys():
@@ -205,6 +241,13 @@ def propose_next_generation(ask, parent_node, archive, registry_list, accepted_s
             if validated_sub is not None:
                 sub_defs[target_subflow_id] = validated_sub
             metrics = analyze_structure(validated_flow, sub_defs)
+            if max_node_growth is not None:
+                cand_expanded = len(metrics['expanded_atom_refs'])
+                if cand_expanded > parent_expanded + max_node_growth:
+                    raise ValueError(
+                        f'Expanded atomic node count {cand_expanded} exceeds incremental budget '
+                        f'{parent_expanded + max_node_growth} (parent={parent_expanded}, max_node_growth={max_node_growth})'
+                    )
             return {
                 'rationale': str(proposal['rationale']),
                 'sub_flow': validated_sub,

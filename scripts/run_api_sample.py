@@ -3,10 +3,12 @@
 import argparse
 from datetime import datetime, timezone
 import hashlib
+import http.client
 import json
 import os
 from pathlib import Path
 import re
+import ssl
 import subprocess
 import sys
 import time
@@ -41,15 +43,20 @@ def api_json(url, api_key, payload=None):
     headers = {'Authorization': 'Bearer ' + api_key,
                'Content-Type': 'application/json'}
     body = None if payload is None else json.dumps(payload).encode('utf-8')
-    request = urllib.request.Request(url, data=body, headers=headers)
-    try:
-        with urllib.request.urlopen(request, timeout=180) as reply:
-            return json.load(reply)
-    except urllib.error.HTTPError as error:
-        detail = error.read().decode('utf-8', errors='replace')
-        # Some gateways echo request details in errors. Redact credentials.
-        detail = detail.replace(api_key, '[REDACTED]')
-        raise RuntimeError(f'HTTP {error.code}: {detail[:2000]}') from None
+    for attempt in range(3):
+        request = urllib.request.Request(url, data=body, headers=headers)
+        try:
+            with urllib.request.urlopen(request, timeout=180) as reply:
+                return json.load(reply)
+        except urllib.error.HTTPError as error:
+            detail = error.read().decode('utf-8', errors='replace')
+            # Some gateways echo request details in errors. Redact credentials.
+            detail = detail.replace(api_key, '[REDACTED]')
+            raise RuntimeError(f'HTTP {error.code}: {detail[:2000]}') from None
+        except (urllib.error.URLError, http.client.HTTPException, ssl.SSLError, TimeoutError, ConnectionError, OSError):
+            if attempt == 2:
+                raise
+            time.sleep(1.5 * (attempt + 1))
 
 
 def resolve_model(requested, models):
