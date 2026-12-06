@@ -42,7 +42,7 @@ public class CourseDynamicFlows {
     private static final String EXAMPLE = "@course/DR_SPIDER_EXAMPLE";
     private static final String RETRIEVE = "@course/FLOW_RETRIEVE";
     private static final String AUTO_RETRIEVE = "@course/AUTO_RETRIEVE";
-    private static final int MAX_GRAPH_STEPS = 20;
+    private static final int MAX_GRAPH_STEPS = 28;
     private static final AtomicInteger REGISTRATIONS = new AtomicInteger();
     private static final Map<String, Seed> SEEDS = new ConcurrentHashMap<>();
     private static final ThreadLocal<Run> ACTIVE = new ThreadLocal<>();
@@ -383,6 +383,12 @@ public class CourseDynamicFlows {
     @Flow("AT_SCHEMA_LINK") public void atomSchemaLink(String state) throws IOException { emitAtom("AT_SCHEMA_LINK", "@course/ATOM_SCHEMA_LINK", state); }
     @Flow("AT_LOOKUP") public void atomLookup(String state) throws IOException { emitAtom("AT_LOOKUP", "@course/ATOM_LOOKUP", state); }
     @Flow("AT_SAMPLE") public void atomSample(String state) throws IOException { emitAtom("AT_SAMPLE", "@course/ATOM_SAMPLE", state); }
+    @Flow("AT_GROUND_CHECK") public void atomGroundCheck(String state) throws IOException {
+        emitAtom("AT_GROUND_CHECK", "@course/ATOM_GROUND_CHECK", state);
+    }
+    @Flow("AT_SEMANTIC_ALIGN") public void atomSemanticAlign(String state) throws IOException {
+        emitAtom("AT_SEMANTIC_ALIGN", "@course/ATOM_SEMANTIC_ALIGN", state);
+    }
     @Flow("AT_GENERATE") public void atomGenerate(String state) throws IOException { emitAtom("AT_GENERATE", "@course/ATOM_GENERATE", state); }
     @Flow("AT_EXECUTE") public void atomExecute(String state) throws IOException { emitAtom("AT_EXECUTE", "@course/ATOM_EXECUTE", state); }
     @Flow("AT_DIAGNOSE") public void atomDiagnose(String state) throws IOException { emitAtom("AT_DIAGNOSE", "@course/ATOM_DIAGNOSE", state); }

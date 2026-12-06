@@ -1,0 +1,63 @@
+{
+  "id": "@course/ATOM_GROUND_CHECK",
+  "name": "ATOM_GROUND_CHECK",
+  "type": "flow",
+  "description": "Check whether any filter, join, comparison, or ordering column still lacks database value/type evidence, outputting bounded need_probe (1=probe another column, 0=grounding complete or capped).",
+  "params": [
+    {
+      "name": "state",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "results": [
+    {
+      "name": "state",
+      "type": "String",
+      "notnull": true
+    },
+    {
+      "name": "need_probe",
+      "type": "Integer",
+      "notnull": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "type": "event",
+      "reference": "AT_GROUND_CHECK",
+      "params": [
+        {
+          "name": "state",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "name": "state",
+          "type": "String",
+          "notnull": true
+        },
+        {
+          "name": "need_probe",
+          "type": "Integer",
+          "notnull": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "invoke",
+      "condition": "true"
+    },
+    {
+      "source": "invoke",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

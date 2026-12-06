@@ -15,9 +15,10 @@ SUBFLOW_ID_RE = re.compile(r'@course/AUTO_SUB_[A-Za-z0-9_-]{1,48}')
 FLOW_ID_RE = re.compile(r'@course/AUTO_FLOW_[A-Za-z0-9_-]{1,48}')
 COND_RE = re.compile(r'^(default|([a-z_]+)\s*(==|!=|>=|<=|>|<)\s*(-?\d+))$')
 
-BINARY_PORTS = {'probe_hit', 'exec_ok', 'needs_repair', 'output_ok'}
+BINARY_PORTS = {'probe_hit', 'need_probe', 'exec_ok', 'needs_repair', 'output_ok'}
 DOMAIN_SAMPLES = {
     'probe_hit': (0, 1),
+    'need_probe': (0, 1),
     'exec_ok': (0, 1),
     'needs_repair': (0, 1),
     'output_ok': (0, 1),
@@ -131,8 +132,8 @@ def validate_graph(raw, expected_id, registry, *, kind):
 
     nodes = graph.get('nodes')
     routes = graph.get('routes')
-    if not isinstance(nodes, list) or not 2 <= len(nodes) <= 12 or not isinstance(routes, list):
-        raise ValueError('Expected 2 to 12 nodes and a routes array')
+    if not isinstance(nodes, list) or not 2 <= len(nodes) <= 15 or not isinstance(routes, list):
+        raise ValueError('Expected 2 to 15 nodes and a routes array')
 
     by_id = {}
     normalized_nodes = []

@@ -396,6 +396,101 @@ class RouteASplitAndUCTTest(unittest.TestCase):
         self.assertEqual(mock_open.call_count, 1)
         mock_sleep2.assert_not_called()
 
+    def test_ground_check_loop_and_semantic_align_atoms_and_graph(self):
+        with TemporaryDirectory() as tmp:
+            db = Path(tmp) / 'orch.sqlite'
+            with closing(sqlite3.connect(db)) as conn, conn:
+                conn.executescript(
+                    "CREATE TABLE orchestra (id INTEGER, Record_Company TEXT, year_of_existence INTEGER);"
+                    "INSERT INTO orchestra VALUES (1, 'Kultur', 10), (2, 'Decca', 20);"
+                )
+            context = {
+                'question': 'List record companies in descending order of founding years.',
+                'schema': 'CREATE TABLE orchestra (id INTEGER, Record_Company TEXT, year_of_existence INTEGER)',
+            }
+            state = run_atom('AT_INIT', [], db, context, lambda *_: '')['state']
+            g1 = run_atom(
+                'AT_GROUND_CHECK', [state], db, context,
+                lambda *_: json.dumps({
+                    'need_probe': True,
+                    'next_probe_hint': 'orchestra.year_of_existence',
+                    'reason': 'Inspect proxy ordering column',
+                }),
+            )
+            self.assertEqual(g1['need_probe'], 1)
+            self.assertEqual(json.loads(g1['state'])['next_probe_hint'], 'orchestra.year_of_existence')
+
+            saw_hint = {}
+
+            def sample_ask(stage, system, payload):
+                saw_hint['value'] = payload.get('next_probe_hint')
+                return json.dumps({'table': 'orchestra', 'column': 'year_of_existence'})
+
+            s1 = run_atom('AT_SAMPLE', [g1['state']], db, context, sample_ask)['state']
+            self.assertEqual(saw_hint['value'], 'orchestra.year_of_existence')
+            self.assertIsNone(json.loads(s1)['next_probe_hint'])
+
+            g2 = run_atom(
+                'AT_GROUND_CHECK', [s1], db, context,
+                lambda *_: json.dumps({'need_probe': True, 'next_probe_hint': 'orchestra.Record_Company', 'reason': 'round 2'}),
+            )
+            self.assertEqual(g2['need_probe'], 1)
+            g3 = run_atom(
+                'AT_GROUND_CHECK', [g2['state']], db, context,
+                lambda *_: (_ for _ in ()).throw(AssertionError('Must cap without calling LLM on round 3')),
+            )
+            self.assertEqual(g3['need_probe'], 0)
+            self.assertTrue(json.loads(g3['state'])['ground_check']['capped'])
+
+            aligned = run_atom(
+                'AT_SEMANTIC_ALIGN', [g3['state']], db, context,
+                lambda *_: json.dumps({
+                    'output_projection': 'Record_Company only',
+                    'grain_and_distinct': 'one row per orchestra',
+                    'comparison_semantics': 'none',
+                    'ordering_semantics': 'year_of_existence is inverse proxy for founding year -> invert DESC to ASC',
+                }),
+            )
+            align_payload = {}
+
+            def gen_ask(stage, system, payload):
+                align_payload.update(payload)
+                return 'SELECT Record_Company FROM orchestra ORDER BY year_of_existence ASC'
+
+            run_atom('AT_GENERATE', [aligned['state']], db, context, gen_ask)
+            self.assertIn('semantic_alignment', align_payload)
+
+        loop_flow = {
+            'id': '@course/AUTO_FLOW_PROBE_LOOP',
+            'name': 'PROBE_LOOP',
+            'type': 'flow',
+            'params': [],
+            'results': [{'name': 'result', 'type': 'String', 'notnull': True}],
+            'nodes': [
+                _atom_node('init', '@course/ATOM_INIT'),
+                _atom_node('sample', '@course/ATOM_SAMPLE'),
+                _atom_node('gcheck', '@course/ATOM_GROUND_CHECK'),
+                _atom_node('salign', '@course/ATOM_SEMANTIC_ALIGN'),
+                _atom_node('generate', '@course/ATOM_GENERATE'),
+                _atom_node('execute', '@course/ATOM_EXECUTE'),
+                _atom_node('emit', '@course/ATOM_EMIT'),
+            ],
+            'routes': [
+                {'source': 'start', 'target': 'init', 'condition': 'true'},
+                {'source': 'init', 'target': 'sample', 'condition': 'true'},
+                {'source': 'sample', 'target': 'gcheck', 'condition': 'true'},
+                {'source': 'gcheck', 'target': 'sample', 'condition': 'need_probe==1'},
+                {'source': 'gcheck', 'target': 'salign', 'condition': 'need_probe==0'},
+                {'source': 'salign', 'target': 'generate', 'condition': 'true'},
+                {'source': 'generate', 'target': 'execute', 'condition': 'true'},
+                {'source': 'execute', 'target': 'emit', 'condition': 'true'},
+                {'source': 'emit', 'target': 'end', 'condition': 'true'},
+            ],
+        }
+        validated = validate_graph(loop_flow, loop_flow['id'], ATOM_SKILLS, kind='flow')
+        self.assertEqual(len(ATOM_SKILLS), 13)
+        self.assertEqual(validated['id'], '@course/AUTO_FLOW_PROBE_LOOP')
+
 
 if __name__ == '__main__':
     unittest.main()

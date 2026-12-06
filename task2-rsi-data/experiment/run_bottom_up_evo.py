@@ -206,9 +206,12 @@ def summarize_paired_test(base_id, evolved_id, results):
         'atom_schema_link': sum(1 for s in evo_seqs if '@course/ATOM_SCHEMA_LINK' in s),
         'atom_lookup': sum(1 for s in evo_seqs if '@course/ATOM_LOOKUP' in s),
         'atom_sample': sum(1 for s in evo_seqs if '@course/ATOM_SAMPLE' in s),
+        'atom_ground_check': sum(1 for s in evo_seqs if '@course/ATOM_GROUND_CHECK' in s),
+        'atom_semantic_align': sum(1 for s in evo_seqs if '@course/ATOM_SEMANTIC_ALIGN' in s),
         'atom_output_check': sum(1 for s in evo_seqs if '@course/ATOM_OUTPUT_CHECK' in s),
         'atom_diagnose': sum(1 for s in evo_seqs if '@course/ATOM_DIAGNOSE' in s),
         'atom_repair': sum(1 for s in evo_seqs if '@course/ATOM_REPAIR' in s),
+        'multi_probe_loops': sum(1 for s in evo_seqs if s.count('@course/ATOM_SAMPLE') >= 2),
         'multi_iteration_repairs': sum(1 for s in evo_seqs if s.count('@course/ATOM_REPAIR') >= 1),
         'mean_baseline_steps': round(sum(base_steps) / len(base_steps), 2) if base_steps else 0.0,
         'mean_evolved_steps': round(sum(evo_steps) / len(evo_steps), 2) if evo_steps else 0.0,
@@ -331,6 +334,13 @@ class _FixtureLLM(BaseHTTPRequestHandler):
             answer = json.dumps({'skip': True})
         elif system.startswith('Select one SQLite table and column'):
             answer = json.dumps({'skip': True})
+        elif system.startswith('Audit whether all filter'):
+            payload = json.loads(user)
+            need = payload.get('probe_round', 1) == 1
+            answer = json.dumps({'need_probe': need, 'next_probe_hint': None, 'reason': 'fixture ground check'})
+        elif system.startswith('Perform relational semantic alignment'):
+            answer = json.dumps({'output_projection': 'requested', 'grain_and_distinct': 'exact',
+                                 'comparison_semantics': 'fixture', 'ordering_semantics': 'fixture'})
         elif system.startswith('Perform a strict post-execution output contract audit'):
             payload = json.loads(user)
             ok = payload['iteration'] > 1

@@ -61,6 +61,31 @@
       ]
     },
     {
+      "id": "@course/ATOM_GROUND_CHECK",
+      "reference": "AT_GROUND_CHECK",
+      "kind": "atomic",
+      "description": "Check whether any filter, join, comparison, or ordering column still lacks database value/type evidence, outputting bounded need_probe (1=probe another column, 0=grounding complete or capped).",
+      "params": [
+        {"name": "state", "type": "String", "notnull": true}
+      ],
+      "results": [
+        {"name": "state", "type": "String", "notnull": true},
+        {"name": "need_probe", "type": "Integer", "notnull": true}
+      ]
+    },
+    {
+      "id": "@course/ATOM_SEMANTIC_ALIGN",
+      "reference": "AT_SEMANTIC_ALIGN",
+      "kind": "atomic",
+      "description": "Derive relational grain, duplicate/DISTINCT semantics, universal vs existential comparison quantifiers, storage-type comparison rules, and direct vs inverse-proxy sort polarity from question, schema, and evidence.",
+      "params": [
+        {"name": "state", "type": "String", "notnull": true}
+      ],
+      "results": [
+        {"name": "state", "type": "String", "notnull": true}
+      ]
+    },
+    {
       "id": "@course/ATOM_GENERATE",
       "reference": "AT_GENERATE",
       "kind": "atomic",

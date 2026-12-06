@@ -55,6 +55,20 @@ class RouteAFixture(BaseHTTPRequestHandler):
             answer = json.dumps({'table': 'AIRLINES', 'column': 'Country', 'term': term})
         elif system.startswith('Select one SQLite table and column'):
             answer = json.dumps({'table': 'AIRLINES', 'column': 'Country'})
+        elif system.startswith('Audit whether all filter'):
+            rnd = payload.get('probe_round', 1)
+            answer = json.dumps({
+                'need_probe': rnd == 1,
+                'next_probe_hint': 'AIRLINES.Airline' if rnd == 1 else None,
+                'reason': 'fixture ground check',
+            })
+        elif system.startswith('Perform relational semantic alignment'):
+            answer = json.dumps({
+                'output_projection': 'Airline only',
+                'grain_and_distinct': 'exact',
+                'comparison_semantics': 'exact',
+                'ordering_semantics': 'none',
+            })
         elif system.startswith('Generate exactly one read-only SQLite'):
             # Deliberately emit a broken SQL if in repair-test mode (no evidence yet, or initial draft)
             if self.server.broken_first_sql:
@@ -102,10 +116,10 @@ def main():
         try:
             env = {'THINGO_BASE_URL': f'http://127.0.0.1:{model.server_port}', 'THINGO_API_KEY': 'fixture-key'}
             with serve(build, output, args.java, env, jar=jar) as url:
-                # 1. Initial catalog has 11 atomic skills
+                # 1. Initial catalog matches full ATOM_SKILLS count
                 cat0 = request(url, {'action': 'auto_catalog'}, entry=entry)
                 skills0 = cat0['result']['registry']
-                assert len(skills0) == 11, cat0
+                assert len(skills0) == len(ATOM_SKILLS), cat0
 
                 # 2. Structure injection is strictly rejected
                 bad_struct = request(url, {'action': 'auto_catalog', 'structure': {'id': 'x'}}, entry=entry)
@@ -133,7 +147,7 @@ def main():
                 }
                 reg_sub = request(url, {'action': 'auto_register', 'kind': 'subflow', 'flow': sub_ground}, entry=entry)
                 assert reg_sub['result']['status'] == 'registered', reg_sub
-                assert len(reg_sub['result']['registry']) == 12, reg_sub
+                assert len(reg_sub['result']['registry']) == len(ATOM_SKILLS) + 1, reg_sub
 
                 # 3b. Idempotent re-registration with allow_existing=True
                 reg_sub_dup = request(url, {'action': 'auto_register', 'kind': 'subflow', 'flow': sub_ground,
@@ -239,7 +253,52 @@ def main():
                 assert res_circuit['result']['status'] == 'failed', res_circuit
                 assert 'max step budget' in res_circuit['result']['error'].lower(), res_circuit
 
-            print('ALL 7 ROUTE A SPRING BOOT HTTP CHECKS PASSED', flush=True)
+                # 8. Pre-generation iterative grounding loop (ATOM_SAMPLE <-> ATOM_GROUND_CHECK) + ATOM_SEMANTIC_ALIGN
+                probe_loop_flow = {
+                    'id': '@course/AUTO_FLOW_PROBE_LOOP_HTTP',
+                    'name': 'PROBE_LOOP_HTTP',
+                    'type': 'flow',
+                    'params': [],
+                    'results': [{'name': 'result', 'type': 'String', 'notnull': True}],
+                    'nodes': [
+                        _atom('init', '@course/ATOM_INIT'),
+                        _atom('sample', '@course/ATOM_SAMPLE'),
+                        _atom('gcheck', '@course/ATOM_GROUND_CHECK'),
+                        _atom('salign', '@course/ATOM_SEMANTIC_ALIGN'),
+                        _atom('generate', '@course/ATOM_GENERATE'),
+                        _atom('execute', '@course/ATOM_EXECUTE'),
+                        _atom('emit', '@course/ATOM_EMIT'),
+                    ],
+                    'routes': [
+                        {'source': 'start', 'target': 'init', 'condition': 'true'},
+                        {'source': 'init', 'target': 'sample', 'condition': 'true'},
+                        {'source': 'sample', 'target': 'gcheck', 'condition': 'true'},
+                        {'source': 'gcheck', 'target': 'sample', 'condition': 'need_probe==1'},
+                        {'source': 'gcheck', 'target': 'salign', 'condition': 'need_probe==0'},
+                        {'source': 'salign', 'target': 'generate', 'condition': 'true'},
+                        {'source': 'generate', 'target': 'execute', 'condition': 'true'},
+                        {'source': 'execute', 'target': 'emit', 'condition': 'true'},
+                        {'source': 'emit', 'target': 'end', 'condition': 'true'},
+                    ],
+                }
+                reg_probe = request(url, {'action': 'auto_register', 'kind': 'flow', 'flow': probe_loop_flow}, entry=entry)
+                assert reg_probe['result']['status'] == 'registered', reg_probe
+                res_probe = request(url, {'action': 'auto_exec', 'sample_id': HIT_SAMPLE, 'flow_id': probe_loop_flow['id']}, entry=entry)
+                body_probe = res_probe['result']
+                assert body_probe['status'] == 'finished', res_probe
+                assert body_probe['skill_sequence'] == [
+                    '@course/ATOM_INIT',
+                    '@course/ATOM_SAMPLE',
+                    '@course/ATOM_GROUND_CHECK',
+                    '@course/ATOM_SAMPLE',
+                    '@course/ATOM_GROUND_CHECK',
+                    '@course/ATOM_SEMANTIC_ALIGN',
+                    '@course/ATOM_GENERATE',
+                    '@course/ATOM_EXECUTE',
+                    '@course/ATOM_EMIT',
+                ], body_probe['skill_sequence']
+
+            print('ALL 8 ROUTE A SPRING BOOT HTTP CHECKS PASSED', flush=True)
         finally:
             model.shutdown()
 

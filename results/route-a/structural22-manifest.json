@@ -1,0 +1,86 @@
+{
+  "started_utc": "2026-12-06T15:08:06.124711+00:00",
+  "mode": "full-disjoint",
+  "llm_mode": "live",
+  "source_run": "runs/course-dynamic/route-a-v2-13atoms-20261206",
+  "compare_run": "runs/course-dynamic/route-a-scaled-20261206",
+  "sides": "both",
+  "perturbations": [
+    "NLQ_others",
+    "SQL_comparison",
+    "SQL_sort_order"
+  ],
+  "limit": null,
+  "resume": true,
+  "model": "gpt-6-sol",
+  "reasoning_effort": "high",
+  "stream": false,
+  "references": [
+    {
+      "key": "AFlow",
+      "citation": "Zhang et al., \"AFlow: Automating Agentic Workflow Generation\", ICLR 2025 (Oral), arXiv:2410.10762",
+      "role": "MCTS/UCT parent selection over executable workflow graphs with validation feedback and tree experience reflection."
+    },
+    {
+      "key": "ADAS",
+      "citation": "Hu, Lu & Clune, \"Automated Design of Agentic Systems\", ICLR 2025, arXiv:2408.08435",
+      "role": "Archive-based Meta-Agent Search passing historical workflow designs and scores to avoid repeating failed mutations."
+    },
+    {
+      "key": "Voyager",
+      "citation": "Wang et al., \"Voyager: An Open-Ended Embodied Agent with Large Language Models\", TMLR 2024, arXiv:2305.16291",
+      "role": "Growing compositional skill library registered in FlowEngine (addFlow + AUTO_RETRIEVE) for hierarchical reuse."
+    },
+    {
+      "key": "CHESS",
+      "citation": "Talaei et al., \"CHESS: Contextual Harnessing for Efficient SQL Synthesis\", arXiv:2405.16755 (2024)",
+      "role": "Atomic Text-to-SQL decomposition into Information Retriever (lookup/sample), Schema Selector (ATOM_SCHEMA_LINK), Generator, and Unit Tester (ATOM_OUTPUT_CHECK)."
+    },
+    {
+      "key": "DIN-SQL",
+      "citation": "Pourreza & Rafiei, \"DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction\", NeurIPS 2023",
+      "role": "Schema linking, decomposed SQL synthesis, and post-generation self-correction."
+    },
+    {
+      "key": "Dr.Spider",
+      "citation": "Chang et al., \"Dr.Spider: A Diagnostic Evaluation Benchmark towards Text-to-SQL Robustness\", ICLR 2023",
+      "role": "17-class diagnostic perturbation benchmark for Text-to-SQL robustness evaluation."
+    }
+  ],
+  "code_commit": "16a519f0793e1a39da985e7e53c5067e6e968b2a",
+  "source_sha256": {
+    "task2-rsi-data/experiment/run_route_a_eval.py": "b52186d637c9d4c668d7f5deb75dd9a00226b16b5b35de86b0768f4550e46c10",
+    "task2-rsi-data/experiment/run_bottom_up_evo.py": "3b60daa8f3494cb423d8f9d1962c971b8e4f1cbe1f124a6405d9b734d4e74b2c",
+    "task2-rsi-data/experiment/score_course_dynamic.py": "f6f58bbd9e9e9c90f1cb2dc66c3eda806f9bacb4565901cd37c5e4c9165b3a71",
+    "task2-rsi-data/experiment/run_course_dynamic.py": "aec407369be155e215410a8f3c7d1161bbbbac8485cb455261216384bb860ecc",
+    "task2-rsi-data/experiment/course_dynamic/atomic_nodes.py": "06beb3ed187939af415fd213e8580ec0d3736aef675f56d73fb9b56afc935c7b",
+    "task2-rsi-data/experiment/course_dynamic/evolver.py": "39193a317c2faf2426eacb5cfb80d713b65d9840cae2d096f3b5885fa9cfd894",
+    "task2-rsi-data/experiment/course_dynamic/graph_plan.py": "1524668a43c02491d4df87b6703caef9c2889ab54c2727e56a3706415437e4d4",
+    "task2-rsi-data/experiment/course_dynamic/nodes.py": "a662ff9db1c33e358aa1bc507c77df5ea220341c28ab8aa2873382077b52ac1e",
+    "task2-rsi-data/experiment/course_dynamic/plan.py": "cbc6157fce6c0f58232255c6b4a39e6aa92707b75f005b5982b1deb1a01db124",
+    "task2-rsi-data/experiment/course_dynamic/retriever.py": "570943ecb02d6a06a789dbd3c3821cbeccb6cd92d3c293f6e98efe18d0296cee",
+    "task2-rsi-data/experiment/course_dynamic/sqlite_access.py": "73fdd0f1827181dd36d9d9f866ef6113af41ea39124a670ab9a5a89a6ea3a9eb",
+    "task2-rsi-data/experiment/course_dynamic/structure.py": "a7105451b70a1bd62fa76af6ec06d248163bf95da1514ed4ad7d68ed99cde1f6",
+    "task2-rsi-data/experiment/course_dynamic/worker.py": "9db1e3d1a5333e1fef64a322d0c3c52507e24c82cc7cb60a005714c019331656"
+  },
+  "backend_sha256": "5a3cd4ae3b8c27ee751cdc01b1716d2a217cb76619d86da4fa0ef18daccddd15",
+  "dataset": {
+    "samples": 30538,
+    "sqlite_paths": 250,
+    "source": {
+      "repository": "https://github.com/awslabs/diagnostic-robustness-text-to-sql",
+      "commit": "c64694a4a278ab0faff08ce7a3501d46f458b431",
+      "url": "https://media.githubusercontent.com/media/awslabs/diagnostic-robustness-text-to-sql/c64694a4a278ab0faff08ce7a3501d46f458b431/data.tar.gz",
+      "sha256": "d0f47e4d2c9202f4fd2d956a34e9dd1ff8180c1c9e58cf5b530c13fefaaa3ba9",
+      "bytes": 168450638,
+      "retrieved_date": "2026-11-16"
+    }
+  },
+  "sample_count": 44,
+  "arms": {
+    "G0": "@course/AUTO_FLOW_G0",
+    "V1_11ATOM": "@course/AUTO_FLOW_CMP_BEST",
+    "V2_13ATOM": "@course/AUTO_FLOW_G3_P2"
+  },
+  "metric": "Single SQLite execution equivalence; preserve reference ORDER BY."
+}

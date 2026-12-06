@@ -52,9 +52,12 @@ def _runtime_activations(scores):
         'atom_schema_link': sum(1 for s in seqs if '@course/ATOM_SCHEMA_LINK' in s),
         'atom_lookup': sum(1 for s in seqs if '@course/ATOM_LOOKUP' in s),
         'atom_sample': sum(1 for s in seqs if '@course/ATOM_SAMPLE' in s),
+        'atom_ground_check': sum(1 for s in seqs if '@course/ATOM_GROUND_CHECK' in s),
+        'atom_semantic_align': sum(1 for s in seqs if '@course/ATOM_SEMANTIC_ALIGN' in s),
         'atom_output_check': sum(1 for s in seqs if '@course/ATOM_OUTPUT_CHECK' in s),
         'atom_diagnose': sum(1 for s in seqs if '@course/ATOM_DIAGNOSE' in s),
         'atom_repair': sum(1 for s in seqs if '@course/ATOM_REPAIR' in s),
+        'multi_probe_loops': sum(1 for s in seqs if s.count('@course/ATOM_SAMPLE') >= 2),
         'multi_iteration_repairs': sum(1 for s in seqs if s.count('@course/ATOM_REPAIR') >= 1),
         'mean_steps': round(sum(steps) / len(steps), 2) if steps else 0.0,
     }
@@ -176,11 +179,68 @@ def load_ablation_specs(history_path):
     return {'subflows': accepted_subflows, 'arms': arms, 'structure_metrics': metrics}
 
 
-def build_full_disjoint_dataset(source_run, public_samples_path, repair_87_path, stratified_85_path, *, sides='both', limit=None):
+def load_best_spec(history_path, *, flow_id_override=None, subflow_prefix=None):
+    """Load only best_flow and accepted_subflows (without requiring ablation-specific subflows)."""
+    history = load(history_path)
+    raw_subs = deepcopy(history.get('accepted_subflows', {}))
+    id_map = {}
+    if subflow_prefix:
+        id_map = {old_id: f'@course/AUTO_SUB_{subflow_prefix}_{i + 1}' for i, old_id in enumerate(raw_subs)}
+
+    def remap_graph(graph):
+        for node in graph.get('nodes', []):
+            if node.get('reference') in id_map:
+                node['reference'] = id_map[node['reference']]
+        return graph
+
+    accepted_subflows = {}
+    registry = dict(ATOM_SKILLS)
+    for old_id, sub_spec in raw_subs.items():
+        new_id = id_map.get(old_id, old_id)
+        sub_copy = remap_graph(deepcopy(sub_spec))
+        sub_copy['id'] = new_id
+        validate_graph(sub_copy, new_id, registry, kind='subflow')
+        accepted_subflows[new_id] = sub_copy
+        registry[new_id] = {
+            'id': new_id,
+            'kind': 'composite',
+            'params': _port_copy(sub_copy['params']),
+            'results': _port_copy(sub_copy['results']),
+        }
+
+    best = remap_graph(deepcopy(history['best_flow']))
+    if flow_id_override:
+        best['id'] = flow_id_override
+    best_validated = validate_graph(best, best['id'], registry, kind='flow')
+    g0_validated = validate_graph(deepcopy(MINIMAL_SEED_FLOW), MINIMAL_SEED_FLOW['id'], ATOM_SKILLS, kind='flow')
+    return {
+        'subflows': accepted_subflows,
+        'g0': g0_validated,
+        'best': best_validated,
+        'structure_metrics': {
+            'g0': analyze_structure(g0_validated, {}),
+            'best': analyze_structure(best_validated, accepted_subflows),
+        },
+    }
+
+
+def build_full_disjoint_dataset(
+    source_run,
+    public_samples_path,
+    repair_87_path,
+    stratified_85_path,
+    *,
+    sides='both',
+    limit=None,
+    perturbations=None,
+    extra_dev_runs=(),
+):
     """Build strictly dev-disjoint repair-87 and stratified-85 pairs with deduplicated unique sample executions."""
     public_samples = load(public_samples_path)
-    dev_splits = load(source_run / 'splits.json')['dev']
-    dev_oids = {str(r['original_id']) for r in dev_splits}
+    dev_oids = {str(r['original_id']) for r in load(source_run / 'splits.json')['dev']}
+    for other_run in extra_dev_runs:
+        dev_oids |= {str(r['original_id']) for r in load(other_run / 'splits.json')['dev']}
+    pert_filter = set(perturbations) if perturbations else None
 
     suite_files = (('repair-87', repair_87_path), ('stratified-85', stratified_85_path))
     suite_pairs = {}
@@ -193,6 +253,8 @@ def build_full_disjoint_dataset(source_run, public_samples_path, repair_87_path,
             oid = str(row['original_id'])
             pre_id = row['samples']['pre']
             post_id = row['samples']['post']
+            if pert_filter is not None and row['perturbation'] not in pert_filter:
+                continue
             if oid in dev_oids:
                 continue
             if pre_id not in public_samples or post_id not in public_samples:
@@ -306,14 +368,14 @@ def _evaluate_arms(url, output_dir, accepted_subflows, arm_flows, sample_rows, r
         return list(pool.map(one, enumerate(sample_rows)))
 
 
-def _summarize_full_disjoint(dataset, item_results, structure_metrics):
+def _summarize_full_disjoint(dataset, item_results, arm_keys, structure_metrics):
     by_sid = {r['sample_id']: r for r in item_results}
     primary_hist = {}
     if HISTORICAL_PRIMARY_PATH.is_file():
         primary_hist = {r['sample_id']: r['arms'] for r in load(HISTORICAL_PRIMARY_PATH)['rows']}
 
-    base_arm = 'G0'
-    evo_arm = 'G3_P2' if 'G3_P2' in next(iter(by_sid.values()))['arms'] else 'BEST'
+    base_arm = arm_keys[0]
+    evo_arm = arm_keys[-1]
 
     def score_of(sid, arm):
         return by_sid[sid]['arms'][arm]['score']
@@ -321,7 +383,7 @@ def _summarize_full_disjoint(dataset, item_results, structure_metrics):
     def summarize_pairs(pairs, *, include_historical=False):
         n = len(pairs)
         arm_summary = {}
-        for arm in (base_arm, evo_arm):
+        for arm in arm_keys:
             post_scores = [score_of(p['post_id'], arm) for p in pairs]
             post_ok = sum(1 for s in post_scores if s['correct'])
             row = {
@@ -359,6 +421,34 @@ def _summarize_full_disjoint(dataset, item_results, structure_metrics):
                 [score_of(p['pre_id'], base_arm)['correct'] and score_of(p['post_id'], base_arm)['correct'] for p in pairs],
                 [score_of(p['pre_id'], evo_arm)['correct'] and score_of(p['post_id'], evo_arm)['correct'] for p in pairs],
             )
+
+        for arm in arm_keys[1:]:
+            if arm != evo_arm:
+                paired[f'post_{arm.lower()}_vs_g0'] = paired_stats(
+                    [score_of(p['post_id'], base_arm)['correct'] for p in pairs],
+                    [score_of(p['post_id'], arm)['correct'] for p in pairs],
+                )
+                paired[f'post_{evo_arm.lower()}_vs_{arm.lower()}'] = paired_stats(
+                    [score_of(p['post_id'], arm)['correct'] for p in pairs],
+                    [score_of(p['post_id'], evo_arm)['correct'] for p in pairs],
+                )
+                if dataset['sides'] == 'both':
+                    paired[f'pre_{arm.lower()}_vs_g0'] = paired_stats(
+                        [score_of(p['pre_id'], base_arm)['correct'] for p in pairs],
+                        [score_of(p['pre_id'], arm)['correct'] for p in pairs],
+                    )
+                    paired[f'both_{arm.lower()}_vs_g0'] = paired_stats(
+                        [score_of(p['pre_id'], base_arm)['correct'] and score_of(p['post_id'], base_arm)['correct'] for p in pairs],
+                        [score_of(p['pre_id'], arm)['correct'] and score_of(p['post_id'], arm)['correct'] for p in pairs],
+                    )
+                    paired[f'pre_{evo_arm.lower()}_vs_{arm.lower()}'] = paired_stats(
+                        [score_of(p['pre_id'], arm)['correct'] for p in pairs],
+                        [score_of(p['pre_id'], evo_arm)['correct'] for p in pairs],
+                    )
+                    paired[f'both_{evo_arm.lower()}_vs_{arm.lower()}'] = paired_stats(
+                        [score_of(p['pre_id'], arm)['correct'] and score_of(p['post_id'], arm)['correct'] for p in pairs],
+                        [score_of(p['pre_id'], evo_arm)['correct'] and score_of(p['post_id'], evo_arm)['correct'] for p in pairs],
+                    )
 
         historical = {}
         if include_historical and pairs and all(p['post_id'] in primary_hist and p['pre_id'] in primary_hist for p in pairs):
@@ -406,7 +496,8 @@ def _summarize_full_disjoint(dataset, item_results, structure_metrics):
         'sides': dataset['sides'],
         'evolved_arm': evo_arm,
         'baseline_arm': base_arm,
-        'structure_metrics': {base_arm: structure_metrics[base_arm], evo_arm: structure_metrics[evo_arm]},
+        'arms': arm_keys,
+        'structure_metrics': {arm: structure_metrics[arm] for arm in arm_keys},
         'suites': suites,
         'combined_unique': combined,
         'by_perturbation': by_pert,
@@ -456,23 +547,70 @@ def _summarize_ablation(sample_rows, item_results, arm_flows, structure_metrics)
     }
 
 
-def run_eval(*, mode, llm_mode, source_run, build, output, jar, java, sides, limit, workers, resume):
+def run_eval(
+    *,
+    mode,
+    llm_mode,
+    source_run,
+    compare_run=None,
+    build,
+    output,
+    jar,
+    java,
+    sides,
+    perturbations=None,
+    limit,
+    workers,
+    resume,
+):
     from score_course_dynamic import iter_samples
 
     output.mkdir(parents=True, exist_ok=True)
     jar = jar or backend_jar(build)
     public_index = build / 'dataset/public-samples.json'
-    specs = load_ablation_specs(source_run / 'evolution-history.json')
-    accepted_subflows = specs['subflows']
 
     if mode == 'full-disjoint':
+        src_specs = load_best_spec(source_run / 'evolution-history.json')
+        accepted_subflows = dict(src_specs['subflows'])
+        extra_dev_runs = []
+        if compare_run is not None:
+            cmp_specs = load_best_spec(
+                compare_run / 'evolution-history.json',
+                flow_id_override='@course/AUTO_FLOW_CMP_BEST',
+                subflow_prefix='CMP',
+            )
+            accepted_subflows.update(cmp_specs['subflows'])
+            arm_flows = {
+                'G0': src_specs['g0'],
+                'V1_11ATOM': cmp_specs['best'],
+                'V2_13ATOM': src_specs['best'],
+            }
+            structure_metrics = {
+                'G0': src_specs['structure_metrics']['g0'],
+                'V1_11ATOM': cmp_specs['structure_metrics']['best'],
+                'V2_13ATOM': src_specs['structure_metrics']['best'],
+            }
+            extra_dev_runs.append(compare_run)
+        else:
+            evo_arm = 'G3_P2' if src_specs['best']['id'].endswith('G3_P2') else 'BEST'
+            arm_flows = {'G0': src_specs['g0'], evo_arm: src_specs['best']}
+            structure_metrics = {'G0': src_specs['structure_metrics']['g0'], evo_arm: src_specs['structure_metrics']['best']}
+
         dataset = build_full_disjoint_dataset(
-            source_run, public_index, REPAIR_87_PATH, STRATIFIED_85_PATH, sides=sides, limit=limit
+            source_run,
+            public_index,
+            REPAIR_87_PATH,
+            STRATIFIED_85_PATH,
+            sides=sides,
+            limit=limit,
+            perturbations=perturbations,
+            extra_dev_runs=extra_dev_runs,
         )
         sample_rows = dataset['samples']
-        evo_arm = 'G3_P2' if 'G3_P2' in specs['arms'] else 'BEST'
-        arm_flows = {'G0': specs['arms']['G0'], evo_arm: specs['arms'][evo_arm]}
     else:
+        specs = load_ablation_specs(source_run / 'evolution-history.json')
+        accepted_subflows = specs['subflows']
+        structure_metrics = specs['structure_metrics']
         splits = load(source_run / 'splits.json')
         sample_rows = splits['test'][:limit] if limit is not None else splits['test']
         dataset = {'test_samples': len(sample_rows), 'dev_original_ids': [r['original_id'] for r in splits['dev']]}
@@ -491,7 +629,12 @@ def run_eval(*, mode, llm_mode, source_run, build, output, jar, java, sides, lim
         'mode': mode,
         'llm_mode': llm_mode,
         'source_run': str(source_run.relative_to(ROOT).as_posix()) if source_run.is_relative_to(ROOT) else str(source_run),
+        'compare_run': (
+            str(compare_run.relative_to(ROOT).as_posix()) if compare_run and compare_run.is_relative_to(ROOT)
+            else (str(compare_run) if compare_run else None)
+        ),
         'sides': sides if mode == 'full-disjoint' else 'post',
+        'perturbations': sorted(perturbations) if perturbations else None,
         'limit': limit,
         'resume': resume,
         'model': 'gpt-6-sol',
@@ -521,9 +664,9 @@ def run_eval(*, mode, llm_mode, source_run, build, output, jar, java, sides, lim
             )
 
     if mode == 'full-disjoint':
-        summary = _summarize_full_disjoint(dataset, item_results, specs['structure_metrics'])
+        summary = _summarize_full_disjoint(dataset, item_results, list(arm_flows.keys()), structure_metrics)
     else:
-        summary = _summarize_ablation(sample_rows, item_results, arm_flows, specs['structure_metrics'])
+        summary = _summarize_ablation(sample_rows, item_results, arm_flows, structure_metrics)
 
     summary['finished_utc'] = stamp()
     summary['llm_mode'] = llm_mode
@@ -538,26 +681,31 @@ def main():
     parser.add_argument('--mode', choices=('full-disjoint', 'ablation'), required=True)
     parser.add_argument('--llm-mode', choices=('fixture', 'live'), default='fixture')
     parser.add_argument('--source-run', type=Path, default=DEFAULT_SOURCE_RUN)
+    parser.add_argument('--compare-run', type=Path)
     parser.add_argument('--build', type=Path, default=ROOT / 'runs/course-dynamic/build-route-a')
     parser.add_argument('--jar', type=Path)
     parser.add_argument('--output', type=Path)
     parser.add_argument('--sides', choices=('both', 'post'), default='both')
+    parser.add_argument('--perturbations')
     parser.add_argument('--limit', type=int)
     parser.add_argument('--workers', type=int, default=6)
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--java', default='D:/IntelliJ-IDEA/jbr/bin/java.exe')
     args = parser.parse_args()
+    perts = [p.strip() for p in args.perturbations.split(',') if p.strip()] if args.perturbations else None
     default_name = f'route-a-{args.mode}-{datetime.now().strftime("%Y%m%d-%H%M%S")}'
     output = (args.output or ROOT / 'runs/course-dynamic' / default_name).resolve()
     run_eval(
         mode=args.mode,
         llm_mode=args.llm_mode,
         source_run=args.source_run.resolve(),
+        compare_run=args.compare_run.resolve() if args.compare_run else None,
         build=args.build.resolve(),
         output=output,
         jar=args.jar.resolve() if args.jar else None,
         java=args.java,
         sides=args.sides,
+        perturbations=perts,
         limit=args.limit,
         workers=args.workers,
         resume=args.resume,

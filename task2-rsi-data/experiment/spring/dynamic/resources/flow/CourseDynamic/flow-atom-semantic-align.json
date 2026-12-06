@@ -1,0 +1,53 @@
+{
+  "id": "@course/ATOM_SEMANTIC_ALIGN",
+  "name": "ATOM_SEMANTIC_ALIGN",
+  "type": "flow",
+  "description": "Derive relational grain, duplicate/DISTINCT semantics, universal vs existential comparison quantifiers, storage-type comparison rules, and direct vs inverse-proxy sort polarity from question, schema, and evidence.",
+  "params": [
+    {
+      "name": "state",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "results": [
+    {
+      "name": "state",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "invoke",
+      "type": "event",
+      "reference": "AT_SEMANTIC_ALIGN",
+      "params": [
+        {
+          "name": "state",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "name": "state",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "invoke",
+      "condition": "true"
+    },
+    {
+      "source": "invoke",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

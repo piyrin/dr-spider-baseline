@@ -1,0 +1,106 @@
+{
+  "finished_utc": "2026-12-06T15:07:28.125496+00:00",
+  "mode": "live",
+  "references": [
+    "AFlow",
+    "ADAS",
+    "Voyager",
+    "CHESS",
+    "DIN-SQL",
+    "Dr.Spider"
+  ],
+  "best_flow_id": "@course/AUTO_FLOW_G3_P2",
+  "best_structure_metrics": {
+    "flow_id": "@course/AUTO_FLOW_G3_P2",
+    "top_level_node_count": 10,
+    "top_level_refs": [
+      "@course/ATOM_INIT",
+      "@course/ATOM_SCHEMA_LINK",
+      "@course/ATOM_SAMPLE",
+      "@course/ATOM_LOOKUP",
+      "@course/ATOM_SAMPLE",
+      "@course/ATOM_LOOKUP",
+      "@course/ATOM_SEMANTIC_ALIGN",
+      "@course/ATOM_GENERATE",
+      "@course/ATOM_EXECUTE",
+      "@course/ATOM_EMIT"
+    ],
+    "expanded_atom_refs": [
+      "@course/ATOM_INIT",
+      "@course/ATOM_SCHEMA_LINK",
+      "@course/ATOM_SAMPLE",
+      "@course/ATOM_LOOKUP",
+      "@course/ATOM_SAMPLE",
+      "@course/ATOM_LOOKUP",
+      "@course/ATOM_SEMANTIC_ALIGN",
+      "@course/ATOM_GENERATE",
+      "@course/ATOM_EXECUTE",
+      "@course/ATOM_EMIT"
+    ],
+    "unique_atoms": [
+      "@course/ATOM_EMIT",
+      "@course/ATOM_EXECUTE",
+      "@course/ATOM_GENERATE",
+      "@course/ATOM_INIT",
+      "@course/ATOM_LOOKUP",
+      "@course/ATOM_SAMPLE",
+      "@course/ATOM_SCHEMA_LINK",
+      "@course/ATOM_SEMANTIC_ALIGN"
+    ],
+    "reused_subflows": [],
+    "nesting_depth": 1,
+    "has_branching": false,
+    "has_loop": false,
+    "conditions": []
+  },
+  "accepted_subflows": [],
+  "archive_size": 4,
+  "dev_g0_passed": 5,
+  "dev_best_passed": 11,
+  "dev_total": 16,
+  "test_baseline_passed": 22,
+  "test_evolved_passed": 35,
+  "test_total": 48,
+  "test_delta_pp": 27.08,
+  "test_wrong_to_right": 14,
+  "test_right_to_wrong": 1,
+  "paired_bootstrap_95_ci_pp": [
+    12.5,
+    41.67
+  ],
+  "exact_mcnemar_p": 0.000977,
+  "suite_breakdown": {
+    "repair-87": {
+      "total": 24,
+      "baseline_passed": 4,
+      "evolved_passed": 16,
+      "baseline_ex": 0.1667,
+      "evolved_ex": 0.6667,
+      "wrong_to_right": 12,
+      "right_to_wrong": 0
+    },
+    "stratified-85": {
+      "total": 24,
+      "baseline_passed": 18,
+      "evolved_passed": 19,
+      "baseline_ex": 0.75,
+      "evolved_ex": 0.7917,
+      "wrong_to_right": 2,
+      "right_to_wrong": 1
+    }
+  },
+  "runtime_activations": {
+    "atom_schema_link": 48,
+    "atom_lookup": 48,
+    "atom_sample": 48,
+    "atom_ground_check": 0,
+    "atom_semantic_align": 48,
+    "atom_output_check": 0,
+    "atom_diagnose": 0,
+    "atom_repair": 0,
+    "multi_probe_loops": 48,
+    "multi_iteration_repairs": 0,
+    "mean_baseline_steps": 4.0,
+    "mean_evolved_steps": 10.0
+  }
+}
