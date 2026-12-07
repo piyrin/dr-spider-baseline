@@ -4,7 +4,7 @@
 
 ## 任务 3（主线更新）· 路线 A 自底向上原子编排与演化
 
-针对“**禁止将人工编排经验（`structure` / `planning_note`）直接作为方法**”的学术要求，我们在课程引擎 `dev_rsi`（`FlowEngine.addFlow`、`AUTO_RETRIEVE` / `getFlows()`）上设计了 **11 个数据库无关原子 Skill**（`@course/ATOM_*`）与原生 JEXL 分支/有界循环机制，参考 **AFlow**、**ADAS**、**Voyager**、**CHESS**、**DIN-SQL** 与 **Dr.Spider** 实现严格 `original_id` 互斥的无先验自底向上架构演化（统一使用 `gpt-6-sol`、`reasoning_effort=high`）：
+针对“**禁止将人工编排经验（`structure` / `planning_note`）直接作为方法**”的学术要求，我们在课程引擎 `dev_rsi`（`FlowEngine.addFlow`、`AUTO_RETRIEVE` / `getFlows()`）上设计了 **11 → 13 个数据库无关原子 Skill**（`@course/ATOM_*`）与原生 JEXL 分支/有界循环机制，参考 **AFlow**、**ADAS**、**Voyager**、**CHESS**、**DIN-SQL** 与 **Dr.Spider** 实现严格 `original_id` 互斥的无先验自底向上架构演化（统一使用 `gpt-6-sol`、`reasoning_effort=high`）：
 
 - **扩大演化主实验（`evo-dev=16`, `evo-test=48`）**：从最小线性种子 `G0` 出发，4 代演化自发长出嵌套复合流 `@course/AUTO_FLOW_G3_P2`（复用库值接地子流程 `@course/AUTO_SUB_G2_P1`、`row_count==0` 触发的条件诊断子流程 `@course/AUTO_SUB_G3_P2` 与外层输出契约修复环）。互斥 `evo-test=48`（覆盖 17 类扰动）上 EX 从 `G0` 的 **22/48（45.83%）** 升至 **`34/48（70.83%）`**，**+25.00 pp**（95% CI `[+12.50, +39.58]` pp，Exact McNemar **`p = 0.001831`**）。
 - **实验组 A · 全量开发集无关双侧基准（`152` 对 / `304` 唯一样本 × 2 组）**：覆盖全部与 `evo-dev` 严格 `original_id` 互斥的 `repair-87`（69 对）和 `stratified-85`（84 对）。合并全集上 `G3_P2` 将 `post` EX 从 `G0` 的 **76/152（50.00%）** 提升至 **`105/152（69.08%）`**（**+19.08 pp**，`35 W→R / 6 R→W`，`p = 5e-06`），`both` EX 从 **48.03%** 提升至 **`64.47%`**（**+16.45 pp**，`p = 0.000112`），扰动衰减由 `34.21 pp` 收窄至 `18.42 pp`；在完全相同的 152 对样本上，比历史任务 2 固定流程 `without`（`post 57.24%`）高 **+11.84 pp**（`p = 0.000912`）、比 `retrieved`（`post 55.26%`）高 **+13.82 pp**（`p = 0.000192`）。
@@ -42,7 +42,7 @@
 | 1 · Dr.Spider 基线 | 使用 `gpt-6-sol` 完成 **850 对、1,700 条预测**。执行准确率从 **78.24%（665/850）降至 64.00%（544/850）**。 | [基线实验报告](reports/任务1实验报告.md) · [134 对人工复核 Excel](results/drspider-17x50/Dr.Spider-850对基线与鲁棒性问题复核（汇报版）.xlsx) |
 | 1 · 扩样与辅助对照 | 扩样和定向补测共 **344 对**。另完成三行样例对照与表数分层分析。 | [扩样结果](results/drspider-17x50/expansion/README.md) · [三行样例对照](results/drspider-17x50/select3/README.md) · [表数分层](results/drspider-17x50/diagnostics/table-count-summary.json) |
 | 2 · Dr.Spider 课程十题验收 | 通过课程默认「运行」入口，用 Thinking `high` 实测 **pre 10/10、post 10/10、双侧通过 10/10**。 | [正式十题结果](results/task2/submission/acceptance/README.md) · [编排源码](task2-rsi-data/experiment/README.md) |
-| 3 · 动态编排与人工结构对照 | 在课程引擎上以 `addFlow` 动态注册执行 9 个 `@Flow` Skill，完成十题对照、20 对 12 类分层扩测、前端画布联调，以及选做递归进化（`n=3`）与自动检索（87/85 对）对照。 | [动态编排报告](reports/任务3动态编排与人工结构对照实验.md) · [公开归档索引](results/task3/index.json) · [全量回归核验](results/task3/verification-optional.json) · [前端联调截图](results/task3/browser-e2e/with-structure.png) |
+| 3 · 路线 A 自底向上原子演化编排（正式主线） | 基于 `FlowEngine` 定义 **11 → 13 个数据库无关原子 Skill** 与原生 JEXL 条件分支/有界循环，采用 AFlow/ADAS/Voyager 风格无先验自底向上演化，在严格 `original_id` 互斥 `evo-test=48` 最高达 **72.92%**（`+27.08 pp`，`p = 0.000977`），全量互斥 152 对 `post` EX **50.00% → 69.08%**（`p = 5e-06`），并完成 6-Arm 消融、无示例渐进生长与前后端 E2E 联调。（早期人工结构对照报告仅作历史归档留存） | [任务 3 路线 A 正式报告](reports/任务3路线A自底向上演化编排实验报告.md) · [路线 A 实测归档索引](results/route-a/index.json) · [端到端联调截图](results/route-a/browser-e2e/route-a-127-json-editor.png) · [历史人工对照归档](reports/任务3动态编排与人工结构对照实验.md) |
 
 ## 复现十题结果
 
@@ -95,8 +95,9 @@ if (!(Test-Path .env)) { Copy-Item .env.example .env }
 │   ├── baseline/            两批样本标识、配置、预测 SQL、逐题评分与汇总
 │   ├── diagnostics/         SQL 单点复核与 JetBlue 问句对照
 │   ├── drspider-17x50/       17 类配对实验、参考检查及后续诊断
+│   ├── route-a/             路线 A 自底向上演化编排实测归档、全量/消融/无示例渐进/13 原子与前后端联调证据
 │   ├── task2/               课程流程复测、十题画布截图和验收证据
-│   └── task3/               动态编排公开清单、离线 EX、代表记录与浏览器联调证据
+│   └── task3/               历史动态编排与人工结构对照公开清单、离线 EX、代表记录与浏览器联调证据
 ├── task2-rsi-data/           任务 2/3 流程、Agent/Skill 节点、演示页面和启动脚本
 ├── manifests/               Dr.Spider 数据版本、SHA-256 与规模盘点
 ├── scripts/                 数据准备、评测依赖下载、单题入口和配对批测
